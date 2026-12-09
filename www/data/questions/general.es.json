@@ -1,167 +1,2693 @@
 [
- {
-  "q": "¿Qué país ganó el primer Mundial, en 1930?",
-  "o": [
-   "Uruguay",
-   "Argentina",
-   "Brasil",
-   "Italia"
-  ],
-  "c": 0,
-  "t": "Mundiales"
- },
- {
-  "q": "¿Cuántos jugadores tiene cada equipo en cancha?",
-  "o": [
-   "11",
-   "10",
-   "9",
-   "12"
-  ],
-  "c": 0,
-  "t": "Reglas"
- },
- {
-  "q": "¿Qué selección ganó el Mundial 2014?",
-  "o": [
-   "Alemania",
-   "Argentina",
-   "España",
-   "Países Bajos"
-  ],
-  "c": 0,
-  "t": "Mundiales"
- },
- {
-  "q": "¿En qué país se jugó el Mundial 2022?",
-  "o": [
-   "Qatar",
-   "Rusia",
-   "Brasil",
-   "Sudáfrica"
-  ],
-  "c": 0,
-  "t": "Mundiales"
- },
- {
-  "q": "¿Cuánto dura un partido sin contar el descuento?",
-  "o": [
-   "90 minutos",
-   "80 minutos",
-   "100 minutos",
-   "120 minutos"
-  ],
-  "c": 0,
-  "t": "Reglas"
- },
- {
-  "q": "¿Qué selección ganó más Mundiales?",
-  "o": [
-   "Brasil",
-   "Alemania",
-   "Italia",
-   "Argentina"
-  ],
-  "c": 0,
-  "t": "Mundiales"
- },
- {
-  "q": "¿Quién ganó el Mundial 2018?",
-  "o": [
-   "Francia",
-   "Croacia",
-   "Bélgica",
-   "Alemania"
-  ],
-  "c": 0,
-  "t": "Mundiales"
- },
- {
-  "q": "¿De qué color es la tarjeta de expulsión?",
-  "o": [
-   "Roja",
-   "Amarilla",
-   "Azul",
-   "Verde"
-  ],
-  "c": 0,
-  "t": "Reglas"
- },
- {
-  "q": "¿A qué jugador le dicen \"O Rei\"?",
-  "o": [
-   "Pelé",
-   "Ronaldo",
-   "Zico",
-   "Romário"
-  ],
-  "c": 0,
-  "t": "Jugadores"
- },
- {
-  "q": "¿En qué país se jugó el Mundial 2010?",
-  "o": [
-   "Sudáfrica",
-   "Alemania",
-   "Japón",
-   "Brasil"
-  ],
-  "c": 0,
-  "t": "Mundiales"
- },
- {
-  "q": "¿Qué club inglés juega en Anfield?",
-  "o": [
-   "Liverpool",
-   "Chelsea",
-   "Arsenal",
-   "Everton"
-  ],
-  "c": 0,
-  "t": "Clubes"
- },
- {
-  "q": "¿En qué ciudad juega el Real Madrid?",
-  "o": [
-   "Madrid",
-   "Barcelona",
-   "Sevilla",
-   "Valencia"
-  ],
-  "c": 0,
-  "t": "Clubes"
- },
- {
-  "q": "¿Cada cuántos años se juega el Mundial?",
-  "o": [
-   "4",
-   "2",
-   "3",
-   "5"
-  ],
-  "c": 0,
-  "t": "Mundiales"
- },
- {
-  "q": "¿Qué selección ganó la Eurocopa 2016?",
-  "o": [
-   "Portugal",
-   "Francia",
-   "España",
-   "Alemania"
-  ],
-  "c": 0,
-  "t": "Selecciones"
- },
- {
-  "q": "¿Desde dónde se patea un penal?",
-  "o": [
-   "Desde el punto penal",
-   "Desde la medialuna",
-   "Desde el área chica",
-   "Desde el córner"
-  ],
-  "c": 0,
-  "t": "Reglas"
- }
+{
+"id": "g001",
+"q": "¿Qué país ganó el primer Mundial, en 1930?",
+"o": [
+"Uruguay",
+"Argentina",
+"Brasil",
+"Italia"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 1
+},
+{
+"id": "g002",
+"q": "¿Qué selección ganó el Mundial 2014?",
+"o": [
+"Alemania",
+"Argentina",
+"Brasil",
+"España"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 1
+},
+{
+"id": "g003",
+"q": "¿En qué país se jugó el Mundial 2022?",
+"o": [
+"Qatar",
+"Rusia",
+"Emiratos Árabes",
+"Arabia Saudita"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 1
+},
+{
+"id": "g004",
+"q": "¿Qué selección ganó más Mundiales?",
+"o": [
+"Brasil",
+"Alemania",
+"Italia",
+"Argentina"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 1
+},
+{
+"id": "g005",
+"q": "¿Quién ganó el Mundial 2018?",
+"o": [
+"Francia",
+"Croacia",
+"Bélgica",
+"Inglaterra"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 1
+},
+{
+"id": "g006",
+"q": "¿En qué país se jugó el Mundial 2010?",
+"o": [
+"Sudáfrica",
+"Alemania",
+"Japón",
+"Brasil"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 1
+},
+{
+"id": "g007",
+"q": "¿Cada cuántos años se juega el Mundial?",
+"o": [
+"4",
+"2",
+"3",
+"5"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 1
+},
+{
+"id": "g008",
+"q": "¿Quién ganó el Mundial 2010?",
+"o": [
+"España",
+"Países Bajos",
+"Alemania",
+"Uruguay"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 1
+},
+{
+"id": "g009",
+"q": "¿Quién ganó el Mundial 2006?",
+"o": [
+"Italia",
+"Francia",
+"Alemania",
+"Brasil"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g010",
+"q": "¿En qué país se jugó el Mundial 2006?",
+"o": [
+"Alemania",
+"Francia",
+"Italia",
+"Inglaterra"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g011",
+"q": "¿Quién ganó el Mundial 2002?",
+"o": [
+"Brasil",
+"Alemania",
+"Turquía",
+"Corea del Sur"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g012",
+"q": "¿Qué dos países organizaron juntos el Mundial 2002?",
+"o": [
+"Corea del Sur y Japón",
+"China y Japón",
+"Estados Unidos y México",
+"España y Portugal"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g013",
+"q": "¿Quién ganó el Mundial 1998?",
+"o": [
+"Francia",
+"Brasil",
+"Croacia",
+"Países Bajos"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g014",
+"q": "¿En qué país se jugó el Mundial 1994?",
+"o": [
+"Estados Unidos",
+"México",
+"Italia",
+"Francia"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g015",
+"q": "¿Quién ganó el Mundial 1994?",
+"o": [
+"Brasil",
+"Italia",
+"Suecia",
+"Alemania"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g016",
+"q": "¿En qué país se jugó el Mundial 1990?",
+"o": [
+"Italia",
+"España",
+"Alemania",
+"México"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g017",
+"q": "¿Quién ganó el Mundial 1990?",
+"o": [
+"Alemania Federal",
+"Argentina",
+"Italia",
+"Inglaterra"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g018",
+"q": "¿En qué país se jugó el Mundial 1986?",
+"o": [
+"México",
+"Argentina",
+"España",
+"Italia"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 1
+},
+{
+"id": "g019",
+"q": "¿Quién ganó el Mundial 1982?",
+"o": [
+"Italia",
+"Alemania Federal",
+"Brasil",
+"Polonia"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 3
+},
+{
+"id": "g020",
+"q": "¿En qué país se jugó el Mundial 1982?",
+"o": [
+"España",
+"Italia",
+"Argentina",
+"Alemania"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g021",
+"q": "¿Qué selección ganó el Mundial 1966 como local?",
+"o": [
+"Inglaterra",
+"Alemania Federal",
+"Brasil",
+"Portugal"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g022",
+"q": "¿En qué país se jugó el Mundial 1950, el del \"Maracanazo\"?",
+"o": [
+"Brasil",
+"Uruguay",
+"Argentina",
+"Suiza"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g023",
+"q": "¿Quién ganó el Mundial 1950?",
+"o": [
+"Uruguay",
+"Brasil",
+"Suecia",
+"España"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g024",
+"q": "¿En qué país se jugó el Mundial 2014?",
+"o": [
+"Brasil",
+"Sudáfrica",
+"Rusia",
+"Argentina"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 1
+},
+{
+"id": "g025",
+"q": "¿En qué país se jugó el Mundial 2018?",
+"o": [
+"Rusia",
+"Qatar",
+"Alemania",
+"Francia"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 1
+},
+{
+"id": "g026",
+"q": "¿Qué países organizaron juntos el Mundial 2026?",
+"o": [
+"Estados Unidos, México y Canadá",
+"Estados Unidos y México",
+"México y Canadá",
+"Estados Unidos y Canadá"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 1
+},
+{
+"id": "g027",
+"q": "¿Cuántas selecciones jugaron el Mundial 2026?",
+"o": [
+"48",
+"32",
+"40",
+"36"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g028",
+"q": "¿Por qué resultado le ganó Alemania a Brasil en la semifinal de 2014?",
+"o": [
+"7 a 1",
+"5 a 0",
+"4 a 1",
+"6 a 2"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 1
+},
+{
+"id": "g029",
+"q": "¿Quién ganó el Mundial 1978?",
+"o": [
+"Argentina",
+"Países Bajos",
+"Brasil",
+"Italia"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 1
+},
+{
+"id": "g030",
+"q": "¿Qué selección africana llegó a la semifinal del Mundial 2022?",
+"o": [
+"Marruecos",
+"Senegal",
+"Camerún",
+"Ghana"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g031",
+"q": "¿Quién fue subcampeón del Mundial 2018?",
+"o": [
+"Croacia",
+"Bélgica",
+"Inglaterra",
+"Francia"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g032",
+"q": "¿Quién fue subcampeón del Mundial 2010?",
+"o": [
+"Países Bajos",
+"Alemania",
+"Uruguay",
+"España"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g033",
+"q": "¿Quién fue subcampeón del Mundial 2014?",
+"o": [
+"Argentina",
+"Países Bajos",
+"Brasil",
+"Alemania"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 1
+},
+{
+"id": "g034",
+"q": "¿Quién fue subcampeón del Mundial 2022?",
+"o": [
+"Francia",
+"Croacia",
+"Marruecos",
+"Brasil"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 1
+},
+{
+"id": "g035",
+"q": "¿Qué país organizó el Mundial 1978?",
+"o": [
+"Argentina",
+"España",
+"México",
+"Uruguay"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 1
+},
+{
+"id": "g036",
+"q": "¿Qué estadio fue sede de las finales de los Mundiales 1970 y 1986?",
+"o": [
+"Estadio Azteca",
+"Maracaná",
+"Estadio Centenario",
+"Wembley"
+],
+"c": 0,
+"t": "Estadios",
+"d": 3
+},
+{
+"id": "g037",
+"q": "¿En qué estadio se jugó la final del Mundial 2022?",
+"o": [
+"Estadio Lusail",
+"Estadio Al Bayt",
+"Estadio Khalifa",
+"Estadio 974"
+],
+"c": 0,
+"t": "Estadios",
+"d": 3
+},
+{
+"id": "g038",
+"q": "¿Qué selección es la única que jugó todos los Mundiales?",
+"o": [
+"Brasil",
+"Alemania",
+"Argentina",
+"Italia"
+],
+"c": 0,
+"t": "Mundiales",
+"d": 2
+},
+{
+"id": "g039",
+"q": "¿Quién hizo el gol de España en la final del Mundial 2010?",
+"o": [
+"Andrés Iniesta",
+"David Villa",
+"Fernando Torres",
+"Xavi"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 2
+},
+{
+"id": "g040",
+"q": "¿Quién hizo el gol de Alemania en la final del Mundial 2014?",
+"o": [
+"Mario Götze",
+"Thomas Müller",
+"Miroslav Klose",
+"Toni Kroos"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 2
+},
+{
+"id": "g041",
+"q": "¿Cuántos goles hizo Mbappé en la final del Mundial 2022?",
+"o": [
+"3",
+"2",
+"1",
+"4"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 2
+},
+{
+"id": "g042",
+"q": "¿Qué jugador francés le dio un cabezazo a Materazzi en la final de 2006?",
+"o": [
+"Zinedine Zidane",
+"Thierry Henry",
+"Patrick Vieira",
+"Franck Ribéry"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 2
+},
+{
+"id": "g043",
+"q": "¿Quién era el arquero de España campeón del mundo en 2010?",
+"o": [
+"Iker Casillas",
+"Pepe Reina",
+"Víctor Valdés",
+"David de Gea"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 2
+},
+{
+"id": "g044",
+"q": "¿A qué jugador le dicen \"O Rei\"?",
+"o": [
+"Pelé",
+"Ronaldo",
+"Zico",
+"Romário"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g045",
+"q": "¿Qué jugador portugués es conocido como \"CR7\"?",
+"o": [
+"Cristiano Ronaldo",
+"Luís Figo",
+"Bernardo Silva",
+"Rui Costa"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g046",
+"q": "¿De qué país es Kylian Mbappé?",
+"o": [
+"Francia",
+"Bélgica",
+"Camerún",
+"Argelia"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g047",
+"q": "¿De qué país es Luka Modrić?",
+"o": [
+"Croacia",
+"Serbia",
+"Eslovenia",
+"Bosnia"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g048",
+"q": "¿De qué país es Erling Haaland?",
+"o": [
+"Noruega",
+"Suecia",
+"Dinamarca",
+"Islandia"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g049",
+"q": "¿De qué país es Mohamed Salah?",
+"o": [
+"Egipto",
+"Marruecos",
+"Túnez",
+"Argelia"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g050",
+"q": "¿De qué país es Neymar?",
+"o": [
+"Brasil",
+"Portugal",
+"Colombia",
+"Uruguay"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g051",
+"q": "¿A qué jugador le dicen \"La Pulga\"?",
+"o": [
+"Lionel Messi",
+"Sergio Agüero",
+"Ángel Di María",
+"Carlos Tevez"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g052",
+"q": "¿A qué jugador le decían \"El Fenómeno\"?",
+"o": [
+"Ronaldo Nazário",
+"Ronaldinho",
+"Rivaldo",
+"Romário"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 2
+},
+{
+"id": "g053",
+"q": "¿Qué jugador neerlandés es el símbolo del \"fútbol total\"?",
+"o": [
+"Johan Cruyff",
+"Marco van Basten",
+"Ruud Gullit",
+"Dennis Bergkamp"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 2
+},
+{
+"id": "g054",
+"q": "¿A qué jugador le decían \"El Káiser\"?",
+"o": [
+"Franz Beckenbauer",
+"Gerd Müller",
+"Lothar Matthäus",
+"Karl-Heinz Rummenigge"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 2
+},
+{
+"id": "g055",
+"q": "¿Qué arquero es el único que ganó el Balón de Oro?",
+"o": [
+"Lev Yashin",
+"Gianluigi Buffon",
+"Iker Casillas",
+"Oliver Kahn"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 3
+},
+{
+"id": "g056",
+"q": "¿Qué jugador ganó más Balones de Oro?",
+"o": [
+"Lionel Messi",
+"Cristiano Ronaldo",
+"Michel Platini",
+"Johan Cruyff"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g057",
+"q": "¿De qué país es Didier Drogba?",
+"o": [
+"Costa de Marfil",
+"Camerún",
+"Ghana",
+"Nigeria"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 2
+},
+{
+"id": "g058",
+"q": "¿De qué país es Samuel Eto'o?",
+"o": [
+"Camerún",
+"Nigeria",
+"Senegal",
+"Costa de Marfil"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 2
+},
+{
+"id": "g059",
+"q": "¿De qué país es George Weah, Balón de Oro 1995?",
+"o": [
+"Liberia",
+"Ghana",
+"Nigeria",
+"Sierra Leona"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 3
+},
+{
+"id": "g060",
+"q": "¿De qué país es Son Heung-min?",
+"o": [
+"Corea del Sur",
+"Japón",
+"China",
+"Vietnam"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g061",
+"q": "¿De qué país es Robert Lewandowski?",
+"o": [
+"Polonia",
+"Alemania",
+"Ucrania",
+"República Checa"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g062",
+"q": "¿De qué país es Kevin De Bruyne?",
+"o": [
+"Bélgica",
+"Países Bajos",
+"Alemania",
+"Dinamarca"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g063",
+"q": "¿De qué país es Luis Suárez, el delantero?",
+"o": [
+"Uruguay",
+"Argentina",
+"España",
+"Chile"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g064",
+"q": "¿De qué país es Alexis Sánchez?",
+"o": [
+"Chile",
+"Perú",
+"Colombia",
+"Ecuador"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g065",
+"q": "¿De qué país es James Rodríguez?",
+"o": [
+"Colombia",
+"Venezuela",
+"Ecuador",
+"México"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g066",
+"q": "¿Qué arquero colombiano es famoso por la atajada del \"escorpión\" en Wembley?",
+"o": [
+"René Higuita",
+"Óscar Córdoba",
+"David Ospina",
+"Miguel Calero"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 2
+},
+{
+"id": "g067",
+"q": "¿De qué país es Carlos \"El Pibe\" Valderrama?",
+"o": [
+"Colombia",
+"Venezuela",
+"Panamá",
+"Ecuador"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g068",
+"q": "¿De qué país es Hugo Sánchez?",
+"o": [
+"México",
+"España",
+"Chile",
+"Colombia"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 2
+},
+{
+"id": "g069",
+"q": "¿De qué país es Andrés Iniesta?",
+"o": [
+"España",
+"Portugal",
+"Italia",
+"Argentina"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g070",
+"q": "¿De qué país es Gianluigi Buffon?",
+"o": [
+"Italia",
+"Francia",
+"Suiza",
+"España"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g071",
+"q": "¿De qué país es Zlatan Ibrahimović?",
+"o": [
+"Suecia",
+"Noruega",
+"Bosnia",
+"Dinamarca"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g072",
+"q": "¿De qué país es Ronaldinho?",
+"o": [
+"Brasil",
+"Portugal",
+"Uruguay",
+"Paraguay"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g073",
+"q": "¿Qué brasileño ganó el Balón de Oro 2007?",
+"o": [
+"Kaká",
+"Ronaldinho",
+"Ronaldo",
+"Rivaldo"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 3
+},
+{
+"id": "g074",
+"q": "¿De qué país es Vinícius Júnior?",
+"o": [
+"Brasil",
+"Portugal",
+"Colombia",
+"Angola"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g075",
+"q": "¿Para qué selección juega Lamine Yamal?",
+"o": [
+"España",
+"Marruecos",
+"Portugal",
+"Francia"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g076",
+"q": "¿De qué país es Harry Kane?",
+"o": [
+"Inglaterra",
+"Escocia",
+"Irlanda",
+"Gales"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 1
+},
+{
+"id": "g077",
+"q": "¿De qué país es Gareth Bale?",
+"o": [
+"Gales",
+"Inglaterra",
+"Escocia",
+"Irlanda"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 2
+},
+{
+"id": "g078",
+"q": "¿De qué país es Christian Pulisic?",
+"o": [
+"Estados Unidos",
+"Canadá",
+"Inglaterra",
+"Croacia"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 2
+},
+{
+"id": "g079",
+"q": "¿De qué país es Sadio Mané?",
+"o": [
+"Senegal",
+"Mali",
+"Costa de Marfil",
+"Guinea"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 2
+},
+{
+"id": "g080",
+"q": "¿Para qué selección juega Achraf Hakimi?",
+"o": [
+"Marruecos",
+"España",
+"Francia",
+"Argelia"
+],
+"c": 0,
+"t": "Jugadores",
+"d": 2
+},
+{
+"id": "g081",
+"q": "¿En qué club brasileño jugó Pelé casi toda su carrera?",
+"o": [
+"Santos",
+"Flamengo",
+"Palmeiras",
+"São Paulo"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g082",
+"q": "¿En qué club de Estados Unidos jugó Pelé?",
+"o": [
+"New York Cosmos",
+"LA Galaxy",
+"Inter Miami",
+"Chicago Fire"
+],
+"c": 0,
+"t": "Clubes",
+"d": 3
+},
+{
+"id": "g083",
+"q": "¿A qué club de Estados Unidos llegó Messi en 2023?",
+"o": [
+"Inter Miami",
+"LA Galaxy",
+"New York City",
+"Orlando City"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "g084",
+"q": "¿En qué club francés jugó Messi?",
+"o": [
+"PSG",
+"Marsella",
+"Lyon",
+"Mónaco"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "g085",
+"q": "¿En qué club de Italia es ídolo Maradona?",
+"o": [
+"Napoli",
+"Juventus",
+"Roma",
+"Milan"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "g086",
+"q": "¿En qué ciudad juega el Real Madrid?",
+"o": [
+"Madrid",
+"Barcelona",
+"Sevilla",
+"Valencia"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "g087",
+"q": "¿Cómo se llama el estadio del Real Madrid?",
+"o": [
+"Santiago Bernabéu",
+"Camp Nou",
+"Metropolitano",
+"Mestalla"
+],
+"c": 0,
+"t": "Estadios",
+"d": 1
+},
+{
+"id": "g088",
+"q": "¿Cómo se llama el estadio del Barcelona?",
+"o": [
+"Camp Nou",
+"Santiago Bernabéu",
+"Mestalla",
+"San Mamés"
+],
+"c": 0,
+"t": "Estadios",
+"d": 1
+},
+{
+"id": "g089",
+"q": "¿Qué club inglés juega en Anfield?",
+"o": [
+"Liverpool",
+"Chelsea",
+"Arsenal",
+"Everton"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "g090",
+"q": "¿Qué club juega en Old Trafford?",
+"o": [
+"Manchester United",
+"Manchester City",
+"Arsenal",
+"Chelsea"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "g091",
+"q": "¿De qué ciudad es el Bayern?",
+"o": [
+"Múnich",
+"Berlín",
+"Dortmund",
+"Hamburgo"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "g092",
+"q": "¿De qué ciudad es la Juventus?",
+"o": [
+"Turín",
+"Milán",
+"Roma",
+"Nápoles"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g093",
+"q": "¿Qué club italiano juega con rayas azules y negras?",
+"o": [
+"Inter de Milán",
+"Juventus",
+"Milan",
+"Roma"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g094",
+"q": "¿A qué club le dicen \"la Vecchia Signora\"?",
+"o": [
+"Juventus",
+"Milan",
+"Inter",
+"Napoli"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g095",
+"q": "¿En qué país juega el PSG?",
+"o": [
+"Francia",
+"Bélgica",
+"Suiza",
+"España"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "g096",
+"q": "¿Qué club ganó más Champions League?",
+"o": [
+"Real Madrid",
+"Milan",
+"Bayern Múnich",
+"Liverpool"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "g097",
+"q": "¿De qué país es el Ajax?",
+"o": [
+"Países Bajos",
+"Bélgica",
+"Alemania",
+"Dinamarca"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g098",
+"q": "¿De qué país es el Benfica?",
+"o": [
+"Portugal",
+"España",
+"Brasil",
+"Italia"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g099",
+"q": "¿Con qué club juega el Celtic el clásico de Glasgow?",
+"o": [
+"Rangers",
+"Aberdeen",
+"Hearts",
+"Hibernian"
+],
+"c": 0,
+"t": "Clubes",
+"d": 3
+},
+{
+"id": "g100",
+"q": "¿Qué club alemán juega de amarillo y negro?",
+"o": [
+"Borussia Dortmund",
+"Bayern Múnich",
+"Schalke 04",
+"Werder Bremen"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "g101",
+"q": "¿A qué club le dicen \"los Diablos Rojos\" de Inglaterra?",
+"o": [
+"Manchester United",
+"Liverpool",
+"Arsenal",
+"Nottingham Forest"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g102",
+"q": "¿A qué club inglés le dicen \"the Gunners\"?",
+"o": [
+"Arsenal",
+"Tottenham",
+"West Ham",
+"Chelsea"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g103",
+"q": "¿Qué club inglés juega en Stamford Bridge?",
+"o": [
+"Chelsea",
+"Everton",
+"Manchester City",
+"Leicester"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g104",
+"q": "¿Qué equipo ganó por sorpresa la Premier League 2015-16?",
+"o": [
+"Leicester City",
+"Tottenham",
+"West Ham",
+"Southampton"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g105",
+"q": "¿Qué club ganó la primera Copa de Europa, en 1956?",
+"o": [
+"Real Madrid",
+"Benfica",
+"Milan",
+"Reims"
+],
+"c": 0,
+"t": "Clubes",
+"d": 3
+},
+{
+"id": "g106",
+"q": "¿Qué club ganó la Champions 2005 después de ir perdiendo 3 a 0 con el Milan?",
+"o": [
+"Liverpool",
+"Chelsea",
+"Barcelona",
+"Manchester United"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g107",
+"q": "¿A qué club uruguayo le dicen \"el Bolso\"?",
+"o": [
+"Nacional",
+"Peñarol",
+"Defensor Sporting",
+"Danubio"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g108",
+"q": "¿Qué club uruguayo juega de amarillo y negro?",
+"o": [
+"Peñarol",
+"Nacional",
+"Wanderers",
+"Liverpool"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g109",
+"q": "¿En qué país juega Colo-Colo?",
+"o": [
+"Chile",
+"Perú",
+"Colombia",
+"Bolivia"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "g110",
+"q": "¿A qué club mexicano le dicen \"Chivas\"?",
+"o": [
+"Guadalajara",
+"Monterrey",
+"Toluca",
+"Pachuca"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g111",
+"q": "¿Qué club brasileño es el más popular de su país y juega en el Maracaná?",
+"o": [
+"Flamengo",
+"Santos",
+"Grêmio",
+"Internacional"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g112",
+"q": "¿Cómo se le dice al partido entre Real Madrid y Barcelona?",
+"o": [
+"El Clásico",
+"El Derbi",
+"El Superclásico",
+"La Final"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "g113",
+"q": "¿Qué club ganó la Champions 2025?",
+"o": [
+"PSG",
+"Inter",
+"Barcelona",
+"Arsenal"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g114",
+"q": "¿Qué club ganó la Champions 2024?",
+"o": [
+"Real Madrid",
+"Borussia Dortmund",
+"Bayern Múnich",
+"Manchester City"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g115",
+"q": "¿Qué club ganó la Champions 2023?",
+"o": [
+"Manchester City",
+"Inter",
+"Real Madrid",
+"Bayern Múnich"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g116",
+"q": "¿Qué club ganó la Champions 2022, ante el Liverpool?",
+"o": [
+"Real Madrid",
+"Barcelona",
+"Bayern Múnich",
+"PSG"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g117",
+"q": "¿Qué club ganó la Champions 2021?",
+"o": [
+"Chelsea",
+"Manchester City",
+"PSG",
+"Real Madrid"
+],
+"c": 0,
+"t": "Clubes",
+"d": 3
+},
+{
+"id": "g118",
+"q": "¿Qué club ganó la Champions 2020?",
+"o": [
+"Bayern Múnich",
+"PSG",
+"Liverpool",
+"Real Madrid"
+],
+"c": 0,
+"t": "Clubes",
+"d": 3
+},
+{
+"id": "g119",
+"q": "¿Qué club ganó la Champions 2019?",
+"o": [
+"Liverpool",
+"Tottenham",
+"Barcelona",
+"Ajax"
+],
+"c": 0,
+"t": "Clubes",
+"d": 3
+},
+{
+"id": "g120",
+"q": "¿Qué club ganó el Mundial de Clubes 2025 en Estados Unidos?",
+"o": [
+"Chelsea",
+"PSG",
+"Real Madrid",
+"Bayern Múnich"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g121",
+"q": "¿Qué club ganó la Copa Libertadores 2024?",
+"o": [
+"Botafogo",
+"Atlético Mineiro",
+"River Plate",
+"Flamengo"
+],
+"c": 0,
+"t": "Clubes",
+"d": 3
+},
+{
+"id": "g122",
+"q": "¿Qué club ganó la Copa Libertadores 2023?",
+"o": [
+"Fluminense",
+"Boca Juniors",
+"Palmeiras",
+"Flamengo"
+],
+"c": 0,
+"t": "Clubes",
+"d": 3
+},
+{
+"id": "g123",
+"q": "¿Qué club ganó más Copas Libertadores?",
+"o": [
+"Independiente",
+"Boca Juniors",
+"Peñarol",
+"River Plate"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "g124",
+"q": "¿Cuántos jugadores tiene cada equipo en cancha?",
+"o": [
+"11",
+"10",
+"9",
+"12"
+],
+"c": 0,
+"t": "Reglas",
+"d": 1
+},
+{
+"id": "g125",
+"q": "¿Cuánto dura un partido sin contar el descuento?",
+"o": [
+"90 minutos",
+"80 minutos",
+"100 minutos",
+"120 minutos"
+],
+"c": 0,
+"t": "Reglas",
+"d": 1
+},
+{
+"id": "g126",
+"q": "¿Cuánto dura cada tiempo de un partido?",
+"o": [
+"45 minutos",
+"40 minutos",
+"30 minutos",
+"50 minutos"
+],
+"c": 0,
+"t": "Reglas",
+"d": 1
+},
+{
+"id": "g127",
+"q": "¿Cuánto dura cada tiempo suplementario?",
+"o": [
+"15 minutos",
+"10 minutos",
+"20 minutos",
+"30 minutos"
+],
+"c": 0,
+"t": "Reglas",
+"d": 1
+},
+{
+"id": "g128",
+"q": "¿De qué color es la tarjeta de expulsión?",
+"o": [
+"Roja",
+"Amarilla",
+"Azul",
+"Verde"
+],
+"c": 0,
+"t": "Reglas",
+"d": 1
+},
+{
+"id": "g129",
+"q": "¿Cuántas tarjetas amarillas en un partido equivalen a una roja?",
+"o": [
+"2",
+"3",
+"1",
+"4"
+],
+"c": 0,
+"t": "Reglas",
+"d": 1
+},
+{
+"id": "g130",
+"q": "¿Desde dónde se patea un penal?",
+"o": [
+"Desde el punto penal",
+"Desde la medialuna",
+"Desde el área chica",
+"Desde el córner"
+],
+"c": 0,
+"t": "Reglas",
+"d": 1
+},
+{
+"id": "g131",
+"q": "¿A cuántos metros del arco está el punto penal?",
+"o": [
+"11 metros",
+"9 metros",
+"12 metros",
+"16 metros"
+],
+"c": 0,
+"t": "Reglas",
+"d": 2
+},
+{
+"id": "g132",
+"q": "¿Qué significa VAR?",
+"o": [
+"Árbitro asistente de video",
+"Variante de arbitraje",
+"Validación automática de resultados",
+"Ventaja al rival"
+],
+"c": 0,
+"t": "Reglas",
+"d": 1
+},
+{
+"id": "g133",
+"q": "¿Cuántos cambios puede hacer cada equipo en un partido oficial sin alargue?",
+"o": [
+"5",
+"3",
+"4",
+"6"
+],
+"c": 0,
+"t": "Reglas",
+"d": 2
+},
+{
+"id": "g134",
+"q": "¿Qué se cobra si la pelota sale por la línea de fondo tocada por un defensor?",
+"o": [
+"Córner",
+"Saque de arco",
+"Lateral",
+"Tiro libre"
+],
+"c": 0,
+"t": "Reglas",
+"d": 1
+},
+{
+"id": "g135",
+"q": "¿Qué se cobra si la pelota sale por la línea del costado?",
+"o": [
+"Lateral",
+"Córner",
+"Saque de arco",
+"Tiro libre"
+],
+"c": 0,
+"t": "Reglas",
+"d": 1
+},
+{
+"id": "g136",
+"q": "¿Cómo se hace un saque lateral?",
+"o": [
+"Con las dos manos, por encima de la cabeza",
+"Con el pie",
+"Con una sola mano",
+"Picando la pelota"
+],
+"c": 0,
+"t": "Reglas",
+"d": 1
+},
+{
+"id": "g137",
+"q": "¿Se puede hacer un gol directo de saque lateral?",
+"o": [
+"No",
+"Sí",
+"Solo dentro del área",
+"Solo en el alargue"
+],
+"c": 0,
+"t": "Reglas",
+"d": 2
+},
+{
+"id": "g138",
+"q": "¿Cómo se llama el gol hecho directo desde el córner?",
+"o": [
+"Gol olímpico",
+"Gol de oro",
+"Gol de chilena",
+"Gol de vestuario"
+],
+"c": 0,
+"t": "Reglas",
+"d": 1
+},
+{
+"id": "g139",
+"q": "¿Cuántos penales patea cada equipo en la primera serie de una definición?",
+"o": [
+"5",
+"3",
+"4",
+"6"
+],
+"c": 0,
+"t": "Reglas",
+"d": 1
+},
+{
+"id": "g140",
+"q": "¿Cuántos árbitros asistentes hay en las líneas?",
+"o": [
+"2",
+"1",
+"3",
+"4"
+],
+"c": 0,
+"t": "Reglas",
+"d": 1
+},
+{
+"id": "g141",
+"q": "¿Qué cobra el asistente cuando levanta la bandera por un atacante adelantado?",
+"o": [
+"Offside",
+"Lateral",
+"Córner",
+"Mano"
+],
+"c": 0,
+"t": "Reglas",
+"d": 1
+},
+{
+"id": "g142",
+"q": "¿Hay offside en un saque lateral?",
+"o": [
+"No",
+"Sí",
+"Solo en campo rival",
+"Solo en el segundo tiempo"
+],
+"c": 0,
+"t": "Reglas",
+"d": 2
+},
+{
+"id": "g143",
+"q": "¿Hay offside en un saque de arco?",
+"o": [
+"No",
+"Sí",
+"Solo en campo rival",
+"Solo si es largo"
+],
+"c": 0,
+"t": "Reglas",
+"d": 3
+},
+{
+"id": "g144",
+"q": "¿Cuántos jugadores necesita como mínimo un equipo para seguir jugando?",
+"o": [
+"7",
+"8",
+"6",
+"9"
+],
+"c": 0,
+"t": "Reglas",
+"d": 2
+},
+{
+"id": "g145",
+"q": "¿Cuánto mide de ancho un arco reglamentario?",
+"o": [
+"7,32 metros",
+"6 metros",
+"8 metros",
+"7 metros"
+],
+"c": 0,
+"t": "Reglas",
+"d": 3
+},
+{
+"id": "g146",
+"q": "¿Cuánto mide de alto un arco reglamentario?",
+"o": [
+"2,44 metros",
+"2,20 metros",
+"2,50 metros",
+"2 metros"
+],
+"c": 0,
+"t": "Reglas",
+"d": 3
+},
+{
+"id": "g147",
+"q": "¿A qué distancia de la pelota debe ponerse la barrera?",
+"o": [
+"9,15 metros",
+"11 metros",
+"7 metros",
+"5 metros"
+],
+"c": 0,
+"t": "Reglas",
+"d": 2
+},
+{
+"id": "g148",
+"q": "¿Cuántos puntos da un partido ganado en las ligas?",
+"o": [
+"3",
+"2",
+"1",
+"4"
+],
+"c": 0,
+"t": "Reglas",
+"d": 1
+},
+{
+"id": "g149",
+"q": "¿Cuántos puntos da un empate en las ligas?",
+"o": [
+"1",
+"0",
+"2",
+"3"
+],
+"c": 0,
+"t": "Reglas",
+"d": 1
+},
+{
+"id": "g150",
+"q": "¿Cómo se llama la jugada de patear de espaldas, con la pelota en el aire por encima de la cabeza?",
+"o": [
+"Chilena",
+"Rabona",
+"Taco",
+"Volea"
+],
+"c": 0,
+"t": "Jugadas",
+"d": 1
+},
+{
+"id": "g151",
+"q": "¿Cómo se llama patear cruzando una pierna por detrás de la otra?",
+"o": [
+"Rabona",
+"Chilena",
+"Bicicleta",
+"Caño"
+],
+"c": 0,
+"t": "Jugadas",
+"d": 2
+},
+{
+"id": "g152",
+"q": "¿Qué es un \"caño\"?",
+"o": [
+"Pasar la pelota entre las piernas del rival",
+"Un pase largo",
+"Un remate al palo",
+"Un cabezazo"
+],
+"c": 0,
+"t": "Jugadas",
+"d": 1
+},
+{
+"id": "g153",
+"q": "¿Qué es un \"hat-trick\"?",
+"o": [
+"Tres goles de un jugador en un partido",
+"Tres asistencias",
+"Tres atajadas",
+"Tres tarjetas"
+],
+"c": 0,
+"t": "Jugadas",
+"d": 1
+},
+{
+"id": "g154",
+"q": "¿Qué número usa casi siempre el arquero titular?",
+"o": [
+"1",
+"12",
+"13",
+"0"
+],
+"c": 0,
+"t": "Jugadas",
+"d": 1
+},
+{
+"id": "g155",
+"q": "¿Qué posición es el \"9\"?",
+"o": [
+"Centrodelantero",
+"Arquero",
+"Defensor central",
+"Lateral"
+],
+"c": 0,
+"t": "Jugadas",
+"d": 1
+},
+{
+"id": "g156",
+"q": "¿Qué es el Balón de Oro?",
+"o": [
+"El premio al mejor jugador del año",
+"La pelota del Mundial",
+"El trofeo de la Champions",
+"El premio al goleador"
+],
+"c": 0,
+"t": "Premios",
+"d": 1
+},
+{
+"id": "g157",
+"q": "¿Qué premio recibe el máximo goleador de las ligas de Europa?",
+"o": [
+"Bota de Oro",
+"Balón de Oro",
+"Guante de Oro",
+"Trofeo Pichichi"
+],
+"c": 0,
+"t": "Premios",
+"d": 2
+},
+{
+"id": "g158",
+"q": "¿Cómo se llama el premio al goleador de la liga española?",
+"o": [
+"Trofeo Pichichi",
+"Bota de Oro",
+"Trofeo Zamora",
+"Balón de Plata"
+],
+"c": 0,
+"t": "Premios",
+"d": 3
+},
+{
+"id": "g159",
+"q": "¿Cómo se llama el premio al arquero menos goleado de la liga española?",
+"o": [
+"Trofeo Zamora",
+"Trofeo Pichichi",
+"Guante Dorado",
+"Premio Yashin"
+],
+"c": 0,
+"t": "Premios",
+"d": 3
+},
+{
+"id": "g160",
+"q": "¿En qué país nació el fútbol moderno?",
+"o": [
+"Inglaterra",
+"Brasil",
+"Italia",
+"Escocia"
+],
+"c": 0,
+"t": "Historia",
+"d": 1
+},
+{
+"id": "g161",
+"q": "¿En qué año se jugó el primer Mundial?",
+"o": [
+"1930",
+"1920",
+"1934",
+"1950"
+],
+"c": 0,
+"t": "Historia",
+"d": 2
+},
+{
+"id": "g162",
+"q": "¿Cuántos jugadores tiene cada equipo en cancha en el futsal?",
+"o": [
+"5",
+"6",
+"7",
+"4"
+],
+"c": 0,
+"t": "Historia",
+"d": 1
+},
+{
+"id": "g163",
+"q": "¿Cómo se llama la liga de Inglaterra?",
+"o": [
+"Premier League",
+"Serie A",
+"Bundesliga",
+"Ligue 1"
+],
+"c": 0,
+"t": "Ligas",
+"d": 1
+},
+{
+"id": "g164",
+"q": "¿Cómo se llama la primera división de Italia?",
+"o": [
+"Serie A",
+"Premier League",
+"LaLiga",
+"Eredivisie"
+],
+"c": 0,
+"t": "Ligas",
+"d": 1
+},
+{
+"id": "g165",
+"q": "¿Cómo se llama la primera división de Alemania?",
+"o": [
+"Bundesliga",
+"Ligue 1",
+"Serie A",
+"Primeira Liga"
+],
+"c": 0,
+"t": "Ligas",
+"d": 1
+},
+{
+"id": "g166",
+"q": "¿Cómo se llama la primera división de Francia?",
+"o": [
+"Ligue 1",
+"Bundesliga",
+"Serie A",
+"LaLiga"
+],
+"c": 0,
+"t": "Ligas",
+"d": 1
+},
+{
+"id": "g167",
+"q": "¿Cómo se llama la primera división de Países Bajos?",
+"o": [
+"Eredivisie",
+"Bundesliga",
+"Primeira Liga",
+"Pro League"
+],
+"c": 0,
+"t": "Ligas",
+"d": 2
+},
+{
+"id": "g168",
+"q": "¿Cuál es el torneo de clubes más importante de Europa?",
+"o": [
+"Champions League",
+"Europa League",
+"Conference League",
+"Supercopa"
+],
+"c": 0,
+"t": "Torneos",
+"d": 1
+},
+{
+"id": "g169",
+"q": "¿Cuál es el torneo de clubes más importante de Sudamérica?",
+"o": [
+"Copa Libertadores",
+"Copa Sudamericana",
+"Recopa",
+"Copa América"
+],
+"c": 0,
+"t": "Torneos",
+"d": 1
+},
+{
+"id": "g170",
+"q": "¿Cómo se llama el torneo de selecciones de África?",
+"o": [
+"Copa Africana de Naciones",
+"Copa de Oro africana",
+"Copa Mandela",
+"Eurocopa africana"
+],
+"c": 0,
+"t": "Torneos",
+"d": 2
+},
+{
+"id": "g171",
+"q": "¿Cómo se llama el torneo de selecciones de Asia?",
+"o": [
+"Copa Asiática",
+"Copa del Pacífico",
+"Copa de Oriente",
+"Copa del Golfo"
+],
+"c": 0,
+"t": "Torneos",
+"d": 2
+},
+{
+"id": "g172",
+"q": "¿Cómo se llama el torneo de selecciones de Norte, Centroamérica y el Caribe?",
+"o": [
+"Copa Oro",
+"Copa América",
+"Copa Centenario",
+"Copa del Caribe"
+],
+"c": 0,
+"t": "Torneos",
+"d": 2
+},
+{
+"id": "g173",
+"q": "¿Qué selección ganó la Copa Asiática jugada en 2024?",
+"o": [
+"Qatar",
+"Japón",
+"Jordania",
+"Corea del Sur"
+],
+"c": 0,
+"t": "Torneos",
+"d": 3
+},
+{
+"id": "g174",
+"q": "¿Qué selección ganó la Eurocopa 2016?",
+"o": [
+"Portugal",
+"Francia",
+"Gales",
+"Alemania"
+],
+"c": 0,
+"t": "Torneos",
+"d": 1
+},
+{
+"id": "g175",
+"q": "¿Qué selección ganó la Eurocopa 2024?",
+"o": [
+"España",
+"Inglaterra",
+"Francia",
+"Alemania"
+],
+"c": 0,
+"t": "Torneos",
+"d": 1
+},
+{
+"id": "g176",
+"q": "¿Qué selección ganó la Eurocopa 2020, jugada en 2021?",
+"o": [
+"Italia",
+"Inglaterra",
+"España",
+"Dinamarca"
+],
+"c": 0,
+"t": "Torneos",
+"d": 2
+},
+{
+"id": "g177",
+"q": "¿Qué selección ganó las Eurocopas 2008 y 2012?",
+"o": [
+"España",
+"Alemania",
+"Italia",
+"Portugal"
+],
+"c": 0,
+"t": "Torneos",
+"d": 2
+},
+{
+"id": "g178",
+"q": "¿Qué selección ganó por sorpresa la Eurocopa 2004?",
+"o": [
+"Grecia",
+"Portugal",
+"República Checa",
+"Dinamarca"
+],
+"c": 0,
+"t": "Torneos",
+"d": 2
+},
+{
+"id": "g179",
+"q": "¿Qué selección ganó más Eurocopas?",
+"o": [
+"España",
+"Alemania",
+"Francia",
+"Italia"
+],
+"c": 0,
+"t": "Torneos",
+"d": 2
+},
+{
+"id": "g180",
+"q": "¿Qué selección ganó la Copa América 2021?",
+"o": [
+"Argentina",
+"Brasil",
+"Colombia",
+"Perú"
+],
+"c": 0,
+"t": "Torneos",
+"d": 1
+},
+{
+"id": "g181",
+"q": "¿Qué selección ganó la Copa América 2024?",
+"o": [
+"Argentina",
+"Colombia",
+"Uruguay",
+"Brasil"
+],
+"c": 0,
+"t": "Torneos",
+"d": 1
+},
+{
+"id": "g182",
+"q": "¿Qué selección ganó las Copas América 2015 y 2016?",
+"o": [
+"Chile",
+"Argentina",
+"Perú",
+"Colombia"
+],
+"c": 0,
+"t": "Torneos",
+"d": 2
+},
+{
+"id": "g183",
+"q": "¿Qué selección ganó más Copas América?",
+"o": [
+"Argentina",
+"Uruguay",
+"Brasil",
+"Chile"
+],
+"c": 0,
+"t": "Torneos",
+"d": 2
+},
+{
+"id": "g184",
+"q": "¿A qué selección le dicen \"la Azzurra\"?",
+"o": [
+"Italia",
+"Francia",
+"Uruguay",
+"Grecia"
+],
+"c": 0,
+"t": "Selecciones",
+"d": 1
+},
+{
+"id": "g185",
+"q": "¿A qué selección le dicen \"la Celeste\"?",
+"o": [
+"Uruguay",
+"Argentina",
+"Italia",
+"Grecia"
+],
+"c": 0,
+"t": "Selecciones",
+"d": 1
+},
+{
+"id": "g186",
+"q": "¿A qué selección le dicen \"la Canarinha\"?",
+"o": [
+"Brasil",
+"Portugal",
+"Ecuador",
+"Colombia"
+],
+"c": 0,
+"t": "Selecciones",
+"d": 1
+},
+{
+"id": "g187",
+"q": "¿A qué selección le dicen \"la Naranja Mecánica\"?",
+"o": [
+"Países Bajos",
+"Costa de Marfil",
+"Irlanda",
+"Bélgica"
+],
+"c": 0,
+"t": "Selecciones",
+"d": 1
+},
+{
+"id": "g188",
+"q": "¿A qué selección le dicen \"Les Bleus\"?",
+"o": [
+"Francia",
+"Italia",
+"Bélgica",
+"Suiza"
+],
+"c": 0,
+"t": "Selecciones",
+"d": 1
+},
+{
+"id": "g189",
+"q": "¿A cuál de estas selecciones le dicen \"la Roja\"?",
+"o": [
+"España",
+"Portugal",
+"Suiza",
+"Bélgica"
+],
+"c": 0,
+"t": "Selecciones",
+"d": 1
+},
+{
+"id": "g190",
+"q": "¿A qué selección le dicen \"los Leones del Atlas\"?",
+"o": [
+"Marruecos",
+"Camerún",
+"Senegal",
+"Túnez"
+],
+"c": 0,
+"t": "Selecciones",
+"d": 2
+},
+{
+"id": "g191",
+"q": "¿A qué selección le dicen \"los Tres Leones\"?",
+"o": [
+"Inglaterra",
+"Gales",
+"Escocia",
+"Países Bajos"
+],
+"c": 0,
+"t": "Selecciones",
+"d": 2
+},
+{
+"id": "g192",
+"q": "¿A qué selección le dicen \"el Tri\"?",
+"o": [
+"México",
+"Ecuador",
+"Colombia",
+"Venezuela"
+],
+"c": 0,
+"t": "Selecciones",
+"d": 1
+},
+{
+"id": "g193",
+"q": "¿A qué selección le dicen \"la Vinotinto\"?",
+"o": [
+"Venezuela",
+"Bolivia",
+"Paraguay",
+"Perú"
+],
+"c": 0,
+"t": "Selecciones",
+"d": 2
+},
+{
+"id": "g194",
+"q": "¿A qué selección le dicen \"los Cafeteros\"?",
+"o": [
+"Colombia",
+"Brasil",
+"Costa Rica",
+"Ecuador"
+],
+"c": 0,
+"t": "Selecciones",
+"d": 1
+},
+{
+"id": "g195",
+"q": "¿A qué selección le dicen \"la Albirroja\"?",
+"o": [
+"Paraguay",
+"Perú",
+"Chile",
+"Costa Rica"
+],
+"c": 0,
+"t": "Selecciones",
+"d": 2
+},
+{
+"id": "g196",
+"q": "¿A qué selección le dicen \"los Diablos Rojos\"?",
+"o": [
+"Bélgica",
+"Suiza",
+"Dinamarca",
+"Austria"
+],
+"c": 0,
+"t": "Selecciones",
+"d": 2
+},
+{
+"id": "g197",
+"q": "¿A qué selección le dicen \"los Samuráis Azules\"?",
+"o": [
+"Japón",
+"Corea del Sur",
+"China",
+"Australia"
+],
+"c": 0,
+"t": "Selecciones",
+"d": 2
+},
+{
+"id": "g198",
+"q": "¿De qué color es la camiseta principal de Brasil?",
+"o": [
+"Amarilla",
+"Verde",
+"Azul",
+"Blanca"
+],
+"c": 0,
+"t": "Selecciones",
+"d": 1
+},
+{
+"id": "g199",
+"q": "¿De qué color es la camiseta principal de Países Bajos?",
+"o": [
+"Naranja",
+"Roja",
+"Azul",
+"Blanca"
+],
+"c": 0,
+"t": "Selecciones",
+"d": 1
+},
+{
+"id": "g200",
+"q": "¿De qué color es la camiseta principal de Italia?",
+"o": [
+"Azul",
+"Blanca",
+"Verde",
+"Roja"
+],
+"c": 0,
+"t": "Selecciones",
+"d": 1
+},
+{
+"id": "g201",
+"q": "¿En qué ciudad está el Maracaná?",
+"o": [
+"Río de Janeiro",
+"San Pablo",
+"Brasilia",
+"Belo Horizonte"
+],
+"c": 0,
+"t": "Estadios",
+"d": 1
+},
+{
+"id": "g202",
+"q": "¿En qué ciudad está el Estadio Azteca?",
+"o": [
+"Ciudad de México",
+"Guadalajara",
+"Monterrey",
+"Puebla"
+],
+"c": 0,
+"t": "Estadios",
+"d": 1
+},
+{
+"id": "g203",
+"q": "¿En qué ciudad está el Estadio Centenario?",
+"o": [
+"Montevideo",
+"Buenos Aires",
+"Asunción",
+"Santiago"
+],
+"c": 0,
+"t": "Estadios",
+"d": 1
+},
+{
+"id": "g204",
+"q": "¿En qué ciudad está el estadio de Wembley?",
+"o": [
+"Londres",
+"Manchester",
+"Liverpool",
+"Birmingham"
+],
+"c": 0,
+"t": "Estadios",
+"d": 1
+},
+{
+"id": "g205",
+"q": "¿En qué ciudad está el estadio San Siro?",
+"o": [
+"Milán",
+"Roma",
+"Turín",
+"Nápoles"
+],
+"c": 0,
+"t": "Estadios",
+"d": 2
+},
+{
+"id": "g206",
+"q": "¿Cómo se llama el estadio del Bayern Múnich?",
+"o": [
+"Allianz Arena",
+"Signal Iduna Park",
+"Olympiastadion",
+"Veltins-Arena"
+],
+"c": 0,
+"t": "Estadios",
+"d": 2
+},
+{
+"id": "g207",
+"q": "¿De qué club es el estadio Signal Iduna Park?",
+"o": [
+"Borussia Dortmund",
+"Bayern Múnich",
+"Schalke 04",
+"Bayer Leverkusen"
+],
+"c": 0,
+"t": "Estadios",
+"d": 3
+}
 ]

@@ -4,7 +4,7 @@
 (async()=>{
 const getJSON=p=>fetch(p).then(r=>{if(!r.ok)throw new Error(p);return r.json()});
 const D=await getJSON("data/theme.json");
-const toArr=list=>list.map(x=>[x.q,x.o,x.c,x.t]);
+const toArr=list=>list.map(x=>[x.q,x.o,x.c,x.t,x.id,x.d||1]);
 const GENERAL=toArr(await getJSON(`data/questions/general.${D.lang}.json`));
 const LOCAL_AR=toArr(await getJSON(`data/questions/local.AR.${D.lang}.json`));
 const Z=D.zones[0],LC=D.local.AR;
@@ -14,8 +14,9 @@ let off=0;const ROUTE={historia:Z.halves.map(h=>{const r={name:h.name,seq:h.seq,
 if(window.NativeAds)NativeAds.init();
 /* ===== estado guardado en el celular, sin registro ===== */
 const KEY="potrero-proto-v1";
-let save={lives:5,stars:{},local:{},played:0,streak:0,lastDaily:"",style:"shonen",chibi:false,noAds:false};
+let save={lives:5,stars:{},local:{},played:0,streak:0,lastDaily:"",style:"shonen",chibi:false,noAds:false,seen:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)save={...save,...s}}catch(e){}
+if(!save.seen)save.seen={};
 if(save.style==="cel"||(save.style==="chibi"&&!save.chibi))save.style="shonen";
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 const today=(()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()})();
@@ -189,13 +190,27 @@ function renderHome(){
   else{const loc=tab==="local",z=loc?THEME.local:THEME.zone;
     body=`<div class="zone"><div><b>${z.name}</b><br><small>${z.sub} · cada nivel es un pase hacia el arco rival</small></div>${loc?`<span class="pill">AR</span>`:""}</div>
     <div class="mapwrap">${pitchMap(loc?"local":"historia",loc?save.local:save.stars)}</div>`}
-  $("#app").innerHTML=header()+body+`<p class="note">Prototipo: preguntas de muestra y anuncios simulados.</p>`;
+  $("#app").innerHTML=header()+body+`<p class="note">Versión de prueba: anuncios simulados.</p>`;
+}
+/* Preguntas sin repetir: primero las no vistas, de la dificultad del nivel o menor.
+   Cuando se ven todas las del grupo, se vuelve a empezar. */
+function pickFresh(key,pool,k,maxD){
+  const seen=new Set(save.seen[key]||[]);
+  let fresh=pool.filter(q=>!seen.has(q[4]));
+  if(fresh.length<k){save.seen[key]=[];fresh=pool.slice()}
+  const r=Math.random;
+  const easy=shuffle(fresh.filter(q=>q[5]<=maxD),r),rest=shuffle(fresh.filter(q=>q[5]>maxD),r);
+  const out=easy.concat(rest).slice(0,k);
+  save.seen[key]=(save.seen[key]||[]).concat(out.map(q=>q[4]));persist();
+  return out;
 }
 function startMatch(mode,lv){
   if(save.lives<=0&&mode!=="diario")return modal(`<h2>Sin vidas</h2><p>Esperá a que se recarguen o mirá un video para sumar una.</p><button class="btn gold" data-act="adlife">Ver video: +1 vida</button><button class="btn alt" data-act="close">Volver</button>`);
   const pool=mode==="local"?LOCAL_AR:GENERAL,fin=mode==="historia"&&lv===THEME.zone.levels-1;
   const seed=mode==="diario"?[...today].reduce((a,c)=>(a*31+c.charCodeAt(0))%233280,7):(lv+1)*977+(mode==="local"?5:0);
-  const r=rng(seed),n=fin?10:5;let qs=shuffle(pool,r);while(qs.length<n+1)qs=qs.concat(shuffle(pool,r));
+  const n=fin?10:5;let qs;
+  if(mode==="diario"){qs=shuffle(pool,rng(seed)).slice(0,n+1)}
+  else qs=pickFresh(mode,pool,n+1,mode==="historia"?(lv<7?1:lv<14?2:3):(lv<3?2:3));
   G={mode,lv,fin,qs:qs.slice(0,n),spare:qs[n],i:0,ok:0,corner:false,rival:THEME.rival[lv%THEME.rival.length]};
   renderMatch();
 }

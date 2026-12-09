@@ -1,112 +1,1562 @@
 [
- {
-  "q": "¿A qué club le dicen \"el Xeneize\"?",
-  "o": [
-   "Boca Juniors",
-   "River Plate",
-   "Huracán",
-   "Platense"
-  ],
-  "c": 0,
-  "t": "Apodos"
- },
- {
-  "q": "¿Cómo le dicen a River Plate?",
-  "o": [
-   "El Millonario",
-   "El Ciclón",
-   "El Pincha",
-   "El Globo"
-  ],
-  "c": 0,
-  "t": "Apodos"
- },
- {
-  "q": "¿En qué año ganó Argentina su primer Mundial?",
-  "o": [
-   "1978",
-   "1986",
-   "1930",
-   "1966"
-  ],
-  "c": 0,
-  "t": "Selección"
- },
- {
-  "q": "¿Quién fue el DT de Argentina campeona del mundo en 2022?",
-  "o": [
-   "Lionel Scaloni",
-   "Carlos Bilardo",
-   "Alejandro Sabella",
-   "César Menotti"
-  ],
-  "c": 0,
-  "t": "Selección"
- },
- {
-  "q": "¿Qué club juega en el Cilindro de Avellaneda?",
-  "o": [
-   "Racing Club",
-   "Independiente",
-   "Arsenal",
-   "Lanús"
-  ],
-  "c": 0,
-  "t": "Estadios"
- },
- {
-  "q": "¿A qué club le dicen \"el Ciclón\"?",
-  "o": [
-   "San Lorenzo",
-   "Huracán",
-   "Vélez",
-   "Banfield"
-  ],
-  "c": 0,
-  "t": "Apodos"
- },
- {
-  "q": "¿Contra quién jugó Argentina la final de México 86?",
-  "o": [
-   "Alemania Federal",
-   "Italia",
-   "Brasil",
-   "Inglaterra"
-  ],
-  "c": 0,
-  "t": "Selección"
- },
- {
-  "q": "¿Cómo se conoce al estadio de Boca?",
-  "o": [
-   "La Bombonera",
-   "El Monumental",
-   "El Gasómetro",
-   "La Fortaleza"
-  ],
-  "c": 0,
-  "t": "Estadios"
- },
- {
-  "q": "¿A qué club le dicen \"el Rojo\"?",
-  "o": [
-   "Independiente",
-   "Huracán",
-   "Estudiantes",
-   "Newell's"
-  ],
-  "c": 0,
-  "t": "Apodos"
- },
- {
-  "q": "¿Quién hizo el \"Gol del Siglo\" a Inglaterra en 1986?",
-  "o": [
-   "Diego Maradona",
-   "Jorge Valdano",
-   "Jorge Burruchaga",
-   "Mario Kempes"
-  ],
-  "c": 0,
-  "t": "Ídolos"
- }
+{
+"id": "ar001",
+"q": "¿A qué club le dicen \"el Xeneize\"?",
+"o": [
+"Boca Juniors",
+"River Plate",
+"Huracán",
+"Platense"
+],
+"c": 0,
+"t": "Apodos",
+"d": 1
+},
+{
+"id": "ar002",
+"q": "¿Cómo le dicen a River Plate?",
+"o": [
+"El Millonario",
+"El Ciclón",
+"El Pincha",
+"El Globo"
+],
+"c": 0,
+"t": "Apodos",
+"d": 1
+},
+{
+"id": "ar003",
+"q": "¿A qué club le dicen \"el Ciclón\"?",
+"o": [
+"San Lorenzo",
+"Huracán",
+"Vélez",
+"Banfield"
+],
+"c": 0,
+"t": "Apodos",
+"d": 1
+},
+{
+"id": "ar004",
+"q": "¿A qué club le dicen \"el Rojo\"?",
+"o": [
+"Independiente",
+"Huracán",
+"Estudiantes",
+"Newell's"
+],
+"c": 0,
+"t": "Apodos",
+"d": 1
+},
+{
+"id": "ar005",
+"q": "¿A qué club le dicen \"la Academia\"?",
+"o": [
+"Racing Club",
+"Independiente",
+"Lanús",
+"Quilmes"
+],
+"c": 0,
+"t": "Apodos",
+"d": 1
+},
+{
+"id": "ar006",
+"q": "¿A qué club le dicen \"el Globo\"?",
+"o": [
+"Huracán",
+"San Lorenzo",
+"Platense",
+"Atlanta"
+],
+"c": 0,
+"t": "Apodos",
+"d": 1
+},
+{
+"id": "ar007",
+"q": "¿A qué club le dicen \"el Fortín\"?",
+"o": [
+"Vélez Sarsfield",
+"Ferro",
+"Argentinos Juniors",
+"All Boys"
+],
+"c": 0,
+"t": "Apodos",
+"d": 2
+},
+{
+"id": "ar008",
+"q": "¿A qué club le dicen \"el Pincha\"?",
+"o": [
+"Estudiantes de La Plata",
+"Gimnasia de La Plata",
+"Quilmes",
+"Banfield"
+],
+"c": 0,
+"t": "Apodos",
+"d": 1
+},
+{
+"id": "ar009",
+"q": "¿A qué club le dicen \"el Lobo\"?",
+"o": [
+"Gimnasia de La Plata",
+"Estudiantes",
+"Arsenal",
+"Tigre"
+],
+"c": 0,
+"t": "Apodos",
+"d": 1
+},
+{
+"id": "ar010",
+"q": "¿A qué club le dicen \"el Canalla\"?",
+"o": [
+"Rosario Central",
+"Newell's Old Boys",
+"Colón",
+"Unión"
+],
+"c": 0,
+"t": "Apodos",
+"d": 1
+},
+{
+"id": "ar011",
+"q": "¿A qué club le dicen \"la Lepra\"?",
+"o": [
+"Newell's Old Boys",
+"Rosario Central",
+"Talleres",
+"Belgrano"
+],
+"c": 0,
+"t": "Apodos",
+"d": 1
+},
+{
+"id": "ar012",
+"q": "¿A qué club le dicen \"el Granate\"?",
+"o": [
+"Lanús",
+"Banfield",
+"Arsenal",
+"Platense"
+],
+"c": 0,
+"t": "Apodos",
+"d": 1
+},
+{
+"id": "ar013",
+"q": "¿A qué club le dicen \"el Taladro\"?",
+"o": [
+"Banfield",
+"Lanús",
+"Temperley",
+"Los Andes"
+],
+"c": 0,
+"t": "Apodos",
+"d": 2
+},
+{
+"id": "ar014",
+"q": "¿A qué club le dicen \"el Bicho\"?",
+"o": [
+"Argentinos Juniors",
+"Atlanta",
+"Chacarita",
+"Ferro"
+],
+"c": 0,
+"t": "Apodos",
+"d": 2
+},
+{
+"id": "ar015",
+"q": "¿A qué club le dicen \"el Pirata\"?",
+"o": [
+"Belgrano",
+"Talleres",
+"Instituto",
+"Racing de Córdoba"
+],
+"c": 0,
+"t": "Apodos",
+"d": 2
+},
+{
+"id": "ar016",
+"q": "¿A qué club le dicen \"el Sabalero\"?",
+"o": [
+"Colón",
+"Unión",
+"Newell's",
+"Patronato"
+],
+"c": 0,
+"t": "Apodos",
+"d": 2
+},
+{
+"id": "ar017",
+"q": "¿A qué club le dicen \"el Tatengue\"?",
+"o": [
+"Unión",
+"Colón",
+"Rafaela",
+"Patronato"
+],
+"c": 0,
+"t": "Apodos",
+"d": 2
+},
+{
+"id": "ar018",
+"q": "¿A qué club le dicen \"el Calamar\"?",
+"o": [
+"Platense",
+"Tigre",
+"Huracán",
+"Defensa y Justicia"
+],
+"c": 0,
+"t": "Apodos",
+"d": 2
+},
+{
+"id": "ar019",
+"q": "¿A qué club le dicen \"el Funebrero\"?",
+"o": [
+"Chacarita",
+"Atlanta",
+"Ferro",
+"Nueva Chicago"
+],
+"c": 0,
+"t": "Apodos",
+"d": 2
+},
+{
+"id": "ar020",
+"q": "¿A qué club le dicen \"el Decano\"?",
+"o": [
+"Atlético Tucumán",
+"San Martín de Tucumán",
+"Godoy Cruz",
+"Central Córdoba"
+],
+"c": 0,
+"t": "Apodos",
+"d": 2
+},
+{
+"id": "ar021",
+"q": "¿A qué club le dicen \"el Tomba\"?",
+"o": [
+"Godoy Cruz",
+"Independiente Rivadavia",
+"Gimnasia de Mendoza",
+"San Martín de San Juan"
+],
+"c": 0,
+"t": "Apodos",
+"d": 2
+},
+{
+"id": "ar022",
+"q": "¿A qué club le dicen \"el Halcón\"?",
+"o": [
+"Defensa y Justicia",
+"Tigre",
+"Arsenal",
+"Sarmiento"
+],
+"c": 0,
+"t": "Apodos",
+"d": 2
+},
+{
+"id": "ar023",
+"q": "¿A qué club le dicen \"el Cervecero\"?",
+"o": [
+"Quilmes",
+"Lanús",
+"Banfield",
+"Los Andes"
+],
+"c": 0,
+"t": "Apodos",
+"d": 2
+},
+{
+"id": "ar024",
+"q": "¿A qué club le dicen \"el Bohemio\"?",
+"o": [
+"Atlanta",
+"Chacarita",
+"All Boys",
+"Ferro"
+],
+"c": 0,
+"t": "Apodos",
+"d": 3
+},
+{
+"id": "ar025",
+"q": "¿A qué club le dicen \"el Torito\"?",
+"o": [
+"Nueva Chicago",
+"Chacarita",
+"Almagro",
+"Atlanta"
+],
+"c": 0,
+"t": "Apodos",
+"d": 3
+},
+{
+"id": "ar026",
+"q": "¿A qué club le dicen \"la Gloria\"?",
+"o": [
+"Instituto",
+"Talleres",
+"Belgrano",
+"Racing de Córdoba"
+],
+"c": 0,
+"t": "Apodos",
+"d": 3
+},
+{
+"id": "ar027",
+"q": "¿A qué club le dicen \"el Matador\" de Victoria?",
+"o": [
+"Tigre",
+"Platense",
+"Arsenal",
+"Defensa y Justicia"
+],
+"c": 0,
+"t": "Apodos",
+"d": 2
+},
+{
+"id": "ar028",
+"q": "¿Cómo se conoce al estadio de Boca?",
+"o": [
+"La Bombonera",
+"El Monumental",
+"El Gasómetro",
+"La Fortaleza"
+],
+"c": 0,
+"t": "Estadios",
+"d": 1
+},
+{
+"id": "ar029",
+"q": "¿Cómo se conoce al estadio de River?",
+"o": [
+"El Monumental",
+"La Bombonera",
+"El Cilindro",
+"El Gigante"
+],
+"c": 0,
+"t": "Estadios",
+"d": 1
+},
+{
+"id": "ar030",
+"q": "¿Qué club juega en el Cilindro de Avellaneda?",
+"o": [
+"Racing Club",
+"Independiente",
+"Arsenal",
+"Lanús"
+],
+"c": 0,
+"t": "Estadios",
+"d": 1
+},
+{
+"id": "ar031",
+"q": "¿Qué club juega en \"el Gigante de Arroyito\"?",
+"o": [
+"Rosario Central",
+"Newell's Old Boys",
+"Colón",
+"Unión"
+],
+"c": 0,
+"t": "Estadios",
+"d": 2
+},
+{
+"id": "ar032",
+"q": "¿Qué club juega en el estadio \"Marcelo Bielsa\"?",
+"o": [
+"Newell's Old Boys",
+"Rosario Central",
+"Vélez",
+"Talleres"
+],
+"c": 0,
+"t": "Estadios",
+"d": 2
+},
+{
+"id": "ar033",
+"q": "¿Qué club juega en el estadio \"José Amalfitani\"?",
+"o": [
+"Vélez Sarsfield",
+"Ferro",
+"Huracán",
+"Argentinos Juniors"
+],
+"c": 0,
+"t": "Estadios",
+"d": 2
+},
+{
+"id": "ar034",
+"q": "¿Qué club juega en el estadio \"Tomás Adolfo Ducó\"?",
+"o": [
+"Huracán",
+"San Lorenzo",
+"Platense",
+"Banfield"
+],
+"c": 0,
+"t": "Estadios",
+"d": 3
+},
+{
+"id": "ar035",
+"q": "¿Qué club juega en el \"Nuevo Gasómetro\"?",
+"o": [
+"San Lorenzo",
+"Huracán",
+"Vélez",
+"Racing"
+],
+"c": 0,
+"t": "Estadios",
+"d": 2
+},
+{
+"id": "ar036",
+"q": "¿Qué club juega en \"El Bosque\"?",
+"o": [
+"Gimnasia de La Plata",
+"Estudiantes",
+"Quilmes",
+"Defensa y Justicia"
+],
+"c": 0,
+"t": "Estadios",
+"d": 2
+},
+{
+"id": "ar037",
+"q": "¿Qué club juega en \"La Fortaleza\"?",
+"o": [
+"Lanús",
+"Banfield",
+"Arsenal",
+"Temperley"
+],
+"c": 0,
+"t": "Estadios",
+"d": 2
+},
+{
+"id": "ar038",
+"q": "¿En qué ciudad está el estadio Mario Alberto Kempes?",
+"o": [
+"Córdoba",
+"Rosario",
+"Mendoza",
+"Tucumán"
+],
+"c": 0,
+"t": "Estadios",
+"d": 2
+},
+{
+"id": "ar039",
+"q": "¿Qué nombre lleva el Estadio Único de La Plata?",
+"o": [
+"Diego Armando Maradona",
+"Lionel Messi",
+"Mario Kempes",
+"Juan Sebastián Verón"
+],
+"c": 0,
+"t": "Estadios",
+"d": 3
+},
+{
+"id": "ar040",
+"q": "¿Cómo se llama el partido entre Boca y River?",
+"o": [
+"Superclásico",
+"Clásico de Avellaneda",
+"Clásico del Sur",
+"Clásico porteño"
+],
+"c": 0,
+"t": "Clásicos",
+"d": 1
+},
+{
+"id": "ar041",
+"q": "¿Entre qué clubes se juega el Clásico de Avellaneda?",
+"o": [
+"Racing e Independiente",
+"Racing y Lanús",
+"Independiente y Arsenal",
+"Lanús y Banfield"
+],
+"c": 0,
+"t": "Clásicos",
+"d": 1
+},
+{
+"id": "ar042",
+"q": "¿Entre qué clubes se juega el clásico rosarino?",
+"o": [
+"Rosario Central y Newell's",
+"Colón y Unión",
+"Central y Colón",
+"Newell's y Unión"
+],
+"c": 0,
+"t": "Clásicos",
+"d": 1
+},
+{
+"id": "ar043",
+"q": "¿Entre qué clubes se juega el clásico platense?",
+"o": [
+"Estudiantes y Gimnasia",
+"Estudiantes y Quilmes",
+"Gimnasia y Banfield",
+"Quilmes y Defensa"
+],
+"c": 0,
+"t": "Clásicos",
+"d": 1
+},
+{
+"id": "ar044",
+"q": "¿Cuál es el clásico rival de San Lorenzo?",
+"o": [
+"Huracán",
+"Vélez",
+"Boca",
+"Ferro"
+],
+"c": 0,
+"t": "Clásicos",
+"d": 1
+},
+{
+"id": "ar045",
+"q": "¿Entre qué clubes se juega el clásico santafesino?",
+"o": [
+"Colón y Unión",
+"Colón y Rafaela",
+"Unión y Newell's",
+"Central y Colón"
+],
+"c": 0,
+"t": "Clásicos",
+"d": 2
+},
+{
+"id": "ar046",
+"q": "¿Entre qué clubes se juega el clásico cordobés más famoso?",
+"o": [
+"Talleres y Belgrano",
+"Belgrano e Instituto",
+"Talleres e Instituto",
+"Racing de Córdoba y Belgrano"
+],
+"c": 0,
+"t": "Clásicos",
+"d": 2
+},
+{
+"id": "ar047",
+"q": "¿En qué barrio porteño nació Boca Juniors?",
+"o": [
+"La Boca",
+"Núñez",
+"Boedo",
+"Palermo"
+],
+"c": 0,
+"t": "Barrios",
+"d": 1
+},
+{
+"id": "ar048",
+"q": "¿En qué barrio porteño está el estadio de River?",
+"o": [
+"Núñez",
+"Palermo",
+"Belgrano",
+"Saavedra"
+],
+"c": 0,
+"t": "Barrios",
+"d": 1
+},
+{
+"id": "ar049",
+"q": "¿A qué barrio porteño está ligado el origen de San Lorenzo?",
+"o": [
+"Boedo",
+"Parque Patricios",
+"Flores",
+"Almagro"
+],
+"c": 0,
+"t": "Barrios",
+"d": 2
+},
+{
+"id": "ar050",
+"q": "¿En qué barrio porteño juega Huracán?",
+"o": [
+"Parque Patricios",
+"Boedo",
+"Pompeya",
+"Barracas"
+],
+"c": 0,
+"t": "Barrios",
+"d": 2
+},
+{
+"id": "ar051",
+"q": "¿En qué barrio porteño juega Vélez?",
+"o": [
+"Liniers",
+"Floresta",
+"Caballito",
+"Mataderos"
+],
+"c": 0,
+"t": "Barrios",
+"d": 2
+},
+{
+"id": "ar052",
+"q": "¿En qué barrio porteño juega Argentinos Juniors?",
+"o": [
+"La Paternal",
+"Villa Crespo",
+"Caballito",
+"Agronomía"
+],
+"c": 0,
+"t": "Barrios",
+"d": 2
+},
+{
+"id": "ar053",
+"q": "¿En qué barrio porteño juega Ferro Carril Oeste?",
+"o": [
+"Caballito",
+"Flores",
+"Almagro",
+"Villa del Parque"
+],
+"c": 0,
+"t": "Barrios",
+"d": 2
+},
+{
+"id": "ar054",
+"q": "¿En qué barrio porteño juega Atlanta?",
+"o": [
+"Villa Crespo",
+"Chacarita",
+"Palermo",
+"Colegiales"
+],
+"c": 0,
+"t": "Barrios",
+"d": 3
+},
+{
+"id": "ar055",
+"q": "¿De qué colores es la camiseta de Boca?",
+"o": [
+"Azul y amarillo",
+"Rojo y blanco",
+"Celeste y blanco",
+"Azul y rojo"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "ar056",
+"q": "¿De qué país es la bandera que inspiró los colores de Boca?",
+"o": [
+"Suecia",
+"Italia",
+"Ucrania",
+"Grecia"
+],
+"c": 0,
+"t": "Clubes",
+"d": 2
+},
+{
+"id": "ar057",
+"q": "¿De qué color es la banda de la camiseta de River?",
+"o": [
+"Roja",
+"Azul",
+"Negra",
+"Verde"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "ar058",
+"q": "¿De qué colores es la camiseta de San Lorenzo?",
+"o": [
+"Azul y rojo",
+"Rojo y negro",
+"Azul y amarillo",
+"Verde y blanco"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "ar059",
+"q": "¿De qué colores es la camiseta de Newell's?",
+"o": [
+"Rojo y negro",
+"Azul y amarillo",
+"Rojo y blanco",
+"Verde y blanco"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "ar060",
+"q": "¿De qué colores es la camiseta de Rosario Central?",
+"o": [
+"Azul y amarillo",
+"Rojo y negro",
+"Celeste y blanco",
+"Verde y blanco"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "ar061",
+"q": "¿De qué colores es la camiseta de Banfield?",
+"o": [
+"Verde y blanco",
+"Granate y blanco",
+"Rojo y blanco",
+"Celeste y blanco"
+],
+"c": 0,
+"t": "Clubes",
+"d": 1
+},
+{
+"id": "ar062",
+"q": "¿Qué club argentino ganó más Copas Libertadores?",
+"o": [
+"Independiente",
+"Boca Juniors",
+"River Plate",
+"Estudiantes"
+],
+"c": 0,
+"t": "Copas",
+"d": 1
+},
+{
+"id": "ar063",
+"q": "¿Cuántas Copas Libertadores ganó Boca?",
+"o": [
+"6",
+"5",
+"7",
+"4"
+],
+"c": 0,
+"t": "Copas",
+"d": 2
+},
+{
+"id": "ar064",
+"q": "¿Cuántas Copas Libertadores ganó River?",
+"o": [
+"4",
+"3",
+"5",
+"6"
+],
+"c": 0,
+"t": "Copas",
+"d": 2
+},
+{
+"id": "ar065",
+"q": "¿Dónde se jugó la final de la Libertadores 2018 entre Boca y River?",
+"o": [
+"En el Santiago Bernabéu de Madrid",
+"En la Bombonera",
+"En el Monumental",
+"En el Maracaná"
+],
+"c": 0,
+"t": "Copas",
+"d": 1
+},
+{
+"id": "ar066",
+"q": "¿Qué club ganó tres Copas Libertadores seguidas entre 1968 y 1970?",
+"o": [
+"Estudiantes de La Plata",
+"Independiente",
+"Boca Juniors",
+"Racing Club"
+],
+"c": 0,
+"t": "Copas",
+"d": 2
+},
+{
+"id": "ar067",
+"q": "¿Qué club fue el primer argentino campeón intercontinental, en 1967?",
+"o": [
+"Racing Club",
+"Estudiantes",
+"Independiente",
+"Boca Juniors"
+],
+"c": 0,
+"t": "Copas",
+"d": 2
+},
+{
+"id": "ar068",
+"q": "¿A qué equipo le ganó Vélez la Copa Intercontinental de 1994?",
+"o": [
+"Milan",
+"Real Madrid",
+"Juventus",
+"Ajax"
+],
+"c": 0,
+"t": "Copas",
+"d": 2
+},
+{
+"id": "ar069",
+"q": "¿En qué año ganó Argentina su primer Mundial?",
+"o": [
+"1978",
+"1986",
+"1930",
+"1966"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar070",
+"q": "¿Quién fue el DT de Argentina campeona del mundo en 1978?",
+"o": [
+"César Luis Menotti",
+"Carlos Bilardo",
+"Alfio Basile",
+"Marcelo Bielsa"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar071",
+"q": "¿Quién fue el DT de Argentina campeona del mundo en 1986?",
+"o": [
+"Carlos Bilardo",
+"César Luis Menotti",
+"Alfio Basile",
+"Daniel Passarella"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar072",
+"q": "¿Quién fue el DT de Argentina campeona del mundo en 2022?",
+"o": [
+"Lionel Scaloni",
+"Carlos Bilardo",
+"Alejandro Sabella",
+"Jorge Sampaoli"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar073",
+"q": "¿Quién fue el capitán de Argentina en el Mundial 1978?",
+"o": [
+"Daniel Passarella",
+"Mario Kempes",
+"Ubaldo Fillol",
+"Osvaldo Ardiles"
+],
+"c": 0,
+"t": "Selección",
+"d": 2
+},
+{
+"id": "ar074",
+"q": "¿Quién fue el goleador del Mundial 1978?",
+"o": [
+"Mario Kempes",
+"Leopoldo Luque",
+"Daniel Bertoni",
+"Rob Rensenbrink"
+],
+"c": 0,
+"t": "Selección",
+"d": 2
+},
+{
+"id": "ar075",
+"q": "¿Contra quién jugó Argentina la final del Mundial 1978?",
+"o": [
+"Países Bajos",
+"Brasil",
+"Italia",
+"Alemania Federal"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar076",
+"q": "¿Contra quién jugó Argentina la final de México 86?",
+"o": [
+"Alemania Federal",
+"Italia",
+"Brasil",
+"Inglaterra"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar077",
+"q": "¿Quién hizo el gol del triunfo en la final de 1986?",
+"o": [
+"Jorge Burruchaga",
+"Diego Maradona",
+"Jorge Valdano",
+"José Luis Brown"
+],
+"c": 0,
+"t": "Selección",
+"d": 2
+},
+{
+"id": "ar078",
+"q": "¿Contra quién hizo Maradona \"la Mano de Dios\"?",
+"o": [
+"Inglaterra",
+"Alemania Federal",
+"Bélgica",
+"Italia"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar079",
+"q": "¿Qué relator narró el \"Gol del Siglo\" de Maradona con la frase \"barrilete cósmico\"?",
+"o": [
+"Víctor Hugo Morales",
+"Mariano Closs",
+"José María Muñoz",
+"Fernando Niembro"
+],
+"c": 0,
+"t": "Selección",
+"d": 2
+},
+{
+"id": "ar080",
+"q": "¿Contra quién perdió Argentina la final del Mundial 1930?",
+"o": [
+"Uruguay",
+"Italia",
+"Brasil",
+"Estados Unidos"
+],
+"c": 0,
+"t": "Selección",
+"d": 2
+},
+{
+"id": "ar081",
+"q": "¿Contra quién perdió Argentina la final del Mundial 1990?",
+"o": [
+"Alemania Federal",
+"Italia",
+"Brasil",
+"Camerún"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar082",
+"q": "¿Contra quién jugó Argentina la final del Mundial 2022?",
+"o": [
+"Francia",
+"Croacia",
+"Países Bajos",
+"Brasil"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar083",
+"q": "¿Cómo terminó el partido de la final del Mundial 2022 antes de los penales?",
+"o": [
+"3 a 3",
+"2 a 2",
+"1 a 1",
+"0 a 0"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar084",
+"q": "¿Quién pateó el último penal de Argentina en la final de 2022?",
+"o": [
+"Gonzalo Montiel",
+"Lionel Messi",
+"Leandro Paredes",
+"Paulo Dybala"
+],
+"c": 0,
+"t": "Selección",
+"d": 2
+},
+{
+"id": "ar085",
+"q": "¿Contra quién perdió Argentina el primer partido del Mundial 2022?",
+"o": [
+"Arabia Saudita",
+"México",
+"Polonia",
+"Australia"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar086",
+"q": "¿A quién le ganó Argentina la semifinal del Mundial 2022?",
+"o": [
+"Croacia",
+"Países Bajos",
+"Marruecos",
+"Francia"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar087",
+"q": "¿Cuántos goles hizo Messi en la final del Mundial 2022?",
+"o": [
+"2",
+"1",
+"3",
+"0"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar088",
+"q": "¿Cómo le dicen al arquero Emiliano Martínez?",
+"o": [
+"Dibu",
+"Chiqui",
+"Pato",
+"Mono"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar089",
+"q": "¿A quién le ganó Argentina la final de la Copa América 2021?",
+"o": [
+"Brasil",
+"Colombia",
+"Uruguay",
+"Chile"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar090",
+"q": "¿Quién hizo el gol de la final de la Copa América 2021 en el Maracaná?",
+"o": [
+"Ángel Di María",
+"Lionel Messi",
+"Lautaro Martínez",
+"Rodrigo De Paul"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar091",
+"q": "¿A quién le ganó Argentina la final de la Copa América 2024?",
+"o": [
+"Colombia",
+"Brasil",
+"Uruguay",
+"Canadá"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar092",
+"q": "¿Quién hizo el gol de la final de la Copa América 2024?",
+"o": [
+"Lautaro Martínez",
+"Lionel Messi",
+"Julián Álvarez",
+"Ángel Di María"
+],
+"c": 0,
+"t": "Selección",
+"d": 2
+},
+{
+"id": "ar093",
+"q": "¿A quién le ganó Argentina la Finalissima 2022 en Wembley?",
+"o": [
+"Italia",
+"España",
+"Inglaterra",
+"Francia"
+],
+"c": 0,
+"t": "Selección",
+"d": 2
+},
+{
+"id": "ar094",
+"q": "¿Cómo se le dice a la selección dirigida por Scaloni?",
+"o": [
+"La Scaloneta",
+"La Messineta",
+"La Albiceleste Nueva",
+"La Celestita"
+],
+"c": 0,
+"t": "Selección",
+"d": 1
+},
+{
+"id": "ar095",
+"q": "¿En qué ciudad nació Lionel Messi?",
+"o": [
+"Rosario",
+"Buenos Aires",
+"Córdoba",
+"Santa Fe"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 1
+},
+{
+"id": "ar096",
+"q": "¿En qué club argentino hizo inferiores Messi?",
+"o": [
+"Newell's Old Boys",
+"Rosario Central",
+"River Plate",
+"Boca Juniors"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 1
+},
+{
+"id": "ar097",
+"q": "¿En qué club debutó Maradona en Primera?",
+"o": [
+"Argentinos Juniors",
+"Boca Juniors",
+"Huracán",
+"Newell's"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 1
+},
+{
+"id": "ar098",
+"q": "¿De qué club salió Ángel Di María?",
+"o": [
+"Rosario Central",
+"Newell's",
+"River Plate",
+"Racing"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 2
+},
+{
+"id": "ar099",
+"q": "¿Cuál es el máximo goleador de la historia de Boca?",
+"o": [
+"Martín Palermo",
+"Roberto Cherro",
+"Francisco Varallo",
+"Carlos Tevez"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 2
+},
+{
+"id": "ar100",
+"q": "¿Cuál es el máximo goleador de la historia de River?",
+"o": [
+"Ángel Labruna",
+"Enzo Francescoli",
+"Bernabé Ferreyra",
+"Marcelo Salas"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 3
+},
+{
+"id": "ar101",
+"q": "¿Qué ídolo de Independiente era conocido como \"el Bocha\"?",
+"o": [
+"Ricardo Bochini",
+"Daniel Bertoni",
+"Ricardo Pavoni",
+"Arsenio Erico"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 2
+},
+{
+"id": "ar102",
+"q": "¿Cómo le dicen a Sergio Agüero?",
+"o": [
+"Kun",
+"Apache",
+"Pipita",
+"Payaso"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 1
+},
+{
+"id": "ar103",
+"q": "¿Cómo le dicen a Carlos Tevez?",
+"o": [
+"Apache",
+"Kun",
+"Burrito",
+"Brujita"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 1
+},
+{
+"id": "ar104",
+"q": "¿Cómo le decían a Gabriel Batistuta?",
+"o": [
+"Batigol",
+"El Matador",
+"El Titán",
+"El Torito"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 1
+},
+{
+"id": "ar105",
+"q": "¿A qué jugador le dicen \"el Titán\"?",
+"o": [
+"Martín Palermo",
+"Gabriel Batistuta",
+"Hernán Crespo",
+"Germán Denis"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 2
+},
+{
+"id": "ar106",
+"q": "¿A qué jugador le dicen \"Fideo\"?",
+"o": [
+"Ángel Di María",
+"Javier Pastore",
+"Ezequiel Lavezzi",
+"Gonzalo Higuaín"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 1
+},
+{
+"id": "ar107",
+"q": "¿A qué jugador le dicen \"la Araña\"?",
+"o": [
+"Julián Álvarez",
+"Lautaro Martínez",
+"Alejandro Garnacho",
+"Thiago Almada"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 1
+},
+{
+"id": "ar108",
+"q": "¿A qué jugador le dicen \"el Toro\"?",
+"o": [
+"Lautaro Martínez",
+"Julián Álvarez",
+"Nicolás Otamendi",
+"Cristian Romero"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 1
+},
+{
+"id": "ar109",
+"q": "¿A qué jugador le dicen \"Motorcito\"?",
+"o": [
+"Rodrigo De Paul",
+"Enzo Fernández",
+"Alexis Mac Allister",
+"Leandro Paredes"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 2
+},
+{
+"id": "ar110",
+"q": "¿A quién le decían \"el Jefecito\"?",
+"o": [
+"Javier Mascherano",
+"Esteban Cambiasso",
+"Fernando Redondo",
+"Diego Simeone"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 2
+},
+{
+"id": "ar111",
+"q": "¿A quién le dicen \"el Muñeco\"?",
+"o": [
+"Marcelo Gallardo",
+"Ariel Ortega",
+"Pablo Aimar",
+"Juan Román Riquelme"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 1
+},
+{
+"id": "ar112",
+"q": "¿A quién le decían \"el Burrito\"?",
+"o": [
+"Ariel Ortega",
+"Marcelo Gallardo",
+"Pablo Aimar",
+"Andrés D'Alessandro"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 1
+},
+{
+"id": "ar113",
+"q": "¿A quién le dicen \"la Brujita\"?",
+"o": [
+"Juan Sebastián Verón",
+"Juan Román Riquelme",
+"Pablo Aimar",
+"Diego Simeone"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 1
+},
+{
+"id": "ar114",
+"q": "¿A quién le decían \"el Pato\" en el arco de la Selección del 78?",
+"o": [
+"Ubaldo Fillol",
+"Nery Pumpido",
+"Sergio Goycochea",
+"Hugo Gatti"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 2
+},
+{
+"id": "ar115",
+"q": "¿A quién le decían \"el Hijo del Viento\"?",
+"o": [
+"Claudio Caniggia",
+"Gabriel Batistuta",
+"Ariel Ortega",
+"Claudio López"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 2
+},
+{
+"id": "ar116",
+"q": "¿Qué arquero se hizo famoso atajando penales en el Mundial 1990?",
+"o": [
+"Sergio Goycochea",
+"Nery Pumpido",
+"Ubaldo Fillol",
+"Germán Burgos"
+],
+"c": 0,
+"t": "Ídolos",
+"d": 2
+},
+{
+"id": "ar117",
+"q": "¿Cómo se llama la liga de primera división de Argentina?",
+"o": [
+"Liga Profesional",
+"Superliga Argentina",
+"Primera B Nacional",
+"Torneo Federal"
+],
+"c": 0,
+"t": "Liga",
+"d": 1
+},
+{
+"id": "ar118",
+"q": "¿Cómo se llama la segunda categoría del fútbol argentino?",
+"o": [
+"Primera Nacional",
+"Primera B Metropolitana",
+"Torneo Federal A",
+"Primera C"
+],
+"c": 0,
+"t": "Liga",
+"d": 2
+},
+{
+"id": "ar119",
+"q": "¿Qué significa AFA?",
+"o": [
+"Asociación del Fútbol Argentino",
+"Agrupación de Fútbol Amateur",
+"Alianza Futbolera Argentina",
+"Asociación Federal de Atletas"
+],
+"c": 0,
+"t": "Liga",
+"d": 1
+},
+{
+"id": "ar120",
+"q": "¿Qué torneo enfrenta a clubes de todas las categorías del país?",
+"o": [
+"Copa Argentina",
+"Copa de la Liga",
+"Supercopa",
+"Trofeo de Campeones"
+],
+"c": 0,
+"t": "Liga",
+"d": 2
+}
 ]
