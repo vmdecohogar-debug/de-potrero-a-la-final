@@ -60,6 +60,13 @@ function P(o){
   </g></g>`;
 }
 
+/* Ilustraciones (estilo shonen). El chibi usa los dibujos vectoriales de P(). */
+const SPR=D.art.sprites;
+function FIG(o){
+  if((o.st||save.style)!=="shonen")return P(o);
+  const [src,ar]=o.kick?SPR.kick:SPR[o.kit],h=96*o.s,w=h*ar;
+  return `<g transform="translate(${o.x} ${o.y})"><ellipse cy="1" rx="${w*.32}" ry="${h*.035+1}" fill="#0004"/><image href="${src}" x="${-w/2}" y="${-h}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/></g>`;
+}
 /* ===== cancha en perspectiva ===== */
 const proj=(u,v)=>{const z=1+v*1.6,s=1/z,sF=1/2.6;return{x:200+(u-.5)*370*s,y:100+455*((s-sF)/(1-sF)),s}};
 const US=[[.5,.03],[.85,.19],[.62,.15],[.38,.15],[.15,.19],[.5,.31],[.72,.45],[.28,.45],[.86,.66],[.5,.73],[.14,.66]];
@@ -94,7 +101,7 @@ function pitchMap(mode,store){
       ${s?`<g transform="translate(-13 ${rr-2})">${[0,1,2].map(k=>`<use href="#star" x="${k*9}" width="9" height="9" fill="${k<s?"#ffc83a":"#fff8"}" stroke="#1a1020" stroke-width=".6"/>`).join("")}</g>`:""}</g>`}
   const players=[...US.map((p,i)=>({p,kit:i?"us":"usgk",n:i,num:NUM[i]})),...THEM.map((p,i)=>({p,kit:i?"them":"themgk",n:i+5,num:NUM[i]}))].sort((a,b)=>b.p[1]-a.p[1]);
   let near="",far="";
-  for(const o of players){const q=proj(...o.p);const sv=P({x:q.x,y:q.y,s:q.s*.62,kit:o.kit,n:o.n,num:o.num});if(o.p[1]>.5)far+=sv;else near+=sv}
+  for(const o of players){const q=proj(...o.p);const sv=FIG({x:q.x,y:q.y,s:q.s*.62,kit:o.kit,n:o.n,num:o.num});if(o.p[1]>.5)far+=sv;else near+=sv}
   const holder=cur<n?proj(...US[seq[cur]]):last?proj(...US[seq[seq.length-1]]):proj(.5,1);
   const ball=`<g transform="translate(${holder.x+9*holder.s} ${holder.y-2})"><ellipse cy="3" rx="${6*holder.s}" ry="${2*holder.s}" fill="#0004"/><circle r="${5*holder.s+1.5}" fill="#fff" stroke="#1a1020" stroke-width="1.5"/><circle r="${2*holder.s}" fill="#1a1020"/></g>`;
   const back=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs>
@@ -110,25 +117,25 @@ function pitchMap(mode,store){
 
 /* ===== escena animada del recuadro superior ===== */
 function scene(type){
-  const ground=`<defs><linearGradient id="ss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs>
+  const ground=save.style==="shonen"?`<image href="${D.art.background}" x="0" y="-10" width="380" height="200" preserveAspectRatio="xMidYMid slice"/>`:`<defs><linearGradient id="ss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs>
   <rect width="380" height="60" fill="url(#ss)"/>${[[0,26,60],[50,18,50],[95,30,70],[175,22,55],[240,32,70],[320,20,60]].map(([x,h,w])=>`<rect x="${x}" y="${56-h}" width="${w}" height="${h}" fill="light-dark(#8a4f3a,#2a1a30)"/>`).join("")}
   <polygon points="0,56 380,56 380,180 0,180" fill="var(--dirt)"/><polygon points="0,90 380,90 380,120 0,120" fill="var(--dirt3)" opacity=".6"/>
   <ellipse cx="60" cy="80" rx="40" ry="6" fill="var(--grass)" opacity=".7"/><ellipse cx="250" cy="165" rx="50" ry="7" fill="var(--grass)" opacity=".7"/>`;
   const ballG=`<ellipse id="bs" rx="7" ry="2.5" fill="#0005"/><g id="bl"><circle r="7" fill="#fff" stroke="#1a1020" stroke-width="2"/><path d="M-3 -2 l3 -2 3 2 -1 3 h-4z" fill="#1a1020"/></g>`;
   let cast="";
-  if(type==="passA")cast=P({x:300,y:118,s:.78,kit:"us",n:3,num:10})+P({x:200,y:100,s:.62,kit:"them",n:6,num:5})+`<g id="pa">${P({x:80,y:155,s:.95,kit:"us",n:1,num:4})}</g>`;
-  if(type==="passB")cast=P({x:195,y:112,s:.7,kit:"them",n:7,num:6})+P({x:300,y:150,s:.92,kit:"us",n:4,num:7})+`<g id="pa">${P({x:85,y:150,s:.92,kit:"us",n:2,num:8})}</g>`;
+  if(type==="passA")cast=FIG({x:300,y:118,s:.78,kit:"us",n:3,num:10})+FIG({x:200,y:100,s:.62,kit:"them",n:6,num:5})+`<g id="pa">${FIG({x:80,y:155,s:.95,kit:"us",n:1,num:4})}</g>`;
+  if(type==="passB")cast=FIG({x:195,y:112,s:.7,kit:"them",n:7,num:6})+FIG({x:300,y:150,s:.92,kit:"us",n:4,num:7})+`<g id="pa">${FIG({x:85,y:150,s:.92,kit:"us",n:2,num:8})}</g>`;
   if(type==="goal")cast=`<g id="net"><path d="M285 72 L370 64 L370 140 L285 146 Z" fill="#fff2" stroke="#fff" stroke-width="1"/>${[...Array(9)].map((_,i)=>`<path d="M${285+i*10} ${72-i} V${146-i*.7}" stroke="#fff" stroke-width=".6" opacity=".7"/>`).join("")}${[...Array(7)].map((_,i)=>`<path d="M285 ${80+i*10} L370 ${72+i*10}" stroke="#fff" stroke-width=".6" opacity=".7"/>`).join("")}</g>
     <path d="M285 146 V72 L370 64 V140" stroke="#6b4320" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <g id="kp" transform="translate(330 142)">${P({x:0,y:0,s:.8,kit:"themgk",n:5,num:1})}</g>
-    <g id="pa">${P({x:95,y:158,s:.98,kit:"us",n:0,num:9})}</g>`;
+    <g id="kp" transform="translate(330 142)">${FIG({x:0,y:0,s:.8,kit:"themgk",n:5,num:1})}</g>
+    <g id="pa">${FIG({x:95,y:158,s:.98,kit:"us",n:0,num:9})}</g>`;
   return `<svg viewBox="0 0 380 180" id="sc">${ground}${cast}${ballG}<text id="tx" x="190" y="48" text-anchor="middle" font-family="Lilita One" font-size="40" fill="#fff" stroke="#1a1020" stroke-width="5" paint-order="stroke" opacity="0"></text></svg>`;
 }
 const START={passA:[100,156],passB:[106,152],goal:[118,160]};
 function placeBall(x,y,gy,rot){const b=$("#bl"),s=$("#bs");if(!b)return;b.setAttribute("transform",`translate(${x} ${y}) rotate(${rot||0})`);s.setAttribute("cx",x);s.setAttribute("cy",gy??y+6)}
 function run(dur,fn,done){if(RM)dur=60;const t0=performance.now();const f=now=>{const t=Math.min(1,(now-t0)/dur);fn(t);t<1?requestAnimationFrame(f):done&&done()};requestAnimationFrame(f)}
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
-function kick(type,on){const pa=$("#pa");if(!pa)return;const m={passA:[80,155,.95,1,4],passB:[85,150,.92,2,8],goal:[95,158,.98,0,9]}[type];pa.innerHTML=P({x:m[0],y:m[1],s:m[2],kit:"us",n:m[3],num:m[4],kick:on?1:0})}
+function kick(type,on){const pa=$("#pa");if(!pa)return;const m={passA:[80,155,.95,1,4],passB:[85,150,.92,2,8],goal:[95,158,.98,0,9]}[type];pa.innerHTML=FIG({x:m[0],y:m[1],s:m[2],kit:"us",n:m[3],num:m[4],kick:on?1:0})}
 function shout(t){const tx=$("#tx");if(!tx)return;tx.textContent=t;tx.setAttribute("opacity",1);tx.style.transformOrigin="190px 40px";tx.animate&&!RM&&tx.animate([{transform:"scale(.2)"},{transform:"scale(1.15)"},{transform:"scale(1)"}],{duration:450})}
 function animate(type,saveIt,done){
   kick(type,1);setTimeout(()=>kick(type,0),280);
@@ -159,7 +166,12 @@ function header(){
   <span class="pill" title="Estrellas"><svg viewBox="0 0 24 24"><use href="#star" fill="#ffc83a"/></svg>${total}</span></header>
   <nav>${[["historia","Historia"],["local","Local"],["diario","Diario"],["estilos","Estilos"]].map(([k,l])=>`<button data-tab="${k}" aria-pressed="${tab===k}"><svg class="ic" viewBox="0 0 32 32">${ICON[k]}</svg>${l}</button>`).join("")}</nav>`;
 }
+let splashed=false;
+function renderSplash(){
+  $("#app").innerHTML=`<div class="splash"><img src="${D.art.cover}" alt="El pibe pateando en el potrero al atardecer"><div class="splash-ui"><h1>De potrero<br>a la final</h1><button class="btn gold" id="play">Jugar</button></div></div>`;
+}
 function renderHome(){
+  if(!splashed)return renderSplash();
   clearInterval(tick);G=null;busy=false;let body="";
   if(tab==="diario"){const done=save.lastDaily===today;
     body=`<div class="match"><div class="pitch">${scene("goal")}</div><div class="q"><small>Desafío diario</small>5 preguntas iguales para todos los jugadores del mundo, todos los días.</div>
@@ -244,11 +256,12 @@ function fakeAd(label,then){closeModal();if(window.NativeAds&&NativeAds.ready){c
 /* intersticial: cada 3 partidos, nunca en los niveles 1 a 5, nunca tras una final ni en el diario */
 function maybeInterstitial(then){if(!save.noAds&&G&&G.mode==="historia"&&G.lv>=D.interstitial.fromLevel-1&&!G.fin&&save.played%D.interstitial.every===0)fakeAd("Intersticial: aparece cada 3 partidos",then);else then()}
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-half],[data-tab],[data-lv],[data-k],[data-act],[data-style],#back,#daily");if(!t)return;
+  const t=e.target.closest("#play,[data-half],[data-tab],[data-lv],[data-k],[data-act],[data-style],#back,#daily");if(!t)return;
   if(t.dataset.tab){tab=t.dataset.tab;half=null;return renderHome()}
   if(t.dataset.half){half=+t.dataset.half;return renderHome()}
   if(t.dataset.style){save.style=t.dataset.style;persist();return renderHome()}
   if(t.id==="back")return renderHome();
+  if(t.id==="play"){splashed=true;return renderHome()}
   if(t.id==="daily")return startMatch("diario",0);
   if(t.dataset.lv!==undefined){if(!t.classList.contains("locked"))startMatch(tab,+t.dataset.lv);return}
   if(t.dataset.k!==undefined&&!t.disabled)return answer(+t.dataset.k);

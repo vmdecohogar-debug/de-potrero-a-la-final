@@ -96,5 +96,32 @@
    "#1a1020",
    "#4a9a30"
   ]
+ },
+ "art": {
+  "style": "shonen",
+  "cover": "img/portada.webp",
+  "background": "img/fondo-potrero.webp",
+  "sprites": {
+   "us": [
+    "img/companero.webp",
+    0.679
+   ],
+   "usgk": [
+    "img/arquero-propio.webp",
+    0.783
+   ],
+   "them": [
+    "img/rival.webp",
+    0.679
+   ],
+   "themgk": [
+    "img/arquero.webp",
+    0.783
+   ],
+   "kick": [
+    "img/jugador-pateando.webp",
+    0.612
+   ]
+  }
  }
 }
