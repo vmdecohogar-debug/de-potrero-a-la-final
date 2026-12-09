@@ -18,6 +18,7 @@ let save={lives:5,stars:{},local:{},played:0,streak:0,lastDaily:"",style:"shonen
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)save={...save,...s}}catch(e){}
 if(!save.seen)save.seen={};
 if(save.style==="cel"||(save.style==="chibi"&&!save.chibi))save.style="shonen";
+if(!save.me)save.me={...D.art.me};
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 const today=(()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()})();
 const $=s=>document.querySelector(s);
@@ -62,10 +63,29 @@ function P(o){
 }
 
 /* Ilustraciones (estilo shonen). El chibi usa los dibujos vectoriales de P(). */
-const SPR=D.art.sprites;
+const SPR=D.art.sprites,PL=D.art.players,COLS=D.art.colors,RV0=D.kits.them[0];
+const hexN=(h,i)=>parseInt(h.substr(i,2),16);
+const shade=(h,f)=>"#"+[1,3,5].map(i=>Math.min(255,Math.round(hexN(h,i)*f)).toString(16).padStart(2,"0")).join("");
+const cdist=(a,b)=>[1,3,5].reduce((s,i)=>s+Math.abs(hexN(a,i)-hexN(b,i)),0);
+/* el color elegido viste a tu equipo; si choca con el del rival, el rival cambia de camiseta */
+function applyKit(){const c=save.me.color,rv=cdist(c,RV0)<170?D.art.rivalAlt:RV0;
+  KITS.us=[c,KITS.us[1],shade(c,.7)];KITS.them=[rv,KITS.them[1],shade(rv,.7)];
+  document.documentElement.style.setProperty("--shirt",c)}
+applyKit();
+const tint=(id,c)=>`<filter id="${id}" color-interpolation-filters="sRGB"><feFlood flood-color="${c}"/><feBlend in2="SourceGraphic" mode="multiply"/><feComposite in2="SourceGraphic" operator="in"/></filter>`;
+const DEFS=()=>`<defs>${tint("tus",KITS.us[0])}${tint("tthem",KITS.them[0])}</defs>`;
+/* quién es quién: tu jugador es el 10; el resto del equipo usa las otras caras; los rivales, otro orden */
+const mateB=k=>{const o=[...PL.keys()].filter(b=>b!==save.me.base);return o[k%o.length]};
+const ME=(extra)=>({kit:"us",b:save.me.base,num:save.me.num,tag:save.me.name,...extra});
 function FIG(o){
   if((o.st||save.style)!=="shonen")return P(o);
-  const [src,ar]=o.kick?SPR.kick:SPR[o.kit],h=96*o.s,w=h*ar;
+  if(o.kit==="us"||o.kit==="them"){
+    const b=PL[(o.b??o.n)%PL.length],h=96*o.s,w=h*b[1],f=o.kit==="them"?-1:1,k=b[0].replace(".webp","-k.webp");
+    const pose=o.kick?` rotate(${-16}) skewX(-10)`:"";
+    const tag=o.tag?`<text y="${-h-4}" text-anchor="middle" font-family="Lilita One" font-size="${Math.max(10,15*o.s)}" fill="#fff" stroke="#1a1020" stroke-width="3" paint-order="stroke">${esc(o.tag)} ${o.num}</text>`:"";
+    return `<g transform="translate(${o.x} ${o.y})"><ellipse cy="1" rx="${w*.34}" ry="${h*.035+1}" fill="#0004"/><g transform="scale(${f} 1)${pose}"><image href="${b[0]}" x="${-w/2}" y="${-h}" width="${w}" height="${h}"/><image href="${k}" x="${-w/2}" y="${-h}" width="${w}" height="${h}" filter="url(#t${o.kit})"/></g>${tag}</g>`;
+  }
+  const [src,ar]=SPR[o.kit],h=96*o.s,w=h*ar;
   return `<g transform="translate(${o.x} ${o.y})"><ellipse cy="1" rx="${w*.32}" ry="${h*.035+1}" fill="#0004"/><image href="${src}" x="${-w/2}" y="${-h}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/></g>`;
 }
 /* ===== cancha en perspectiva ===== */
@@ -100,9 +120,9 @@ function pitchMap(mode,store){
       <circle r="${rr+9}" fill="transparent"/><circle class="ring" r="${rr}" fill="${fin?"var(--gold)":done(i)?"#fff":open(i)?"var(--shirt)":"#5c3a1d"}" stroke="#1a1020" stroke-width="2.5"/>
       <text y="5" text-anchor="middle" font-size="${fin?11:13}" fill="${fin?"#3a2200":done(i)?"#1a1020":"#fff"}">${fin?"FINAL":i+off+1}</text>
       ${s?`<g transform="translate(-13 ${rr-2})">${[0,1,2].map(k=>`<use href="#star" x="${k*9}" width="9" height="9" fill="${k<s?"#ffc83a":"#fff8"}" stroke="#1a1020" stroke-width=".6"/>`).join("")}</g>`:""}</g>`}
-  const players=[...US.map((p,i)=>({p,kit:i?"us":"usgk",n:i,num:NUM[i]})),...THEM.map((p,i)=>({p,kit:i?"them":"themgk",n:i+5,num:NUM[i]}))].sort((a,b)=>b.p[1]-a.p[1]);
+  const players=[...US.map((p,i)=>i===7?{p,...ME()}:{p,kit:i?"us":"usgk",n:i,b:mateB(i),num:NUM[i]}),...THEM.map((p,i)=>({p,kit:i?"them":"themgk",n:i+5,b:(i*3+2)%PL.length,num:NUM[i]}))].sort((a,b)=>b.p[1]-a.p[1]);
   let near="",far="";
-  for(const o of players){const q=proj(...o.p);const sv=FIG({x:q.x,y:q.y,s:q.s*.62,kit:o.kit,n:o.n,num:o.num});if(o.p[1]>.5)far+=sv;else near+=sv}
+  for(const o of players){const q=proj(...o.p);const sv=FIG({...o,x:q.x,y:q.y,s:q.s*.62});if(o.p[1]>.5)far+=sv;else near+=sv}
   const holder=cur<n?proj(...US[seq[cur]]):last?proj(...US[seq[seq.length-1]]):proj(.5,1);
   const ball=`<g transform="translate(${holder.x+9*holder.s} ${holder.y-2})"><ellipse cy="3" rx="${6*holder.s}" ry="${2*holder.s}" fill="#0004"/><circle r="${5*holder.s+1.5}" fill="#fff" stroke="#1a1020" stroke-width="1.5"/><circle r="${2*holder.s}" fill="#1a1020"/></g>`;
   const back=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs>
@@ -113,7 +133,7 @@ function pitchMap(mode,store){
    <g transform="translate(136 51)"><line y1="-5" y2="5" stroke="#1a1020"/><path d="M-7 5h11l4 4h-15z" fill="#fff"/><path d="M-7 9h15v2h-15z" fill="var(--shirt)"/></g>
    <path d="M0 98 H400" stroke="#6b5a4a" stroke-width="2"/>${[...Array(21)].map((_,i)=>`<path d="M${i*20} 86 L${i*20+20} 98 M${i*20+20} 86 L${i*20} 98" stroke="#6b5a4a" stroke-width=".8" opacity=".7"/>`).join("")}`;
   const halves=mode==="local"?"":`<div class="halves">${R0.map((h,k)=>`<button data-half="${k}" aria-pressed="${k===hi}">${h.name} · ${h.off+1} a ${h.off+h.seq.length-1+(h.shot?1:0)}</button>`).join("")}</div>`;
-  return halves+`<svg viewBox="0 0 400 590" role="img" aria-label="Cancha con el camino de pases">${back}${g}${far}${paths}${near}${ball}${marks}</svg>`;
+  return halves+`<svg viewBox="0 0 400 590" role="img" aria-label="Cancha con el camino de pases">${DEFS()}${back}${g}${far}${paths}${near}${ball}${marks}</svg>`;
 }
 
 /* ===== escena animada del recuadro superior ===== */
@@ -124,33 +144,56 @@ function scene(type){
   <ellipse cx="60" cy="80" rx="40" ry="6" fill="var(--grass)" opacity=".7"/><ellipse cx="250" cy="165" rx="50" ry="7" fill="var(--grass)" opacity=".7"/>`;
   const ballG=`<ellipse id="bs" rx="7" ry="2.5" fill="#0005"/><g id="bl"><circle r="7" fill="#fff" stroke="#1a1020" stroke-width="2"/><path d="M-3 -2 l3 -2 3 2 -1 3 h-4z" fill="#1a1020"/></g>`;
   let cast="";
-  if(type==="passA")cast=FIG({x:300,y:118,s:.78,kit:"us",n:3,num:10})+FIG({x:200,y:100,s:.62,kit:"them",n:6,num:5})+`<g id="pa">${FIG({x:80,y:155,s:.95,kit:"us",n:1,num:4})}</g>`;
-  if(type==="passB")cast=FIG({x:195,y:112,s:.7,kit:"them",n:7,num:6})+FIG({x:300,y:150,s:.92,kit:"us",n:4,num:7})+`<g id="pa">${FIG({x:85,y:150,s:.92,kit:"us",n:2,num:8})}</g>`;
+  if(type==="passA")cast=FIG({x:300,y:118,s:.78,kit:"us",b:mateB(1),num:9})+FIG({x:200,y:100,s:.62,kit:"them",b:5,num:5})+`<g id="pa">${FIG(PASSER.passA())}</g>`;
+  if(type==="passB")cast=FIG({x:195,y:112,s:.7,kit:"them",b:8,num:6})+FIG({x:300,y:150,s:.92,kit:"us",b:mateB(4),num:7})+`<g id="pa">${FIG(PASSER.passB())}</g>`;
   if(type==="goal")cast=`<g id="net"><path d="M285 72 L370 64 L370 140 L285 146 Z" fill="#fff2" stroke="#fff" stroke-width="1"/>${[...Array(9)].map((_,i)=>`<path d="M${285+i*10} ${72-i} V${146-i*.7}" stroke="#fff" stroke-width=".6" opacity=".7"/>`).join("")}${[...Array(7)].map((_,i)=>`<path d="M285 ${80+i*10} L370 ${72+i*10}" stroke="#fff" stroke-width=".6" opacity=".7"/>`).join("")}</g>
     <path d="M285 146 V72 L370 64 V140" stroke="#6b4320" stroke-width="6" fill="none" stroke-linecap="round"/>
     <g id="kp" transform="translate(330 142)">${FIG({x:0,y:0,s:.8,kit:"themgk",n:5,num:1})}</g>
-    <g id="pa">${FIG({x:95,y:158,s:.98,kit:"us",n:0,num:9})}</g>`;
-  return `<svg viewBox="0 0 380 180" id="sc">${ground}${cast}${ballG}<text id="tx" x="190" y="48" text-anchor="middle" font-family="Lilita One" font-size="40" fill="#fff" stroke="#1a1020" stroke-width="5" paint-order="stroke" opacity="0"></text></svg>`;
+    <g id="pa">${FIG(PASSER.goal())}</g>`;
+  return `<svg viewBox="0 0 380 180" id="sc">${DEFS()}<g id="cam">${ground}${cast}${ballG}</g><rect id="fl" width="380" height="180" fill="#fff" opacity="0"/><rect id="lbT" width="380" height="0" fill="#000"/><rect id="lbB" y="180" width="380" height="0" fill="#000"/><text id="tx" x="190" y="48" text-anchor="middle" font-family="Lilita One" font-size="40" fill="#fff" stroke="#1a1020" stroke-width="5" paint-order="stroke" opacity="0"></text></svg>`;
 }
+const PASSER={passA:()=>ME({x:80,y:155,s:.95}),passB:()=>ME({x:85,y:150,s:.92}),goal:()=>ME({x:95,y:158,s:.98})};
 const START={passA:[100,156],passB:[106,152],goal:[118,160]};
 function placeBall(x,y,gy,rot){const b=$("#bl"),s=$("#bs");if(!b)return;b.setAttribute("transform",`translate(${x} ${y}) rotate(${rot||0})`);s.setAttribute("cx",x);s.setAttribute("cy",gy??y+6)}
 function run(dur,fn,done){if(RM)dur=60;const t0=performance.now();const f=now=>{const t=Math.min(1,(now-t0)/dur);fn(t);t<1?requestAnimationFrame(f):done&&done()};requestAnimationFrame(f)}
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
-function kick(type,on){const pa=$("#pa");if(!pa)return;const m={passA:[80,155,.95,1,4],passB:[85,150,.92,2,8],goal:[95,158,.98,0,9]}[type];pa.innerHTML=FIG({x:m[0],y:m[1],s:m[2],kit:"us",n:m[3],num:m[4],kick:on?1:0})}
+function kick(type,on){const pa=$("#pa");if(pa)pa.innerHTML=FIG({...PASSER[type](),kick:on?1:0})}
 function shout(t){const tx=$("#tx");if(!tx)return;tx.textContent=t;tx.setAttribute("opacity",1);tx.style.transformOrigin="190px 40px";tx.animate&&!RM&&tx.animate([{transform:"scale(.2)"},{transform:"scale(1.15)"},{transform:"scale(1)"}],{duration:450})}
+/* ===== cinemática: cámara que sigue la pelota, franjas de cine, cámara lenta y flash ===== */
+let CAM={x:190,y:90,z:1};
+function cam(x,y,z){const c=$("#cam");if(!c)return;const hw=190/z,hh=90/z;x=Math.min(380-hw,Math.max(hw,x));y=Math.min(180-hh,Math.max(hh,y));
+  CAM={x,y,z};c.setAttribute("transform",`translate(190 90) scale(${z}) translate(${-x} ${-y})`)}
+function camTo(x,y,z,dur,cb){const a={...CAM};run(dur,t=>{const e=ease(t);cam(a.x+(x-a.x)*e,a.y+(y-a.y)*e,a.z+(z-a.z)*e)},cb)}
+function bars(on){const T=$("#lbT"),B=$("#lbB");if(!T)return;const h0=+T.getAttribute("height"),h1=on?18:0;
+  run(400,t=>{const h=h0+(h1-h0)*ease(t);T.setAttribute("height",h);B.setAttribute("height",h);B.setAttribute("y",180-h)})}
+function flash(){const f=$("#fl");if(f)run(450,t=>f.setAttribute("opacity",(1-t)*.85))}
+function shake(){const s=$("#sc");if(s&&s.animate&&!RM)s.animate([{transform:"translate(0,0)"},{transform:"translate(-6px,3px)"},{transform:"translate(5px,-4px)"},{transform:"translate(-3px,2px)"},{transform:"none"}],{duration:380})}
+/* cámara lenta: rápido al salir, muy lento cerca del arquero, rápido al final */
+const slow=t=>t<.3?t/.3*.5:t<.8?.5+(t-.3)/.5*.35:.85+(t-.8)/.2*.15;
 function animate(type,saveIt,done){
-  kick(type,1);setTimeout(()=>kick(type,0),280);
+  CAM={x:190,y:90,z:1};
   const [sx,sy]=START[type];
-  if(type==="passA")run(1100,t=>{const e=ease(t);placeBall(sx+(288-sx)*e,sy+(120-sy)*e,null,e*720)},()=>{shout("¡PASE!");done()});
-  if(type==="passB")run(1300,t=>{const e=ease(t),gx=sx+(288-sx)*e,gy=sy+(150-sy)*e;placeBall(gx,gy-Math.sin(Math.PI*e)*85,gy+6,e*540)},()=>{shout("¡PASE LARGO!");done()});
-  if(type==="goal"){
-    const tx=saveIt?318:350,ty=saveIt?112:96;
-    run(1000,t=>{const e=t,gx=sx+(tx-sx)*e,gy=sy+(130-sy)*e;placeBall(gx,sy+(ty-sy)*e-Math.sin(Math.PI*e)*30,gy+8,e*900);
-      const d=Math.min(1,Math.max(0,(t-.35)/.5)),kp=$("#kp");
-      if(kp)kp.setAttribute("transform",saveIt?`translate(${330-d*14} ${142-d*16}) rotate(${-d*55})`:`translate(${330-d*30} ${142-d*10}) rotate(${-d*70})`);
-      if(!saveIt&&t>.9){const n=$("#net");if(n)n.setAttribute("transform",`translate(${(t-.9)*40} 0)`)}},
-      ()=>{if(saveIt){run(500,t=>placeBall(318-t*20,112+t*38,158,0),()=>{shout("¡ATAJÓ!");done()})}else{shout("¡GOOOL!");if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){};done()}});
+  if(type!=="goal"){
+    const long=type==="passB",tx=288,ty=long?150:120;
+    camTo(sx+30,sy-40,1.45,450,()=>{
+      kick(type,1);setTimeout(()=>kick(type,0),300);
+      run(long?1400:1150,t=>{const e=ease(t),gx=sx+(tx-sx)*e,gy=sy+(ty-sy)*e,lift=long?Math.sin(Math.PI*e)*85:0;
+        placeBall(gx,gy-lift,gy+6,e*620);cam(gx,gy-lift*.6-30,1.45-.25*e)},
+      ()=>{camTo(190,90,1,450);shout(long?"¡PASE LARGO!":"¡PASE!");done()})});
+    return;
   }
+  bars(1);
+  camTo(sx+25,sy-58,1.7,650,()=>{
+    kick(type,1);setTimeout(()=>kick(type,0),320);
+    const tx=saveIt?318:350,ty=saveIt?112:96;
+    run(1900,t=>{const e=slow(t),gx=sx+(tx-sx)*e,gy=sy+(130-sy)*e,by=sy+(ty-sy)*e-Math.sin(Math.PI*e)*30;
+      placeBall(gx,by,gy+8,e*900);cam(gx-20+40*e,by-25+15*e,1.7-.4*e);
+      const d=Math.min(1,Math.max(0,(e-.35)/.5)),kp=$("#kp");
+      if(kp)kp.setAttribute("transform",saveIt?`translate(${330-d*14} ${142-d*16}) rotate(${-d*55})`:`translate(${330-d*30} ${142-d*10}) rotate(${-d*70})`);
+      if(!saveIt&&e>.9){const n=$("#net");if(n)n.setAttribute("transform",`translate(${(e-.9)*40} 0)`)}},
+    ()=>{if(saveIt){run(500,t=>placeBall(318-t*20,112+t*38,158,0),()=>{camTo(190,90,1,400);bars(0);shout("¡ATAJÓ!");done()})}
+      else{flash();shake();camTo(300,100,1.25,350);shout("¡GOOOL!");if(navigator.vibrate)try{navigator.vibrate(80)}catch(e){};setTimeout(()=>bars(0),900);done()}});
+  });
 }
 
 let tab="historia",G=null,tick=null,busy=false;
@@ -159,13 +202,14 @@ const ICON={
  historia:`<path d="M4 27 C10 22 8 16 14 14 S22 10 27 5" fill="none" stroke="#a86a35" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 5"/><circle cx="7" cy="25" r="4" fill="#fff" ${OL}/><path d="M24 3v12" ${OL}/><path d="M24 3h6l-2 3 2 3h-6z" fill="#e2453c" ${OL}/>`,
  local:`<rect x="3" y="6" width="26" height="20" rx="3" fill="#fff" ${OL}/><rect x="4" y="7" width="24" height="6" fill="#74acdf"/><rect x="4" y="19" width="24" height="6" fill="#74acdf"/><circle cx="16" cy="16" r="2.6" fill="#f6b40e" stroke="#c9921a" stroke-width="1"/><rect x="3" y="6" width="26" height="20" rx="3" fill="none" ${OL}/>`,
  diario:`<rect x="4" y="7" width="24" height="21" rx="4" fill="#fff" ${OL}/><path d="M4 13h24" ${OL}/><rect x="4" y="7" width="24" height="6" rx="3" fill="#3aa0e6" ${OL}/><path d="M10 4v6M22 4v6" ${OL} stroke-linecap="round"/><path d="M16 15c3 3 4 5 4 7a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 2 2 0-2-1-3 0-5z" fill="#ff8a2a" ${OL}/>`,
+ jugador:`<circle cx="16" cy="10" r="6" fill="#f3cfa8" ${OL}/><path d="M10 7c1-4 11-5 12 0l-2-1-2 2-2-2-2 2-2-2z" fill="#1a1020"/><path d="M5 29c0-8 5-11 11-11s11 3 11 11z" fill="var(--shirt)" ${OL}/><text x="16" y="27" text-anchor="middle" font-size="8" font-family="Lilita One" fill="#fff">10</text>`,
  estilos:`<path d="M10 4l-7 5 3 6 3-2v15h14V13l3 2 3-6-7-5c-1 3-3 4-6 4s-5-1-6-4z" fill="#3aa0e6" ${OL}/><path d="M13 4v24M19 4v24" stroke="#fff" stroke-width="2.4"/><path d="M10 4l-7 5 3 6 3-2v15h14V13l3 2 3-6-7-5c-1 3-3 4-6 4s-5-1-6-4z" fill="none" ${OL}/>`};
 function header(){
   const total=Object.values(save.stars).reduce((a,b)=>a+b,0)+Object.values(save.local).reduce((a,b)=>a+b,0);
   return `<header><h1>De potrero a la final</h1>
   <span class="pill" title="Vidas"><svg><use href="#heart"/></svg>${save.lives}</span>
   <span class="pill" title="Estrellas"><svg viewBox="0 0 24 24"><use href="#star" fill="#ffc83a"/></svg>${total}</span></header>
-  <nav>${[["historia","Historia"],["local","Local"],["diario","Diario"],["estilos","Estilos"]].map(([k,l])=>`<button data-tab="${k}" aria-pressed="${tab===k}"><svg class="ic" viewBox="0 0 32 32">${ICON[k]}</svg>${l}</button>`).join("")}</nav>`;
+  <nav>${[["historia","Historia"],["local","Local"],["diario","Diario"],["jugador","Mi jugador"],["estilos","Estilos"]].map(([k,l])=>`<button data-tab="${k}" aria-pressed="${tab===k}"><svg class="ic" viewBox="0 0 32 32">${ICON[k]}</svg>${l}</button>`).join("")}</nav>`;
 }
 let splashed=false;
 function renderSplash(){
@@ -178,6 +222,12 @@ function renderHome(){
     body=`<div class="match"><div class="pitch">${scene("goal")}</div><div class="q"><small>Desafío diario</small>5 preguntas iguales para todos los jugadores del mundo, todos los días.</div>
     <div class="score"><span>Racha</span><span class="big">${save.streak} ${save.streak===1?"día":"días"}</span></div>
     <button class="btn gold" id="daily" ${done?"disabled":""}>${done?"Ya jugaste hoy, volvé mañana":"Jugar el desafío de hoy"}</button></div>`}
+  else if(tab==="jugador"){const m=save.me;
+    body=`<div class="match maker"><div class="pitch"><svg viewBox="0 0 380 180">${DEFS()}<image href="${D.art.background}" x="0" y="-10" width="380" height="200" preserveAspectRatio="xMidYMid slice"/>${FIG(ME({x:190,y:172,s:1.45}))}${FIG({x:70,y:150,s:1.05,kit:"us",b:mateB(0),num:4})}${FIG({x:310,y:150,s:1.05,kit:"them",b:5,num:5})}</svg></div>
+    <h2>Tu cara</h2><div class="faces">${PL.map((b,k)=>`<button data-base="${k}" aria-pressed="${m.base===k}" aria-label="${esc(b[2])}"><img src="${b[0]}" alt=""></button>`).join("")}</div>
+    <h2>Color de la camiseta</h2><div class="swatches">${COLS.map(([n,c])=>`<button data-color="${c}" aria-pressed="${m.color===c}" aria-label="${esc(n)}" title="${esc(n)}" style="background:${c}"></button>`).join("")}</div>
+    <div class="fields"><label>Nombre<input id="mname" maxlength="12" value="${esc(m.name)}" autocomplete="off"></label><label>Número<input id="mnum" type="number" min="1" max="99" inputmode="numeric" value="${m.num}"></label></div>
+    <button class="btn gold" data-act="meok">${m.set?"Listo":"¡A la cancha!"}</button></div>`}
   else if(tab==="estilos"){
     const card=(k,extra)=>`<div class="sty ${save.style===k?"on":""}">
       <svg viewBox="0 0 220 130">${[[60,"us",1,10],[115,"usgk",0,1],[170,"them",6,5]].map(([x,kit,n,num])=>P({x,y:118,s:1.05,kit,n,num,st:k})).join("")}</svg>
@@ -271,12 +321,14 @@ function fakeAd(label,then){closeModal();if(window.NativeAds&&NativeAds.ready){c
 /* intersticial: cada 3 partidos, nunca en los niveles 1 a 5, nunca tras una final ni en el diario */
 function maybeInterstitial(then){if(!save.noAds&&G&&G.mode==="historia"&&G.lv>=D.interstitial.fromLevel-1&&!G.fin&&save.played%D.interstitial.every===0)fakeAd("Intersticial: aparece cada 3 partidos",then);else then()}
 document.addEventListener("click",e=>{
-  const t=e.target.closest("#play,[data-half],[data-tab],[data-lv],[data-k],[data-act],[data-style],#back,#daily");if(!t)return;
+  const t=e.target.closest("[data-base],[data-color],#play,[data-half],[data-tab],[data-lv],[data-k],[data-act],[data-style],#back,#daily");if(!t)return;
   if(t.dataset.tab){tab=t.dataset.tab;half=null;return renderHome()}
   if(t.dataset.half){half=+t.dataset.half;return renderHome()}
   if(t.dataset.style){save.style=t.dataset.style;persist();return renderHome()}
   if(t.id==="back")return renderHome();
-  if(t.id==="play"){splashed=true;return renderHome()}
+  if(t.id==="play"){splashed=true;if(!save.me.set)tab="jugador";return renderHome()}
+  if(t.dataset.base){save.me.base=+t.dataset.base;persist();return renderHome()}
+  if(t.dataset.color){save.me.color=t.dataset.color;applyKit();persist();return renderHome()}
   if(t.id==="daily")return startMatch("diario",0);
   if(t.dataset.lv!==undefined){if(!t.classList.contains("locked"))startMatch(tab,+t.dataset.lv);return}
   if(t.dataset.k!==undefined&&!t.disabled)return answer(+t.dataset.k);
@@ -287,12 +339,17 @@ document.addEventListener("click",e=>{
   if(a==="skip"){closeModal();next()}
   if(a==="adlife")fakeAd("Video con recompensa: +1 vida",()=>{save.lives++;persist();renderHome()});
   if(a==="close")closeModal();
+  if(a==="meok"){save.me.set=true;persist();tab="historia";return renderHome()}
   if(a==="unlockad")fakeAd("Video con recompensa: desbloquear chibi",()=>{save.chibi=true;save.style="chibi";persist();renderHome()});
   if(a==="buynoads"){save.noAds=true;save.chibi=true;persist();renderHome()}
   if(a==="map"){closeModal();maybeInterstitial(renderHome)}
   if(a==="next"){const{mode,lv}=G;closeModal();maybeInterstitial(()=>startMatch(mode,lv+1))}
   if(a==="retry"){const{mode,lv}=G;closeModal();startMatch(mode,lv)}
   if(a==="share"){try{navigator.clipboard.writeText(shareText).then(()=>{$("#cp").textContent="Copiado"},()=>{$("#cp").textContent=shareText})}catch(err){$("#cp").textContent=shareText}}
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="mname"){save.me.name=e.target.value.trim().slice(0,12)||"Vos";persist()}
+  if(e.target.id==="mnum"){const n=Math.round(+e.target.value);if(n>=1&&n<=99){save.me.num=n;persist()}}
 });
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("node")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 renderHome();

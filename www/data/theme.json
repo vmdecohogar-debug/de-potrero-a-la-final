@@ -122,6 +122,111 @@
     "img/jugador-pateando.webp",
     0.612
    ]
-  }
+  },
+  "players": [
+   [
+    "img/jugadores/j1.webp",
+    0.492,
+    "Pelo en punta"
+   ],
+   [
+    "img/jugadores/j2.webp",
+    0.45,
+    "Rubio de colita"
+   ],
+   [
+    "img/jugadores/j3.webp",
+    0.572,
+    "Afro"
+   ],
+   [
+    "img/jugadores/j4.webp",
+    0.514,
+    "Rulos"
+   ],
+   [
+    "img/jugadores/j5.webp",
+    0.486,
+    "Colorado"
+   ],
+   [
+    "img/jugadores/j6.webp",
+    0.483,
+    "Vincha"
+   ],
+   [
+    "img/jugadores/j7.webp",
+    0.547,
+    "Trencitas"
+   ],
+   [
+    "img/jugadores/j8.webp",
+    0.525,
+    "Flequillo"
+   ],
+   [
+    "img/jugadores/j9.webp",
+    0.392,
+    "Cola de caballo"
+   ],
+   [
+    "img/jugadores/j10.webp",
+    0.45,
+    "Melenita"
+   ]
+  ],
+  "colors": [
+   [
+    "Celeste",
+    "#3aa0e6"
+   ],
+   [
+    "Azul",
+    "#2547b8"
+   ],
+   [
+    "Rojo",
+    "#e2453c"
+   ],
+   [
+    "Bordó",
+    "#7a1f2b"
+   ],
+   [
+    "Amarillo",
+    "#ffc83a"
+   ],
+   [
+    "Naranja",
+    "#f28a2e"
+   ],
+   [
+    "Verde",
+    "#3fae5a"
+   ],
+   [
+    "Violeta",
+    "#7a4bc9"
+   ],
+   [
+    "Rosa",
+    "#ef6fa8"
+   ],
+   [
+    "Blanco",
+    "#f2f2f2"
+   ],
+   [
+    "Negro",
+    "#2e2e33"
+   ]
+  ],
+  "me": {
+   "base": 0,
+   "color": "#3aa0e6",
+   "num": 10,
+   "name": "Vos"
+  },
+  "rivalAlt": "#f2f2f2"
  }
 }

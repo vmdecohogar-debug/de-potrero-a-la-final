@@ -73,3 +73,16 @@ button:focus-visible{outline:3px solid var(--shirt);outline-offset:2px}
 .splash-ui{position:relative;width:100%;padding:28px 20px calc(36px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#1a0d05dd 45%);display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
 .splash h1{color:#fff;font-size:44px;text-shadow:0 3px 0 #1a1020}
 .splash .btn{width:min(320px,100%);font-size:22px;min-height:60px}
+/* Mi jugador */
+nav button{font-size:13px}
+.maker h2{font-size:18px;margin:6px 0 0}
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.faces button{border:0;border-radius:12px;background:var(--card);padding:4px;cursor:pointer;height:84px;box-shadow:0 3px 0 var(--line)}
+.faces button img{height:100%;width:100%;object-fit:cover;object-position:50% 0}
+.faces button[aria-pressed=true]{box-shadow:0 0 0 3px var(--shirt),0 3px 0 var(--line)}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.swatches button{width:44px;height:44px;border-radius:50%;border:3px solid #1a1020;cursor:pointer}
+.swatches button[aria-pressed=true]{outline:4px solid var(--gold);outline-offset:2px}
+.fields{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.fields label{display:flex;flex-direction:column;font-weight:800;font-size:14px;gap:4px}
+.fields input{min-height:46px;border-radius:12px;border:2px solid var(--line);padding:0 12px;font:700 18px Nunito,sans-serif;background:var(--card);color:var(--ink)}
