@@ -1,0 +1,100 @@
+{
+ "id": "potrero",
+ "version": 1,
+ "lang": "es",
+ "zones": [
+  {
+   "id": "z1",
+   "name": "Zona 1 · El potrero",
+   "sub": "Niveles 1 a 20 · la final es el 20",
+   "levels": 20,
+   "halves": [
+    {
+     "name": "1er tiempo",
+     "seq": [
+      0,
+      3,
+      4,
+      7,
+      5,
+      2,
+      1,
+      6,
+      8,
+      9,
+      10
+     ],
+     "shot": false
+    },
+    {
+     "name": "2do tiempo",
+     "seq": [
+      0,
+      2,
+      1,
+      6,
+      5,
+      7,
+      4,
+      10,
+      8,
+      9
+     ],
+     "shot": true
+    }
+   ],
+   "questions": "general"
+  }
+ ],
+ "local": {
+  "AR": {
+   "name": "Mi fútbol · Argentina",
+   "sub": "Clubes, apodos e ídolos de acá",
+   "levels": 6,
+   "seq": [
+    0,
+    3,
+    5,
+    7,
+    10,
+    9
+   ],
+   "questions": "local.AR"
+  }
+ },
+ "rival": [
+  "Los del Fondo",
+  "La Esquina",
+  "El Galpón",
+  "Villa Tranqui",
+  "Los Pibes del 5"
+ ],
+ "perQ": 15,
+ "pause": 2000,
+ "interstitial": {
+  "every": 3,
+  "fromLevel": 6
+ },
+ "kits": {
+  "us": [
+   "#3aa0e6",
+   "#f4f4f4",
+   "#1f6fa8"
+  ],
+  "usgk": [
+   "#ffc83a",
+   "#1a1020",
+   "#c9921a"
+  ],
+  "them": [
+   "#e2453c",
+   "#1a1020",
+   "#9b2b25"
+  ],
+  "themgk": [
+   "#7bd35a",
+   "#1a1020",
+   "#4a9a30"
+  ]
+ }
+}

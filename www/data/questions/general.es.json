@@ -1,0 +1,167 @@
+[
+ {
+  "q": "¿Qué país ganó el primer Mundial, en 1930?",
+  "o": [
+   "Uruguay",
+   "Argentina",
+   "Brasil",
+   "Italia"
+  ],
+  "c": 0,
+  "t": "Mundiales"
+ },
+ {
+  "q": "¿Cuántos jugadores tiene cada equipo en cancha?",
+  "o": [
+   "11",
+   "10",
+   "9",
+   "12"
+  ],
+  "c": 0,
+  "t": "Reglas"
+ },
+ {
+  "q": "¿Qué selección ganó el Mundial 2014?",
+  "o": [
+   "Alemania",
+   "Argentina",
+   "España",
+   "Países Bajos"
+  ],
+  "c": 0,
+  "t": "Mundiales"
+ },
+ {
+  "q": "¿En qué país se jugó el Mundial 2022?",
+  "o": [
+   "Qatar",
+   "Rusia",
+   "Brasil",
+   "Sudáfrica"
+  ],
+  "c": 0,
+  "t": "Mundiales"
+ },
+ {
+  "q": "¿Cuánto dura un partido sin contar el descuento?",
+  "o": [
+   "90 minutos",
+   "80 minutos",
+   "100 minutos",
+   "120 minutos"
+  ],
+  "c": 0,
+  "t": "Reglas"
+ },
+ {
+  "q": "¿Qué selección ganó más Mundiales?",
+  "o": [
+   "Brasil",
+   "Alemania",
+   "Italia",
+   "Argentina"
+  ],
+  "c": 0,
+  "t": "Mundiales"
+ },
+ {
+  "q": "¿Quién ganó el Mundial 2018?",
+  "o": [
+   "Francia",
+   "Croacia",
+   "Bélgica",
+   "Alemania"
+  ],
+  "c": 0,
+  "t": "Mundiales"
+ },
+ {
+  "q": "¿De qué color es la tarjeta de expulsión?",
+  "o": [
+   "Roja",
+   "Amarilla",
+   "Azul",
+   "Verde"
+  ],
+  "c": 0,
+  "t": "Reglas"
+ },
+ {
+  "q": "¿A qué jugador le dicen \"O Rei\"?",
+  "o": [
+   "Pelé",
+   "Ronaldo",
+   "Zico",
+   "Romário"
+  ],
+  "c": 0,
+  "t": "Jugadores"
+ },
+ {
+  "q": "¿En qué país se jugó el Mundial 2010?",
+  "o": [
+   "Sudáfrica",
+   "Alemania",
+   "Japón",
+   "Brasil"
+  ],
+  "c": 0,
+  "t": "Mundiales"
+ },
+ {
+  "q": "¿Qué club inglés juega en Anfield?",
+  "o": [
+   "Liverpool",
+   "Chelsea",
+   "Arsenal",
+   "Everton"
+  ],
+  "c": 0,
+  "t": "Clubes"
+ },
+ {
+  "q": "¿En qué ciudad juega el Real Madrid?",
+  "o": [
+   "Madrid",
+   "Barcelona",
+   "Sevilla",
+   "Valencia"
+  ],
+  "c": 0,
+  "t": "Clubes"
+ },
+ {
+  "q": "¿Cada cuántos años se juega el Mundial?",
+  "o": [
+   "4",
+   "2",
+   "3",
+   "5"
+  ],
+  "c": 0,
+  "t": "Mundiales"
+ },
+ {
+  "q": "¿Qué selección ganó la Eurocopa 2016?",
+  "o": [
+   "Portugal",
+   "Francia",
+   "España",
+   "Alemania"
+  ],
+  "c": 0,
+  "t": "Selecciones"
+ },
+ {
+  "q": "¿Desde dónde se patea un penal?",
+  "o": [
+   "Desde el punto penal",
+   "Desde la medialuna",
+   "Desde el área chica",
+   "Desde el córner"
+  ],
+  "c": 0,
+  "t": "Reglas"
+ }
+]

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">De potrero a la final</string>
+    <string name="title_activity_main">De potrero a la final</string>
+    <string name="package_name">com.potrero.trivia</string>
+    <string name="custom_url_scheme">com.potrero.trivia</string>
+</resources>

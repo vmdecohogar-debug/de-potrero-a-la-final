@@ -1,0 +1,112 @@
+[
+ {
+  "q": "¿A qué club le dicen \"el Xeneize\"?",
+  "o": [
+   "Boca Juniors",
+   "River Plate",
+   "Huracán",
+   "Platense"
+  ],
+  "c": 0,
+  "t": "Apodos"
+ },
+ {
+  "q": "¿Cómo le dicen a River Plate?",
+  "o": [
+   "El Millonario",
+   "El Ciclón",
+   "El Pincha",
+   "El Globo"
+  ],
+  "c": 0,
+  "t": "Apodos"
+ },
+ {
+  "q": "¿En qué año ganó Argentina su primer Mundial?",
+  "o": [
+   "1978",
+   "1986",
+   "1930",
+   "1966"
+  ],
+  "c": 0,
+  "t": "Selección"
+ },
+ {
+  "q": "¿Quién fue el DT de Argentina campeona del mundo en 2022?",
+  "o": [
+   "Lionel Scaloni",
+   "Carlos Bilardo",
+   "Alejandro Sabella",
+   "César Menotti"
+  ],
+  "c": 0,
+  "t": "Selección"
+ },
+ {
+  "q": "¿Qué club juega en el Cilindro de Avellaneda?",
+  "o": [
+   "Racing Club",
+   "Independiente",
+   "Arsenal",
+   "Lanús"
+  ],
+  "c": 0,
+  "t": "Estadios"
+ },
+ {
+  "q": "¿A qué club le dicen \"el Ciclón\"?",
+  "o": [
+   "San Lorenzo",
+   "Huracán",
+   "Vélez",
+   "Banfield"
+  ],
+  "c": 0,
+  "t": "Apodos"
+ },
+ {
+  "q": "¿Contra quién jugó Argentina la final de México 86?",
+  "o": [
+   "Alemania Federal",
+   "Italia",
+   "Brasil",
+   "Inglaterra"
+  ],
+  "c": 0,
+  "t": "Selección"
+ },
+ {
+  "q": "¿Cómo se conoce al estadio de Boca?",
+  "o": [
+   "La Bombonera",
+   "El Monumental",
+   "El Gasómetro",
+   "La Fortaleza"
+  ],
+  "c": 0,
+  "t": "Estadios"
+ },
+ {
+  "q": "¿A qué club le dicen \"el Rojo\"?",
+  "o": [
+   "Independiente",
+   "Huracán",
+   "Estudiantes",
+   "Newell's"
+  ],
+  "c": 0,
+  "t": "Apodos"
+ },
+ {
+  "q": "¿Quién hizo el \"Gol del Siglo\" a Inglaterra en 1986?",
+  "o": [
+   "Diego Maradona",
+   "Jorge Valdano",
+   "Jorge Burruchaga",
+   "Mario Kempes"
+  ],
+  "c": 0,
+  "t": "Ídolos"
+ }
+]

@@ -1,0 +1,6 @@
+{
+  "appId": "com.potrero.trivia",
+  "appName": "De potrero a la final",
+  "webDir": "www",
+  "android": { "backgroundColor": "#ffb36b" }
+}
