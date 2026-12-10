@@ -87,3 +87,16 @@ nav button{font-size:13px}
 .fields label{display:flex;flex-direction:column;font-weight:800;font-size:14px;gap:4px}
 .fields input{min-height:46px;border-radius:12px;border:2px solid var(--line);padding:0 12px;font:700 18px Nunito,sans-serif;background:var(--card);color:var(--ink)}
 .pitch video.cine{display:block;width:100%;aspect-ratio:380/180;object-fit:cover;background:#000}
+/* selector de zonas */
+.zones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 8px 8px}
+.zones button{min-height:44px;border:0;border-radius:12px;background:light-dark(#ffffff88,#ffffff18);color:var(--ink);font:800 17px "Lilita One",sans-serif;cursor:pointer}
+.zones button[aria-pressed=true]{background:var(--gold);color:#3a2200;box-shadow:0 3px 0 #c9921a}
+.zones button:disabled{opacity:.55;cursor:default;font-size:14px}
+/* momentos del partido durante la pregunta */
+.pitch .still{aspect-ratio:380/180;overflow:hidden}
+.pitch .still img{width:100%;height:100%;object-fit:cover;display:block;animation:kbA 15s linear forwards}
+.still .kbA{animation-name:kbA}.still .kbB{animation-name:kbB}.still .kbC{animation-name:kbC}
+@keyframes kbA{from{transform:scale(1.05) translateX(2%)}to{transform:scale(1.18) translateX(-2%)}}
+@keyframes kbB{from{transform:scale(1.18) translateY(-2%)}to{transform:scale(1.05) translateY(1%)}}
+@keyframes kbC{from{transform:scale(1.08) translate(-2%,1%)}to{transform:scale(1.16) translate(2%,-1%)}}
+@media(prefers-reduced-motion:reduce){.pitch .still img{animation:none}}
