@@ -228,9 +228,23 @@
    "name": "Vos"
   },
   "rivalAlt": "#f2f2f2",
-  "goalVideo": {
-   "src": "video/gol.mp4",
-   "poster": "video/gol-poster.webp"
+  "videos": {
+   "goal": {
+    "src": "video/gol.mp4",
+    "poster": "video/gol-poster.webp"
+   },
+   "save": {
+    "src": "video/atajada.mp4",
+    "poster": "video/atajada-poster.webp"
+   },
+   "passA": {
+    "src": "video/pase-corto.mp4",
+    "poster": "video/pase-corto-poster.webp"
+   },
+   "passB": {
+    "src": "video/pase-largo.mp4",
+    "poster": "video/pase-largo-poster.webp"
+   }
   }
  }
 }
