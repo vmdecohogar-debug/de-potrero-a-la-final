@@ -86,3 +86,4 @@ nav button{font-size:13px}
 .fields{display:grid;grid-template-columns:2fr 1fr;gap:8px}
 .fields label{display:flex;flex-direction:column;font-weight:800;font-size:14px;gap:4px}
 .fields input{min-height:46px;border-radius:12px;border:2px solid var(--line);padding:0 12px;font:700 18px Nunito,sans-serif;background:var(--card);color:var(--ink)}
+.pitch video.cine{display:block;width:100%;aspect-ratio:380/180;object-fit:cover;background:#000}

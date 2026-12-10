@@ -227,6 +227,10 @@
    "num": 10,
    "name": "Vos"
   },
-  "rivalAlt": "#f2f2f2"
+  "rivalAlt": "#f2f2f2",
+  "goalVideo": {
+   "src": "video/gol.mp4",
+   "poster": "video/gol-poster.webp"
+  }
  }
 }

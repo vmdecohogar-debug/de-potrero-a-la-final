@@ -279,11 +279,20 @@ function renderMatch(){
   let t=THEME.perQ;const tb=$("#tb");clearInterval(tick);
   tick=setInterval(()=>{t-=.1;tb.style.width=Math.max(0,t/THEME.perQ*100)+"%";if(t<=0){clearInterval(tick);answer(-1)}},100);
 }
+/* cinemática en video para el gol (estilo shonen). Si no se puede reproducir, usa la animación. */
+const GV=D.art.goalVideo;
+function goalVideo(done){
+  const box=$(".pitch");let fin=false;const end=()=>{if(fin)return;fin=true;done()};
+  box.innerHTML=`<video class="cine" src="${GV.src}" poster="${GV.poster}" playsinline preload="auto"></video>`;
+  const v=box.querySelector("video");v.onended=end;v.onerror=()=>{box.innerHTML=scene("goal");placeBall(...START.goal);animate("goal",false,end)};
+  v.play().catch(()=>{v.muted=true;v.play().catch(()=>v.onerror())});
+  setTimeout(end,9000);
+}
 function answer(k){
   if(busy)return;busy=true;clearInterval(tick);
   const q=G.cur||G.qs[G.i],right=k===q[2];
   document.querySelectorAll(".opts button").forEach(b=>{b.disabled=true;const bk=+b.dataset.k;if(bk===q[2])b.classList.add("ok");else if(bk===k)b.classList.add("bad")});
-  if(right){G.ok++;animate(G.type,false,()=>setTimeout(next,THEME.pause))}
+  if(right){G.ok++;if(G.type==="goal"&&GV&&save.style==="shonen")return goalVideo(()=>setTimeout(next,800));animate(G.type,false,()=>setTimeout(next,THEME.pause))}
   else{
     const sc=$(".pitch");sc.innerHTML=scene("goal");placeBall(...START.goal);
     animate("goal",true,()=>{
