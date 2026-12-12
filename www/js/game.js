@@ -98,13 +98,18 @@ const DEFS=()=>`<defs>${tint("tus",KITS.us[0])}${tint("tthem",KITS.them[0])}</de
 /* quién es quién: tu jugador es el 10; el resto del equipo usa las otras caras; los rivales, otro orden */
 const mateB=k=>{const o=[...PL.keys()].filter(b=>b!==save.me.base);return o[k%o.length]};
 const ME=(extra)=>({kit:"us",b:save.me.base,num:save.me.num,tag:save.me.name,...extra});
+/* Respiración real: el torso sube y se ensancha apenas; las piernas quedan quietas. Dos copias del dibujo con máscaras que se funden a la altura de la cadera. */
+function BREATH(src,k,w,h,kit){const im=`<image href="${src}" x="${-w/2}" y="${-h}" width="${w}" height="${h}"/><image href="${k}" x="${-w/2}" y="${-h}" width="${w}" height="${h}" filter="url(#t${kit})"/>`,y1=-h*.56,y2=-h*.42;
+  return `<defs><linearGradient id="bgU" gradientUnits="userSpaceOnUse" x1="0" y1="${y1}" x2="0" y2="${y2}"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="bgL" gradientUnits="userSpaceOnUse" x1="0" y1="${y1}" x2="0" y2="${y2}"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <mask id="bmU" maskUnits="userSpaceOnUse" x="${-w}" y="${-h-20}" width="${2*w}" height="${h+20}"><rect x="${-w}" y="${-h-20}" width="${2*w}" height="${h+20}" fill="url(#bgU)"/></mask><mask id="bmL" maskUnits="userSpaceOnUse" x="${-w}" y="${-h-20}" width="${2*w}" height="${h+20}"><rect x="${-w}" y="${-h-20}" width="${2*w}" height="${h+20}" fill="url(#bgL)"/></mask></defs>
+  <g mask="url(#bmL)">${im}</g><g mask="url(#bmU)"><g class="chest">${im}</g></g>`}
 function FIG(o){
   if((o.st||save.style)!=="shonen")return P(o);
   if(o.kit==="us"||o.kit==="them"){
     const b=PL[(o.b??o.n)%PL.length],h=96*o.s,w=h*b[1],f=o.kit==="them"?-1:1,k=b[0].replace(".webp","-k.webp");
     const pose=o.kick?` rotate(${-16}) skewX(-10)`:"";
     const tag=o.tag?`<text y="${-h-4}" text-anchor="middle" font-family="Lilita One" font-size="${Math.max(10,15*o.s)}" fill="#fff" stroke="#1a1020" stroke-width="3" paint-order="stroke">${esc(o.tag)} ${o.num}</text>`:"";
-    return `<g transform="translate(${o.x} ${o.y})"><ellipse cy="1" rx="${w*.34}" ry="${h*.035+1}" fill="#0004"/><g class="idle${o.pop?" pop":""}" style="animation-delay:${-((o.x*37+o.y*11)%2600)}ms${o.pop?",0ms":""}"><g transform="scale(${f} 1)${pose}"><image href="${b[0]}" x="${-w/2}" y="${-h}" width="${w}" height="${h}"/><image href="${k}" x="${-w/2}" y="${-h}" width="${w}" height="${h}" filter="url(#t${o.kit})"/></g></g>${tag}${o.ball?`<g class="juggle"><circle cx="${w*.36}" cy="-${8*o.s}" r="${8*o.s}" fill="#fff" stroke="#1a1020" stroke-width="1.8"/><circle cx="${w*.36}" cy="-${8*o.s}" r="${2.6*o.s}" fill="#1a1020"/><path d="M${w*.36} -${8*o.s}m-${8*o.s} 0h${16*o.s}M${w*.36} -${16*o.s}v${16*o.s}" stroke="#1a1020" stroke-width="1" opacity=".5"/></g>`:""}</g>`;
+    return `<g transform="translate(${o.x} ${o.y})"><ellipse cy="1" rx="${w*.34}" ry="${h*.035+1}" fill="#0004"/><g class="idle${o.pop?" pop":""}" style="animation-delay:${-((o.x*37+o.y*11)%2600)}ms${o.pop?",0ms":""}"><g transform="scale(${f} 1)${pose}">${o.breath?BREATH(b[0],k,w,h,o.kit):`<image href="${b[0]}" x="${-w/2}" y="${-h}" width="${w}" height="${h}"/><image href="${k}" x="${-w/2}" y="${-h}" width="${w}" height="${h}" filter="url(#t${o.kit})"/>`}</g></g>${tag}${o.ball?`<g class="juggle"><circle cx="${w*.36}" cy="-${8*o.s}" r="${8*o.s}" fill="#fff" stroke="#1a1020" stroke-width="1.8"/><circle cx="${w*.36}" cy="-${8*o.s}" r="${2.6*o.s}" fill="#1a1020"/><path d="M${w*.36} -${8*o.s}m-${8*o.s} 0h${16*o.s}M${w*.36} -${16*o.s}v${16*o.s}" stroke="#1a1020" stroke-width="1" opacity=".5"/></g>`:""}</g>`;
   }
   const [src,ar]=SPR[o.kit],h=96*o.s,w=h*ar;
   return `<g transform="translate(${o.x} ${o.y})"><ellipse cy="1" rx="${w*.32}" ry="${h*.035+1}" fill="#0004"/><image href="${src}" x="${-w/2}" y="${-h}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/></g>`;
@@ -314,7 +319,7 @@ function renderHome(){
     <div class="score"><span>Racha</span><span class="big">${save.streak} ${save.streak===1?"día":"días"}</span></div>
     <button class="btn gold" id="daily" ${done?"disabled":""}>${done?"Ya jugaste hoy, volvé mañana":"Jugar el desafío de hoy"}</button>${duelBox()}</div>`}
   else if(tab==="vestuario"){const m=save.me;back="Vestuario";
-    body=`<div class="match maker"><div class="pitch"><svg viewBox="0 0 380 180">${DEFS()}<image href="${D.art.background}" x="0" y="-10" width="380" height="200" preserveAspectRatio="xMidYMid slice"/>${FIG({...ME({x:190,y:172,s:1.45}),pop:popMe,ball:true})}${FIG({x:70,y:150,s:1.05,kit:"us",b:mateB(0),num:4})}${FIG({x:310,y:150,s:1.05,kit:"them",b:5,num:5})}</svg></div>
+    body=`<div class="match maker"><div class="pitch"><svg viewBox="0 0 380 180">${DEFS()}<image href="${D.art.background}" x="0" y="-10" width="380" height="200" preserveAspectRatio="xMidYMid slice"/>${FIG({...ME({x:190,y:172,s:1.45}),pop:popMe,ball:true,breath:true})}${FIG({x:70,y:150,s:1.05,kit:"us",b:mateB(0),num:4})}${FIG({x:310,y:150,s:1.05,kit:"them",b:5,num:5})}</svg></div>
     <h2>Tu cara</h2><div class="faces">${PL.map((b,k)=>`<button data-base="${k}" aria-pressed="${m.base===k}" aria-label="${esc(b[2])}"><img src="${b[0]}" alt=""></button>`).join("")}</div>
     <h2>Color de la camiseta</h2><div class="swatches">${COLS.map(([n,c])=>`<button data-color="${c}" aria-pressed="${m.color===c}" aria-label="${esc(n)}" title="${esc(n)}" style="background:${c}"></button>`).join("")}</div>
     <div class="fields"><label>Nombre<input id="mname" maxlength="12" value="${esc(m.name)}" autocomplete="off"></label><label>Número<input id="mnum" type="number" min="1" max="99" inputmode="numeric" value="${m.num}"></label></div>
