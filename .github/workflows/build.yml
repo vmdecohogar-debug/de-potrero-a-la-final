@@ -16,6 +16,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx cap sync android
+      - name: Configuración de Firebase para notificaciones (si existe el secreto)
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then echo "$GOOGLE_SERVICES_JSON" > android/app/google-services.json; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

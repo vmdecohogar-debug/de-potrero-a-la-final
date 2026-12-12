@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // cada jugador solo escribe su propio perfil (apodo, cara, token de notificaciones)
+    match /players/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nick','base','color','num','token','platform','updated']);
+    }
+    match /duels/{id} {
+      allow read: if request.auth != null
+        && (request.auth.uid in resource.data.players || resource.data.open == true
+            || resource.data.players.size() == 1);
+      allow create: if request.auth != null
+        && request.resource.data.players == [request.auth.uid];
+      // participantes, o alguien que se suma a un duelo abierto o por invitación con un solo jugador
+      allow update: if request.auth != null && (
+        request.auth.uid in resource.data.players ||
+        (resource.data.players.size() == 1 && request.resource.data.players.size() == 2
+          && request.resource.data.players[1] == request.auth.uid));
+    }
+  }
+}

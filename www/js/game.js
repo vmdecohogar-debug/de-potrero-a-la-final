@@ -12,6 +12,22 @@ const THEME={local:{name:LC.name,sub:LC.sub,levels:LC.levels},perQ:D.perQ,pause:
 const KITS=D.kits;
 let off=0;const ROUTE={historia:Z.halves.map(h=>{const r={name:h.name,seq:h.seq,off,shot:h.shot};off+=h.seq.length-1+(h.shot?1:0);return r}),local:[{name:"",seq:LC.seq,off:0,shot:true}]};
 if(window.NativeAds)NativeAds.init();
+/* ===== duelos online (opcional: solo si data/online.json está activado) ===== */
+const ONLINE=await getJSON("data/online.json").catch(()=>({enabled:false}));
+const QBYID=Object.fromEntries(GENERAL.map(q=>[q[4],q]));
+let duels=[],online=false;
+function loadDuel(){if(!ONLINE.enabled)return;const sc=document.createElement("script");sc.src="js/duel.js";
+  sc.onload=()=>{Duel.init(ONLINE.firebase).then(()=>{online=true;if(save.me.set)Duel.saveProfile({nick:save.me.name,base:save.me.base,color:save.me.color,num:save.me.num});
+    Duel.watchMine(list=>{duels=list;if(tab==="diario"&&!G)renderHome()});registerPush();openInvite()})};
+  document.head.appendChild(sc)}
+/* notificaciones "te toca" en Android */
+function registerPush(){const PN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.PushNotifications;if(!PN)return;
+  PN.addListener("registration",t=>Duel.saveToken(t.value,"android"));
+  PN.addListener("pushNotificationActionPerformed",a=>{const id=a.notification&&a.notification.data&&a.notification.data.duelo;if(id){tab="diario";splashed=true;renderHome()}});
+  PN.requestPermissions().then(r=>{if(r.receive==="granted")PN.register()})}
+const inviteId=new URLSearchParams(location.search).get("duelo");
+function openInvite(){if(!inviteId||!online)return;Duel.join(inviteId,save.me.name).then(()=>{tab="diario";if(splashed)renderHome()}).catch(e=>modal(`<h2>Duelo</h2><p>${esc(e.message)}</p><button class="btn alt" data-act="close">Cerrar</button>`))}
+loadDuel();
 /* ===== estado guardado en el celular, sin registro ===== */
 const KEY="potrero-proto-v1";
 let save={lives:5,stars:{},local:{},played:0,streak:0,lastDaily:"",style:"shonen",chibi:false,noAds:false,seen:{}};
@@ -206,7 +222,7 @@ function animate(type,saveIt,done){
   });
 }
 
-let tab="historia",G=null,tick=null,busy=false;
+let RES=[],tab="historia",G=null,tick=null,busy=false;
 const OL='stroke="#1a1020" stroke-width="2" stroke-linejoin="round"';
 const ICON={
  historia:`<path d="M4 27 C10 22 8 16 14 14 S22 10 27 5" fill="none" stroke="#a86a35" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 5"/><circle cx="7" cy="25" r="4" fill="#fff" ${OL}/><path d="M24 3v12" ${OL}/><path d="M24 3h6l-2 3 2 3h-6z" fill="#e2453c" ${OL}/>`,
@@ -214,12 +230,21 @@ const ICON={
  diario:`<rect x="4" y="7" width="24" height="21" rx="4" fill="#fff" ${OL}/><path d="M4 13h24" ${OL}/><rect x="4" y="7" width="24" height="6" rx="3" fill="#3aa0e6" ${OL}/><path d="M10 4v6M22 4v6" ${OL} stroke-linecap="round"/><path d="M16 15c3 3 4 5 4 7a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 2 2 0-2-1-3 0-5z" fill="#ff8a2a" ${OL}/>`,
  jugador:`<circle cx="16" cy="10" r="6" fill="#f3cfa8" ${OL}/><path d="M10 7c1-4 11-5 12 0l-2-1-2 2-2-2-2 2-2-2z" fill="#1a1020"/><path d="M5 29c0-8 5-11 11-11s11 3 11 11z" fill="var(--shirt)" ${OL}/><text x="16" y="27" text-anchor="middle" font-size="8" font-family="Lilita One" fill="#fff">10</text>`,
  estilos:`<path d="M10 4l-7 5 3 6 3-2v15h14V13l3 2 3-6-7-5c-1 3-3 4-6 4s-5-1-6-4z" fill="#3aa0e6" ${OL}/><path d="M13 4v24M19 4v24" stroke="#fff" stroke-width="2.4"/><path d="M10 4l-7 5 3 6 3-2v15h14V13l3 2 3-6-7-5c-1 3-3 4-6 4s-5-1-6-4z" fill="none" ${OL}/>`};
+function duelBox(){
+  if(!ONLINE.enabled)return `<div class="q duels"><small>Duelos por turnos</small>Muy pronto: desafiá a tus amigos y jugá cuando te toque.</div>`;
+  if(!online)return `<div class="q duels"><small>Duelos por turnos</small>Conectando…</div>`;
+  const row=d=>{const other=d.players.find(u=>u!==Duel.me),on=other?d.names[other]:"Esperando rival",m=Duel.score(d,Duel.me),o=other?Duel.score(d,other):0,mine=Duel.myTurn(d);
+    const st=d.status==="done"?(m>o?`Ganaste ${m} a ${o}`:m<o?`Perdiste ${m} a ${o}`:`Empate ${m} a ${o}`):mine?"¡Te toca!":`Esperando a ${esc(on)}`;
+    return `<div class="duel ${mine?"go":""}"><div><b>${esc(on)}</b><br><small>${st} · ronda ${Math.min(3,1+Math.floor((d.t+1)/2))} de 3</small></div>${mine?`<button class="btn gold" data-duel="${d.id}">Jugar</button>`:d.status==="done"&&other?`<button class="btn alt" data-act="rematch" data-other="${esc(on)}">Revancha</button>`:""}</div>`};
+  return `<div class="q duels"><small>Duelos por turnos</small>3 rondas de 3 preguntas. Jugás tu turno y te avisamos cuando le toca al otro.</div>
+  <div class="duelbtns"><button class="btn" data-act="duelrandom">Rival al azar</button><button class="btn" data-act="duelinvite">Invitar a un amigo</button></div>
+  ${duels.length?duels.map(row).join(""):`<p class="note">Todavía no tenés duelos.</p>`}`}
 function header(){
   const total=Object.values(save.stars).reduce((a,b)=>a+b,0)+Object.values(save.local).reduce((a,b)=>a+b,0);
   return `<header><h1>De potrero a la final</h1>
   <span class="pill" title="Vidas"><svg><use href="#heart"/></svg>${save.lives}</span>
   <span class="pill" title="Estrellas"><svg viewBox="0 0 24 24"><use href="#star" fill="#ffc83a"/></svg>${total}</span></header>
-  <nav>${[["historia","Historia"],["local","Local"],["diario","Diario"],["jugador","Mi jugador"],["estilos","Estilos"]].map(([k,l])=>`<button data-tab="${k}" aria-pressed="${tab===k}"><svg class="ic" viewBox="0 0 32 32">${ICON[k]}</svg>${l}</button>`).join("")}</nav>`;
+  <nav>${[["historia","Historia"],["local","Local"],["diario","Desafíos"],["jugador","Mi jugador"],["estilos","Estilos"]].map(([k,l])=>`<button data-tab="${k}" aria-pressed="${tab===k}"><svg class="ic" viewBox="0 0 32 32">${ICON[k]}</svg>${l}</button>`).join("")}</nav>`;
 }
 let splashed=false;
 function renderSplash(){
@@ -231,7 +256,7 @@ function renderHome(){
   if(tab==="diario"){const done=save.lastDaily===today;
     body=`<div class="match"><div class="pitch">${scene("goal")}</div><div class="q"><small>Desafío diario</small>5 preguntas iguales para todos los jugadores del mundo, todos los días.</div>
     <div class="score"><span>Racha</span><span class="big">${save.streak} ${save.streak===1?"día":"días"}</span></div>
-    <button class="btn gold" id="daily" ${done?"disabled":""}>${done?"Ya jugaste hoy, volvé mañana":"Jugar el desafío de hoy"}</button></div>`}
+    <button class="btn gold" id="daily" ${done?"disabled":""}>${done?"Ya jugaste hoy, volvé mañana":"Jugar el desafío de hoy"}</button>${duelBox()}</div>`}
   else if(tab==="jugador"){const m=save.me;
     body=`<div class="match maker"><div class="pitch"><svg viewBox="0 0 380 180">${DEFS()}<image href="${D.art.background}" x="0" y="-10" width="380" height="200" preserveAspectRatio="xMidYMid slice"/>${FIG(ME({x:190,y:172,s:1.45}))}${FIG({x:70,y:150,s:1.05,kit:"us",b:mateB(0),num:4})}${FIG({x:310,y:150,s:1.05,kit:"them",b:5,num:5})}</svg></div>
     <h2>Tu cara</h2><div class="faces">${PL.map((b,k)=>`<button data-base="${k}" aria-pressed="${m.base===k}" aria-label="${esc(b[2])}"><img src="${b[0]}" alt=""></button>`).join("")}</div>
@@ -266,6 +291,10 @@ function pickFresh(key,pool,k,maxD){
   save.seen[key]=(save.seen[key]||[]).concat(out.map(q=>q[4]));persist();
   return out;
 }
+function duelQids(){return shuffle(GENERAL.filter(q=>q[5]>=2),Math.random).slice(0,9).map(q=>q[4])}
+function startDuel(d){const t=Duel.myTurn(d);if(!t)return;
+  G={mode:"duelo",lv:0,fin:false,duel:d.id,qs:t.qids.map(id=>QBYID[id]).filter(Boolean),spare:null,i:0,ok:0,res:[],corner:true,rival:(()=>{const o=d.players.find(u=>u!==Duel.me);return o?d.names[o]:"Rival"})()};
+  renderMatch()}
 function startMatch(mode,lv){
   if(save.lives<=0&&mode!=="diario")return modal(`<h2>Sin vidas</h2><p>Esperá a que se recarguen o mirá un video para sumar una.</p><button class="btn gold" data-act="adlife">Ver video: +1 vida</button><button class="btn alt" data-act="close">Volver</button>`);
   const ZN=zoneOfLv(lv),pool=mode==="local"?LOCAL_AR:GENERAL,fin=mode==="historia"&&lv%ZL===ZL-1;
@@ -279,7 +308,7 @@ function startMatch(mode,lv){
 const nextType=()=>G.ok>=G.qs.length-1?"goal":G.ok%2?"passB":"passA";
 function renderMatch(){
   busy=false;const q=G.cur||G.qs[G.i],total=G.qs.length,order=shuffle([0,1,2,3],rng(G.i*13+G.lv+7));
-  const title=G.mode==="diario"?"Desafío diario":G.mode==="local"?`Local · Nivel ${G.lv+1}`:G.fin?"FINAL del potrero":`Nivel ${G.lv+1}`;
+  const title=G.mode==="duelo"?"Duelo":G.mode==="diario"?"Desafío diario":G.mode==="local"?`Local · Nivel ${G.lv+1}`:G.fin?"FINAL del potrero":`Nivel ${G.lv+1}`;
   G.type=nextType();
   $("#app").innerHTML=`<header><button class="btn alt" id="back" style="min-height:44px;padding:0 14px">Salir</button><h1 style="text-align:center">${title}</h1><span class="pill"><svg><use href="#heart"/></svg>${save.lives}</span></header>
   <div class="match"><div class="score"><span>Tu equipo</span><span class="big">${G.ok} / ${total}</span><span>${esc(G.rival)}</span></div>
@@ -310,7 +339,7 @@ function stillOrScene(){const st=stills();if(!st)return scene(G.type);
 function sceneBack(type){const b=$(".pitch");if(b&&!b.querySelector("#sc")){b.innerHTML=scene(type);placeBall(...START[type])}}
 function answer(k){
   if(busy)return;busy=true;clearInterval(tick);
-  const q=G.cur||G.qs[G.i],right=k===q[2];
+  const q=G.cur||G.qs[G.i],right=k===q[2];if(G.mode==="duelo")RES.push(right);
   document.querySelectorAll(".opts button").forEach(b=>{b.disabled=true;const bk=+b.dataset.k;if(bk===q[2])b.classList.add("ok");else if(bk===k)b.classList.add("bad")});
   if(right){G.ok++;if(hasVid(G.type))return playVid(G.type,()=>setTimeout(next,800));sceneBack(G.type);animate(G.type,false,()=>setTimeout(next,THEME.pause))}
   else{
@@ -326,6 +355,9 @@ function answer(k){
 }
 function next(){if(!G)return;if(G.cur)G.cur=null;G.i++;if(G.i>=G.qs.length)return finish();renderMatch()}
 function finish(){
+  if(G.mode==="duelo"){const id=G.duel,ok=G.ok,n=G.qs.length;G=null;
+    Duel.submit(id,RES).then(r=>modal(`<h2>${r.done?"¡Terminó el duelo!":"Turno jugado"}</h2><p>${ok} de ${n} correctas.${r.done?"":" Te avisamos cuando te toque de nuevo."}</p><button class="btn alt" data-act="map">Volver</button>`))
+      .catch(e=>modal(`<h2>No se pudo guardar</h2><p>${esc(e.message)}</p><button class="btn alt" data-act="map">Volver</button>`));RES=[];return}
   const total=G.qs.length,ratio=G.ok/total,stars=ratio>=1?3:ratio>=.8?2:ratio>=.6?1:0;
   if(G.mode==="historia")save.stars[G.lv]=Math.max(save.stars[G.lv]||0,stars);
   if(G.mode==="local")save.local[G.lv]=Math.max(save.local[G.lv]||0,stars);
@@ -351,9 +383,10 @@ function fakeAd(label,then){closeModal();if(window.NativeAds&&NativeAds.ready){c
 /* intersticial: cada 3 partidos, nunca en los niveles 1 a 5, nunca tras una final ni en el diario */
 function maybeInterstitial(then){if(!save.noAds&&G&&G.mode==="historia"&&G.lv>=D.interstitial.fromLevel-1&&!G.fin&&save.played%D.interstitial.every===0)fakeAd("Intersticial: aparece cada 3 partidos",then);else then()}
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-zone],[data-base],[data-color],#play,[data-half],[data-tab],[data-lv],[data-k],[data-act],[data-style],#back,#daily");if(!t)return;
+  const t=e.target.closest("[data-duel],[data-zone],[data-base],[data-color],#play,[data-half],[data-tab],[data-lv],[data-k],[data-act],[data-style],#back,#daily");if(!t)return;
   if(t.dataset.tab){tab=t.dataset.tab;half=null;return renderHome()}
   if(t.dataset.half){half=+t.dataset.half;return renderHome()}
+  if(t.dataset.duel){const d=duels.find(x=>x.id===t.dataset.duel);if(d){RES=[];startDuel(d)}return}
   if(t.dataset.zone){zi=+t.dataset.zone;Z=ZS[zi];half=null;return renderHome()}
   if(t.dataset.style){save.style=t.dataset.style;persist();return renderHome()}
   if(t.id==="back")return renderHome();
@@ -370,7 +403,12 @@ document.addEventListener("click",e=>{
   if(a==="skip"){closeModal();next()}
   if(a==="adlife")fakeAd("Video con recompensa: +1 vida",()=>{save.lives++;persist();renderHome()});
   if(a==="close")closeModal();
-  if(a==="meok"){save.me.set=true;persist();tab="historia";return renderHome()}
+  if(a==="duelrandom"){t.disabled=true;Duel.random(save.me.name,duelQids()).then(id=>Duel.get(id)).then(d=>{RES=[];if(d&&Duel.myTurn(d))startDuel(d);else renderHome()})}
+  if(a==="duelinvite"||a==="rematch"){t.disabled=true;Duel.create(save.me.name,duelQids(),false).then(async id=>{
+    const url=(ONLINE.shareUrl||`https://${ONLINE.firebase.projectId}.web.app/`)+"?duelo="+id,txt=`Te desafío a un duelo en De potrero a la final ⚽ ${url}`;
+    try{if(navigator.share)await navigator.share({text:txt});else location.href="https://wa.me/?text="+encodeURIComponent(txt)}catch(e){}
+    const d=await Duel.get(id);RES=[];if(d)startDuel(d)})}
+  if(a==="meok"){save.me.set=true;persist();if(online)Duel.saveProfile({nick:save.me.name,base:save.me.base,color:save.me.color,num:save.me.num});tab="historia";return renderHome()}
   if(a==="unlockad")fakeAd("Video con recompensa: desbloquear chibi",()=>{save.chibi=true;save.style="chibi";persist();renderHome()});
   if(a==="buynoads"){save.noAds=true;save.chibi=true;persist();renderHome()}
   if(a==="map"){closeModal();maybeInterstitial(renderHome)}

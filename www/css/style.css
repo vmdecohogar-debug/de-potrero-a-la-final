@@ -100,3 +100,7 @@ nav button{font-size:13px}
 @keyframes kbB{from{transform:scale(1.18) translateY(-2%)}to{transform:scale(1.05) translateY(1%)}}
 @keyframes kbC{from{transform:scale(1.08) translate(-2%,1%)}to{transform:scale(1.16) translate(2%,-1%)}}
 @media(prefers-reduced-motion:reduce){.pitch .still img{animation:none}}
+/* duelos */
+.duels{margin-top:6px}.duelbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.duel{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border-radius:14px;padding:10px 12px;box-shadow:0 3px 0 var(--line)}
+.duel.go{box-shadow:0 0 0 3px var(--gold)}.duel .btn{min-height:44px;padding:0 16px}

@@ -5,16 +5,20 @@
   "description": "Juego de trivia de fútbol: de potrero a la final del mundo",
   "scripts": {
     "serve": "npx --yes http-server www -p 8080 -c-1",
-    "sync": "npx cap sync android"
+    "sync": "npx cap sync android",
+    "build:duel": "esbuild src/duel.js --bundle --format=iife --minify --target=es2020 --outfile=www/js/duel.js"
   },
   "dependencies": {
     "@capacitor-community/admob": "^9.0.0",
     "@capacitor/android": "^9.1.1",
     "@capacitor/core": "^9.1.1",
+    "@capacitor/push-notifications": "^9.0.2",
     "@fontsource/lilita-one": "^5.3.1",
-    "@fontsource/nunito": "^5.3.1"
+    "@fontsource/nunito": "^5.3.1",
+    "firebase": "^13.5.0"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.1.1"
+    "@capacitor/cli": "^9.1.1",
+    "esbuild": "^0.28.2"
   }
 }

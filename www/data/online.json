@@ -1,0 +1,5 @@
+{
+  "enabled": false,
+  "note": "Pegá acá la configuración web de tu proyecto de Firebase y poné enabled en true.",
+  "firebase": { "apiKey": "", "authDomain": "", "projectId": "", "storageBucket": "", "messagingSenderId": "", "appId": "" }
+}

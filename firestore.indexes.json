@@ -1,0 +1,9 @@
+{
+  "indexes": [
+    { "collectionGroup": "duels", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "open", "order": "ASCENDING" }, { "fieldPath": "updated", "order": "ASCENDING" } ] },
+    { "collectionGroup": "duels", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "players", "arrayConfig": "CONTAINS" }, { "fieldPath": "updated", "order": "DESCENDING" } ] }
+  ],
+  "fieldOverrides": []
+}
