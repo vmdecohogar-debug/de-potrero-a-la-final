@@ -99,4 +99,11 @@ function watchMine(cb) {
 }
 async function get(id) { await ready; const s = await getDoc(doc(db, "duels", id)); return s.exists() ? { id, ...s.data() } : null }
 
-window.Duel = { init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };
+async function say(id, k) {
+  const ref = doc(db, "duels", id);
+  await runTransaction(db, async tx => {
+    const s = await tx.get(ref); const c = (s.data().chat || []).concat([{ u: me, k, t: Date.now() }]).slice(-30);
+    tx.update(ref, { chat: c, updated: serverTimestamp() });
+  });
+}
+window.Duel = { say, init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };

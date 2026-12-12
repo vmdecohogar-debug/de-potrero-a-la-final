@@ -162,3 +162,10 @@ body{background:#140c2e}
 .dots{display:flex;gap:8px;margin:8px 0}.dots i{width:10px;height:10px;border-radius:50%;background:#ffffff40}.dots i.on{background:var(--gold);width:26px;border-radius:5px}
 .onb .btn{min-width:220px}
 :root,:root[data-theme=light]{color-scheme:dark}
+.chatb{position:relative;width:44px;height:44px;border-radius:50%;border:2px solid #ffffff40;background:#ffffff14;font-size:20px;cursor:pointer;margin-right:6px;flex:none}
+.chatb .badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font:900 11px/18px Nunito,sans-serif}
+.chatlog{max-height:200px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:8px 0;text-align:left}
+.chatlog p{margin:0;align-self:flex-start;background:#ffffff1c;padding:6px 12px;border-radius:14px 14px 14px 4px}
+.chatlog p.me{align-self:flex-end;background:#3a7be0;color:#fff;border-radius:14px 14px 4px 14px}
+.phrases{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.phrases button{border:0;border-radius:16px;padding:7px 11px;background:#5b46d6;color:#fff;font:800 13px Nunito,sans-serif;cursor:pointer}

@@ -18,7 +18,7 @@ const QBYID=Object.fromEntries(GENERAL.map(q=>[q[4],q]));
 let duels=[],online=false;
 function loadDuel(){if(!ONLINE.enabled)return;const sc=document.createElement("script");sc.src="js/duel.js";
   sc.onload=()=>{Duel.init(ONLINE.firebase).then(()=>{online=true;if(save.me.set)Duel.saveProfile({nick:save.me.name,base:save.me.base,color:save.me.color,num:save.me.num});
-    Duel.watchMine(list=>{duels=list;if(tab==="diario"&&!G)renderHome()});registerPush();openInvite()})};
+    Duel.watchMine(list=>{duels=list;if(tab==="diario"&&!G)renderHome();const o=document.querySelector(".chatlog");if(o&&chatOpen){const d=duels.find(x=>x.id===chatOpen);if(d){closeModal();openChat(d)}}});registerPush();openInvite()})};
   document.head.appendChild(sc)}
 /* notificaciones "te toca" en Android */
 function registerPush(){const PN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.PushNotifications;if(!PN)return;
@@ -30,7 +30,7 @@ function openInvite(){if(!inviteId||!online)return;Duel.join(inviteId,save.me.na
 loadDuel();
 /* ===== estado guardado en el celular, sin registro ===== */
 const KEY="potrero-proto-v1";
-let save={lives:5,stars:{},local:{},played:0,streak:0,lastDaily:"",style:"shonen",chibi:false,noAds:false,seen:{},coins:500,bonusDay:"",videoDay:"",videos:0,week:"",weekStars:0,onb:false};
+let save={lives:5,stars:{},local:{},played:0,streak:0,lastDaily:"",style:"shonen",chibi:false,noAds:false,seen:{},coins:500,bonusDay:"",videoDay:"",videos:0,week:"",weekStars:0,onb:false,chatSeen:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)save={...save,...s}}catch(e){}
 if(!save.seen)save.seen={};
 if(save.style==="cel"||(save.style==="chibi"&&!save.chibi))save.style="shonen";
@@ -235,7 +235,8 @@ function duelBox(){
   if(!online)return `<div class="q duels"><small>Duelos por turnos</small>Conectando…</div>`;
   const row=d=>{const other=d.players.find(u=>u!==Duel.me),on=other?d.names[other]:"Esperando rival",m=Duel.score(d,Duel.me),o=other?Duel.score(d,other):0,mine=Duel.myTurn(d);
     const st=d.status==="done"?(m>o?`Ganaste ${m} a ${o}`:m<o?`Perdiste ${m} a ${o}`:`Empate ${m} a ${o}`):mine?"¡Te toca!":`Esperando a ${esc(on)}`;
-    return `<div class="duel ${mine?"go":""}"><div><b>${esc(on)}</b><br><small>${st} · ronda ${Math.min(3,1+Math.floor((d.t+1)/2))} de 3</small></div>${mine?`<button class="btn gold" data-duel="${d.id}">Jugar</button>`:d.status==="done"&&other?`<button class="btn alt" data-act="rematch" data-other="${esc(on)}">Revancha</button>`:""}</div>`};
+    const nc=(d.chat||[]).filter(c=>c.u!==Duel.me&&c.t>(save.chatSeen[d.id]||0)).length;
+    return `<div class="duel ${mine?"go":""}"><div><b>${esc(on)}</b><br><small>${st} · ronda ${Math.min(3,1+Math.floor((d.t+1)/2))} de 3</small></div>${other?`<button class="chatb" data-act="duelchat" data-id="${d.id}" aria-label="Chat">💬${nc?`<b class="badge">${nc}</b>`:""}</button>`:""}${mine?`<button class="btn gold" data-duel="${d.id}">Jugar</button>`:d.status==="done"&&other?`<button class="btn alt" data-act="rematch" data-other="${esc(on)}">Revancha</button>`:""}</div>`};
   return `<div class="q duels"><small>Duelos por turnos</small>3 rondas de 3 preguntas. Jugás tu turno y te avisamos cuando le toca al otro.</div>
   <div class="duelbtns"><button class="btn" data-act="duelrandom">Rival al azar</button><button class="btn" data-act="duelinvite">Invitar a un amigo</button></div>
   ${duels.length?duels.map(row).join(""):`<p class="note">Todavía no tenés duelos.</p>`}`}
@@ -264,6 +265,12 @@ const ONB=[
  ["🧤","Si errás, ataja el arquero","Perdés la pelota, pero podés jugar un córner con una vida o mirando un video."],
  ["🏆","Del potrero a la final del mundo","Ganá estrellas, abrí 6 zonas y juntá monedas con el bono y el desafío diario."],
  ["👕","Armá tu jugador","Elegí cara, color de camiseta, nombre y número. ¡Te esperamos en la cancha!"]];
+let chatOpen=null;
+function openChat(d){chatOpen=d.id;const CH=D.chat||[],c=d.chat||[],other=d.players.find(u=>u!==Duel.me);
+  save.chatSeen[d.id]=Date.now();persist();
+  modal(`<h2>${esc(d.names[other]||"Rival")}</h2><div class="chatlog">${c.length?c.map(m=>`<p class="${m.u===Duel.me?"me":""}">${esc(CH[m.k]||"")}</p>`).join(""):`<p class="note">Mandale un mensaje.</p>`}</div>
+  <div class="phrases">${CH.map((p,k)=>`<button data-act="say" data-id="${d.id}" data-k2="${k}">${esc(p)}</button>`).join("")}</div><button class="btn alt" data-act="closehome">Cerrar</button>`);
+  const l=document.querySelector(".chatlog");if(l)l.scrollTop=l.scrollHeight}
 function onboarding(i){const [ico,t,p]=ONB[i],last=i===ONB.length-1;
   $("#app").innerHTML=`<div class="onb"><button class="skip" data-act="onbskip">Saltar</button><div class="onbico">${ico}</div><h2>${t}</h2><p>${p}</p>
   <div class="dots">${ONB.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>
@@ -455,6 +462,8 @@ document.addEventListener("click",e=>{
   if(a==="skip"){closeModal();next()}
   if(a==="adlife")fakeAd("Video con recompensa: +1 vida",()=>{save.lives++;persist();renderHome()});
   if(a==="close")closeModal();
+  if(a==="duelchat"||a==="say"){const id=t.dataset.id,send=a==="say"?Duel.say(id,+t.dataset.k2):Promise.resolve();
+    send.catch(()=>{}).then(()=>{const d=duels.find(x=>x.id===id);if(!d)return;closeModal();openChat(d)});return}
   if(a==="onbnext")return onboarding(+t.dataset.k2);
   if(a==="onbskip"){save.onb=true;persist();tab="vestuario";return renderHome()}
   if(a.startsWith("go-")){tab=a==="go-duelos"?"diario":a.slice(3);half=null;return renderHome()}
@@ -464,7 +473,7 @@ document.addEventListener("click",e=>{
   if(a==="pickball"){const prizes=[[100,0],[150,0],[200,0],[300,0],[50,1],[100,1],[500,0],[0,2],[250,0]],pr=prizes[Math.floor(Math.random()*prizes.length)];
     save.coins+=pr[0];save.lives+=pr[1];save.bonusDay=today;persist();closeModal();
     modal(`<h2>¡Premio!</h2><p class="big">${pr[0]?`● ${pr[0]} monedas`:""}${pr[0]&&pr[1]?" + ":""}${pr[1]?`❤ ${pr[1]} vida${pr[1]>1?"s":""}`:""}</p><button class="btn gold" data-act="closehome">Genial</button>`)}
-  if(a==="closehome"){closeModal();return renderHome()}
+  if(a==="closehome"){chatOpen=null;closeModal();return renderHome()}
   if(a==="freevid"){const v=save.videoDay===today?save.videos:0;if(v>=3)return modal(`<h2>Videos gratis</h2><p>Ya viste los 3 de hoy. Vuelven en ${untilMidnight()}.</p><button class="btn alt" data-act="close">Cerrar</button>`);
     fakeAd("Video con recompensa: 75 monedas",()=>{save.videoDay=today;save.videos=v+1;save.coins+=75;persist();renderHome()})}
   if(a==="refill"){if(save.coins<300)return modal(`<h2>Te faltan monedas</h2><p>Necesitás 300.</p><button class="btn alt" data-act="close">Cerrar</button>`);save.coins-=300;save.lives=Math.max(save.lives,5);persist();renderHome()}

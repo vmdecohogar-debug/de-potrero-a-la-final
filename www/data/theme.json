@@ -1,605 +1,619 @@
 {
- "id": "potrero",
- "version": 1,
- "lang": "es",
- "zones": [
-  {
-   "id": "z1",
-   "name": "Zona 1 · El potrero",
-   "sub": "Tierra, piedras y arcos de caño · niveles 1 a 20",
-   "levels": 20,
-   "halves": [
+  "id": "potrero",
+  "version": 1,
+  "lang": "es",
+  "zones": [
     {
-     "name": "1er tiempo",
-     "seq": [
-      0,
-      3,
-      4,
-      7,
-      5,
-      2,
-      1,
-      6,
-      8,
-      9,
-      10
-     ],
-     "shot": false
+      "id": "z1",
+      "name": "Zona 1 · El potrero",
+      "sub": "Tierra, piedras y arcos de caño · niveles 1 a 20",
+      "levels": 20,
+      "halves": [
+        {
+          "name": "1er tiempo",
+          "seq": [
+            0,
+            3,
+            4,
+            7,
+            5,
+            2,
+            1,
+            6,
+            8,
+            9,
+            10
+          ],
+          "shot": false
+        },
+        {
+          "name": "2do tiempo",
+          "seq": [
+            0,
+            2,
+            1,
+            6,
+            5,
+            7,
+            4,
+            10,
+            8,
+            9
+          ],
+          "shot": true
+        }
+      ],
+      "questions": "general",
+      "difficulty": [
+        1,
+        1,
+        2
+      ],
+      "look": "potrero",
+      "background": "img/fondo-potrero.webp",
+      "rivals": [
+        "Los del Fondo",
+        "La Esquina",
+        "El Galpón",
+        "Villa Tranqui",
+        "Los Pibes del 5"
+      ],
+      "videos": true,
+      "prize": "Se desbloqueó la Zona 2: la canchita de barrio."
     },
     {
-     "name": "2do tiempo",
-     "seq": [
-      0,
-      2,
-      1,
-      6,
-      5,
-      7,
-      4,
-      10,
-      8,
-      9
-     ],
-     "shot": true
-    }
-   ],
-   "questions": "general",
-   "difficulty": [
-    1,
-    1,
-    2
-   ],
-   "look": "potrero",
-   "background": "img/fondo-potrero.webp",
-   "rivals": [
-    "Los del Fondo",
-    "La Esquina",
-    "El Galpón",
-    "Villa Tranqui",
-    "Los Pibes del 5"
-   ],
-   "videos": true,
-   "prize": "Se desbloqueó la Zona 2: la canchita de barrio."
-  },
-  {
-   "id": "z2",
-   "name": "Zona 2 · La canchita de barrio",
-   "sub": "Pasto ralo, alambrado y la primera tribunita · niveles 21 a 40",
-   "levels": 20,
-   "halves": [
-    {
-     "name": "1er tiempo",
-     "seq": [
-      0,
-      3,
-      4,
-      7,
-      5,
-      2,
-      1,
-      6,
-      8,
-      9,
-      10
-     ],
-     "shot": false
+      "id": "z2",
+      "name": "Zona 2 · La canchita de barrio",
+      "sub": "Pasto ralo, alambrado y la primera tribunita · niveles 21 a 40",
+      "levels": 20,
+      "halves": [
+        {
+          "name": "1er tiempo",
+          "seq": [
+            0,
+            3,
+            4,
+            7,
+            5,
+            2,
+            1,
+            6,
+            8,
+            9,
+            10
+          ],
+          "shot": false
+        },
+        {
+          "name": "2do tiempo",
+          "seq": [
+            0,
+            2,
+            1,
+            6,
+            5,
+            7,
+            4,
+            10,
+            8,
+            9
+          ],
+          "shot": true
+        }
+      ],
+      "questions": "general",
+      "difficulty": [
+        1,
+        2,
+        2
+      ],
+      "look": "barrio",
+      "background": "img/zonas/barrio.webp",
+      "rivals": [
+        "Social Unidos",
+        "La Placita",
+        "Juventud del Sur",
+        "El Alambrado",
+        "Deportivo Esquina"
+      ],
+      "videos": false,
+      "prize": "Se desbloqueó la Zona 3: el club de ascenso."
     },
     {
-     "name": "2do tiempo",
-     "seq": [
-      0,
-      2,
-      1,
-      6,
-      5,
-      7,
-      4,
-      10,
-      8,
-      9
-     ],
-     "shot": true
-    }
-   ],
-   "questions": "general",
-   "difficulty": [
-    1,
-    2,
-    2
-   ],
-   "look": "barrio",
-   "background": "img/zonas/barrio.webp",
-   "rivals": [
-    "Social Unidos",
-    "La Placita",
-    "Juventud del Sur",
-    "El Alambrado",
-    "Deportivo Esquina"
-   ],
-   "videos": false,
-   "prize": "Se desbloqueó la Zona 3: el club de ascenso."
-  },
-  {
-   "id": "z3",
-   "name": "Zona 3 · El club de ascenso",
-   "sub": "Tribunas de cemento y torres de luz · niveles 41 a 60",
-   "levels": 20,
-   "halves": [
-    {
-     "name": "1er tiempo",
-     "seq": [
-      0,
-      3,
-      4,
-      7,
-      5,
-      2,
-      1,
-      6,
-      8,
-      9,
-      10
-     ],
-     "shot": false
+      "id": "z3",
+      "name": "Zona 3 · El club de ascenso",
+      "sub": "Tribunas de cemento y torres de luz · niveles 41 a 60",
+      "levels": 20,
+      "halves": [
+        {
+          "name": "1er tiempo",
+          "seq": [
+            0,
+            3,
+            4,
+            7,
+            5,
+            2,
+            1,
+            6,
+            8,
+            9,
+            10
+          ],
+          "shot": false
+        },
+        {
+          "name": "2do tiempo",
+          "seq": [
+            0,
+            2,
+            1,
+            6,
+            5,
+            7,
+            4,
+            10,
+            8,
+            9
+          ],
+          "shot": true
+        }
+      ],
+      "questions": "general",
+      "difficulty": [
+        2,
+        2,
+        3
+      ],
+      "look": "ascenso",
+      "background": "img/zonas/ascenso.webp",
+      "rivals": [
+        "Atlético Ferroviario",
+        "Sportivo Puerto",
+        "Defensores del Oeste",
+        "Unión Molinera",
+        "Estrella del Norte"
+      ],
+      "videos": false,
+      "prize": "Se desbloqueó la Zona 4: primera división."
     },
     {
-     "name": "2do tiempo",
-     "seq": [
-      0,
-      2,
-      1,
-      6,
-      5,
-      7,
-      4,
-      10,
-      8,
-      9
-     ],
-     "shot": true
-    }
-   ],
-   "questions": "general",
-   "difficulty": [
-    2,
-    2,
-    3
-   ],
-   "look": "ascenso",
-   "background": "img/zonas/ascenso.webp",
-   "rivals": [
-    "Atlético Ferroviario",
-    "Sportivo Puerto",
-    "Defensores del Oeste",
-    "Unión Molinera",
-    "Estrella del Norte"
-   ],
-   "videos": false,
-   "prize": "Se desbloqueó la Zona 4: primera división."
-  },
-  {
-   "id": "z4",
-   "name": "Zona 4 · Primera división",
-   "sub": "Estadio lleno y papelitos · niveles 61 a 80",
-   "levels": 20,
-   "halves": [
-    {
-     "name": "1er tiempo",
-     "seq": [
-      0,
-      3,
-      4,
-      7,
-      5,
-      2,
-      1,
-      6,
-      8,
-      9,
-      10
-     ],
-     "shot": false
+      "id": "z4",
+      "name": "Zona 4 · Primera división",
+      "sub": "Estadio lleno y papelitos · niveles 61 a 80",
+      "levels": 20,
+      "halves": [
+        {
+          "name": "1er tiempo",
+          "seq": [
+            0,
+            3,
+            4,
+            7,
+            5,
+            2,
+            1,
+            6,
+            8,
+            9,
+            10
+          ],
+          "shot": false
+        },
+        {
+          "name": "2do tiempo",
+          "seq": [
+            0,
+            2,
+            1,
+            6,
+            5,
+            7,
+            4,
+            10,
+            8,
+            9
+          ],
+          "shot": true
+        }
+      ],
+      "questions": "general",
+      "difficulty": [
+        2,
+        3,
+        3
+      ],
+      "look": "primera",
+      "background": "img/zonas/primera.webp",
+      "rivals": [
+        "Racing del Plata",
+        "Real Capital",
+        "Club Ciudad",
+        "Deportivo Central",
+        "Atlético Metropolitano"
+      ],
+      "videos": false,
+      "prize": "Se desbloqueó la Zona 5: la copa continental."
     },
     {
-     "name": "2do tiempo",
-     "seq": [
-      0,
-      2,
-      1,
-      6,
-      5,
-      7,
-      4,
-      10,
-      8,
-      9
-     ],
-     "shot": true
-    }
-   ],
-   "questions": "general",
-   "difficulty": [
-    2,
-    3,
-    3
-   ],
-   "look": "primera",
-   "background": "img/zonas/primera.webp",
-   "rivals": [
-    "Racing del Plata",
-    "Real Capital",
-    "Club Ciudad",
-    "Deportivo Central",
-    "Atlético Metropolitano"
-   ],
-   "videos": false,
-   "prize": "Se desbloqueó la Zona 5: la copa continental."
-  },
-  {
-   "id": "z5",
-   "name": "Zona 5 · La copa continental",
-   "sub": "Noches de copa bajo los reflectores · niveles 81 a 100",
-   "levels": 20,
-   "halves": [
-    {
-     "name": "1er tiempo",
-     "seq": [
-      0,
-      3,
-      4,
-      7,
-      5,
-      2,
-      1,
-      6,
-      8,
-      9,
-      10
-     ],
-     "shot": false
+      "id": "z5",
+      "name": "Zona 5 · La copa continental",
+      "sub": "Noches de copa bajo los reflectores · niveles 81 a 100",
+      "levels": 20,
+      "halves": [
+        {
+          "name": "1er tiempo",
+          "seq": [
+            0,
+            3,
+            4,
+            7,
+            5,
+            2,
+            1,
+            6,
+            8,
+            9,
+            10
+          ],
+          "shot": false
+        },
+        {
+          "name": "2do tiempo",
+          "seq": [
+            0,
+            2,
+            1,
+            6,
+            5,
+            7,
+            4,
+            10,
+            8,
+            9
+          ],
+          "shot": true
+        }
+      ],
+      "questions": "general",
+      "difficulty": [
+        3,
+        3,
+        3
+      ],
+      "look": "copa",
+      "background": "img/zonas/copa.webp",
+      "rivals": [
+        "Los Gigantes de América",
+        "Tigres del Pacífico",
+        "Cóndores Andinos",
+        "Leones del Caribe",
+        "Pumas del Altiplano"
+      ],
+      "videos": false,
+      "prize": "Se desbloqueó la Zona 6: la final del mundo."
     },
     {
-     "name": "2do tiempo",
-     "seq": [
-      0,
-      2,
-      1,
-      6,
-      5,
-      7,
-      4,
-      10,
-      8,
-      9
-     ],
-     "shot": true
+      "id": "z6",
+      "name": "Zona 6 · La final del mundo",
+      "sub": "El partido más grande de todos · niveles 101 a 120",
+      "levels": 20,
+      "halves": [
+        {
+          "name": "1er tiempo",
+          "seq": [
+            0,
+            3,
+            4,
+            7,
+            5,
+            2,
+            1,
+            6,
+            8,
+            9,
+            10
+          ],
+          "shot": false
+        },
+        {
+          "name": "2do tiempo",
+          "seq": [
+            0,
+            2,
+            1,
+            6,
+            5,
+            7,
+            4,
+            10,
+            8,
+            9
+          ],
+          "shot": true
+        }
+      ],
+      "questions": "general",
+      "difficulty": [
+        3,
+        3,
+        3
+      ],
+      "look": "mundial",
+      "background": "img/zonas/mundial.webp",
+      "rivals": [
+        "Selección del Norte",
+        "Selección del Este",
+        "Selección de las Islas",
+        "Selección del Desierto",
+        "Selección del Hielo"
+      ],
+      "videos": false,
+      "prize": "¡Sos campeón del mundo!"
     }
-   ],
-   "questions": "general",
-   "difficulty": [
-    3,
-    3,
-    3
-   ],
-   "look": "copa",
-   "background": "img/zonas/copa.webp",
-   "rivals": [
-    "Los Gigantes de América",
-    "Tigres del Pacífico",
-    "Cóndores Andinos",
-    "Leones del Caribe",
-    "Pumas del Altiplano"
-   ],
-   "videos": false,
-   "prize": "Se desbloqueó la Zona 6: la final del mundo."
-  },
-  {
-   "id": "z6",
-   "name": "Zona 6 · La final del mundo",
-   "sub": "El partido más grande de todos · niveles 101 a 120",
-   "levels": 20,
-   "halves": [
-    {
-     "name": "1er tiempo",
-     "seq": [
-      0,
-      3,
-      4,
-      7,
-      5,
-      2,
-      1,
-      6,
-      8,
-      9,
-      10
-     ],
-     "shot": false
-    },
-    {
-     "name": "2do tiempo",
-     "seq": [
-      0,
-      2,
-      1,
-      6,
-      5,
-      7,
-      4,
-      10,
-      8,
-      9
-     ],
-     "shot": true
-    }
-   ],
-   "questions": "general",
-   "difficulty": [
-    3,
-    3,
-    3
-   ],
-   "look": "mundial",
-   "background": "img/zonas/mundial.webp",
-   "rivals": [
-    "Selección del Norte",
-    "Selección del Este",
-    "Selección de las Islas",
-    "Selección del Desierto",
-    "Selección del Hielo"
-   ],
-   "videos": false,
-   "prize": "¡Sos campeón del mundo!"
-  }
- ],
- "local": {
-  "AR": {
-   "name": "Mi fútbol · Argentina",
-   "sub": "Clubes, apodos e ídolos de acá",
-   "levels": 6,
-   "seq": [
-    0,
-    3,
-    5,
-    7,
-    10,
-    9
-   ],
-   "questions": "local.AR"
-  }
- },
- "perQ": 15,
- "pause": 2000,
- "interstitial": {
-  "every": 3,
-  "fromLevel": 6
- },
- "kits": {
-  "us": [
-   "#3aa0e6",
-   "#f4f4f4",
-   "#1f6fa8"
   ],
-  "usgk": [
-   "#ffc83a",
-   "#1a1020",
-   "#c9921a"
-  ],
-  "them": [
-   "#e2453c",
-   "#1a1020",
-   "#9b2b25"
-  ],
-  "themgk": [
-   "#7bd35a",
-   "#1a1020",
-   "#4a9a30"
+  "local": {
+    "AR": {
+      "name": "Mi fútbol · Argentina",
+      "sub": "Clubes, apodos e ídolos de acá",
+      "levels": 6,
+      "seq": [
+        0,
+        3,
+        5,
+        7,
+        10,
+        9
+      ],
+      "questions": "local.AR"
+    }
+  },
+  "perQ": 15,
+  "pause": 2000,
+  "interstitial": {
+    "every": 3,
+    "fromLevel": 6
+  },
+  "kits": {
+    "us": [
+      "#3aa0e6",
+      "#f4f4f4",
+      "#1f6fa8"
+    ],
+    "usgk": [
+      "#ffc83a",
+      "#1a1020",
+      "#c9921a"
+    ],
+    "them": [
+      "#e2453c",
+      "#1a1020",
+      "#9b2b25"
+    ],
+    "themgk": [
+      "#7bd35a",
+      "#1a1020",
+      "#4a9a30"
+    ]
+  },
+  "art": {
+    "style": "shonen",
+    "cover": "img/portada.webp",
+    "background": "img/fondo-potrero.webp",
+    "sprites": {
+      "us": [
+        "img/companero.webp",
+        0.679
+      ],
+      "usgk": [
+        "img/arquero-propio.webp",
+        0.783
+      ],
+      "them": [
+        "img/rival.webp",
+        0.679
+      ],
+      "themgk": [
+        "img/arquero.webp",
+        0.783
+      ],
+      "kick": [
+        "img/jugador-pateando.webp",
+        0.612
+      ]
+    },
+    "players": [
+      [
+        "img/jugadores/j1.webp",
+        0.492,
+        "Pelo en punta"
+      ],
+      [
+        "img/jugadores/j2.webp",
+        0.45,
+        "Rubio de colita"
+      ],
+      [
+        "img/jugadores/j3.webp",
+        0.572,
+        "Afro"
+      ],
+      [
+        "img/jugadores/j4.webp",
+        0.514,
+        "Rulos"
+      ],
+      [
+        "img/jugadores/j5.webp",
+        0.486,
+        "Colorado"
+      ],
+      [
+        "img/jugadores/j6.webp",
+        0.483,
+        "Vincha"
+      ],
+      [
+        "img/jugadores/j7.webp",
+        0.547,
+        "Trencitas"
+      ],
+      [
+        "img/jugadores/j8.webp",
+        0.525,
+        "Flequillo"
+      ],
+      [
+        "img/jugadores/j9.webp",
+        0.392,
+        "Cola de caballo"
+      ],
+      [
+        "img/jugadores/j10.webp",
+        0.45,
+        "Melenita"
+      ]
+    ],
+    "colors": [
+      [
+        "Celeste",
+        "#3aa0e6"
+      ],
+      [
+        "Azul",
+        "#2547b8"
+      ],
+      [
+        "Rojo",
+        "#e2453c"
+      ],
+      [
+        "Bordó",
+        "#7a1f2b"
+      ],
+      [
+        "Amarillo",
+        "#ffc83a"
+      ],
+      [
+        "Naranja",
+        "#f28a2e"
+      ],
+      [
+        "Verde",
+        "#3fae5a"
+      ],
+      [
+        "Violeta",
+        "#7a4bc9"
+      ],
+      [
+        "Rosa",
+        "#ef6fa8"
+      ],
+      [
+        "Blanco",
+        "#f2f2f2"
+      ],
+      [
+        "Negro",
+        "#2e2e33"
+      ]
+    ],
+    "me": {
+      "base": 0,
+      "color": "#3aa0e6",
+      "num": 10,
+      "name": "Vos"
+    },
+    "rivalAlt": "#f2f2f2",
+    "videos": {
+      "goal": {
+        "src": "video/gol.mp4",
+        "poster": "video/gol-poster.webp"
+      },
+      "save": {
+        "src": "video/atajada.mp4",
+        "poster": "video/atajada-poster.webp"
+      },
+      "passA": {
+        "src": "video/pase-corto.mp4",
+        "poster": "video/pase-corto-poster.webp"
+      },
+      "passB": {
+        "src": "video/pase-largo.mp4",
+        "poster": "video/pase-largo-poster.webp"
+      }
+    }
+  },
+  "looks": {
+    "potrero": {
+      "dirt": "#c98a4e",
+      "dirt2": "#a86a35",
+      "dirt3": "#d89a5c",
+      "grass": "#7aa04a",
+      "sky1": "#ffb36b",
+      "sky2": "#ffd9a0",
+      "back": "barrio"
+    },
+    "barrio": {
+      "dirt": "#8fb55a",
+      "dirt2": "#6f8f42",
+      "dirt3": "#a3c46a",
+      "grass": "#c9a066",
+      "sky1": "#7cc4f0",
+      "sky2": "#cfeaff",
+      "back": "barrio"
+    },
+    "ascenso": {
+      "dirt": "#6fa44f",
+      "dirt2": "#557f3c",
+      "dirt3": "#7db35b",
+      "grass": "#a8b86a",
+      "sky1": "#9aa9b8",
+      "sky2": "#d4dbe2",
+      "back": "tribuna"
+    },
+    "primera": {
+      "dirt": "#3f9b4a",
+      "dirt2": "#2f7a39",
+      "dirt3": "#4bab56",
+      "grass": "#5cbc66",
+      "sky1": "#ff9a6b",
+      "sky2": "#ffd1a0",
+      "back": "tribuna"
+    },
+    "copa": {
+      "dirt": "#2f8f4a",
+      "dirt2": "#226b36",
+      "dirt3": "#3a9f55",
+      "grass": "#48b062",
+      "sky1": "#141a3a",
+      "sky2": "#2b3a72",
+      "back": "tribuna"
+    },
+    "mundial": {
+      "dirt": "#2b8a45",
+      "dirt2": "#1f6633",
+      "dirt3": "#36994f",
+      "grass": "#45aa5e",
+      "sky1": "#0d1030",
+      "sky2": "#3a2a6a",
+      "back": "tribuna"
+    }
+  },
+  "chat": [
+    "👋 ¡Hola!",
+    "🔥 ¡Vamos!",
+    "😎 Te voy a ganar",
+    "😅 ¡Qué difícil!",
+    "👏 ¡Buena!",
+    "⚽ ¡Golazo!",
+    "🤝 Buen partido",
+    "🔁 ¿Revancha?",
+    "⏰ ¡Dale, te toca!",
+    "😂 Jajaja",
+    "😱 ¡No puede ser!",
+    "🏆 ¡Campeón!"
   ]
- },
- "art": {
-  "style": "shonen",
-  "cover": "img/portada.webp",
-  "background": "img/fondo-potrero.webp",
-  "sprites": {
-   "us": [
-    "img/companero.webp",
-    0.679
-   ],
-   "usgk": [
-    "img/arquero-propio.webp",
-    0.783
-   ],
-   "them": [
-    "img/rival.webp",
-    0.679
-   ],
-   "themgk": [
-    "img/arquero.webp",
-    0.783
-   ],
-   "kick": [
-    "img/jugador-pateando.webp",
-    0.612
-   ]
-  },
-  "players": [
-   [
-    "img/jugadores/j1.webp",
-    0.492,
-    "Pelo en punta"
-   ],
-   [
-    "img/jugadores/j2.webp",
-    0.45,
-    "Rubio de colita"
-   ],
-   [
-    "img/jugadores/j3.webp",
-    0.572,
-    "Afro"
-   ],
-   [
-    "img/jugadores/j4.webp",
-    0.514,
-    "Rulos"
-   ],
-   [
-    "img/jugadores/j5.webp",
-    0.486,
-    "Colorado"
-   ],
-   [
-    "img/jugadores/j6.webp",
-    0.483,
-    "Vincha"
-   ],
-   [
-    "img/jugadores/j7.webp",
-    0.547,
-    "Trencitas"
-   ],
-   [
-    "img/jugadores/j8.webp",
-    0.525,
-    "Flequillo"
-   ],
-   [
-    "img/jugadores/j9.webp",
-    0.392,
-    "Cola de caballo"
-   ],
-   [
-    "img/jugadores/j10.webp",
-    0.45,
-    "Melenita"
-   ]
-  ],
-  "colors": [
-   [
-    "Celeste",
-    "#3aa0e6"
-   ],
-   [
-    "Azul",
-    "#2547b8"
-   ],
-   [
-    "Rojo",
-    "#e2453c"
-   ],
-   [
-    "Bordó",
-    "#7a1f2b"
-   ],
-   [
-    "Amarillo",
-    "#ffc83a"
-   ],
-   [
-    "Naranja",
-    "#f28a2e"
-   ],
-   [
-    "Verde",
-    "#3fae5a"
-   ],
-   [
-    "Violeta",
-    "#7a4bc9"
-   ],
-   [
-    "Rosa",
-    "#ef6fa8"
-   ],
-   [
-    "Blanco",
-    "#f2f2f2"
-   ],
-   [
-    "Negro",
-    "#2e2e33"
-   ]
-  ],
-  "me": {
-   "base": 0,
-   "color": "#3aa0e6",
-   "num": 10,
-   "name": "Vos"
-  },
-  "rivalAlt": "#f2f2f2",
-  "videos": {
-   "goal": {
-    "src": "video/gol.mp4",
-    "poster": "video/gol-poster.webp"
-   },
-   "save": {
-    "src": "video/atajada.mp4",
-    "poster": "video/atajada-poster.webp"
-   },
-   "passA": {
-    "src": "video/pase-corto.mp4",
-    "poster": "video/pase-corto-poster.webp"
-   },
-   "passB": {
-    "src": "video/pase-largo.mp4",
-    "poster": "video/pase-largo-poster.webp"
-   }
-  }
- },
- "looks": {
-  "potrero": {
-   "dirt": "#c98a4e",
-   "dirt2": "#a86a35",
-   "dirt3": "#d89a5c",
-   "grass": "#7aa04a",
-   "sky1": "#ffb36b",
-   "sky2": "#ffd9a0",
-   "back": "barrio"
-  },
-  "barrio": {
-   "dirt": "#8fb55a",
-   "dirt2": "#6f8f42",
-   "dirt3": "#a3c46a",
-   "grass": "#c9a066",
-   "sky1": "#7cc4f0",
-   "sky2": "#cfeaff",
-   "back": "barrio"
-  },
-  "ascenso": {
-   "dirt": "#6fa44f",
-   "dirt2": "#557f3c",
-   "dirt3": "#7db35b",
-   "grass": "#a8b86a",
-   "sky1": "#9aa9b8",
-   "sky2": "#d4dbe2",
-   "back": "tribuna"
-  },
-  "primera": {
-   "dirt": "#3f9b4a",
-   "dirt2": "#2f7a39",
-   "dirt3": "#4bab56",
-   "grass": "#5cbc66",
-   "sky1": "#ff9a6b",
-   "sky2": "#ffd1a0",
-   "back": "tribuna"
-  },
-  "copa": {
-   "dirt": "#2f8f4a",
-   "dirt2": "#226b36",
-   "dirt3": "#3a9f55",
-   "grass": "#48b062",
-   "sky1": "#141a3a",
-   "sky2": "#2b3a72",
-   "back": "tribuna"
-  },
-  "mundial": {
-   "dirt": "#2b8a45",
-   "dirt2": "#1f6633",
-   "dirt3": "#36994f",
-   "grass": "#45aa5e",
-   "sky1": "#0d1030",
-   "sky2": "#3a2a6a",
-   "back": "tribuna"
-  }
- }
 }
