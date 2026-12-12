@@ -33,7 +33,7 @@ const KEY="potrero-proto-v1";
 let save={lives:5,stars:{},local:{},played:0,streak:0,lastDaily:"",style:"shonen",chibi:false,noAds:false,seen:{},coins:500,bonusDay:"",videoDay:"",videos:0,week:"",weekStars:0,onb:false,chatSeen:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)save={...save,...s}}catch(e){}
 if(!save.seen)save.seen={};
-if(save.style==="cel"||(save.style==="chibi"&&!save.chibi))save.style="shonen";
+save.style="shonen";
 if(!save.me)save.me={...D.art.me};
 /* zonas: cada una son 20 niveles; se abre al ganar la final de la anterior */
 const zoneOpen=z=>z===0||save.stars[z*ZL-1]>0;
@@ -104,7 +104,7 @@ function FIG(o){
     const b=PL[(o.b??o.n)%PL.length],h=96*o.s,w=h*b[1],f=o.kit==="them"?-1:1,k=b[0].replace(".webp","-k.webp");
     const pose=o.kick?` rotate(${-16}) skewX(-10)`:"";
     const tag=o.tag?`<text y="${-h-4}" text-anchor="middle" font-family="Lilita One" font-size="${Math.max(10,15*o.s)}" fill="#fff" stroke="#1a1020" stroke-width="3" paint-order="stroke">${esc(o.tag)} ${o.num}</text>`:"";
-    return `<g transform="translate(${o.x} ${o.y})"><ellipse cy="1" rx="${w*.34}" ry="${h*.035+1}" fill="#0004"/><g transform="scale(${f} 1)${pose}"><image href="${b[0]}" x="${-w/2}" y="${-h}" width="${w}" height="${h}"/><image href="${k}" x="${-w/2}" y="${-h}" width="${w}" height="${h}" filter="url(#t${o.kit})"/></g>${tag}</g>`;
+    return `<g transform="translate(${o.x} ${o.y})"><ellipse cy="1" rx="${w*.34}" ry="${h*.035+1}" fill="#0004"/><g class="idle${o.pop?" pop":""}" style="animation-delay:${-((o.x*37+o.y*11)%2600)}ms${o.pop?",0ms":""}"><g transform="scale(${f} 1)${pose}"><image href="${b[0]}" x="${-w/2}" y="${-h}" width="${w}" height="${h}"/><image href="${k}" x="${-w/2}" y="${-h}" width="${w}" height="${h}" filter="url(#t${o.kit})"/></g></g>${tag}${o.ball?`<g class="juggle"><circle cx="${w*.36}" cy="-${8*o.s}" r="${8*o.s}" fill="#fff" stroke="#1a1020" stroke-width="1.8"/><circle cx="${w*.36}" cy="-${8*o.s}" r="${2.6*o.s}" fill="#1a1020"/><path d="M${w*.36} -${8*o.s}m-${8*o.s} 0h${16*o.s}M${w*.36} -${16*o.s}v${16*o.s}" stroke="#1a1020" stroke-width="1" opacity=".5"/></g>`:""}</g>`;
   }
   const [src,ar]=SPR[o.kit],h=96*o.s,w=h*ar;
   return `<g transform="translate(${o.x} ${o.y})"><ellipse cy="1" rx="${w*.32}" ry="${h*.035+1}" fill="#0004"/><image href="${src}" x="${-w/2}" y="${-h}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/></g>`;
@@ -259,7 +259,7 @@ function bottomnav(){
 const untilMidnight=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const d=m-n;return `${Math.floor(d/36e5)}h ${Math.floor(d%36e5/6e4)}m`};
 const weekKey=()=>{const d=new Date();const j=new Date(d.getFullYear(),0,1);return d.getFullYear()+"-"+Math.ceil(((d-j)/864e5+j.getDay()+1)/7)};
 function header(){return ""}
-let splashed=false,lastTab="";
+let splashed=false,lastTab="",popMe=false;
 const ONB=[
  ["⚽","Cada partido es una jugada","Respondé 5 preguntas. Cada acierto es un pase hacia el arco rival, y la última es el gol."],
  ["🧤","Si errás, ataja el arquero","Perdés la pelota, pero podés jugar un córner con una vida o mirando un video."],
@@ -293,12 +293,11 @@ function renderHome(){
   else if(tab==="tienda"){back="Tienda";
     const off=(t,desc,price,act,cls)=>`<div class="offer ${cls||""}"><div><b>${t}</b><small>${desc}</small></div><button class="btn gold" data-act="${act}">${price}</button></div>`;
     body=`<div class="shop"><h2 class="ribbon">Ofertas</h2>
-    ${off("Sin anuncios","Chau intersticiales para siempre + aspecto chibi + 1000 monedas",save.noAds?"Comprado":"2,99 USD","buynoads","big")}
+    ${off("Sin anuncios","Chau intersticiales para siempre + 1000 monedas",save.noAds?"Comprado":"2,99 USD","buynoads","big")}
     ${off("Bolsa de monedas","1000 monedas","0,99 USD","buycoins1")}
     ${off("Cofre de monedas","5000 monedas + 3 vidas","3,99 USD","buycoins2")}
     <h2 class="ribbon">Con monedas</h2>
     ${off("Recargar vidas","Volvés a tener 5 vidas","● 300","refill")}
-    ${off("Aspecto chibi","Jugadores cabezones",save.chibi?"Tuyo":"● 1500","buychibi")}
     <p class="note">Compras simuladas en esta versión de prueba.</p></div>`}
   else if(tab==="ranking"){back="Ranking";
     const total=Object.values(save.stars).reduce((a,b)=>a+b,0);
@@ -315,19 +314,12 @@ function renderHome(){
     <div class="score"><span>Racha</span><span class="big">${save.streak} ${save.streak===1?"día":"días"}</span></div>
     <button class="btn gold" id="daily" ${done?"disabled":""}>${done?"Ya jugaste hoy, volvé mañana":"Jugar el desafío de hoy"}</button>${duelBox()}</div>`}
   else if(tab==="vestuario"){const m=save.me;back="Vestuario";
-    body=`<div class="match maker"><div class="pitch"><svg viewBox="0 0 380 180">${DEFS()}<image href="${D.art.background}" x="0" y="-10" width="380" height="200" preserveAspectRatio="xMidYMid slice"/>${FIG(ME({x:190,y:172,s:1.45}))}${FIG({x:70,y:150,s:1.05,kit:"us",b:mateB(0),num:4})}${FIG({x:310,y:150,s:1.05,kit:"them",b:5,num:5})}</svg></div>
+    body=`<div class="match maker"><div class="pitch"><svg viewBox="0 0 380 180">${DEFS()}<image href="${D.art.background}" x="0" y="-10" width="380" height="200" preserveAspectRatio="xMidYMid slice"/>${FIG({...ME({x:190,y:172,s:1.45}),pop:popMe,ball:true})}${FIG({x:70,y:150,s:1.05,kit:"us",b:mateB(0),num:4})}${FIG({x:310,y:150,s:1.05,kit:"them",b:5,num:5})}</svg></div>
     <h2>Tu cara</h2><div class="faces">${PL.map((b,k)=>`<button data-base="${k}" aria-pressed="${m.base===k}" aria-label="${esc(b[2])}"><img src="${b[0]}" alt=""></button>`).join("")}</div>
     <h2>Color de la camiseta</h2><div class="swatches">${COLS.map(([n,c])=>`<button data-color="${c}" aria-pressed="${m.color===c}" aria-label="${esc(n)}" title="${esc(n)}" style="background:${c}"></button>`).join("")}</div>
     <div class="fields"><label>Nombre<input id="mname" maxlength="12" value="${esc(m.name)}" autocomplete="off"></label><label>Número<input id="mnum" type="number" min="1" max="99" inputmode="numeric" value="${m.num}"></label></div>
     <button class="btn gold" data-act="meok">${m.set?"Listo":"¡A la cancha!"}</button></div>`;
-    const card=(k,extra)=>`<div class="sty ${save.style===k?"on":""}">
-      <svg viewBox="0 0 220 130">${[[60,"us",1,10],[115,"usgk",0,1],[170,"them",6,5]].map(([x,kit,n,num])=>P({x,y:118,s:1.05,kit,n,num,st:k})).join("")}</svg>
-      <div><h2>${STY[k].name}</h2><p>${STY[k].txt}</p>${extra}</div></div>`;
-    const pick=k=>`<button class="btn ${save.style===k?"alt":""}" data-style="${k}">${save.style===k?"Elegido":"Usar este"}</button>`;
-    const estilos=`<div class="match"><p class="note" style="text-align:left;opacity:.9">El estilo del juego es animé shonen. El chibi es un aspecto especial para desbloquear.</p>
-    ${card("shonen",pick("shonen"))}
-    ${card("chibi",save.chibi?pick("chibi"):`<button class="btn gold" data-act="unlockad">Desbloquear con un video</button><button class="btn alt" data-act="buynoads" style="margin-top:8px">Incluido en Sin anuncios · 2,99 USD</button>`)}
-    ${save.noAds?`<p class="note">Sin anuncios activo (compra simulada).</p>`:""}</div>`;body+=`<div class="match"><h2>Estilo de dibujo</h2></div>`+estilos}
+    popMe=false}
   else{const loc=tab==="local",z=loc?THEME.local:Z;back=loc?"Local":"Historia";
     const zstore=loc?save.local:Object.fromEntries(Object.entries(save.stars).filter(([k])=>Math.floor(k/ZL)===zi).map(([k,v])=>[k-zi*ZL,v]));
     const picker=loc?"":`<div class="zones">${ZS.map((q,k)=>`<button data-zone="${k}" aria-pressed="${k===zi}" ${zoneOpen(k)?"":"disabled"} aria-label="${esc(q.name)}">${zoneOpen(k)?k+1:"🔒"}</button>`).join("")}</div>`;
@@ -450,8 +442,8 @@ document.addEventListener("click",e=>{
   if(t.dataset.style){save.style=t.dataset.style;persist();return renderHome()}
   if(t.id==="back")return renderHome();
   if(t.id==="play"){splashed=true;if(!save.onb&&!save.me.set)return onboarding(0);tab=save.me.set?"inicio":"vestuario";return renderHome()}
-  if(t.dataset.base){save.me.base=+t.dataset.base;persist();return renderHome()}
-  if(t.dataset.color){save.me.color=t.dataset.color;applyKit();persist();return renderHome()}
+  if(t.dataset.base){save.me.base=+t.dataset.base;popMe=true;persist();return renderHome()}
+  if(t.dataset.color){save.me.color=t.dataset.color;popMe=true;applyKit();persist();return renderHome()}
   if(t.id==="daily")return startMatch("diario",0);
   if(t.dataset.lv!==undefined){if(!t.classList.contains("locked"))startMatch(tab,+t.dataset.lv+(tab==="historia"?zi*ZL:0));return}
   if(t.dataset.k!==undefined&&!t.disabled)return answer(+t.dataset.k);
