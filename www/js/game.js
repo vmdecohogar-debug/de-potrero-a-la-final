@@ -99,6 +99,22 @@ const DEFS=()=>`<defs>${tint("tus",KITS.us[0])}${tint("tthem",KITS.them[0])}</de
 const mateB=k=>{const o=[...PL.keys()].filter(b=>b!==save.me.base);return o[k%o.length]};
 const ME=(extra)=>({kit:"us",b:save.me.base,num:save.me.num,tag:save.me.name,...extra});
 /* Respiración real: el torso sube y se ensancha apenas; las piernas quedan quietas. Dos copias del dibujo con máscaras que se funden a la altura de la cadera. */
+/* Muñeco recortado: cada parte del dibujo rota en su articulación (animación SMIL, coordenadas del dibujo). */
+const RIGS=(D.art&&D.art.rigs)||{};
+function RIG(base,src,w,h,kit){const R=RIGS[base],P=R.parts,dir=src.replace(/[^/]+$/,"rig/")+src.split("/").pop().replace(".webp",""),sc=h/R.size[1];
+  const A=(id,vals,dur,extra="")=>{const [px,py]=P[id].pivot;return `<animateTransform attributeName="transform" type="rotate" values="${vals.map(v=>`${v} ${px} ${py}`).join(";")}" dur="${dur}s" repeatCount="indefinite" ${extra}/>`};
+  const C=(id,vals)=>{const [px,py]=P[id].pivot;return `<animateTransform class="celeb" attributeName="transform" type="rotate" additive="sum" begin="indefinite" fill="remove" values="${vals.map(v=>`${v} ${px} ${py}`).join(";")}" keyTimes="0;.25;.75;1" dur="1.1s" calcMode="spline" keySplines=".3 0 .2 1;0 0 1 1;.5 0 .7 1"/>`};
+  const img=id=>{const [x,y,ww,hh]=P[id].box;return `<image href="${dir}-${id}.webp" x="${x}" y="${y}" width="${ww}" height="${hh}"/><image href="${dir}-${id}-k.webp" x="${x}" y="${y}" width="${ww}" height="${hh}" filter="url(#t${kit})"/>`};
+  const part=(id,anim,kids="",celeb="")=>`<g>${anim}${celeb}${img(id)}${kids}</g>`;
+  const sm=`calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"`;
+  const legL=part("thL","",part("shL","")),legR=part("thR","",part("shR",A("shR",[0,0,-16,0,0],2.4,`keyTimes="0;.55;.63;.75;1"`)));
+  const armL=part("uaL",A("uaL",[0,3,0],3.2,sm),part("faL",A("faL",[0,4,0],3.2,sm),"",C("faL",[0,40,40,0])),C("uaL",[0,150,150,0]));
+  const armR=part("uaR",A("uaR",[0,-3,0],3.2,sm),part("faR",A("faR",[0,-4,0],3.2,sm),"",C("faR",[0,-40,-40,0])),C("uaR",[0,-150,-150,0]));
+  const head=part("head",A("head",[-2,2.5,-2],5.5,sm));
+  const torso=`<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" repeatCount="indefinite" ${sm}/>${img("torso")}${head}${armL}${armR}</g>`;
+  const [bx,by]=P.shR.pivot;
+  const ball=`<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -70;0 0" keyTimes="0;.62;.8;1" dur="2.4s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.2 .6 .4 1;.6 0 .8 .4"/><circle cx="${R.size[0]-6}" cy="${R.size[1]-14}" r="14" fill="#fff" stroke="#1a1020" stroke-width="3"/><circle cx="${R.size[0]-6}" cy="${R.size[1]-14}" r="4.5" fill="#1a1020"/></g>`;
+  return `<g class="rig" transform="translate(${-w/2} ${-h}) scale(${sc})">${legL}${legR}${torso}${ball}</g>`}
 function BREATH(src,k,w,h,kit){const im=`<image href="${src}" x="${-w/2}" y="${-h}" width="${w}" height="${h}"/><image href="${k}" x="${-w/2}" y="${-h}" width="${w}" height="${h}" filter="url(#t${kit})"/>`,y1=-h*.56,y2=-h*.42;
   return `<defs><linearGradient id="bgU" gradientUnits="userSpaceOnUse" x1="0" y1="${y1}" x2="0" y2="${y2}"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="bgL" gradientUnits="userSpaceOnUse" x1="0" y1="${y1}" x2="0" y2="${y2}"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
   <mask id="bmU" maskUnits="userSpaceOnUse" x="${-w}" y="${-h-20}" width="${2*w}" height="${h+20}"><rect x="${-w}" y="${-h-20}" width="${2*w}" height="${h+20}" fill="url(#bgU)"/></mask><mask id="bmL" maskUnits="userSpaceOnUse" x="${-w}" y="${-h-20}" width="${2*w}" height="${h+20}"><rect x="${-w}" y="${-h-20}" width="${2*w}" height="${h+20}" fill="url(#bgL)"/></mask></defs>
@@ -109,7 +125,7 @@ function FIG(o){
     const b=PL[(o.b??o.n)%PL.length],h=96*o.s,w=h*b[1],f=o.kit==="them"?-1:1,k=b[0].replace(".webp","-k.webp");
     const pose=o.kick?` rotate(${-16}) skewX(-10)`:"";
     const tag=o.tag?`<text y="${-h-4}" text-anchor="middle" font-family="Lilita One" font-size="${Math.max(10,15*o.s)}" fill="#fff" stroke="#1a1020" stroke-width="3" paint-order="stroke">${esc(o.tag)} ${o.num}</text>`:"";
-    return `<g transform="translate(${o.x} ${o.y})"><ellipse cy="1" rx="${w*.34}" ry="${h*.035+1}" fill="#0004"/><g class="idle${o.pop?" pop":""}" style="animation-delay:${-((o.x*37+o.y*11)%2600)}ms${o.pop?",0ms":""}"><g transform="scale(${f} 1)${pose}">${o.breath?BREATH(b[0],k,w,h,o.kit):`<image href="${b[0]}" x="${-w/2}" y="${-h}" width="${w}" height="${h}"/><image href="${k}" x="${-w/2}" y="${-h}" width="${w}" height="${h}" filter="url(#t${o.kit})"/>`}</g></g>${tag}${o.ball?`<g class="juggle"><circle cx="${w*.36}" cy="-${8*o.s}" r="${8*o.s}" fill="#fff" stroke="#1a1020" stroke-width="1.8"/><circle cx="${w*.36}" cy="-${8*o.s}" r="${2.6*o.s}" fill="#1a1020"/><path d="M${w*.36} -${8*o.s}m-${8*o.s} 0h${16*o.s}M${w*.36} -${16*o.s}v${16*o.s}" stroke="#1a1020" stroke-width="1" opacity=".5"/></g>`:""}</g>`;
+    return `<g transform="translate(${o.x} ${o.y})"><ellipse cy="1" rx="${w*.34}" ry="${h*.035+1}" fill="#0004"/><g class="idle${o.pop?" pop":""}" style="animation-delay:${-((o.x*37+o.y*11)%2600)}ms${o.pop?",0ms":""}"><g transform="scale(${f} 1)${pose}">${o.breath&&RIGS[o.b??o.n]?RIG(o.b??o.n,b[0],w,h,o.kit):o.breath?BREATH(b[0],k,w,h,o.kit):`<image href="${b[0]}" x="${-w/2}" y="${-h}" width="${w}" height="${h}"/><image href="${k}" x="${-w/2}" y="${-h}" width="${w}" height="${h}" filter="url(#t${o.kit})"/>`}</g></g>${tag}${o.ball&&!(o.breath&&RIGS[o.b??o.n])?`<g class="juggle"><circle cx="${w*.36}" cy="-${8*o.s}" r="${8*o.s}" fill="#fff" stroke="#1a1020" stroke-width="1.8"/><circle cx="${w*.36}" cy="-${8*o.s}" r="${2.6*o.s}" fill="#1a1020"/><path d="M${w*.36} -${8*o.s}m-${8*o.s} 0h${16*o.s}M${w*.36} -${16*o.s}v${16*o.s}" stroke="#1a1020" stroke-width="1" opacity=".5"/></g>`:""}</g>`;
   }
   const [src,ar]=SPR[o.kit],h=96*o.s,w=h*ar;
   return `<g transform="translate(${o.x} ${o.y})"><ellipse cy="1" rx="${w*.32}" ry="${h*.035+1}" fill="#0004"/><image href="${src}" x="${-w/2}" y="${-h}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/></g>`;
@@ -264,7 +280,7 @@ function bottomnav(){
 const untilMidnight=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const d=m-n;return `${Math.floor(d/36e5)}h ${Math.floor(d%36e5/6e4)}m`};
 const weekKey=()=>{const d=new Date();const j=new Date(d.getFullYear(),0,1);return d.getFullYear()+"-"+Math.ceil(((d-j)/864e5+j.getDay()+1)/7)};
 function header(){return ""}
-let splashed=false,lastTab="",popMe=false;
+let splashed=false,lastTab="",popMe=false,celebNext=false;
 const ONB=[
  ["⚽","Cada partido es una jugada","Respondé 5 preguntas. Cada acierto es un pase hacia el arco rival, y la última es el gol."],
  ["🧤","Si errás, ataja el arquero","Perdés la pelota, pero podés jugar un córner con una vida o mirando un video."],
@@ -332,6 +348,7 @@ function renderHome(){
     ${picker}<div class="mapwrap" style="${loc?"":lookVars(Z)}">${pitchMap(loc?"local":"historia",zstore)}</div>`}
   $("#app").innerHTML=topbar(back)+`<main class="scr">${body}</main>`+bottomnav();
   if(lastTab!==tab){scrollTo(0,0);lastTab=tab}
+  if(celebNext){celebNext=false;setTimeout(()=>document.querySelectorAll(".rig .celeb").forEach(a=>{try{a.beginElement()}catch(e){}}),50)}
 }
 /* Preguntas sin repetir: primero las no vistas, de la dificultad del nivel o menor.
    Cuando se ven todas las del grupo, se vuelve a empezar. */
@@ -447,8 +464,8 @@ document.addEventListener("click",e=>{
   if(t.dataset.style){save.style=t.dataset.style;persist();return renderHome()}
   if(t.id==="back")return renderHome();
   if(t.id==="play"){splashed=true;if(!save.onb&&!save.me.set)return onboarding(0);tab=save.me.set?"inicio":"vestuario";return renderHome()}
-  if(t.dataset.base){save.me.base=+t.dataset.base;popMe=true;persist();return renderHome()}
-  if(t.dataset.color){save.me.color=t.dataset.color;popMe=true;applyKit();persist();return renderHome()}
+  if(t.dataset.base){save.me.base=+t.dataset.base;popMe=true;celebNext=true;persist();return renderHome()}
+  if(t.dataset.color){save.me.color=t.dataset.color;popMe=true;celebNext=true;applyKit();persist();return renderHome()}
   if(t.id==="daily")return startMatch("diario",0);
   if(t.dataset.lv!==undefined){if(!t.classList.contains("locked"))startMatch(tab,+t.dataset.lv+(tab==="historia"?zi*ZL:0));return}
   if(t.dataset.k!==undefined&&!t.disabled)return answer(+t.dataset.k);
