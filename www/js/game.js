@@ -30,7 +30,7 @@ function openInvite(){if(!inviteId||!online)return;Duel.join(inviteId,save.me.na
 loadDuel();
 /* ===== estado guardado en el celular, sin registro ===== */
 const KEY="potrero-proto-v1";
-let save={lives:5,stars:{},local:{},played:0,streak:0,lastDaily:"",style:"shonen",chibi:false,noAds:false,seen:{}};
+let save={lives:5,stars:{},local:{},played:0,streak:0,lastDaily:"",style:"shonen",chibi:false,noAds:false,seen:{},coins:500,bonusDay:"",videoDay:"",videos:0,week:"",weekStars:0,onb:false};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)save={...save,...s}}catch(e){}
 if(!save.seen)save.seen={};
 if(save.style==="cel"||(save.style==="chibi"&&!save.chibi))save.style="shonen";
@@ -222,7 +222,7 @@ function animate(type,saveIt,done){
   });
 }
 
-let RES=[],tab="historia",G=null,tick=null,busy=false;
+let RES=[],tab="inicio",G=null,tick=null,busy=false;
 const OL='stroke="#1a1020" stroke-width="2" stroke-linejoin="round"';
 const ICON={
  historia:`<path d="M4 27 C10 22 8 16 14 14 S22 10 27 5" fill="none" stroke="#a86a35" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 5"/><circle cx="7" cy="25" r="4" fill="#fff" ${OL}/><path d="M24 3v12" ${OL}/><path d="M24 3h6l-2 3 2 3h-6z" fill="#e2453c" ${OL}/>`,
@@ -239,45 +239,95 @@ function duelBox(){
   return `<div class="q duels"><small>Duelos por turnos</small>3 rondas de 3 preguntas. Jugás tu turno y te avisamos cuando le toca al otro.</div>
   <div class="duelbtns"><button class="btn" data-act="duelrandom">Rival al azar</button><button class="btn" data-act="duelinvite">Invitar a un amigo</button></div>
   ${duels.length?duels.map(row).join(""):`<p class="note">Todavía no tenés duelos.</p>`}`}
-function header(){
-  const total=Object.values(save.stars).reduce((a,b)=>a+b,0)+Object.values(save.local).reduce((a,b)=>a+b,0);
-  return `<header><h1>De potrero a la final</h1>
-  <span class="pill" title="Vidas"><svg><use href="#heart"/></svg>${save.lives}</span>
-  <span class="pill" title="Estrellas"><svg viewBox="0 0 24 24"><use href="#star" fill="#ffc83a"/></svg>${total}</span></header>
-  <nav>${[["historia","Historia"],["local","Local"],["diario","Desafíos"],["jugador","Mi jugador"],["estilos","Estilos"]].map(([k,l])=>`<button data-tab="${k}" aria-pressed="${tab===k}"><svg class="ic" viewBox="0 0 32 32">${ICON[k]}</svg>${l}</button>`).join("")}</nav>`;
+const NAVI={
+ tienda:`<path d="M4 12h24v15H4z" fill="#ffd6f0" ${OL}/><path d="M3 12l3-7h20l3 7z" fill="#ff5fa8" ${OL}/><path d="M9 5l-1 7M16 5v7M23 5l1 7" stroke="#fff" stroke-width="2"/><rect x="12" y="17" width="8" height="10" fill="#7ad0ff" ${OL}/>`,
+ ranking:`<path d="M9 4h14v7a7 7 0 0 1-14 0z" fill="#ffc83a" ${OL}/><path d="M9 7H4c0 5 3 7 6 7M23 7h5c0 5-3 7-6 7" fill="none" ${OL}/><path d="M14 17h4v5h-4z" fill="#e8a520" ${OL}/><rect x="9" y="22" width="14" height="5" rx="1.5" fill="#a86a35" ${OL}/><path d="M16 6l1.2 2.6 2.8.3-2 1.9.5 2.8-2.5-1.4-2.5 1.4.5-2.8-2-1.9 2.8-.3z" fill="#fff"/>`,
+ inicio:`<path d="M3 26V14c4-4 22-4 26 0v12z" fill="#7ad0ff" ${OL}/><path d="M3 14c4 3 22 3 26 0" fill="none" ${OL}/><path d="M7 26v-6h18v6" fill="#3fae5a" ${OL}/><path d="M16 4v6M16 4h6l-2 2 2 2h-6" fill="#ff5f5f" ${OL}/><circle cx="16" cy="23" r="2" fill="#fff" stroke="#1a1020"/>`,
+ equipos:`<path d="M16 3l11 4v8c0 7-5 11-11 14C10 26 5 22 5 15V7z" fill="#74acdf" ${OL}/><path d="M16 3v26" stroke="#fff" stroke-width="3" opacity=".6"/><circle cx="12" cy="13" r="3" fill="#ffd9b0" ${OL}/><circle cx="20" cy="13" r="3" fill="#ffd9b0" ${OL}/><path d="M7 22c1-4 9-4 9 0M16 22c1-4 9-4 9 0" fill="#ffc83a" ${OL}/>`,
+ vestuario:ICON.estilos};
+function topbar(back){
+  const m=save.me,b=PL[m.base];
+  return `<header class="top">${back?`<button class="back" data-tab="inicio" aria-label="Volver al inicio">‹</button>`:`<button class="avatar" data-tab="vestuario" aria-label="Mi jugador"><img src="${b[0]}" alt=""></button>`}
+  <span class="chip coin" title="Monedas"><i>●</i>${save.coins}</span>
+  <span class="chip life" title="Vidas"><svg><use href="#heart"/></svg>${save.lives}<small>${save.lives>=5?"Completo":"+"}</small></span>
+  ${back?`<h1>${back}</h1>`:`<button class="gear" data-act="settings" aria-label="Ajustes">⚙</button>`}</header>`;
 }
-let splashed=false;
+function bottomnav(){
+  return `<nav class="bnav">${[["tienda","Tienda"],["ranking","Ranking"],["inicio","Inicio"],["equipos","Equipos"],["vestuario","Vestuario"]].map(([k,l])=>`<button data-tab="${k}" aria-pressed="${tab===k}" class="${k==="inicio"?"mid":""}"><svg class="ic" viewBox="0 0 32 32">${NAVI[k]}</svg><span>${l}</span></button>`).join("")}</nav>`;
+}
+const untilMidnight=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const d=m-n;return `${Math.floor(d/36e5)}h ${Math.floor(d%36e5/6e4)}m`};
+const weekKey=()=>{const d=new Date();const j=new Date(d.getFullYear(),0,1);return d.getFullYear()+"-"+Math.ceil(((d-j)/864e5+j.getDay()+1)/7)};
+function header(){return ""}
+let splashed=false,lastTab="";
+const ONB=[
+ ["⚽","Cada partido es una jugada","Respondé 5 preguntas. Cada acierto es un pase hacia el arco rival, y la última es el gol."],
+ ["🧤","Si errás, ataja el arquero","Perdés la pelota, pero podés jugar un córner con una vida o mirando un video."],
+ ["🏆","Del potrero a la final del mundo","Ganá estrellas, abrí 6 zonas y juntá monedas con el bono y el desafío diario."],
+ ["👕","Armá tu jugador","Elegí cara, color de camiseta, nombre y número. ¡Te esperamos en la cancha!"]];
+function onboarding(i){const [ico,t,p]=ONB[i],last=i===ONB.length-1;
+  $("#app").innerHTML=`<div class="onb"><button class="skip" data-act="onbskip">Saltar</button><div class="onbico">${ico}</div><h2>${t}</h2><p>${p}</p>
+  <div class="dots">${ONB.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>
+  <button class="btn gold" data-act="${last?"onbskip":"onbnext"}" data-k2="${i+1}">${last?"Armar mi jugador":"Siguiente"}</button></div>`}
 function renderSplash(){
   $("#app").innerHTML=`<div class="splash"><img src="${D.art.cover}" alt="El pibe pateando en el potrero al atardecer"><div class="splash-ui"><h1>De potrero<br>a la final</h1><button class="btn gold" id="play">Jugar</button></div></div>`;
 }
 function renderHome(){
   if(!splashed)return renderSplash();
   clearInterval(tick);G=null;busy=false;let body="";
-  if(tab==="diario"){const done=save.lastDaily===today;
+  if(save.week!==weekKey()){save.week=weekKey();save.weekStars=0;persist()}
+  let back="";
+  if(tab==="inicio"){
+    let gcur=0;while(save.stars[gcur]>0&&gcur<ZS.length*ZL-1)gcur++;const zc=zoneOfLv(gcur),bonus=save.bonusDay!==today,vids=save.videoDay===today?save.videos:0;
+    const side=(act,ico,label,badge,cls)=>`<button class="sideb ${cls||""}" data-act="${act}"><span class="sico">${ico}</span><span class="slab">${label}</span>${badge?`<b class="badge">${badge}</b>`:""}</button>`;
+    body=`<div class="home"><img class="hero" src="${D.art.cover}" alt="">
+    <div class="side left">${side("go-historia",`<svg viewBox="0 0 32 32">${ICON.historia}</svg>`,"Cancha")}${side("go-diario",`<svg viewBox="0 0 32 32">${ICON.diario}</svg>`,save.lastDaily===today?"Hecho":untilMidnight(),save.lastDaily===today?"":"1")}${side("go-local",`<svg viewBox="0 0 32 32">${ICON.local}</svg>`,"Local")}</div>
+    <div class="side right">${side("bonus",`<span class="emo">🎁</span>`,bonus?"¡Gratis!":untilMidnight(),bonus?"1":"",bonus?"glow":"")}${side("freevid",`<span class="emo">📺</span>`,`${vids}/3`,"",vids>=3?"dim":"")}${side("go-duelos",`<span class="emo">⚔️</span>`,"Duelos")}</div>
+    <div class="playwrap"><button class="play" data-act="playnext"><small>${esc(zc.name.split("·")[1]||zc.name)}${gcur%ZL===ZL-1?" · FINAL":""}</small><span>Nivel ${gcur+1}</span></button></div></div>`}
+  else if(tab==="tienda"){back="Tienda";
+    const off=(t,desc,price,act,cls)=>`<div class="offer ${cls||""}"><div><b>${t}</b><small>${desc}</small></div><button class="btn gold" data-act="${act}">${price}</button></div>`;
+    body=`<div class="shop"><h2 class="ribbon">Ofertas</h2>
+    ${off("Sin anuncios","Chau intersticiales para siempre + aspecto chibi + 1000 monedas",save.noAds?"Comprado":"2,99 USD","buynoads","big")}
+    ${off("Bolsa de monedas","1000 monedas","0,99 USD","buycoins1")}
+    ${off("Cofre de monedas","5000 monedas + 3 vidas","3,99 USD","buycoins2")}
+    <h2 class="ribbon">Con monedas</h2>
+    ${off("Recargar vidas","Volvés a tener 5 vidas","● 300","refill")}
+    ${off("Aspecto chibi","Jugadores cabezones",save.chibi?"Tuyo":"● 1500","buychibi")}
+    <p class="note">Compras simuladas en esta versión de prueba.</p></div>`}
+  else if(tab==="ranking"){back="Ranking";
+    const total=Object.values(save.stars).reduce((a,b)=>a+b,0);
+    body=`<div class="shop"><h2 class="ribbon">Copa semanal</h2>
+    <div class="podium">${[["2","—","500"],["1",esc(save.me.name),"1000"],["3","—","250"]].map(([p,n,c])=>`<div class="pod p${p}"><b>${n}</b><small>Premio</small><span>● ${c}</span><i>${p}</i></div>`).join("")}</div>
+    <div class="offer"><div><b>${esc(save.me.name)}</b><small>Estrellas esta semana</small></div><span class="big">${save.weekStars}</span></div>
+    <div class="offer"><div><b>Total de estrellas</b><small>Desde que empezaste</small></div><span class="big">${total}</span></div>
+    <p class="note">El ranking con otros jugadores se activa junto con los duelos online.</p></div>`}
+  else if(tab==="equipos"){back="Equipos";
+    body=`<div class="shop"><h2 class="ribbon">Mi equipo</h2><div class="offer"><div><b>Armá tu equipo con amigos</b><small>Sumen estrellas juntos, pídanse vidas y chateen. Llega con la versión online.</small></div></div>
+    <button class="btn" data-act="go-duelos">Mientras tanto: desafiá a un amigo</button></div>`}
+  else if(tab==="diario"){back="Desafíos";const done=save.lastDaily===today;
     body=`<div class="match"><div class="pitch">${scene("goal")}</div><div class="q"><small>Desafío diario</small>5 preguntas iguales para todos los jugadores del mundo, todos los días.</div>
     <div class="score"><span>Racha</span><span class="big">${save.streak} ${save.streak===1?"día":"días"}</span></div>
     <button class="btn gold" id="daily" ${done?"disabled":""}>${done?"Ya jugaste hoy, volvé mañana":"Jugar el desafío de hoy"}</button>${duelBox()}</div>`}
-  else if(tab==="jugador"){const m=save.me;
+  else if(tab==="vestuario"){const m=save.me;back="Vestuario";
     body=`<div class="match maker"><div class="pitch"><svg viewBox="0 0 380 180">${DEFS()}<image href="${D.art.background}" x="0" y="-10" width="380" height="200" preserveAspectRatio="xMidYMid slice"/>${FIG(ME({x:190,y:172,s:1.45}))}${FIG({x:70,y:150,s:1.05,kit:"us",b:mateB(0),num:4})}${FIG({x:310,y:150,s:1.05,kit:"them",b:5,num:5})}</svg></div>
     <h2>Tu cara</h2><div class="faces">${PL.map((b,k)=>`<button data-base="${k}" aria-pressed="${m.base===k}" aria-label="${esc(b[2])}"><img src="${b[0]}" alt=""></button>`).join("")}</div>
     <h2>Color de la camiseta</h2><div class="swatches">${COLS.map(([n,c])=>`<button data-color="${c}" aria-pressed="${m.color===c}" aria-label="${esc(n)}" title="${esc(n)}" style="background:${c}"></button>`).join("")}</div>
     <div class="fields"><label>Nombre<input id="mname" maxlength="12" value="${esc(m.name)}" autocomplete="off"></label><label>Número<input id="mnum" type="number" min="1" max="99" inputmode="numeric" value="${m.num}"></label></div>
-    <button class="btn gold" data-act="meok">${m.set?"Listo":"¡A la cancha!"}</button></div>`}
-  else if(tab==="estilos"){
+    <button class="btn gold" data-act="meok">${m.set?"Listo":"¡A la cancha!"}</button></div>`;
     const card=(k,extra)=>`<div class="sty ${save.style===k?"on":""}">
       <svg viewBox="0 0 220 130">${[[60,"us",1,10],[115,"usgk",0,1],[170,"them",6,5]].map(([x,kit,n,num])=>P({x,y:118,s:1.05,kit,n,num,st:k})).join("")}</svg>
       <div><h2>${STY[k].name}</h2><p>${STY[k].txt}</p>${extra}</div></div>`;
     const pick=k=>`<button class="btn ${save.style===k?"alt":""}" data-style="${k}">${save.style===k?"Elegido":"Usar este"}</button>`;
-    body=`<div class="match"><p class="note" style="text-align:left;opacity:.9">El estilo del juego es animé shonen. El chibi es un aspecto especial para desbloquear.</p>
+    const estilos=`<div class="match"><p class="note" style="text-align:left;opacity:.9">El estilo del juego es animé shonen. El chibi es un aspecto especial para desbloquear.</p>
     ${card("shonen",pick("shonen"))}
     ${card("chibi",save.chibi?pick("chibi"):`<button class="btn gold" data-act="unlockad">Desbloquear con un video</button><button class="btn alt" data-act="buynoads" style="margin-top:8px">Incluido en Sin anuncios · 2,99 USD</button>`)}
-    ${save.noAds?`<p class="note">Sin anuncios activo (compra simulada).</p>`:""}</div>`}
-  else{const loc=tab==="local",z=loc?THEME.local:Z;
+    ${save.noAds?`<p class="note">Sin anuncios activo (compra simulada).</p>`:""}</div>`;body+=`<div class="match"><h2>Estilo de dibujo</h2></div>`+estilos}
+  else{const loc=tab==="local",z=loc?THEME.local:Z;back=loc?"Local":"Historia";
     const zstore=loc?save.local:Object.fromEntries(Object.entries(save.stars).filter(([k])=>Math.floor(k/ZL)===zi).map(([k,v])=>[k-zi*ZL,v]));
     const picker=loc?"":`<div class="zones">${ZS.map((q,k)=>`<button data-zone="${k}" aria-pressed="${k===zi}" ${zoneOpen(k)?"":"disabled"} aria-label="${esc(q.name)}">${zoneOpen(k)?k+1:"🔒"}</button>`).join("")}</div>`;
     body=`<div class="zone"><div><b>${z.name}</b><br><small>${z.sub} · cada nivel es un pase hacia el arco rival</small></div>${loc?`<span class="pill">AR</span>`:""}</div>
     ${picker}<div class="mapwrap" style="${loc?"":lookVars(Z)}">${pitchMap(loc?"local":"historia",zstore)}</div>`}
-  $("#app").innerHTML=header()+body+`<p class="note">Versión de prueba: anuncios simulados.</p>`;
+  $("#app").innerHTML=topbar(back)+`<main class="scr">${body}</main>`+bottomnav();
+  if(lastTab!==tab){scrollTo(0,0);lastTab=tab}
 }
 /* Preguntas sin repetir: primero las no vistas, de la dificultad del nivel o menor.
    Cuando se ven todas las del grupo, se vuelve a empezar. */
@@ -359,6 +409,8 @@ function finish(){
     Duel.submit(id,RES).then(r=>modal(`<h2>${r.done?"¡Terminó el duelo!":"Turno jugado"}</h2><p>${ok} de ${n} correctas.${r.done?"":" Te avisamos cuando te toque de nuevo."}</p><button class="btn alt" data-act="map">Volver</button>`))
       .catch(e=>modal(`<h2>No se pudo guardar</h2><p>${esc(e.message)}</p><button class="btn alt" data-act="map">Volver</button>`));RES=[];return}
   const total=G.qs.length,ratio=G.ok/total,stars=ratio>=1?3:ratio>=.8?2:ratio>=.6?1:0;
+  const prev=G.mode==="historia"?(save.stars[G.lv]||0):G.mode==="local"?(save.local[G.lv]||0):0,gain=Math.max(0,stars-prev);
+  save.weekStars=(save.weekStars||0)+gain;const coinsWon=stars*20+(G.fin&&stars?200:0)+(G.mode==="diario"?50:0);save.coins+=coinsWon;
   if(G.mode==="historia")save.stars[G.lv]=Math.max(save.stars[G.lv]||0,stars);
   if(G.mode==="local")save.local[G.lv]=Math.max(save.local[G.lv]||0,stars);
   if(G.mode==="diario"){save.streak=(save.lastDaily?save.streak:0)+1;save.lastDaily=today}
@@ -369,7 +421,7 @@ function finish(){
   const canNext=stars&&G.mode!=="diario"&&G.lv<(G.mode==="local"?THEME.local.levels:ZS.length*ZL)-1,won=G.fin&&stars,ZN=zoneOfLv(G.lv);
   modal(`<h2>${won?(G.lv===ZS.length*ZL-1?"¡Campeón del mundo!":"¡Ganaste la final!"):stars?"¡Ganaste!":"Perdiste el partido"}</h2>
   <div class="stars">${[0,1,2].map(k=>`<svg class="${k<stars?"on":""}" viewBox="0 0 24 24"><use href="#star" fill="${k<stars?"#ffc83a":"#d8c6ad"}"/></svg>`).join("")}</div>
-  <p>${G.ok} de ${total} respuestas correctas${stars?"":" · perdiste 1 vida"}</p>
+  <p>${G.ok} de ${total} respuestas correctas${stars?"":" · perdiste 1 vida"}</p>${coinsWon?`<p class="big">● +${coinsWon}</p>`:""}
   ${won?`<p><b>${esc(ZN.prize)}</b></p>`:""}
   ${canNext?`<button class="btn gold" data-act="next">Siguiente pase</button>`:""}
   ${!stars&&G.mode!=="diario"?`<button class="btn gold" data-act="retry">Revancha</button>`:""}
@@ -390,7 +442,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.zone){zi=+t.dataset.zone;Z=ZS[zi];half=null;return renderHome()}
   if(t.dataset.style){save.style=t.dataset.style;persist();return renderHome()}
   if(t.id==="back")return renderHome();
-  if(t.id==="play"){splashed=true;if(!save.me.set)tab="jugador";return renderHome()}
+  if(t.id==="play"){splashed=true;if(!save.onb&&!save.me.set)return onboarding(0);tab=save.me.set?"inicio":"vestuario";return renderHome()}
   if(t.dataset.base){save.me.base=+t.dataset.base;persist();return renderHome()}
   if(t.dataset.color){save.me.color=t.dataset.color;applyKit();persist();return renderHome()}
   if(t.id==="daily")return startMatch("diario",0);
@@ -403,14 +455,31 @@ document.addEventListener("click",e=>{
   if(a==="skip"){closeModal();next()}
   if(a==="adlife")fakeAd("Video con recompensa: +1 vida",()=>{save.lives++;persist();renderHome()});
   if(a==="close")closeModal();
+  if(a==="onbnext")return onboarding(+t.dataset.k2);
+  if(a==="onbskip"){save.onb=true;persist();tab="vestuario";return renderHome()}
+  if(a.startsWith("go-")){tab=a==="go-duelos"?"diario":a.slice(3);half=null;return renderHome()}
+  if(a==="playnext"){let g=0;while(save.stars[g]>0&&g<ZS.length*ZL-1)g++;zi=Math.floor(g/ZL);Z=ZS[zi];tab="historia";return startMatch("historia",g)}
+  if(a==="bonus"){if(save.bonusDay===today)return modal(`<h2>Bono diario</h2><p>Ya lo abriste hoy. Vuelve en ${untilMidnight()}.</p><button class="btn alt" data-act="close">Cerrar</button>`);
+    modal(`<h2 class="ribbon">¡Bono diario!</h2><p>Elegí una pelota para tu premio de hoy.</p><div class="balls">${[...Array(9)].map((_,k)=>`<button data-act="pickball" data-k2="${k}" aria-label="Pelota ${k+1}">⚽</button>`).join("")}</div>`)}
+  if(a==="pickball"){const prizes=[[100,0],[150,0],[200,0],[300,0],[50,1],[100,1],[500,0],[0,2],[250,0]],pr=prizes[Math.floor(Math.random()*prizes.length)];
+    save.coins+=pr[0];save.lives+=pr[1];save.bonusDay=today;persist();closeModal();
+    modal(`<h2>¡Premio!</h2><p class="big">${pr[0]?`● ${pr[0]} monedas`:""}${pr[0]&&pr[1]?" + ":""}${pr[1]?`❤ ${pr[1]} vida${pr[1]>1?"s":""}`:""}</p><button class="btn gold" data-act="closehome">Genial</button>`)}
+  if(a==="closehome"){closeModal();return renderHome()}
+  if(a==="freevid"){const v=save.videoDay===today?save.videos:0;if(v>=3)return modal(`<h2>Videos gratis</h2><p>Ya viste los 3 de hoy. Vuelven en ${untilMidnight()}.</p><button class="btn alt" data-act="close">Cerrar</button>`);
+    fakeAd("Video con recompensa: 75 monedas",()=>{save.videoDay=today;save.videos=v+1;save.coins+=75;persist();renderHome()})}
+  if(a==="refill"){if(save.coins<300)return modal(`<h2>Te faltan monedas</h2><p>Necesitás 300.</p><button class="btn alt" data-act="close">Cerrar</button>`);save.coins-=300;save.lives=Math.max(save.lives,5);persist();renderHome()}
+  if(a==="buychibi"){if(save.chibi)return;if(save.coins<1500)return modal(`<h2>Te faltan monedas</h2><p>Necesitás 1500.</p><button class="btn alt" data-act="close">Cerrar</button>`);save.coins-=1500;save.chibi=true;persist();renderHome()}
+  if(a==="buycoins1"){save.coins+=1000;persist();renderHome()}
+  if(a==="buycoins2"){save.coins+=5000;save.lives+=3;persist();renderHome()}
+  if(a==="settings")modal(`<h2>Ajustes</h2><p>Versión de prueba ${esc(String(D.version||1))}.</p><button class="btn" data-act="go-vestuario">Cambiar mi jugador</button><button class="btn alt" data-act="close">Cerrar</button>`);
   if(a==="duelrandom"){t.disabled=true;Duel.random(save.me.name,duelQids()).then(id=>Duel.get(id)).then(d=>{RES=[];if(d&&Duel.myTurn(d))startDuel(d);else renderHome()})}
   if(a==="duelinvite"||a==="rematch"){t.disabled=true;Duel.create(save.me.name,duelQids(),false).then(async id=>{
     const url=(ONLINE.shareUrl||`https://${ONLINE.firebase.projectId}.web.app/`)+"?duelo="+id,txt=`Te desafío a un duelo en De potrero a la final ⚽ ${url}`;
     try{if(navigator.share)await navigator.share({text:txt});else location.href="https://wa.me/?text="+encodeURIComponent(txt)}catch(e){}
     const d=await Duel.get(id);RES=[];if(d)startDuel(d)})}
-  if(a==="meok"){save.me.set=true;persist();if(online)Duel.saveProfile({nick:save.me.name,base:save.me.base,color:save.me.color,num:save.me.num});tab="historia";return renderHome()}
+  if(a==="meok"){save.me.set=true;persist();if(online)Duel.saveProfile({nick:save.me.name,base:save.me.base,color:save.me.color,num:save.me.num});tab="inicio";return renderHome()}
   if(a==="unlockad")fakeAd("Video con recompensa: desbloquear chibi",()=>{save.chibi=true;save.style="chibi";persist();renderHome()});
-  if(a==="buynoads"){save.noAds=true;save.chibi=true;persist();renderHome()}
+  if(a==="buynoads"){if(!save.noAds)save.coins+=1000;save.noAds=true;save.chibi=true;persist();renderHome()}
   if(a==="map"){closeModal();maybeInterstitial(renderHome)}
   if(a==="next"){const{mode,lv}=G;closeModal();if(mode==="historia"){zi=Math.floor((lv+1)/ZL);Z=ZS[zi];half=null}maybeInterstitial(()=>startMatch(mode,lv+1))}
   if(a==="retry"){const{mode,lv}=G;closeModal();startMatch(mode,lv)}
