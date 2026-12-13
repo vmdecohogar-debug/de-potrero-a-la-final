@@ -2,7 +2,7 @@
 :root{--bg1:#0B132B;--bg2:#050814;--card:#0f1a38;--line:#ffffff1c;--txt:#f4f7ff;--mut:#8a96b3;
  --green:#00E676;--green2:#00b85c;--gold:#FFD600;--gold2:#c99a00;--ok:#00E676;--bad:#FF4D5A;
  --tf:Montserrat,system-ui,sans-serif;--bf:Inter,system-ui,sans-serif;--fs:1;
- --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+ --safe-t:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));--safe-b:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}
 body.cb{--ok:#3D9BFF;--bad:#FF9F1C}
 body.big{--fs:1.15}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -233,3 +233,20 @@ h1,h2,h3,.tf{font-family:var(--tf);font-weight:800;letter-spacing:.2px}
 /* menos movimiento */
 body.calm *,body.calm *:before,body.calm *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 body.calm .vm .b{animation-duration:.01ms!important}
+
+/* v1.0.1: inicio entero en una pantalla */
+.scr.home{height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding-bottom:calc(84px + var(--safe-b))}
+.scr.home .hero{margin-top:auto}
+.scr.home .panor{height:72%}
+@media (max-height:760px){.scr.home .hero{padding:14px 16px}.scr.home .ht{font-size:30px}.scr.home .row2{margin-top:10px}.scr.home .card{padding:10px 12px}.scr.home .stats{margin-top:10px}.scr.home .stats b{font-size:18px}.scr.home .bigbtn{margin-top:10px}}
+@media (max-height:680px){.scr.home .sub,.scr.home .stats{display:none}}
+/* jugadas: resaltar las disponibles */
+.act:not(:disabled){border:1.5px solid var(--green);box-shadow:0 5px 0 #0a5a33,0 0 18px #00e67633}
+.act:not(:disabled) .ai{background:#00e67622;animation:actpulse 1.6s ease-in-out infinite}
+.act:disabled{opacity:1;filter:grayscale(1);background:#0d1328;border:1px dashed #ffffff22;box-shadow:none}
+.act:disabled b,.act:disabled small{color:#6b7590}
+.act .lock{margin-left:auto;font:800 11px var(--tf);letter-spacing:1px;color:#6b7590;padding:4px 8px;border-radius:8px;background:#ffffff0a}
+@keyframes actpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+body.calm .act .ai{animation:none}
+html,body{background:#050814}
+.who{min-width:0;flex:1}.who b,.who small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

@@ -239,10 +239,9 @@ function matchHead(){const g=G,mode=g.mode==="level";
 function renderMatch(){busy=false;clearInterval(tick);const g=G;let body="";
   if(g.phase==="act"){const s=g.sec,shotD=s===4?2:3,shotL=s===4?"aShotNear":s===3?"aShotFar":s===2?"aShotMid":"aShotNo";
     const lvl=d=>`<span class="lvl l${d}">${T(["","easy","medium","hard"][d])}</span>`;
+    const act=(k,off,desc,why,d)=>`<button class="act slidein" data-act="play" data-v="${k}" ${off?"disabled":""}><span class="ai">${sv(k,30)}</span><div><b>${T({short:"aShort",long:"aLong",shot:"aShot"}[k])}</b><small>${T(off?why:desc)}</small></div>${off?`<span class="lock">🔒 ${T("notNow")}</span>`:lvl(d)}</button>`;
     body=`<div class="phase">${T("chooseAction")}</div><div class="acts">
-    <button class="act slidein" data-act="play" data-v="short" ${s>=4?"disabled":""}><span class="ai">${sv("short",30)}</span><div><b>${T("aShort")}</b><small>${T("aShortD")}</small></div>${lvl(effD(1,g.zi))}</button>
-    <button class="act slidein" data-act="play" data-v="long" ${s>=3?"disabled":""}><span class="ai">${sv("long",30)}</span><div><b>${T("aLong")}</b><small>${T("aLongD")}</small></div>${lvl(effD(2,g.zi))}</button>
-    <button class="act slidein" data-act="play" data-v="shot" ${s<2?"disabled":""}><span class="ai">${sv("shot",30)}</span><div><b>${T("aShot")}</b><small>${T(shotL)}</small></div>${s>=2?lvl(effD(shotD,g.zi)):""}</button></div>`}
+    ${act("short",s>=4,"aShortD","noShort",effD(1,g.zi))}${act("long",s>=3,"aLongD","noLong",effD(2,g.zi))}${act("shot",s<2,shotL,"aShotNo",effD(shotD,g.zi))}</div>`}
   else body=qCard();
   $("#app").innerHTML=`<main class="scr match">${matchHead()}${body}</main>`;
   if(g.phase!=="act")startTimer()}

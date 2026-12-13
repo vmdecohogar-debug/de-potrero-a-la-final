@@ -1,5 +1,10 @@
 {
- "title": ["DE", "POTRERO", "A LA", "FINAL"],
+ "title": [
+  "DE",
+  "POTRERO",
+  "A LA",
+  "FINAL"
+ ],
  "tapToPlay": "Tocá para jugar",
  "loading": "Cargando…",
  "next": "Siguiente",
@@ -68,14 +73,20 @@
  "aShotNear": "Desde el área",
  "aShotFar": "De afuera del área",
  "aShotMid": "Desde mitad de cancha",
- "aShotNo": "Acercate más",
+ "aShotNo": "Muy lejos: llegá a mitad de cancha",
  "easy": "Fácil",
  "medium": "Media",
  "hard": "Difícil",
  "defendT": "¡Contraataque del rival!",
  "defendP": "Respondé bien para recuperar la pelota.",
  "kickoffRival": "Saca el rival",
- "sec": ["Tu área", "Defensa", "Mitad de cancha", "Ataque", "Área rival"],
+ "sec": [
+  "Tu área",
+  "Defensa",
+  "Mitad de cancha",
+  "Ataque",
+  "Área rival"
+ ],
  "goalUs": "¡GOOOL!",
  "goalThem": "Gol del rival",
  "saved": "¡Atajó!",
@@ -112,18 +123,54 @@
  "gotIt": "¡Entendido!",
  "ach": "¡Logro desbloqueado!",
  "achList": {
-  "gol1": ["Primer gol", "Hacé tu primer gol"],
-  "hat": ["Hat-trick", "3 goles en un mismo partido"],
-  "muro": ["Muralla", "Ganá sin que te hagan goles"],
-  "perf": ["Partido perfecto", "Ganá sin errar ninguna pregunta"],
-  "perf10": ["Diez de diez", "10 partidos perfectos"],
-  "canon": ["Cañonero", "3 goles de tiro lejano"],
-  "remo": ["Remontada", "Ganá un partido que ibas perdiendo"],
-  "racha7": ["Semana completa", "Racha de 7 días en el desafío diario"],
-  "a100": ["Cien aciertos", "100 respuestas correctas"],
-  "a500": ["Enciclopedia", "500 respuestas correctas"],
-  "zona1": ["Dueño del potrero", "Ganá la final de la Zona 1"],
-  "est60": ["Lluvia de estrellas", "Juntá 60 estrellas"]
+  "gol1": [
+   "Primer gol",
+   "Hacé tu primer gol"
+  ],
+  "hat": [
+   "Hat-trick",
+   "3 goles en un mismo partido"
+  ],
+  "muro": [
+   "Muralla",
+   "Ganá sin que te hagan goles"
+  ],
+  "perf": [
+   "Partido perfecto",
+   "Ganá sin errar ninguna pregunta"
+  ],
+  "perf10": [
+   "Diez de diez",
+   "10 partidos perfectos"
+  ],
+  "canon": [
+   "Cañonero",
+   "3 goles de tiro lejano"
+  ],
+  "remo": [
+   "Remontada",
+   "Ganá un partido que ibas perdiendo"
+  ],
+  "racha7": [
+   "Semana completa",
+   "Racha de 7 días en el desafío diario"
+  ],
+  "a100": [
+   "Cien aciertos",
+   "100 respuestas correctas"
+  ],
+  "a500": [
+   "Enciclopedia",
+   "500 respuestas correctas"
+  ],
+  "zona1": [
+   "Dueño del potrero",
+   "Ganá la final de la Zona 1"
+  ],
+  "est60": [
+   "Lluvia de estrellas",
+   "Juntá 60 estrellas"
+  ]
  },
  "profile": "Perfil",
  "name": "Nombre",
@@ -160,5 +207,8 @@
  "quitP": "Si salís ahora, el partido cuenta como perdido.",
  "quitYes": "Salir igual",
  "quitNo": "Seguir jugando",
- "version": "Versión de prueba"
+ "version": "Versión de prueba",
+ "noShort": "Ya estás en el área: ¡rematá!",
+ "noLong": "Estás muy cerca para un pase largo",
+ "notNow": "No ahora"
 }
