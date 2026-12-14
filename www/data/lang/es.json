@@ -210,5 +210,10 @@
  "version": "Versión de prueba",
  "noShort": "Ya estás en el área: ¡rematá!",
  "noLong": "Estás muy cerca para un pase largo",
- "notNow": "No ahora"
+ "notNow": "No ahora",
+ "resetB": "Empezar de cero",
+ "resetT": "¿Empezar de cero?",
+ "resetP": "Se borra todo tu progreso en este dispositivo: niveles, estrellas, monedas, medallas y racha. Vuelve a aparecer la bienvenida para elegir idioma y país.",
+ "resetYes": "Sí, borrar todo",
+ "cancel": "Cancelar"
 }

@@ -209,7 +209,7 @@ function profile(){const c=cname(save.country||"AR");
   <div class="list"><button class="opt" data-act="pickcountry"><span class="fl">${c[2]}</span><div>${T("country")}<small>${c[1]}</small></div></button>
   <button class="opt" data-act="picklang"><span class="fl">🇪🇸</span><div>${T("language")}<small>Español</small></div></button>
   <button class="opt" disabled><span class="fl">☁</span><div>${T("saveGoogle")}<small>${T("saveGoogleD")}</small></div><span class="pill">${T("soon")}</span></button></div>
-  <div class="sect">${T("a11y")}</div>${a11yOpts()}<p class="note">${T("version")} ${esc(String(D.version||""))}</p>`}
+  <div class="sect">${T("a11y")}</div>${a11yOpts()}<button class="bigbtn ghost" data-act="reset" style="margin-top:18px">${T("resetB")}</button><p class="note">${T("version")} ${esc(String(D.version||""))}</p>`}
 
 /* ===== preguntas sin repetir, según dificultad ===== */
 function pickQ(d,key="m"){const local=save.country==="AR"&&Math.random()<.25,pool=local?LOCAL_AR:GENERAL,seen=new Set(save.seen[key]||[]);
@@ -341,6 +341,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="buy"){if(v==="prem"){save.noAds=true;save.coins+=1000}if(v==="c1")save.coins+=1000;if(v==="c2"){save.coins+=5000;save.lives+=3}
     if(v==="refill"){if(save.coins<300)return modal(`<h2>${T("needCoins")}</h2><button class="bigbtn ghost" data-act="close">${T("close")}</button>`);save.coins-=300;save.lives=Math.max(5,save.lives)}
     persist();sfx("coin");return render()}
+  if(a==="reset")return modal(`<h2>${T("resetT")}</h2><p>${T("resetP")}</p><button class="bigbtn ghost" data-act="close">${T("cancel")}</button><button class="bigbtn" style="background:var(--bad);box-shadow:0 5px 0 #8a1d26" data-act="resetyes">${T("resetYes")}</button>`);
+  if(a==="resetyes"){try{localStorage.removeItem(KEY);localStorage.removeItem(OLDKEY)}catch(e){}location.reload();return}
   if(a==="pickcountry")return modal(`<h2>${T("country")}</h2><div class="opts" style="text-align:left">${COUNTRIES.map(([k,n,f])=>`<button class="opt" data-act="country" data-v="${k}" aria-pressed="${save.country===k}"><span class="fl">${f}</span>${n}</button>`).join("")}</div>`);
   if(a==="picklang")return modal(`<h2>${T("language")}</h2><div class="opts" style="text-align:left">${LANGS.map(([k,n,f,on])=>`<button class="opt" ${on?"data-act=\"close\"":"disabled"} aria-pressed="${save.lang===k}"><span class="fl">${f}</span>${n}${on?"":`<span class="pill">${T("soon")}</span>`}</button>`).join("")}</div>`);
   if(a==="duelplay"){const d=duels.find(x=>x.id===v);if(d)startDuel(d);return}
