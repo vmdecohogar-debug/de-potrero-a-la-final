@@ -1,0 +1,105 @@
+{
+ "tapToPlay": "Toca para jugar",
+ "onbLangT": "Elige tu idioma",
+ "onbLangP": "Puedes cambiarlo cuando quieras en tu perfil.",
+ "onbCountryT": "¿De dónde eres?",
+ "onbCountryP": "Lo usamos para las preguntas de tu país, la forma de hablar y el ranking. Lo detectamos solo, pero puedes cambiarlo.",
+ "onbA11yT": "¿Necesitas alguna ayuda para jugar?",
+ "onbA11yP": "Activa lo que te sirva. Todo se puede cambiar después en tu perfil.",
+ "a11yVibD": "El celular vibra al acertar o fallar",
+ "chooseAction": "¿Qué jugada haces?",
+ "aShortD": "Fácil · avanzas 1",
+ "aLongD": "Media · avanzas 2",
+ "aShotNo": "Muy lejos: llega a mitad de cancha",
+ "aShotMid": "Desde mitad de cancha",
+ "defendP": "Responde bien para recuperar la pelota.",
+ "sec": [
+  "Tu área",
+  "Defensa",
+  "Mitad de cancha",
+  "Ataque",
+  "Área rival"
+ ],
+ "saved": "¡Atajó!",
+ "recovered": "¡Recuperaste la pelota!",
+ "lost": "Perdiste la pelota",
+ "halfT": "Medio tiempo",
+ "toMap": "Volver a la cancha",
+ "extraTimeD": "Mira un video y juega una última jugada en ataque",
+ "noLivesP": "Espera a que se recarguen o mira un video para sumar una.",
+ "tutP1": "Cada pregunta son unos 10 minutos de juego. Ganas si terminas arriba en el marcador.",
+ "tutT2": "Tú eliges la jugada",
+ "tutP2": "Pase corto: pregunta fácil, avanzas un tramo. Pase largo: media, avanzas dos. Remate: difícil, y cuanto más lejos, más difícil.",
+ "tutT3": "Si fallas, contraataca el rival",
+ "tutP3": "Te toca una pregunta para defender. Si la fallas, te marcan el gol.",
+ "achList": {
+  "gol1": [
+   "Primer gol",
+   "Marca tu primer gol"
+  ],
+  "hat": [
+   "Hat-trick",
+   "3 goles en un mismo partido"
+  ],
+  "muro": [
+   "Muralla",
+   "Gana sin recibir goles"
+  ],
+  "perf": [
+   "Partido perfecto",
+   "Gana sin fallar ninguna pregunta"
+  ],
+  "perf10": [
+   "Diez de diez",
+   "10 partidos perfectos"
+  ],
+  "canon": [
+   "Cañonero",
+   "3 goles de tiro lejano"
+  ],
+  "remo": [
+   "Remontada",
+   "Gana un partido que ibas perdiendo"
+  ],
+  "racha7": [
+   "Semana completa",
+   "Racha de 7 días en el desafío diario"
+  ],
+  "a100": [
+   "Cien aciertos",
+   "100 respuestas correctas"
+  ],
+  "a500": [
+   "Enciclopedia",
+   "500 respuestas correctas"
+  ],
+  "zona1": [
+   "Dueño del potrero",
+   "Gana la final de la Zona 1"
+  ],
+  "est60": [
+   "Lluvia de estrellas",
+   "Junta 60 estrellas"
+  ]
+ },
+ "saveGoogleD": "Para no perder nada si cambias de celular. Se activa con la versión online.",
+ "shopRefillD": "Vuelves a tener 5 vidas",
+ "rankSoon": "El ranking con otros jugadores de tu país se activa con la versión online. También podrás armar tu propio equipo con amigos y ponerle el nombre que quieras.",
+ "notifB": "Juega el desafío de hoy y no pierdas tu racha.",
+ "quitP": "Si sales ahora, el partido cuenta como perdido.",
+ "noShort": "Ya estás en el área: ¡dispara!",
+ "resetP": "Se borra todo tu progreso en este dispositivo: niveles, estrellas, monedas, medallas y racha. Vuelve a aparecer la bienvenida para elegir idioma y país.",
+ "aShot": "Remate al arco",
+ "letsGo": "¡A la cancha!",
+ "levelP": "Partido de 90 minutos. Cada acierto lleva la pelota hacia el arco rival.",
+ "zones": [
+  {},
+  {},
+  {},
+  {},
+  {},
+  {
+   "prize": "¡Eres campeón del mundo!"
+  }
+ ]
+}
