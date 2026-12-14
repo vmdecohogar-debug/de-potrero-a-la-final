@@ -144,7 +144,7 @@ function render(){clearInterval(tick);G=null;busy=false;if(save.week!==weekKey()
   else if(tab==="desafios")body=challenges();
   else if(tab==="tienda")body=shop();
   else body=profile();
-  $("#app").innerHTML=`<main class="scr ${tab==="inicio"?"home":""}">${body}</main>${nav()}`;scrollTo(0,0);
+  $("#app").innerHTML=`<main class="scr ${tab==="inicio"?"home":tab==="cancha"?"mapv":""}">${body}</main>${nav()}`;scrollTo(0,0);
   if(tab==="desafios"&&ONLINE.enabled)loadDuel();
   if(tab==="cancha"){const c=document.querySelector(".nd.cur");if(c)c.scrollIntoView({block:"center"})}}
 function home(){const lv=curLevel(),zi=Math.floor(lv/ZL),z=ZS[zi],inZ=lv%ZL,fin=inZ===ZL-1,done=save.lastDaily===today;
@@ -170,7 +170,7 @@ function mapView(){const zi=mapZone,z=ZS[zi],cur=curLevel(),dirt=z.look==="potre
   const stripes=[...Array(9)].map((_,i)=>`<rect x="18" y="${10+i*70}" width="${W-36}" height="35" fill="#fff" opacity=".03"/>`).join("");
   return `${topbar()}<div class="mhead"><div><div class="tag">${T("zone")} ${zi+1} · ${esc(zShort(z))}</div><div class="mt">${T("mapT")}</div></div></div>
   <div class="zones">${ZS.map((q,k)=>`<button data-act="zone" data-v="${k}" aria-pressed="${k===zi}" ${zoneOpen(k)?"":"disabled"}>${zoneOpen(k)?k+1:"🔒"}</button>`).join("")}</div>
-  <div class="pw"><svg class="pitch" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+  <div class="pw"><svg class="pitch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
   <rect x="18" y="10" width="${W-36}" height="${H-20}" rx="14" fill="url(#pg)"/>${stripes}
   <g stroke="#fff" stroke-opacity="${dirt?.28:.22}" stroke-width="2" fill="none"><rect x="30" y="22" width="${W-60}" height="${H-44}" rx="4"/><line x1="30" y1="${H/2}" x2="${W-30}" y2="${H/2}"/><circle cx="195" cy="${H/2}" r="48"/>
   <rect x="105" y="22" width="180" height="80"/><rect x="150" y="22" width="90" height="30"/><rect x="105" y="${H-102}" width="180" height="80"/><rect x="150" y="${H-52}" width="90" height="30"/></g>
