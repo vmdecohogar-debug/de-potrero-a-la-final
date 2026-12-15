@@ -715,5 +715,7 @@
    "Settimana delle Leggende",
    "Grandi tornei e campioni. Le partite vinte valgono doppio."
   ]
- }
+ },
+ "teamName": "Nome della tua squadra",
+ "teamPh": "Es. I Ragazzi del Quartiere"
 }

@@ -715,5 +715,7 @@
    "Semaine des légendes",
    "Grands tournois et champions. Les matchs gagnés comptent double."
   ]
- }
+ },
+ "teamName": "Nom de ton équipe",
+ "teamPh": "Ex. : Les Rois du Quartier"
 }

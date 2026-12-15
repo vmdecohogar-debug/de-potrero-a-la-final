@@ -608,5 +608,7 @@
    "Semana de Leyendas",
    "Torneos y campeones de siempre. Los partidos ganados valen doble."
   ]
- }
+ },
+ "teamName": "Nombre de tu equipo",
+ "teamPh": "Ej: Los Pibes del Barrio"
 }

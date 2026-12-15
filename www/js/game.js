@@ -294,7 +294,7 @@ function shop(){return `${topbar()}<div class="sect">${T("navShop")}</div><div c
 /* ===== perfil: logros, idioma, país y accesibilidad ===== */
 function profile(){const c=cname(save.country||"AR");
   return `${topbar()}${trophyRoom()}<button class="offer albumb" data-act="mine">${IC("trofeo")}<div><b>${T("mineT")}</b><small>${T("mineD")}</small></div></button><button class="offer albumb" data-act="album">${IC("estrella")}<div><b>${T("albumT")}</b><small>${T("albumD",{n:Object.keys(save.dex||{}).filter(k=>PL[cpar(k)[0]]).length,t:PL.length*3})}</small></div></button><div class="sect">${T("medals")} · ${Object.keys(save.ach).length}/${ACH.length}</div><div class="medals">${ACH.map(id=>{const[n,d]=L.achList[id];return `<div class="medal ${save.ach[id]?"on":""}"><img src="img/icons/${ACH_ICON[id]}.webp" alt=""><b>${esc(n)}</b><small>${esc(d)}</small></div>`}).join("")}</div>
-  <div class="sect">${T("profile")}</div><input class="inp" id="nm" maxlength="14" value="${esc(save.name)}" aria-label="${T("name")}" style="margin-top:10px">
+  <div class="sect">${T("profile")}</div><label class="lbin">${T("name")}</label><input class="inp" id="nm" maxlength="14" value="${esc(save.name)}" aria-label="${T("name")}"><label class="lbin">${T("teamName")}</label><input class="inp" id="tm" maxlength="20" value="${esc(save.team||"")}" placeholder="${T("teamPh")}" aria-label="${T("teamName")}" autocomplete="off">
   <div class="list"><button class="opt" data-act="pickcountry"><span class="fl">${c[2]}</span><div>${T("country")}<small>${c[1]}</small></div></button>
   <button class="opt" data-act="picklang"><span class="fl">${(LANGS.find(x=>x[0]===save.lang)||LANGS[0])[2]}</span><div>${T("language")}<small>${(LANGS.find(x=>x[0]===save.lang)||LANGS[0])[1]}</small></div></button>
   <button class="opt" disabled><span class="fl">☁</span><div>${T("saveGoogle")}<small>${T("saveGoogleD")}</small></div><span class="pill">${T("soon")}</span></button></div>
@@ -323,7 +323,7 @@ function tutorial(i){const s=[["⏱","tutT1","tutP1"],["⚽","tutT2","tutP2"],["
 function kickoff(){handPick(()=>{sfx("whistle");renderMatch()})}
 function matchHead(){const g=G,mode=g.mode==="level";
   return `<div class="mbg" style="background-image:url(${mode?g.z.background:ZS[0].background})"></div>
-  <div class="qtop"><button class="back" data-act="quit" aria-label="${T("quit")}">‹</button><div class="score"><span>${shirt(eqItem("kit"),20)}<br>${T("us")}</span><b>${g.us} – ${g.them}</b><span>${esc(g.rival.toUpperCase())}</span></div><span class="clock">${Math.min(90,g.min)}'</span></div>
+  <div class="qtop"><button class="back" data-act="quit" aria-label="${T("quit")}">‹</button><div class="score"><span>${shirt(eqItem("kit"),20)}<br><em class="tmn ${(save.team||"").length>12?"long":""}">${esc(save.team?save.team.toUpperCase():T("us"))}</em></span><b>${g.us} – ${g.them}</b><span>${esc(g.rival.toUpperCase())}</span></div><span class="clock">${Math.min(90,g.min)}'</span></div>
   ${mode?`<div class="strip ${g.z.look==="potrero"&&save.eq.grass==="g0"?"dirt":""}" style="${g.z.look==="potrero"&&save.eq.grass==="g0"?"":`background:linear-gradient(90deg,${eqItem("grass")[3]},${eqItem("grass")[2]} 50%,${eqItem("grass")[3]})`}"><span class="gl"></span><span class="gr"></span>${[0,1,2,3,4].map(i=>`<i class="${i===g.sec?"on":""}"></i>`).join("")}<span class="ball" style="left:${10+g.sec*20}%"><img src="img/icons/pelota.webp" alt=""></span></div>
   <div class="secname"><span>${T("sec")[g.sec]}</span><b>${g.phase==="def"?"🛡 "+T("defendT"):""}</b></div>`:""}`}
 function renderMatch(){busy=false;clearInterval(tick);const g=G;let body="";
@@ -921,7 +921,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
     try{if(navigator.share)await navigator.share({text:txt});else location.href="https://wa.me/?text="+encodeURIComponent(txt)}catch(e){}const d=await Duel.get(id);if(d)startDuel(d)});return}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="frq"){const b=document.querySelector('[data-act="frsearch"]');if(b)b.click()}});
-let nickT=null;document.addEventListener("input",e=>{if(e.target.id==="nm"&&save.onb){save.name=e.target.value.trim().slice(0,14)||save.name;persist();clearTimeout(nickT);nickT=setTimeout(()=>{if(online&&window.Duel)Duel.profile(save.name,save.fcode).catch(()=>{})},1500)}});
+let nickT=null;document.addEventListener("input",e=>{if(e.target.id==="tm"){save.team=e.target.value.replace(/\s+/g," ").trimStart().slice(0,20);persist();return}if(e.target.id==="nm"&&save.onb){save.name=e.target.value.trim().slice(0,14)||save.name;persist();clearTimeout(nickT);nickT=setTimeout(()=>{if(online&&window.Duel)Duel.profile(save.name,save.fcode).catch(()=>{})},1500)}});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".nd[data-lv]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 setInterval(()=>{if(!G&&save.lives<5){const b=save.lives;regen();if(save.lives!==b&&document.querySelector(".top"))render()}},60e3);
 if(D.testTools)window.__t={panorama:(i,l)=>panorama(ZS[i],i,l,()=>{})};

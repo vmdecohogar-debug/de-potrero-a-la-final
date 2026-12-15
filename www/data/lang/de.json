@@ -715,5 +715,7 @@
    "Legenden-Woche",
    "Große Turniere und Meister. Gewonnene Spiele zählen doppelt."
   ]
- }
+ },
+ "teamName": "Name deines Teams",
+ "teamPh": "Z. B. Kiezkicker"
 }
