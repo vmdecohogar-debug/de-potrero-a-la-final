@@ -596,5 +596,17 @@
  "cardN_ht": "Trainer",
  "cardN_x2": "VAR",
  "shieldSave": "Der Torwart hält! 🧤",
- "shieldDt": "Der Schild hat dein Vertrauen geschützt 🧤"
+ "shieldDt": "Der Schild hat dein Vertrauen geschützt 🧤",
+ "cardD_ff": "Notizbuch",
+ "cardD_t10": "Stoppuhr",
+ "cardD_sw": "Wechseltafel",
+ "cardD_sh": "Vorstand",
+ "cardD_ht": "Taktiktafel",
+ "cardD_x2": "Videoanalyse",
+ "dtPackT": "Trainer-Päckchen",
+ "dtPackGot": "+1 Trainer-Päckchen",
+ "albumPl": "Spielerkarten",
+ "albumDt": "Trainerkarten",
+ "onlyPl": "Nur auf dem Platz",
+ "onlyDt": "Nur im Trainermodus"
 }

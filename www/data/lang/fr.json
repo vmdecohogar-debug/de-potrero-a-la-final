@@ -596,5 +596,17 @@
  "cardN_ht": "Coach",
  "cardN_x2": "VAR",
  "shieldSave": "Le gardien l'arrête ! 🧤",
- "shieldDt": "Le bouclier a protégé ta confiance 🧤"
+ "shieldDt": "Le bouclier a protégé ta confiance 🧤",
+ "cardD_ff": "Carnet",
+ "cardD_t10": "Chrono",
+ "cardD_sw": "Panneau",
+ "cardD_sh": "Direction",
+ "cardD_ht": "Tableau",
+ "cardD_x2": "Vidéo",
+ "dtPackT": "Pochette du coach",
+ "dtPackGot": "+1 pochette du coach",
+ "albumPl": "Cartes joueur",
+ "albumDt": "Cartes du coach",
+ "onlyPl": "Terrain seulement",
+ "onlyDt": "Mode coach seulement"
 }

@@ -601,3 +601,11 @@ body.calm .pcard,body.calm .pcard>img,body.calm .pcard:after,body.calm .pack.art
 .tfx-c i{position:relative;flex:1;height:100%;background:linear-gradient(180deg,#0f1a3a,#050814);border-left:1px solid #00e67633;transform-origin:center;animation:tfC .26s calc(var(--i)*.014s) cubic-bezier(.6,0,.4,1) both;box-shadow:inset 3px 0 0 #ffd60066}
 .tfx-c.open i{animation:tfCo .3s calc(var(--i)*.014s) cubic-bezier(.6,0,.4,1) both}
 @keyframes tfC{from{transform:rotateY(90deg)}to{transform:none}}@keyframes tfCo{to{transform:rotateY(-90deg)}}
+/* cartas y sobre del DT */
+
+.pcard.dtc{box-shadow:0 0 0 2px #ffd60066 inset}
+.dtgot{--rc:#ffd600;display:flex;align-items:center;gap:10px;margin:8px auto;background:#2a2208;border:1.5px solid #ffd600;border-radius:14px;padding:6px 14px;color:#ffd600;font:800 14px var(--tf);animation:goldpulse 1.6s ease-in-out infinite}
+.dtgot img{height:46px}
+.modal .sub small{font:600 11px var(--bf);color:var(--mut);text-transform:none}
+.pk-ic.dtb{background:linear-gradient(160deg,#ffd600,#8a6a00 45%,#13204a 46%)}
+.flip3 .pc-hd b{font-size:clamp(8px,2.5vw,11px)}

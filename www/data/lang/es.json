@@ -489,5 +489,17 @@
  "cardN_ht": "DT",
  "cardN_x2": "VAR",
  "shieldSave": "¡Atajó el arquero! 🧤",
- "shieldDt": "El escudo te cuidó la confianza 🧤"
+ "shieldDt": "El escudo te cuidó la confianza 🧤",
+ "cardD_ff": "Libreta",
+ "cardD_t10": "Cronómetro",
+ "cardD_sw": "Cartel de cambio",
+ "cardD_sh": "Directiva",
+ "cardD_ht": "Pizarra",
+ "cardD_x2": "Video",
+ "dtPackT": "Sobre del DT",
+ "dtPackGot": "+1 sobre del DT",
+ "albumPl": "Cartas de jugador",
+ "albumDt": "Cartas del DT",
+ "onlyPl": "Solo en la cancha",
+ "onlyDt": "Solo en el modo DT"
 }

@@ -596,5 +596,17 @@
  "cardN_ht": "Mister",
  "cardN_x2": "VAR",
  "shieldSave": "Il portiere la salva! 🧤",
- "shieldDt": "Lo scudo ha protetto la tua fiducia 🧤"
+ "shieldDt": "Lo scudo ha protetto la tua fiducia 🧤",
+ "cardD_ff": "Taccuino",
+ "cardD_t10": "Cronometro",
+ "cardD_sw": "Tabellone",
+ "cardD_sh": "Dirigenza",
+ "cardD_ht": "Lavagna",
+ "cardD_x2": "Video",
+ "dtPackT": "Bustina del mister",
+ "dtPackGot": "+1 bustina del mister",
+ "albumPl": "Carte giocatore",
+ "albumDt": "Carte del mister",
+ "onlyPl": "Solo in campo",
+ "onlyDt": "Solo in modalità mister"
 }

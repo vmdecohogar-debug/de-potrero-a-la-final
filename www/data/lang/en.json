@@ -596,5 +596,17 @@
  "cardN_ht": "Coach",
  "cardN_x2": "VAR",
  "shieldSave": "The keeper saved it! 🧤",
- "shieldDt": "The shield protected your trust 🧤"
+ "shieldDt": "The shield protected your trust 🧤",
+ "cardD_ff": "Notebook",
+ "cardD_t10": "Stopwatch",
+ "cardD_sw": "Sub board",
+ "cardD_sh": "Board backing",
+ "cardD_ht": "Tactics board",
+ "cardD_x2": "Video replay",
+ "dtPackT": "Coach pack",
+ "dtPackGot": "+1 coach pack",
+ "albumPl": "Player cards",
+ "albumDt": "Coach cards",
+ "onlyPl": "Pitch only",
+ "onlyDt": "Coach mode only"
 }

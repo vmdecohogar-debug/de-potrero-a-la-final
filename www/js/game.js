@@ -288,12 +288,12 @@ function shop(){return `${topbar()}<div class="sect">${T("navShop")}</div><div c
   <div class="offer">${IC("moneda")}<div><b>${T("shopCoins1")}</b><small>${T("shopCoins1D")}</small></div><button class="bigbtn" data-act="buy" data-v="c1">0,99 USD</button></div>
   <div class="offer">${IC("moneda")}<div><b>${T("shopCoins2")}</b><small>${T("shopCoins2D")}</small></div><button class="bigbtn" data-act="buy" data-v="c2">3,99 USD</button></div>
   <div class="offer">${IC("corazon")}<div><b>${T("shopRefill")}</b><small>${T("shopRefillD")}</small></div><button class="bigbtn" data-act="buy" data-v="refill">${IC("moneda")} 300</button></div></div>
-  <div class="sect">${T("cardsShort")}</div><div class="list"><div class="offer"><span class="pk-ic big"></span><div><b>${T("packT")}</b><small>${T("packD")}</small></div><button class="bigbtn" data-act="packbuy">${IC("moneda")} ${D.packPrice||150}</button></div>
+  <div class="sect">${T("cardsShort")}</div><div class="list"><div class="offer"><span class="pk-ic big"></span><div><b>${T("packT")}</b><small>${T("packD")}</small></div><button class="bigbtn" data-act="packbuy">${IC("moneda")} ${D.packPrice||150}</button></div><div class="offer"><span class="pk-ic big dtb"></span><div><b>${T("dtPackT")}</b><small>${T("onlyDt")}</small></div><button class="bigbtn" data-act="packbuy" data-v="dt">${IC("moneda")} ${D.packPrice||150}</button></div>
   <button class="offer" data-act="${(save.packs||0)>0?"pack":"album"}">${IC("estrella")}<div><b>${T("albumT")}</b><small>${T("packs",{n:save.packs||0})}</small></div></button></div>${cosSection("grass","shopGrass")}${cosSection("kit","shopKits")}${cosSection("board","shopBoards")}<p class="note">${T("fakeBuy")}</p>`}
 
 /* ===== perfil: logros, idioma, país y accesibilidad ===== */
 function profile(){const c=cname(save.country||"AR");
-  return `${topbar()}${trophyRoom()}<button class="offer albumb" data-act="mine">${IC("trofeo")}<div><b>${T("mineT")}</b><small>${T("mineD")}</small></div></button><button class="offer albumb" data-act="album">${IC("estrella")}<div><b>${T("albumT")}</b><small>${T("albumD",{n:Object.keys(save.dex||{}).length,t:PL.length*3})}</small></div></button><div class="sect">${T("medals")} · ${Object.keys(save.ach).length}/${ACH.length}</div><div class="medals">${ACH.map(id=>{const[n,d]=L.achList[id];return `<div class="medal ${save.ach[id]?"on":""}"><img src="img/icons/${ACH_ICON[id]}.webp" alt=""><b>${esc(n)}</b><small>${esc(d)}</small></div>`}).join("")}</div>
+  return `${topbar()}${trophyRoom()}<button class="offer albumb" data-act="mine">${IC("trofeo")}<div><b>${T("mineT")}</b><small>${T("mineD")}</small></div></button><button class="offer albumb" data-act="album">${IC("estrella")}<div><b>${T("albumT")}</b><small>${T("albumD",{n:Object.keys(save.dex||{}).filter(k=>PL[cpar(k)[0]]).length,t:PL.length*3})}</small></div></button><div class="sect">${T("medals")} · ${Object.keys(save.ach).length}/${ACH.length}</div><div class="medals">${ACH.map(id=>{const[n,d]=L.achList[id];return `<div class="medal ${save.ach[id]?"on":""}"><img src="img/icons/${ACH_ICON[id]}.webp" alt=""><b>${esc(n)}</b><small>${esc(d)}</small></div>`}).join("")}</div>
   <div class="sect">${T("profile")}</div><input class="inp" id="nm" maxlength="14" value="${esc(save.name)}" aria-label="${T("name")}" style="margin-top:10px">
   <div class="list"><button class="opt" data-act="pickcountry"><span class="fl">${c[2]}</span><div>${T("country")}<small>${c[1]}</small></div></button>
   <button class="opt" data-act="picklang"><span class="fl">${(LANGS.find(x=>x[0]===save.lang)||LANGS[0])[2]}</span><div>${T("language")}<small>${(LANGS.find(x=>x[0]===save.lang)||LANGS[0])[1]}</small></div></button>
@@ -515,12 +515,14 @@ const PLN=i=>(L.players||[])[i]||"#"+(i+1),POS=p=>(L.pos||["ARQ","DEF","MED","DE
 const cpar=k=>[+String(k).slice(0,-1),String(k).slice(-1)];
 if(save.deck===undefined){save.deck={};save.packs=(save.packs||0)+1;save.welcome=true}
 save.dex=save.dex||{};
-function deckList(){return Object.entries(save.deck||{}).filter(([,u])=>u>0).map(([k])=>k).sort((a,b)=>RAR.indexOf(cpar(b)[1])-RAR.indexOf(cpar(a)[1])||cpar(a)[0]-cpar(b)[0])}
+const isDtK=k=>!!(PL[cpar(k)[0]]||{}).dt,ctxDt=()=>!!(G&&G.mode==="dt");
+if(save.dtPacks===undefined)save.dtPacks=1;
+function deckList(f){return Object.entries(save.deck||{}).filter(([k,u])=>u>0&&(f===undefined||isDtK(k)===f)).map(([k])=>k).sort((a,b)=>RAR.indexOf(cpar(b)[1])-RAR.indexOf(cpar(a)[1])||cpar(a)[0]-cpar(b)[0])}
 function addCard(k){save.deck[k]=(save.deck[k]||0)+RUSE[cpar(k)[1]];save.dex[k]=1}
-function drawCard(){const x=Math.random(),r=x<.05?"o":x<.30?"p":"b";return Math.floor(Math.random()*PL.length)+r}
-const cardTxt=(pw,r)=>{const[pn,pd]=(L.cards||{})[pw]||[pw,""];return [T("cardN_"+pw),String(pn).replace("{s}",TSEC[r]||10),pd]};
-function cardHTML(k,cls="",uses){const[i,r]=cpar(k),c=PL[i]||PL[0],pw=c.pow,[nm,pn]=cardTxt(pw,r),u=uses??(save.deck||{})[k]??RUSE[r];
-  return `<div class="pcard r${r} ${cls}" data-c="${pw}" style="--a:${c.col[0]};--b:${c.col[1]}"><div class="pc-hd"><b>${esc(nm)}</b><small>${esc(pn)}</small></div><img src="img/cartas/${c.img}.webp" alt="">${u>0?`<div class="pc-use">${u}</div>`:""}</div>`}
+function drawCard(dt=false){const x=Math.random(),r=x<.05?"o":x<.30?"p":"b",ids=PL.map((c,i)=>!!c.dt===dt?i:-1).filter(i=>i>=0);return ids[Math.floor(Math.random()*ids.length)]+r}
+const cardTxt=(pw,r,dt)=>{const[pn,pd]=(L.cards||{})[pw]||[pw,""];return [T((dt?"cardD_":"cardN_")+pw),String(pn).replace("{s}",TSEC[r]||10),pd]};
+function cardHTML(k,cls="",uses){const[i,r]=cpar(k),c=PL[i]||PL[0],pw=c.pow,[nm,pn]=cardTxt(pw,r,c.dt),u=uses??(save.deck||{})[k]??RUSE[r];
+  return `<div class="pcard r${r} ${cls}${c.dt?" dtc":""}" data-c="${pw}" style="--a:${c.col[0]};--b:${c.col[1]}"><div class="pc-hd"><b>${esc(nm)}</b><small>${esc(pn)}</small></div><img src="img/cartas/${c.img}.webp" alt="">${u>0?`<div class="pc-use">${u}</div>`:""}</div>`}
 /* 3 lugares de cartas debajo de las preguntas.
    Cancha 1: el 1.º se abre con un video (también en medio de una pregunta); el 2.º y el 3.º se ven bloqueados hasta la cancha 2 y 3.
    Desde la cancha 2: el 1.º libre, el 2.º con video; desde la cancha 3 el 3.º también con video.
@@ -529,7 +531,7 @@ function handSlots(zi){if(save.noAds)return [0,1,2].map(k=>zi>=k?"free":k+1);
   return [zi>=1?"free":"ad",zi>=1?"ad":2,zi>=2?"ad":3]}
 let HAND=null;
 const cardUse=k=>(save.cardUse||{})[k]||0;
-function deckSorted(){const by=save.deckSort||"fav",d=deckList();
+function deckSorted(f){const by=save.deckSort||"fav",d=deckList(f);
   if(by==="fav")return d.sort((a,b)=>cardUse(b)-cardUse(a)||(save.deck[b]||0)-(save.deck[a]||0));
   if(by==="most")return d.sort((a,b)=>(save.deck[b]||0)-(save.deck[a]||0));
   return d}
@@ -538,7 +540,7 @@ function slotHTML(st,c,i,act){if(c)return `<button class="slot full" data-act="$
   if(typeof st==="number")return `<button class="slot lock" disabled>🔒<small>${T("slotLock",{n:st})}</small></button>`;
   if(st==="ad")return `<button class="slot ad" data-act="${act==="slotrm"?"slotad":"hslotad"}" data-v="${i}">▶<small>${T("slotAd")}</small></button>`;
   return `<button class="slot" ${act==="slotrm"?"disabled":`data-act="hslot" data-v="${i}"`}><small>${T("slotEmpty")}</small></button>`}
-function handPick(then){const zi=G.zi||0,st=handSlots(zi),deck=deckSorted();if(!deck.length)return then(),void 0;
+function handPick(then){const zi=G.zi||0,st=handSlots(zi),deck=deckSorted(ctxDt());if(!deck.length)return then(),void 0;
   if(!HAND||HAND.zi!==zi)HAND={zi,open:{},cards:[null,null,null]};
   const can=k=>st[k]==="free"||(st[k]==="ad"&&HAND.open[k]);
   if(!HAND.touched){const pref=(save.hand||[]).filter(k=>deck.includes(k));HAND.cards=[0,1,2].map(k=>can(k)?pref.shift()||null:null)}
@@ -550,10 +552,10 @@ function handPick(then){const zi=G.zi||0,st=handSlots(zi),deck=deckSorted();if(!
 function handGo(){const st=handSlots(HAND.zi);save.hand=HAND.cards.filter(Boolean);persist();
   G.hand=[0,1,2].map(k=>HAND.cards[k]?{k:HAND.cards[k],c:PL[cpar(HAND.cards[k])[0]].pow,r:cpar(HAND.cards[k])[1],used:false}:null);
   G.slots=[0,1,2].map(k=>st[k]==="ad"&&HAND.open[k]?"free":st[k]);HAND.touched=false;const t=HAND.then;closeModal();t()}
-function handBar(){const g=G;if(!g||(g.mode!=="level"&&g.mode!=="dt"))return "";if(!g.slots)g.slots=handSlots(g.zi||0);if(!g.hand)g.hand=[null,null,null];if(!deckList().length&&!g.hand.some(Boolean))return "";
+function handBar(){const g=G;if(!g||(g.mode!=="level"&&g.mode!=="dt"))return "";if(!g.slots)g.slots=handSlots(g.zi||0);if(!g.hand)g.hand=[null,null,null];if(!deckList(ctxDt()).length&&!g.hand.some(Boolean))return "";
   return `<div class="hand">${[0,1,2].map(i=>{const h=g.hand[i];if(h)return `<button class="hc ${h.used?"used":""}" data-act="usecard" data-v="${i}" ${h.used?"disabled":""}>${cardHTML(h.k,"mini",0)}</button>`;return slotHTML(g.slots[i],null,i,"hand")}).join("")}</div>`}
 /* en medio de una pregunta: el reloj se frena mientras elegís la carta */
-function midPick(i){const g=G;if(!g||busy)return;g.paused=true;const deck=deckSorted().filter(c=>!g.hand.some(h=>h&&h.k===c));
+function midPick(i){const g=G;if(!g||busy)return;g.paused=true;const deck=deckSorted(ctxDt()).filter(c=>!g.hand.some(h=>h&&h.k===c));
   if(!deck.length){g.paused=false;return banner(T("noCards"),"small")}
   modal(`<h2>${T("cardsT")}</h2>${sortBar()}<div class="deck">${deck.map(c=>`<button class="dk" data-act="midcard" data-v="${i}:${c}">${cardHTML(c,"mini")}</button>`).join("")}</div><button class="bigbtn ghost" data-act="midclose">${T("back")}</button>`);G.midSlot=i}
 function midSet(i,c){const g=G;closeModal();g.paused=false;g.slots[i]="free";g.hand[i]={k:c,c:PL[cpar(c)[0]].pow,r:cpar(c)[1],used:false};const b=document.querySelector(".hand");if(b)b.outerHTML=handBar()}
@@ -577,22 +579,24 @@ function poll(good,r){const n=good.length,rel=HTREL[r||"b"],w=good.map(x=>x?0:Ma
 /* ===== Mis cosas: cartas, sobres, cosméticos y copas; las cartas se pueden vender por monedas ===== */
 const SELL={b:10,p:25,o:60};
 function mineView(){const deck=deckSorted(),cups=Object.values(save.cups||{}).reduce((a,t)=>a+(t[0]||0)+(t[1]||0)+(t[2]||0),0),cos=(save.inv||[]).length;
-  modal(`<h2>${T("mineT")}</h2><div class="mine"><div><b>${save.packs||0}</b><small>${T("minePacks")}</small></div><div><b>${deck.reduce((a,k)=>a+(save.deck[k]||0),0)}</b><small>${T("mineUses")}</small></div><div><b>${cos}</b><small>${T("mineCos")}</small></div><div><b>${cups}</b><small>${T("mineCups")}</small></div></div>
-  ${(save.packs||0)>0?`<button class="bigbtn gold" data-act="pack">${T("packOpen")}</button>`:""}
+  modal(`<h2>${T("mineT")}</h2><div class="mine"><div><b>${(save.packs||0)+(save.dtPacks||0)}</b><small>${T("minePacks")}</small></div><div><b>${deck.reduce((a,k)=>a+(save.deck[k]||0),0)}</b><small>${T("mineUses")}</small></div><div><b>${cos}</b><small>${T("mineCos")}</small></div><div><b>${cups}</b><small>${T("mineCups")}</small></div></div>
+  ${(save.packs||0)>0?`<button class="bigbtn gold" data-act="pack">${T("packOpen")}</button>`:""}${(save.dtPacks||0)>0?`<button class="bigbtn gold dtb" data-act="pack" data-v="dt">${T("dtPackT")} (${save.dtPacks})</button>`:""}
   <div class="sub">${T("mineCards")}</div>${deck.length?sortBar()+`<div class="list minel">${deck.map(k=>{const r=cpar(k)[1];return `<div class="offer mrow">${cardHTML(k,"mini")}<div><b>${T("usesN",{n:save.deck[k]})}</b><small>${T("mineUsed",{n:cardUse(k)})}</small></div><button class="bigbtn sm sellb" data-act="sell" data-v="${k}"><small>${T("sell")}</small><span>${IC("moneda")}${SELL[r]}</span></button></div>`}).join("")}</div>`:`<p class="note">${T("noCards")}</p>`}
   <button class="bigbtn ghost" data-act="closerender">${T("back")}</button>`)}
 /* ===== sobres ===== */
-function packModal(){if((save.packs||0)<=0)return closeModal();
-  modal(`<h2>${T("packT")}</h2><p>${T("packTap")}</p><button class="pack art" data-act="packopen" aria-label="${T("packOpen")}"><img src="img/cartas/sobre.webp" alt=""><b>${T("packT")}</b><small>3 ×</small></button><p class="note">${T("packs",{n:save.packs})}</p>`)}
-function packOpen(){if((save.packs||0)<=0)return;const p=document.querySelector(".pack");if(p&&!save.a11y.calm){p.classList.add("tear");p.disabled=true}
-  const ks=[drawCard(),drawCard(),drawCard()];save.packs--;ks.forEach(addCard);persist();sfx("coin");haptic("goal");
-  setTimeout(()=>{modal(`<h2>${T("packT")}</h2><div class="reveal">${ks.map((k,i)=>`<div class="flip3 f${cpar(k)[1]}" style="--d:${.25+i*.45}s"><div class="burst"></div><div class="fin"><img class="fback" src="img/cartas/dorso.webp" alt="">${cardHTML(k,"",RUSE[cpar(k)[1]])}</div></div>`).join("")}</div>
-  ${save.packs>0?`<button class="bigbtn gold" data-act="pack">${T("packAgain")} (${save.packs})</button>`:""}<button class="bigbtn ghost" data-act="closerender">${T("continue")}</button>`);
+const PK=dt=>dt?"dtPacks":"packs";
+function packModal(dt=false){const n=save[PK(dt)]||0;if(n<=0)return closeModal();const tt=dt?T("dtPackT"):T("packT");
+  modal(`<h2>${tt}</h2><p>${T("packTap")}</p><button class="pack art${dt?" dtp":""}" data-act="packopen" data-v="${dt?"dt":""}" aria-label="${T("packOpen")}"><img src="img/cartas/${dt?"sobre-dt":"sobre"}.webp" alt=""><b>${tt}</b><small>3 ×</small></button><p class="note">${T("packs",{n})}</p>`)}
+function packOpen(dt=false){const pk=PK(dt);if((save[pk]||0)<=0)return;const p=document.querySelector(".pack");if(p&&!save.a11y.calm){p.classList.add("tear");p.disabled=true}
+  const ks=[drawCard(dt),drawCard(dt),drawCard(dt)];save[pk]--;ks.forEach(addCard);persist();sfx("coin");haptic("goal");
+  setTimeout(()=>{modal(`<h2>${dt?T("dtPackT"):T("packT")}</h2><div class="reveal">${ks.map((k,i)=>`<div class="flip3 f${cpar(k)[1]}" style="--d:${.25+i*.45}s"><div class="burst"></div><div class="fin"><img class="fback" src="img/cartas/dorso.webp" alt="">${cardHTML(k,"",RUSE[cpar(k)[1]])}</div></div>`).join("")}</div>
+  ${save[pk]>0?`<button class="bigbtn gold" data-act="pack" data-v="${dt?"dt":""}">${T("packAgain")} (${save[pk]})</button>`:""}<button class="bigbtn ghost" data-act="closerender">${T("continue")}</button>`);
   ks.forEach((k,i)=>{const r=cpar(k)[1];if(r!=="b")setTimeout(()=>{const e=document.querySelectorAll(".reveal .pcard")[i];if(e){sparkle(e,r==="o"?30:14);sfx(r==="o"?"net":"coin")}},(save.a11y.calm?0:(.25+i*.45+.5)*1000))})},save.a11y.calm?0:650)}
-function album(){const all=[];for(let i=0;i<PL.length;i++)for(const r of RAR)all.push(i+r);const got=all.filter(k=>save.dex[k]).length;
-  modal(`<h2>${T("albumT")}</h2><p>${T("albumD",{n:got,t:all.length})}</p><div class="album">${all.map(k=>save.dex[k]?`<div class="al">${cardHTML(k,"mini")}<small>${(save.deck||{})[k]?T("usesN",{n:save.deck[k]}):"—"}</small></div>`:`<div class="al"><div class="pcard back mini"><img src="img/cartas/dorso.webp" alt=""><span>?</span></div><small>&nbsp;</small></div>`).join("")}</div>
-  ${(save.packs||0)>0?`<button class="bigbtn gold" data-act="pack">${T("packOpen")} (${save.packs})</button>`:""}<button class="bigbtn ghost" data-act="close">${T("back")}</button>`)}
-function buyPack(){const pr=D.packPrice||150;if(save.coins<pr)return needCoins();save.coins-=pr;save.packs=(save.packs||0)+1;persist();packModal()}
+function album(){const sec=dt=>{const all=[];PL.forEach((c,i)=>{if(!!c.dt===dt)for(const r of RAR)all.push(i+r)});return all},A=[...sec(false),...sec(true)],got=A.filter(k=>save.dex[k]).length;
+  const grid=all=>`<div class="album">${all.map(k=>save.dex[k]?`<div class="al">${cardHTML(k,"mini")}<small>${(save.deck||{})[k]?T("usesN",{n:save.deck[k]}):"—"}</small></div>`:`<div class="al"><div class="pcard back mini"><img src="img/cartas/dorso.webp" alt=""><span>?</span></div><small>&nbsp;</small></div>`).join("")}</div>`;
+  modal(`<h2>${T("albumT")}</h2><p>${T("albumD",{n:got,t:A.length})}</p><div class="sub">${T("albumPl")} · <small>${T("onlyPl")}</small></div>${grid(sec(false))}<div class="sub">${T("albumDt")} · <small>${T("onlyDt")}</small></div>${grid(sec(true))}
+  ${(save.packs||0)>0?`<button class="bigbtn gold" data-act="pack">${T("packOpen")} (${save.packs})</button>`:""}${(save.dtPacks||0)>0?`<button class="bigbtn gold dtb" data-act="pack" data-v="dt">${T("dtPackT")} (${save.dtPacks})</button>`:""}<button class="bigbtn ghost" data-act="close">${T("back")}</button>`)}
+function buyPack(dt=false){const pr=D.packPrice||150;if(save.coins<pr)return needCoins();save.coins-=pr;save[PK(dt)]=(save[PK(dt)]||0)+1;persist();packModal(dt)}
 
 /* ===== pelotas de la suerte: una vez por día, 9 pelotas, una se elige ===== */
 function ballPrizes(){return [...Array(9)].map(()=>{const x=Math.random();return x<.3?["card",drawCard()]:x<.75?["coins",[30,50,80,120][Math.floor(Math.random()*4)]]:["life",Math.random()<.75?1:2]})}
@@ -713,10 +717,10 @@ function dtNext(){const g=G;if(!g)return;
   if(g.conf<=0)return modal(`<h2>${T("dtFiredT")}</h2><p>${T("dtFiredP")}</p>${g.last?"":`<button class="bigbtn gold" data-act="dtlast">${T("dtLast")}</button>`}<button class="bigbtn ghost" data-act="dtfired">${T("dtAccept")}</button>`);
   g.i++;if(g.i>=g.qs.length)return dtEnd(true);dtRender()}
 function dtEnd(ok){const g=G;clearInterval(tick);const stars=ok?(g.conf>=85?3:g.conf>=55?2:1):0,prev=save.dt.stars[g.lv]||0;let coins=0;
-  if(!g.demo&&ok){save.dt.stars[g.lv]=Math.max(prev,stars);coins=Math.max(0,stars-prev)*(25+5*dtZ(g.lv))+(dtI(g.lv)===DT_ZL-1&&!prev?300:0);save.coins+=coins}
+  if(!g.demo&&ok){save.dt.stars[g.lv]=Math.max(prev,stars);coins=Math.max(0,stars-prev)*(25+5*dtZ(g.lv))+(dtI(g.lv)===DT_ZL-1&&!prev?300:0);save.coins+=coins;if(!prev&&(dtI(g.lv)%4===3||dtI(g.lv)===DT_ZL-1)){save.dtPacks=(save.dtPacks||0)+1;g.dtPack=1}}
   persist();if(ok){sfx("crowd",2);haptic("goal")}
   const show=()=>{modal(`<h2>${ok?T("dtStay"):T("dtFiredT")}</h2><div class="fscore">${g.conf}%</div><p>${T("dtConf")}</p>${ok?`<div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>`:""}
-  ${coins?`<div class="coins">${IC("moneda")}+${coins}</div><button class="bigbtn gold x2b" data-act="x2" data-v="${coins}">${save.noAds?"":"▶ "}${T("x2coins",{n:coins})}</button>`:""}
+  ${g.dtPack?`<button class="dtgot" data-act="pack" data-v="dt"><img src="img/cartas/sobre-dt.webp" alt=""><b>${T("dtPackGot")}</b></button>`:""}${coins?`<div class="coins">${IC("moneda")}+${coins}</div><button class="bigbtn gold x2b" data-act="x2" data-v="${coins}">${save.noAds?"":"▶ "}${T("x2coins",{n:coins})}</button>`:""}
   ${g.demo?`<p>${T("dtDemoEnd")}</p>${save.noAds?"":`<button class="bigbtn gold" data-act="shopgo">${T("shopPremium")}</button>`}`:ok&&g.lv<DT_N-1?`<button class="bigbtn" data-act="dtlv" data-v="${g.lv+1}">${T("nextLevel")}</button>`:""}
   ${!ok&&!g.demo?`<button class="bigbtn" data-act="dtlv" data-v="${g.lv}">${T("retry")}</button>`:""}<button class="bigbtn ghost" data-act="dttab">${T("back")}</button>`)};
   const fin=ok&&!g.demo&&dtI(g.lv)===DT_ZL-1&&!prev,z=dtZ(g.lv);G=null;if(fin){dtZone=Math.min(ZS.length-1,z+1);return panorama(ZS[z],z,z===ZS.length-1,show,z<ZS.length-1?T("dtZoneNext",{n:z+2}):T("dtChamp"))}show()}
@@ -781,9 +785,9 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="midclose"){closeModal();if(G)G.paused=false;return}
   if(a==="handgo")return handGo();
   if(a==="usecard")return useCard(+v);
-  if(a==="pack")return packModal();
-  if(a==="packopen")return packOpen();
-  if(a==="packbuy")return buyPack();
+  if(a==="pack")return packModal(v==="dt");
+  if(a==="packopen")return packOpen(v==="dt");
+  if(a==="packbuy")return buyPack(v==="dt");
   if(a==="album")return album();
   if(a==="ball")return pickBall(+v);
   if(a==="pen")return penalty();

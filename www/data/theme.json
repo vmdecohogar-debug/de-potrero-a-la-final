@@ -2443,6 +2443,60 @@
         "#9b5cf0",
         "#4b2394"
       ]
+    },
+    {
+      "pow": "ff",
+      "img": "dt-libreta",
+      "col": [
+        "#ef4b3c",
+        "#8e1d18"
+      ],
+      "dt": true
+    },
+    {
+      "pow": "t10",
+      "img": "dt-cronometro",
+      "col": [
+        "#2fbf6a",
+        "#0f6b3a"
+      ],
+      "dt": true
+    },
+    {
+      "pow": "sw",
+      "img": "dt-cambio",
+      "col": [
+        "#20b3c2",
+        "#0b5f74"
+      ],
+      "dt": true
+    },
+    {
+      "pow": "sh",
+      "img": "dt-maletin",
+      "col": [
+        "#3f7cf0",
+        "#18348f"
+      ],
+      "dt": true
+    },
+    {
+      "pow": "ht",
+      "img": "dt-pizarra",
+      "col": [
+        "#f5b52a",
+        "#a3650a"
+      ],
+      "dt": true
+    },
+    {
+      "pow": "x2",
+      "img": "dt-tablet",
+      "col": [
+        "#9b5cf0",
+        "#4b2394"
+      ],
+      "dt": true
     }
   ],
   "tabFx": "a"
