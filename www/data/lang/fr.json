@@ -395,7 +395,19 @@
   "b1": "Tableau noir",
   "b2": "Tableau blanc",
   "b3": "Bois",
-  "b4": "Néon"
+  "b4": "Néon",
+  "e1": "Sable doré",
+  "e4": "Tableau vert",
+  "e5": "Nuit bleue",
+  "e8": "Givre",
+  "e11": "Damier penalty",
+  "e2": "Derby",
+  "e3": "Gardien néon",
+  "e6": "Quartier",
+  "e7": "Buteur",
+  "e9": "Rétro",
+  "e10": "Coach",
+  "e12": "Légende"
  },
  "cardsT": "Tes cartes",
  "cardsP": "Choisis tes cartes. Touche-les sous la question pour les utiliser ; chaque usage coûte un point (●).",
@@ -608,5 +620,100 @@
  "albumPl": "Cartes joueur",
  "albumDt": "Cartes du coach",
  "onlyPl": "Terrain seulement",
- "onlyDt": "Mode coach seulement"
+ "onlyDt": "Mode coach seulement",
+ "evT": "Événement",
+ "evLeft": "encore {d} j {h} h",
+ "evPts": "{n} points",
+ "evHow": "Comment marquer",
+ "evPrizes": "Récompenses",
+ "evFree": "Gratuit",
+ "evPass": "Pass",
+ "evPassT": "Pass de l'événement",
+ "evPassD": "Débloque la rangée dorée (cartes or et un objet exclusif) et l'emplacement de carte 3 pendant l'événement.",
+ "evPassBuy": "Pass de l'événement · 1 USD",
+ "evClaim": "Récupérer",
+ "evx2": "x2 pendant cet événement",
+ "evAct_ok": "Bonne réponse",
+ "evAct_lv": "Match gagné",
+ "evAct_dt": "Niveau coach réussi",
+ "evAct_daily": "Défi du jour",
+ "evAct_pen": "But sur penalty",
+ "evAct_duel": "Duel joué",
+ "evOnly": "Événement",
+ "evOnlyP": "Disponible seulement pendant un événement.",
+ "evCupsT": "Coupes d'événements",
+ "evCupS": "Coupe",
+ "evExcl": "Exclusif",
+ "evGot": "Récompense !",
+ "evNextT": "Prochain événement",
+ "evStarts": "commence dans {d} j",
+ "evQT": "Défi de l'événement",
+ "evQDone": "Déjà joué aujourd'hui, reviens demain",
+ "evQEnd": "Défi terminé",
+ "evRule_fast": "Contre la montre : 10 questions, 8 secondes chacune",
+ "evRule_sd": "Mort subite : à la première erreur c'est fini",
+ "evRule_hard": "Questions difficiles seulement",
+ "evRule_topic": "10 questions sur {t}",
+ "rar_b": "Bronze",
+ "rar_p": "Argent",
+ "rar_o": "Or",
+ "loginT": "Récompenses du jour",
+ "loginS": "Cadeaux",
+ "loginP": "Connecte-toi chaque jour pour gagner des récompenses. Si tu casses la série, tu reviens au jour 1.",
+ "loginDay": "Jour {n}",
+ "loginClaim": "Récupérer le jour {n}",
+ "loginDone": "Reviens demain pour le jour {n}",
+ "loginX2": "Doubler avec une vidéo",
+ "loginPrem": "Premium : récompense double chaque jour",
+ "loginStreak": "Série : {n} jours",
+ "events": {
+  "verano": [
+   "Coupe d'été",
+   "Une semaine de matchs au soleil. Les matchs gagnés comptent double."
+  ],
+  "clasicos": [
+   "Semaine des derbys",
+   "Les rivalités de toujours. Les duels comptent double."
+  ],
+  "arquero": [
+   "Semaine du gardien",
+   "Arrête, tire, arrête encore. Les buts sur penalty comptent double."
+  ],
+  "pizarra": [
+   "Semaine du tableau",
+   "Craie, flèches et décisions. Les niveaux coach comptent double."
+  ],
+  "noche": [
+   "Nuit au stade",
+   "Projecteurs allumés, tribunes pleines. Les matchs gagnés comptent double."
+  ],
+  "barrio": [
+   "Tournoi du quartier",
+   "Celui de tous les jours. Le défi du jour compte double."
+  ],
+  "goleador": [
+   "Semaine du buteur",
+   "Chaque bonne réponse est un but. Les bonnes réponses comptent double."
+  ],
+  "invierno": [
+   "Coupe d'hiver",
+   "Froid dehors, foot dedans. Les matchs gagnés comptent double."
+  ],
+  "historia": [
+   "Semaine de l'histoire",
+   "Coupes du monde et dates à retenir. Les bonnes réponses comptent double."
+  ],
+  "tecnicos": [
+   "Coupe des coachs",
+   "Pense comme un coach. Les niveaux coach comptent double."
+  ],
+  "penales": [
+   "Coupe des penalties",
+   "Tout se joue à onze mètres. Les buts sur penalty comptent double."
+  ],
+  "leyendas": [
+   "Semaine des légendes",
+   "Grands tournois et champions. Les matchs gagnés comptent double."
+  ]
+ }
 }

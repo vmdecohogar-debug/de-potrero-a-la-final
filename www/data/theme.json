@@ -2499,5 +2499,390 @@
       "dt": true
     }
   ],
-  "tabFx": "a"
+  "tabFx": "a",
+  "events": {
+    "tiers": [
+      40,
+      90,
+      150,
+      220,
+      300,
+      390,
+      490,
+      600
+    ],
+    "pts": {
+      "ok": 2,
+      "lv": 10,
+      "dt": 10,
+      "daily": 15,
+      "pen": 5,
+      "duel": 10
+    },
+    "list": [
+      {
+        "id": "verano",
+        "focus": "lv",
+        "cup": "copa2",
+        "cos": "e1",
+        "free": [
+          "c80",
+          "l1",
+          "p1",
+          "c120",
+          "k1p",
+          "c150",
+          "p1",
+          "cup"
+        ],
+        "vip": [
+          "p2",
+          "c200",
+          "k0o",
+          "l3",
+          "p2",
+          "c300",
+          "k5o",
+          "e1"
+        ],
+        "rule": [
+          "fast"
+        ]
+      },
+      {
+        "id": "clasicos",
+        "focus": "duel",
+        "cup": "copa3",
+        "cos": "e2",
+        "free": [
+          "c60",
+          "p1",
+          "l1",
+          "c120",
+          "k2p",
+          "c150",
+          "d1",
+          "cup"
+        ],
+        "vip": [
+          "c200",
+          "p2",
+          "k2o",
+          "l3",
+          "p2",
+          "c300",
+          "k4o",
+          "e2"
+        ],
+        "rule": [
+          "topic",
+          "Clubes"
+        ]
+      },
+      {
+        "id": "arquero",
+        "focus": "pen",
+        "cup": "copa1",
+        "cos": "e3",
+        "free": [
+          "c80",
+          "l1",
+          "p1",
+          "c100",
+          "k3p",
+          "c150",
+          "p1",
+          "cup"
+        ],
+        "vip": [
+          "p2",
+          "k3o",
+          "c250",
+          "l3",
+          "p2",
+          "c300",
+          "k9o",
+          "e3"
+        ],
+        "rule": [
+          "sd"
+        ]
+      },
+      {
+        "id": "pizarra",
+        "focus": "dt",
+        "cup": "copa4",
+        "cos": "e4",
+        "free": [
+          "c80",
+          "d1",
+          "l1",
+          "c120",
+          "k10p",
+          "c150",
+          "d1",
+          "cup"
+        ],
+        "vip": [
+          "d2",
+          "c200",
+          "k10o",
+          "l3",
+          "d2",
+          "c300",
+          "k6o",
+          "e4"
+        ],
+        "rule": [
+          "hard"
+        ]
+      },
+      {
+        "id": "noche",
+        "focus": "lv",
+        "cup": "copa5",
+        "cos": "e5",
+        "free": [
+          "c100",
+          "l1",
+          "p1",
+          "c120",
+          "k4p",
+          "c150",
+          "p1",
+          "cup"
+        ],
+        "vip": [
+          "p2",
+          "c250",
+          "k4o",
+          "l3",
+          "d2",
+          "c300",
+          "k1o",
+          "e5"
+        ],
+        "rule": [
+          "fast"
+        ]
+      },
+      {
+        "id": "barrio",
+        "focus": "daily",
+        "cup": "copa-alas",
+        "cos": "e6",
+        "free": [
+          "c60",
+          "l1",
+          "p1",
+          "c100",
+          "k0p",
+          "c150",
+          "p1",
+          "cup"
+        ],
+        "vip": [
+          "p2",
+          "c200",
+          "k0o",
+          "l3",
+          "p2",
+          "c300",
+          "k2o",
+          "e6"
+        ],
+        "rule": [
+          "topic",
+          "Jugadores"
+        ]
+      },
+      {
+        "id": "goleador",
+        "focus": "ok",
+        "cup": "copa2",
+        "cos": "e7",
+        "free": [
+          "c80",
+          "p1",
+          "l1",
+          "c120",
+          "k0p",
+          "c150",
+          "p1",
+          "cup"
+        ],
+        "vip": [
+          "k0o",
+          "p2",
+          "c250",
+          "l3",
+          "p2",
+          "c300",
+          "k5o",
+          "e7"
+        ],
+        "rule": [
+          "hard"
+        ]
+      },
+      {
+        "id": "invierno",
+        "focus": "lv",
+        "cup": "copa3",
+        "cos": "e8",
+        "free": [
+          "c80",
+          "l1",
+          "p1",
+          "c120",
+          "k1p",
+          "c150",
+          "d1",
+          "cup"
+        ],
+        "vip": [
+          "p2",
+          "c200",
+          "k1o",
+          "l3",
+          "d2",
+          "c300",
+          "k3o",
+          "e8"
+        ],
+        "rule": [
+          "sd"
+        ]
+      },
+      {
+        "id": "historia",
+        "focus": "ok",
+        "cup": "copa1",
+        "cos": "e9",
+        "free": [
+          "c60",
+          "l1",
+          "p1",
+          "c120",
+          "k5p",
+          "c150",
+          "p1",
+          "cup"
+        ],
+        "vip": [
+          "p2",
+          "c200",
+          "k5o",
+          "l3",
+          "p2",
+          "c300",
+          "k11o",
+          "e9"
+        ],
+        "rule": [
+          "topic",
+          "Mundiales"
+        ]
+      },
+      {
+        "id": "tecnicos",
+        "focus": "dt",
+        "cup": "copa4",
+        "cos": "e10",
+        "free": [
+          "c80",
+          "d1",
+          "l1",
+          "c120",
+          "k9p",
+          "c150",
+          "d1",
+          "cup"
+        ],
+        "vip": [
+          "d2",
+          "c200",
+          "k9o",
+          "l3",
+          "d2",
+          "c300",
+          "k8o",
+          "e10"
+        ],
+        "rule": [
+          "topic",
+          "Reglas"
+        ]
+      },
+      {
+        "id": "penales",
+        "focus": "pen",
+        "cup": "copa5",
+        "cos": "e11",
+        "free": [
+          "c80",
+          "l1",
+          "p1",
+          "c100",
+          "k3p",
+          "c150",
+          "p1",
+          "cup"
+        ],
+        "vip": [
+          "p2",
+          "c200",
+          "k3o",
+          "l3",
+          "p2",
+          "c300",
+          "k2o",
+          "e11"
+        ],
+        "rule": [
+          "sd"
+        ]
+      },
+      {
+        "id": "leyendas",
+        "focus": "lv",
+        "cup": "copa-alas",
+        "cos": "e12",
+        "free": [
+          "c100",
+          "p1",
+          "l1",
+          "c150",
+          "k4p",
+          "c200",
+          "p2",
+          "cup"
+        ],
+        "vip": [
+          "p2",
+          "c300",
+          "k1o",
+          "l3",
+          "d2",
+          "c400",
+          "k0o",
+          "e12"
+        ],
+        "rule": [
+          "topic",
+          "Torneos"
+        ]
+      }
+    ],
+    "login": [
+      "c50",
+      "l2",
+      "p1",
+      "c120",
+      "k2p",
+      "d1",
+      "p1+c300"
+    ],
+    "every": 2
+  }
 }

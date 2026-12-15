@@ -190,7 +190,7 @@ function home(){const lv=curLevel(),zi=zOf(lv),z=ZS[zi],ZL=ZLEN[zi],inZ=iZ(lv),f
   const zStars=[...Array(ZL)].reduce((a,_,i)=>a+(save.stars[ZST[zi]+i]||0),0),acc=save.st.answered?Math.round(save.st.correct/save.st.answered*100):0;
   return `<div class="panor"><i class="pa" style="background-image:url(${z.background})"></i><i class="pb" style="background-image:url(img/zonas/mundial.webp)"></i><svg viewBox="0 0 390 470" preserveAspectRatio="none"><line x1="148" y1="0" x2="242" y2="470" stroke="#FFD600" stroke-width="3" opacity=".85"/></svg></div>
   ${topbar()}<div class="lbls"><span class="lbl l">${T("today")}: ${esc(zShort(z).toUpperCase())}</span><span class="lbl r">${T("goal")} ★</span></div>
-  <div class="side"><button class="sb" data-act="pen" aria-label="${T("penT")}">${IC("pelota")}<small>${T("penT")}</small>${penLeft()?`<i>${penLeft()}</i>`:""}</button><button class="sb" data-act="${(save.packs||0)>0?"pack":"album"}" aria-label="${T("albumT")}"><span class="pk-ic"></span><small>${T("cardsShort")}</small>${save.packs?`<i>${save.packs}</i>`:""}</button></div>
+  <div class="side"><button class="sb" data-act="pen" aria-label="${T("penT")}">${IC("pelota")}<small>${T("penT")}</small>${penLeft()?`<i>${penLeft()}</i>`:""}</button><button class="sb" data-act="${(save.packs||0)>0?"pack":"album"}" aria-label="${T("albumT")}"><span class="pk-ic"></span><small>${T("cardsShort")}</small>${save.packs?`<i>${save.packs}</i>`:""}</button></div><div class="side l"><button class="sb" data-act="login" aria-label="${T("loginT")}">${IC("moneda")}<small>${T("loginS")}</small>${loginReady()?`<i>!</i>`:""}</button><button class="sb evb ${evOn()?"":"off"}" data-act="event" aria-label="${T("evT")}"><img class="ic" src="img/trofeos/${(evOn()?curEv():evAt(evWeek()+1)).cup}.webp" alt=""><small>${T("evT")}</small>${evClaimable()?`<i>${evClaimable()}</i>`:""}</button></div>
   <section class="hero"><div class="tag">${T("zone")} ${zi+1}</div><div class="ht">${esc(zShort(z))}</div><div class="sub">${esc(z.sub.split("·")[0])}</div>
   <div class="prog"><i style="width:${inZ/ZL*100}%"></i></div><div class="pl"><span>${T("levelOf",{n:inZ+1,t:ZL})}</span><b>${IC("estrella")}${zStars}/${ZL*3}</b></div>
   <button class="bigbtn" data-act="playnext">${IC("pelota")}${fin?T("final")+" · ":""}${T("playLevel",{n:lv+1})}</button></section>
@@ -339,12 +339,12 @@ function qCard(){const g=G,q=g.q,order=shuffle([0,1,2,3]);g.order=order;
   const lbl=g.mode==="level"?(g.phase==="def"?T("defendT"):T({short:"aShort",long:"aLong",shot:"aShot"}[g.action])):T("question",{i:g.i+1,n:g.qs.length});
   return `<div class="qcard slidein"><div class="qcat"><span>${esc(lbl)}</span><span>${esc(q.t)}</span></div><div class="qq">${esc(q.q)}</div><div class="tbar"><i id="tb"></i></div></div>
   <div class="answers">${order.map((k,i)=>`<button class="ans slidein" data-act="ans" data-v="${k}"><span class="lt">${"ABCD"[i]}</span><span class="tx">${esc(q.o[k])}</span><span class="mk"></span></button>`).join("")}</div>${handBar()}`}
-function startTimer(){const per=D.perQ||15;let t=per;G.tl=0;const tb=$("#tb");tick=setInterval(()=>{if(G&&G.paused)return;if(G&&G.tl){t+=G.tl;G.tl=0}t-=.1;if(tb)tb.style.width=Math.max(0,Math.min(1,t/per)*100)+"%";if(t<=0){clearInterval(tick);answer(-1)}},100)}
+function startTimer(){const per=(G&&G.per)||D.perQ||15;let t=per;G.tl=0;const tb=$("#tb");tick=setInterval(()=>{if(G&&G.paused)return;if(G&&G.tl){t+=G.tl;G.tl=0}t-=.1;if(tb)tb.style.width=Math.max(0,Math.min(1,t/per)*100)+"%";if(t<=0){clearInterval(tick);answer(-1)}},100)}
 function choose(a){const g=G,s=g.sec;g.action=a;const base=a==="short"?1:a==="long"?2:(s===4?2:3);g.q=pickQ(effD(base,g.zi));g.phase="q";sfx("kick");renderMatch()}
 function answer(k){if(busy||!G)return;const g=G,q=g.q||g.qs[g.i],right=k===q.c;
   if(!right&&k>=0&&g.second){g.second=false;const e=document.querySelector(`.ans[data-v="${k}"]`);if(e){e.disabled=true;e.classList.add("bad","gone");e.querySelector(".mk").textContent="✗"}sfx("bad");haptic("bad");banner(T("tryAgain"),"small");return}
   busy=true;clearInterval(tick);g.second=false;
-  save.st.answered++;if(right)save.st.correct++;persist();
+  save.st.answered++;if(right){save.st.correct++;evAdd("ok")}persist();
   document.querySelectorAll(".ans").forEach(b=>{b.disabled=true;const bk=+b.dataset.v,mk=b.querySelector(".mk");if(bk===q.c){b.classList.add("ok");mk.textContent="✓"}else if(bk===k){b.classList.add("bad");mk.textContent="✗"}else b.classList.add("dim")});
   if(right){sfx("ok");haptic("ok");sparkle(document.querySelector(".ans.ok"))}
   else{sfx("bad");haptic("bad");const b=document.querySelector(".ans.bad")||document.querySelector(".answers");if(b&&!save.a11y.calm)b.classList.add("shake");if(k<0)banner(T("timeUp"),"small bad")}
@@ -374,7 +374,7 @@ function finish(){const g=G;clearInterval(tick);const d=g.us-g.them,stars=starsF
   const coins=Math.max(0,stars*20+g.us*10+(g.fin&&win?200:0)-(g.paid||0));g.paid=(g.paid||0)+coins;save.coins+=coins;
   if(d<0&&!g.lifeTaken){save.lives=Math.max(0,save.lives-1);g.lifeTaken=true}else if(d>=0&&g.lifeTaken){save.lives=Math.min(5,save.lives+1);g.lifeTaken=false}
   if(save.lives<5&&!save.lifeT)save.lifeT=Date.now();
-  if(!g.counted){save.played++;g.counted=true}persist();checkGlobalAch();
+  if(!g.counted){save.played++;g.counted=true;if(win&&g.mode==="level")evAdd("lv")}persist();checkGlobalAch();
   const last=g.lv===NLV-1,title=win?(g.fin?(last?T("champion"):T("wonFinal")):T("won")):d===0?T("drew"):T("lostM");
   const share=`Del potrero a la final ⚽ ${T("levelT",{n:g.lv+1})}: ${g.us}-${g.them} ${"⭐".repeat(stars)}`;G.share=share;
   const show=()=>{modal(`<h2>${title}</h2><div class="fscore">${g.us} – ${g.them}</div><div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>
@@ -400,10 +400,11 @@ function extraTime(){const g=G;closeModal();g.extra=true;g.sec=3;g.phase="act";s
 function startDaily(){if(save.lastDaily===today)return;const seed=[...today].reduce((a,c)=>(a*31+c.charCodeAt(0))%233280,7),r=rng(seed);
   const qs=shuffle(GENERAL,r).slice(0,5);G={mode:"daily",qs,i:0,ok:0,res:[],us:0,them:0,min:0,rival:T("daily"),phase:"q"};loader(()=>{G.q=G.qs[0];renderMatch()})}
 function nextQuiz(){const g=G;if(!g)return;if(g.mode==="cup"){const r=cupAfterQ(g,g.res[g.res.length-1]);if(r===undefined)return}g.i++;g.us=g.ok;
-  if(g.mode==="cup"&&g.i>=g.qs.length&&!g.pen){if(g.us!==g.them)return cupEnd(g.us>g.them);g.pen=true;banner(T("cupPenT"));g.qs.push(pickQ(CUPS[CUP.i].d[3],"cup"))}if(g.i<g.qs.length){g.q=g.qs[g.i];return renderMatch()}
+  if(g.mode==="cup"&&g.i>=g.qs.length&&!g.pen){if(g.us!==g.them)return cupEnd(g.us>g.them);g.pen=true;banner(T("cupPenT"));g.qs.push(pickQ(CUPS[CUP.i].d[3],"cup"))}if(g.mode==="evq"&&g.rule==="sd"&&g.res.length&&!g.res[g.res.length-1])g.i=g.qs.length;if(g.i<g.qs.length){g.q=g.qs[g.i];return renderMatch()}
   if(g.mode==="ft")return tDone(g,false);
-  if(g.mode==="duel"){const id=g.duel,ok=g.ok,n=g.qs.length,res=g.res;G=null;Duel.submit(id,res).then(r=>modal(`<h2>${r.done?T("duelOver"):T("duelTurnDone")}</h2><p>${ok} / ${n}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`)).catch(e=>modal(`<p>${esc(e.message)}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`));return}
-  save.streak=(save.lastDaily?save.streak:0)+1;save.lastDaily=today;save.coins+=50;persist();newAch=[];checkGlobalAch();scheduleStreak();
+  if(g.mode==="evq"){G=null;clearInterval(tick);return evQEnd(g)}
+  if(g.mode==="duel"){const id=g.duel,ok=g.ok,n=g.qs.length,res=g.res;G=null;evAdd("duel");persist();Duel.submit(id,res).then(r=>modal(`<h2>${r.done?T("duelOver"):T("duelTurnDone")}</h2><p>${ok} / ${n}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`)).catch(e=>modal(`<p>${esc(e.message)}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`));return}
+  save.streak=(save.lastDaily?save.streak:0)+1;save.lastDaily=today;save.coins+=50;evAdd("daily");persist();newAch=[];checkGlobalAch();scheduleStreak();
   modal(`<h2>${T("dailyT")}</h2><div class="fscore">${g.ok}/${g.qs.length}</div><div class="coins">${IC("moneda")}+50</div><p>${T("dailyStreak",{n:save.streak,d:T(save.streak===1?"day":"days")})} ${IC("llama")}</p><button class="bigbtn" data-act="closerender">${T("continue")}</button>`)}
 function duelQids(){return shuffle(GENERAL.filter(q=>q.d>=2)).slice(0,9).map(q=>q.id)}
 function startDuel(d){const t=Duel.myTurn(d);if(!t)return;const o=d.players.find(u=>u!==Duel.me);G={mode:"duel",duel:d.id,qs:t.qids.map(id=>QBYID[id]).filter(Boolean),i:0,ok:0,res:[],us:0,them:0,min:0,rival:o?d.names[o]:"Rival",phase:"q"};G.q=G.qs[0];renderMatch()}
@@ -415,8 +416,8 @@ function maybeInter(then){const g=G;if(!save.noAds&&g&&g.mode==="level"&&g.lv>=D
 
 /* ===== cosméticos de la tienda: césped, camiseta y pizarra de preguntas ===== */
 const COS={
- grass:[["g0",0,"#1f6b37","#124526","rayas"],["g1",150,"#2b8040","#165a2a","anchas"],["g2",200,"#25773d","#145027","cuadros"],["g3",250,"#1b5a3a","#0a2a22","noche"],["g4",300,"#3a8f30","#21611b","diag"],["g5",500,"#6f8f22","#3d5a10","oro"]],
- kit:[["k0",0,"#f4f7ff","#1b2a4a"],["k1",100,"#e53935","#ffffff"],["k2",100,"#1e5bd6","#ffffff"],["k3",100,"#1fa34a","#ffffff"],["k4",120,"#ffd600","#14213d"],["k5",120,"#151515","#ffd600"],["k6",150,"#7b1e3a","#ffffff"],["k7",150,"#ff7a1a","#14213d"],["k8",200,"#7fd3ff","#ffffff",1],["k9",200,"#e53935","#151515",1]],
+ grass:[["g0",0,"#1f6b37","#124526","rayas"],["e1",-1,"#c9a24a","#8a6a22","anchas"],["e4",-1,"#2f5a44","#1c3a2b","cuadros"],["e5",-1,"#1b3a6a","#0a1a3a","noche"],["e8",-1,"#7fb7b0","#3d6f6a","diag"],["e11",-1,"#2f9a4a","#16602a","cuadros"],["g1",150,"#2b8040","#165a2a","anchas"],["g2",200,"#25773d","#145027","cuadros"],["g3",250,"#1b5a3a","#0a2a22","noche"],["g4",300,"#3a8f30","#21611b","diag"],["g5",500,"#6f8f22","#3d5a10","oro"]],
+ kit:[["k0",0,"#f4f7ff","#1b2a4a"],["k1",100,"#e53935","#ffffff"],["k2",100,"#1e5bd6","#ffffff"],["k3",100,"#1fa34a","#ffffff"],["k4",120,"#ffd600","#14213d"],["k5",120,"#151515","#ffd600"],["k6",150,"#7b1e3a","#ffffff"],["k7",150,"#ff7a1a","#14213d"],["k8",200,"#7fd3ff","#ffffff",1],["k9",200,"#e53935","#151515",1],["e2",-1,"#c62828","#1e5bd6",1],["e3",-1,"#c6ff00","#151515"],["e6",-1,"#ff7a1a","#151515",1],["e7",-1,"#ffd600","#151515",1],["e9",-1,"#efe3c8","#7b1e3a"],["e10",-1,"#5a6170","#d9dde6"],["e12",-1,"#ffffff","#d4a800",1]],
  board:[["b0",0],["b1",150],["b2",200],["b3",250],["b4",300]]};
 const cosItem=(kind,id)=>COS[kind].find(x=>x[0]===id)||COS[kind][0];
 const eqItem=kind=>cosItem(kind,save.eq[kind]);
@@ -437,8 +438,8 @@ function cosPreview(kind,it){
   if(kind==="kit")return shirt(it,54);
   return `<div class="qprev" data-board="${it[0]}"><span>?</span></div>`}
 function cosSection(kind,title){return `<div class="sect">${T(title)}</div><div class="cosg">${COS[kind].map(it=>{const[id,price]=it,own=save.inv.includes(id),on=save.eq[kind]===id;
-  return `<button class="cz ${on?"on":""}" data-act="cos" data-v="${kind}:${id}"><div class="pv">${cosPreview(kind,it)}</div><b>${esc((L.cos||{})[id]||id)}</b><small>${on?"✓ "+T("equipped"):own?T("equip"):price?IC("moneda")+price:T("free")}</small></button>`}).join("")}</div>`}
-function cosTap(kind,id){const it=cosItem(kind,id),price=it[1];
+  return `<button class="cz ${on?"on":""}" data-act="cos" data-v="${kind}:${id}"><div class="pv">${cosPreview(kind,it)}</div><b>${esc((L.cos||{})[id]||id)}</b><small>${on?"✓ "+T("equipped"):own?T("equip"):price<0?"🎟 "+T("evOnly"):price?IC("moneda")+price:T("free")}</small></button>`}).join("")}</div>`}
+function cosTap(kind,id){const it=cosItem(kind,id),price=it[1];if(price<0&&!save.inv.includes(id))return banner(T("evOnlyP"),"small");
   if(save.inv.includes(id)||!price){if(!save.inv.includes(id))save.inv.push(id);save.eq[kind]=id;persist();applyCos();sfx("ok");return render()}
   modal(`<h2>${esc((L.cos||{})[id]||id)}</h2><div class="pvbig">${cosPreview(kind,it)}</div><button class="bigbtn gold" data-act="cosbuy" data-v="${kind}:${id}">${T("buyFor")} ${IC("moneda")}${price}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`)}
 function cosBuy(kind,id){const price=cosItem(kind,id)[1];if(save.coins<price)return needCoins();save.coins-=price;save.inv.push(id);save.eq[kind]=id;persist();applyCos();sfx("coin");closeModal();render();banner(T("boughtOk"),"small good")}
@@ -485,7 +486,70 @@ function cupEnd(win){const r=CUP.round;G=null;let place=0,next=null;
 
 /* ===== sala de trofeos ===== */
 function trophyRoom(){const cups=save.cups||{};return `<div class="sect">${T("trophyRoom")}</div><div class="room">${CUPS.map((c,i)=>{const t=cups[i]||[0,0,0],any=t[0]+t[1]+t[2];
-  return `<div class="tro ${t[0]?"gold":any?"some":""}"><img src="${cupImg(i)}" alt=""><b>${esc(cupName(i))}</b><small>${any?`🏆${t[0]} 🥈${t[1]} 🥉${t[2]}`:T("trophyNone")}</small></div>`}).join("")}</div>`}
+  return `<div class="tro ${t[0]?"gold":any?"some":""}"><img src="${cupImg(i)}" alt=""><b>${esc(cupName(i))}</b><small>${any?`🏆${t[0]} 🥈${t[1]} 🥉${t[2]}`:T("trophyNone")}</small></div>`}).join("")}</div>${Object.keys(save.evCups||{}).length?`<div class="sect">${T("evCupsT")}</div><div class="room">${Object.entries(save.evCups).map(([id,n])=>{const e=EVL.find(x=>x.id===id);return e?`<div class="tro gold evc"><img src="img/trofeos/${e.cup}.webp" alt=""><b>${esc(evName(e))}</b><small>🏆 ×${n}</small></div>`:""}).join("")}</div>`:""}`}
+
+
+/* ===== premios diarios (racha de 7 días) y eventos semanales automáticos =====
+   Eventos: calendario fijo en theme.json events.list, uno por semana (lunes a domingo), rota solo por fecha.
+   Cada evento: acción con puntos x2 (focus), fila gratis y fila del pase con premios elegidos a mano, copa del evento y objeto exclusivo. */
+const EVD=D.events||{tiers:[],pts:{},list:[],login:[]},EVL=EVD.list;
+const evWeek=()=>{const d=new Date(),m=new Date(2026,0,5);return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,5))/6048e5)};
+const EVERY=EVD.every||1,evOn=()=>EVL.length>0&&evWeek()%EVERY===0;
+const evAt=w=>EVL[((Math.floor(w/EVERY)%EVL.length)+EVL.length)%EVL.length]||{id:"x",cup:"copa1",free:[],vip:[],rule:["fast"]};
+const curEv=()=>evAt(evWeek()),nextEv=()=>evAt(evWeek()+EVERY-(evWeek()%EVERY||EVERY)+(evOn()?0:0));
+const evName=e=>((L.events||{})[e.id]||[e.id])[0],evDesc=e=>((L.events||{})[e.id]||["",""])[1];
+function evState(){const k=evWeek(),e=curEv();if(!save.ev||save.ev.k!==k)save.ev={k,id:e.id,pts:0,f:[],v:[],pass:false};return save.ev}
+function evAdd(act){if(!evOn())return;const s=evState(),e=curEv(),p=(EVD.pts[act]||0)*(e.focus===act?2:1);s.pts+=p}
+const evEnds=()=>{const d=new Date(),day=(d.getDay()+6)%7,end=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7-day);return end-d};
+function evClaimable(){if(!evOn())return 0;const s=evState(),e=curEv();let n=0;EVD.tiers.forEach((t,i)=>{if(s.pts>=t){if(!s.f.includes(i))n++;if(s.pass&&!s.v.includes(i))n++}});return n}
+function przIcon(c){const t=c[0],v=c.slice(1);
+  if(c==="cup"){const e=curEv();return [`img/trofeos/${e.cup}.webp`,T("evCupS")]}
+  if(t==="c")return ["img/icons/moneda.webp",v];if(t==="l")return ["img/icons/corazon.webp","×"+v];
+  if(t==="p")return ["img/cartas/sobre.webp","×"+v];if(t==="d")return ["img/cartas/sobre-dt.webp","×"+v];
+  if(t==="k"){const[i,r]=cpar(v);return [`img/cartas/${(PL[i]||PL[0]).img}.webp`,T("rar_"+r)]}
+  if(t==="e"||t==="x")return [null,T("evExcl")];return ["img/icons/estrella.webp",c]}
+function przGive(c){for(const part of c.split("+")){const t=part[0],v=part.slice(1);
+  if(part==="cup"){const e=curEv();save.evCups=save.evCups||{};save.evCups[e.id]=(save.evCups[e.id]||0)+1}
+  else if(t==="c")save.coins+=+v;else if(t==="l")save.lives=Math.min(9,save.lives+ +v);else if(t==="p")save.packs=(save.packs||0)+ +v;else if(t==="d")save.dtPacks=(save.dtPacks||0)+ +v;
+  else if(t==="k")addCard(v);else if(t==="e"){if(!save.inv.includes(part))save.inv.push(part)}}}
+function przCell(c,cls,act){const kind=c[0]==="e"?(COS.grass.some(x=>x[0]===c)?"grass":"kit"):null,[img,lab]=przIcon(c);
+  const pv=kind?`<div class="evpv">${cosPreview(kind,cosItem(kind,c))}</div>`:`<img src="${img}" alt="">`;
+  return `<button class="evr ${cls}" ${act?`data-act="evclaim" data-v="${act}"`:"disabled"}>${pv}<b>${esc(String(lab))}</b>${cls.includes("now")?`<span class="evbtn">${T("evClaim")}</span>`:""}</button>`}
+function evOff(){const n=evAt(evWeek()+1),d=new Date(),day=(d.getDay()+6)%7,left=7-day;
+  modal(`<div class="evhd"><img src="img/trofeos/${n.cup}.webp" alt=""><div><h2>${T("evNextT")}</h2><span class="evtime">⏱ ${T("evStarts",{d:left})}</span></div></div><p><b>${esc(evName(n))}</b></p><p class="evd">${esc(evDesc(n))}</p><p class="note">${T("evRule_"+n.rule[0],{t:n.rule[1]||""})}</p><button class="bigbtn ghost" data-act="closerender">${T("back")}</button>`)}
+function startEvQ(){const s=evState(),e=curEv();if(!evOn()||s.qd===today)return;s.qd=today;persist();const[rule,topic]=e.rule;
+  let pool=GENERAL;if(rule==="hard")pool=GENERAL.filter(q=>q.d===3);if(rule==="topic")pool=GENERAL.filter(q=>q.t===topic||(topic==="Mundiales"&&q.t==="Historia"));if(pool.length<12)pool=GENERAL;
+  const qs=shuffle(pool).slice(0,rule==="sd"?15:10);G={mode:"evq",rule,qs,i:0,ok:0,res:[],us:0,them:0,min:0,rival:evName(e),phase:"q",per:rule==="fast"?8:0};loader(()=>{G.q=G.qs[0];renderMatch()})}
+function evQEnd(g){const pts=g.ok*4+(g.rule==="sd"&&g.ok===g.qs.length?20:0),s=evState();s.pts+=pts;persist();sfx("crowd",1.4);
+  modal(`<h2>${T("evQEnd")}</h2><div class="fscore">${g.ok}/${g.rule==="sd"?g.res.length:g.qs.length}</div><div class="evpts">${IC("medalla1")}<b>+${pts}</b></div><button class="bigbtn" data-act="event">${T("evPrizes")}</button><button class="bigbtn ghost" data-act="closerender">${T("back")}</button>`)}
+function evModal(tab){if(!evOn())return evOff();const s=evState(),e=curEv(),ms=evEnds(),dd=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24,max=EVD.tiers[EVD.tiers.length-1];
+  const hd=`<div class="evhd"><img src="img/trofeos/${e.cup}.webp" alt=""><div><h2>${esc(evName(e))}</h2><span class="evtime">⏱ ${T("evLeft",{d:dd,h:hh})}</span></div></div><p class="evd">${esc(evDesc(e))}</p>
+  <div class="evtabs"><button class="chip" data-act="event" data-v="prz" aria-pressed="${tab==="prz"}">${T("evPrizes")}</button><button class="chip" data-act="event" data-v="how" aria-pressed="${tab==="how"}">${T("evHow")}</button></div>
+  <div class="evpts">${IC("medalla1")}<b>${T("evPts",{n:s.pts})}</b></div>
+  <button class="evq ${s.qd===today?"done":""}" ${s.qd===today?"disabled":`data-act="evq"`}>${IC("silbato")}<div><b>${T("evQT")}</b><small>${s.qd===today?T("evQDone"):T("evRule_"+e.rule[0],{t:e.rule[1]||""})}</small></div></button>`;
+  if(tab==="how"){modal(hd+`<div class="evhow">${Object.entries(EVD.pts).map(([k,p])=>`<div class="${e.focus===k?"foc":""}"><span>${T("evAct_"+k)}</span><b>+${p*(e.focus===k?2:1)}</b>${e.focus===k?`<small>${T("evx2")}</small>`:""}</div>`).join("")}</div><button class="bigbtn ghost" data-act="closerender">${T("back")}</button>`);return}
+  const col=(row,i)=>{const t=EVD.tiers[i],got=row==="f"?s.f.includes(i):s.v.includes(i),ok=s.pts>=t,lock=row==="v"&&!s.pass,c=(row==="f"?e.free:e.vip)[i];
+    const cls=`${row==="v"?"vip":""} ${got?"got":ok&&!lock?"now":""} ${lock?"lk":""}`;return przCell(c,cls,ok&&!got&&!lock?row+i:"")};
+  const cols=EVD.tiers.map((t,i)=>`<div class="evc2">${col("f",i)}<div class="evmk ${s.pts>=t?"on":""}">${t}</div>${col("v",i)}</div>`).join("");
+  modal(hd+`<div class="evrows"><div class="evlab"><span class="free">${IC("pelota")}${T("evFree")}</span><span class="vip">${IC("estrella")}${T("evPass")}</span></div><div class="evscroll"><div class="evbar"><i style="width:${Math.min(100,s.pts/max*100)}%"></i></div>${cols}</div></div>
+  ${s.pass?"":`<div class="evcta">${IC("estrella")}<div><b>${T("evPassT")}</b><p>${T("evPassD")}</p></div></div><button class="bigbtn gold" data-act="evpass">${T("evPassBuy")}</button>`}<button class="bigbtn ghost" data-act="closerender">${T("back")}</button>`);
+  const sc=document.querySelector(".evscroll"),nx=document.querySelector(".evr.now")||document.querySelectorAll(".evr.got");if(sc){const el=nx&&(nx.length===undefined?nx:nx[nx.length-1]);if(el)sc.scrollLeft=Math.max(0,el.closest(".evc2").offsetLeft-60)}}
+function evClaim(v){const s=evState(),e=curEv(),row=v[0],i=+v.slice(1);if(s.pts<EVD.tiers[i])return;
+  if(row==="f"){if(s.f.includes(i))return;s.f.push(i);przGive(e.free[i])}else{if(!s.pass||s.v.includes(i))return;s.v.push(i);przGive(e.vip[i])}
+  persist();sfx("coin");haptic("ok");evModal("prz");const b=document.querySelector(`.evr[data-v]`)||document.querySelector(".evpts");sparkle(document.querySelector(".evpts"),18);banner(T("evGot"),"small good")}
+/* premios diarios: 7 días seguidos; si se corta, vuelve al día 1. Premium cobra doble; los demás pueden duplicar con un video */
+const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dkey(d)};
+function loginState(){const l=save.login||(save.login={d:"",n:0});if(l.d!==today&&l.d!==yday())l.n=0;if(l.n>=7&&l.d!==today)l.n=0;return l}
+const loginReady=()=>loginState().d!==today;
+function loginGive(){const l=save.login,c=EVD.login[(l.n-1+7)%7]||"c50";przGive(c)}
+function loginClaim(){const l=loginState();if(l.d===today)return;l.n++;l.d=today;loginGive();if(save.noAds)loginGive();persist();sfx("coin");haptic("goal");loginModal(true)}
+function loginModal(just){const l=loginState(),cur=l.d===today?l.n-1:l.n;
+  const cell=(c,i)=>{const parts=c.split("+"),[img,lab]=przIcon(parts[0]),extra=parts[1]?przIcon(parts[1])[1]:"";
+    return `<div class="lday ${i<cur||(i===cur&&l.d===today)?"got":i===cur?"now":""} ${i===6?"big":""}"><small>${T("loginDay",{n:i+1})}</small><img src="${img}" alt=""><b>${esc(lab+(extra?" + "+extra:""))}</b></div>`};
+  modal(`<h2>${T("loginT")}</h2><p>${T("loginP")}</p><div class="lstr">${IC("llama")}${T("loginStreak",{n:l.d===today||l.d===yday()?l.n:0})}</div><div class="ldays">${EVD.login.map(cell).join("")}</div>
+  <div class="lprem">${IC("estrella")}<b>${T("loginPrem")}</b></div>
+  ${l.d!==today?`<button class="bigbtn" data-act="loginclaim">${IC("pelota")}${T("loginClaim",{n:l.n+1})}</button>`:just&&!save.noAds?`<button class="bigbtn gold" data-act="loginx2">▶ ${T("loginX2")}</button>`:`<p class="note">${T("loginDone",{n:l.n>=7?1:l.n+1})}</p>`}
+  <button class="bigbtn ghost" data-act="closerender">${T("back")}</button>`);if(just){const g=document.querySelector(".lday.got:last-of-type")||document.querySelectorAll(".lday.got")[cur];sparkle(document.querySelectorAll(".lday")[cur],24)}}
 
 /* ===== botón atrás del celular ===== */
 let backAt=0;
@@ -527,8 +591,7 @@ function cardHTML(k,cls="",uses){const[i,r]=cpar(k),c=PL[i]||PL[0],pw=c.pow,[nm,
    Cancha 1: el 1.º se abre con un video (también en medio de una pregunta); el 2.º y el 3.º se ven bloqueados hasta la cancha 2 y 3.
    Desde la cancha 2: el 1.º libre, el 2.º con video; desde la cancha 3 el 3.º también con video.
    Premium: libres según la cancha (1, 2 y 3). Estados: "free", "ad" o el número de cancha que lo desbloquea. */
-function handSlots(zi){if(save.noAds)return [0,1,2].map(k=>zi>=k?"free":k+1);
-  return [zi>=1?"free":"ad",zi>=1?"ad":2,zi>=2?"ad":3]}
+function handSlots(zi){const ps=evOn()&&save.ev&&save.ev.k===evWeek()&&save.ev.pass,st=save.noAds?[0,1,2].map(k=>zi>=k?"free":k+1):[zi>=1?"free":"ad",zi>=1?"ad":2,zi>=2?"ad":3];if(ps)st[2]="free";return st}
 let HAND=null;
 const cardUse=k=>(save.cardUse||{})[k]||0;
 function deckSorted(f){const by=save.deckSort||"fav",d=deckList(f);
@@ -640,7 +703,7 @@ function penShoot(dx,len){if(PEN.busy||penLeft()<=0)return;PEN.busy=true;save.pe
   setTimeout(()=>{const m=$("#pm");
     if(saved){m.textContent=T("penSaved");m.className="penmsg bad";sfx("bad");haptic("bad");pb.style.transform+=` translate(${(tx-180)>0?80:-80}px,120px)`}
     else if(out){m.textContent=T("penWide");m.className="penmsg bad";sfx("bad")}
-    else{m.textContent=T("penGoal");m.className="penmsg good";sfx("net");haptic("goal");document.querySelector(".net")?.classList.add("shake");save.packs=(save.packs||0)+1;persist();sparkle(m,24)}
+    else{m.textContent=T("penGoal");m.className="penmsg good";evAdd("pen");sfx("net");haptic("goal");document.querySelector(".net")?.classList.add("shake");save.packs=(save.packs||0)+1;persist();sparkle(m,24)}
     setTimeout(()=>{if(!document.querySelector(".penov"))return;
       if(!saved&&!out){document.querySelector(".penov").remove();document.body.classList.remove("penon");PEN=null;render();return packModal()}
       pb.style.transition="none";pb.style.transform="";kp.setAttribute("transform","translate(180 150)");pup.removeAttribute("transform");m.className="penmsg";m.textContent=T("penHint");PEN.busy=false;penBtns()},1500)},520)}
@@ -717,7 +780,7 @@ function dtNext(){const g=G;if(!g)return;
   if(g.conf<=0)return modal(`<h2>${T("dtFiredT")}</h2><p>${T("dtFiredP")}</p>${g.last?"":`<button class="bigbtn gold" data-act="dtlast">${T("dtLast")}</button>`}<button class="bigbtn ghost" data-act="dtfired">${T("dtAccept")}</button>`);
   g.i++;if(g.i>=g.qs.length)return dtEnd(true);dtRender()}
 function dtEnd(ok){const g=G;clearInterval(tick);const stars=ok?(g.conf>=85?3:g.conf>=55?2:1):0,prev=save.dt.stars[g.lv]||0;let coins=0;
-  if(!g.demo&&ok){save.dt.stars[g.lv]=Math.max(prev,stars);coins=Math.max(0,stars-prev)*(25+5*dtZ(g.lv))+(dtI(g.lv)===DT_ZL-1&&!prev?300:0);save.coins+=coins;if(!prev&&(dtI(g.lv)%4===3||dtI(g.lv)===DT_ZL-1)){save.dtPacks=(save.dtPacks||0)+1;g.dtPack=1}}
+  if(!g.demo&&ok){evAdd("dt");save.dt.stars[g.lv]=Math.max(prev,stars);coins=Math.max(0,stars-prev)*(25+5*dtZ(g.lv))+(dtI(g.lv)===DT_ZL-1&&!prev?300:0);save.coins+=coins;if(!prev&&(dtI(g.lv)%4===3||dtI(g.lv)===DT_ZL-1)){save.dtPacks=(save.dtPacks||0)+1;g.dtPack=1}}
   persist();if(ok){sfx("crowd",2);haptic("goal")}
   const show=()=>{modal(`<h2>${ok?T("dtStay"):T("dtFiredT")}</h2><div class="fscore">${g.conf}%</div><p>${T("dtConf")}</p>${ok?`<div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>`:""}
   ${g.dtPack?`<button class="dtgot" data-act="pack" data-v="dt"><img src="img/cartas/sobre-dt.webp" alt=""><b>${T("dtPackGot")}</b></button>`:""}${coins?`<div class="coins">${IC("moneda")}+${coins}</div><button class="bigbtn gold x2b" data-act="x2" data-v="${coins}">${save.noAds?"":"▶ "}${T("x2coins",{n:coins})}</button>`:""}
@@ -786,6 +849,13 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="handgo")return handGo();
   if(a==="usecard")return useCard(+v);
   if(a==="pack")return packModal(v==="dt");
+  if(a==="login")return loginModal();
+  if(a==="loginclaim")return loginClaim();
+  if(a==="loginx2")return fakeAd("rewarded",()=>{loginGive(true);persist();render();banner(T("evGot"),"small good")});
+  if(a==="event")return evModal(v||"prz");
+  if(a==="evclaim")return evClaim(v);
+  if(a==="evq"){closeModal();return startEvQ()}
+  if(a==="evpass"){const e=evState();e.pass=true;persist();sfx("coin");return evModal("prz")}
   if(a==="packopen")return packOpen(v==="dt");
   if(a==="packbuy")return buyPack(v==="dt");
   if(a==="album")return album();

@@ -395,7 +395,19 @@
   "b1": "Kreidetafel",
   "b2": "Whiteboard",
   "b3": "Holz",
-  "b4": "Neon"
+  "b4": "Neon",
+  "e1": "Goldsand",
+  "e4": "Grüne Tafel",
+  "e5": "Blaue Nacht",
+  "e8": "Raureif",
+  "e11": "Elfmeter-Karos",
+  "e2": "Derby",
+  "e3": "Neon-Torwart",
+  "e6": "Kiez",
+  "e7": "Torjäger",
+  "e9": "Retro",
+  "e10": "Trainer",
+  "e12": "Legende"
  },
  "cardsT": "Deine Karten",
  "cardsP": "Wähle deine Karten. Tippe sie unter der Frage an; jeder Einsatz kostet einen Punkt (●).",
@@ -608,5 +620,100 @@
  "albumPl": "Spielerkarten",
  "albumDt": "Trainerkarten",
  "onlyPl": "Nur auf dem Platz",
- "onlyDt": "Nur im Trainermodus"
+ "onlyDt": "Nur im Trainermodus",
+ "evT": "Event",
+ "evLeft": "noch {d} T {h} Std",
+ "evPts": "{n} Punkte",
+ "evHow": "So punktest du",
+ "evPrizes": "Belohnungen",
+ "evFree": "Gratis",
+ "evPass": "Pass",
+ "evPassT": "Event-Pass",
+ "evPassD": "Schalte die goldene Reihe (Goldkarten und ein exklusives Item) und Kartenplatz 3 für die Eventdauer frei.",
+ "evPassBuy": "Event-Pass · 1 USD",
+ "evClaim": "Abholen",
+ "evx2": "x2 in diesem Event",
+ "evAct_ok": "Richtige Antwort",
+ "evAct_lv": "Spiel gewonnen",
+ "evAct_dt": "Trainer-Level geschafft",
+ "evAct_daily": "Tagesaufgabe",
+ "evAct_pen": "Elfmetertor",
+ "evAct_duel": "Duell gespielt",
+ "evOnly": "Event",
+ "evOnlyP": "Nur in einem Event erhältlich.",
+ "evCupsT": "Event-Pokale",
+ "evCupS": "Pokal",
+ "evExcl": "Exklusiv",
+ "evGot": "Belohnung!",
+ "evNextT": "Nächstes Event",
+ "evStarts": "startet in {d} T",
+ "evQT": "Event-Herausforderung",
+ "evQDone": "Heute schon gespielt, komm morgen wieder",
+ "evQEnd": "Herausforderung beendet",
+ "evRule_fast": "Zeitjagd: 10 Fragen, je 8 Sekunden",
+ "evRule_sd": "Sudden Death: ein Fehler und es ist vorbei",
+ "evRule_hard": "Nur schwere Fragen",
+ "evRule_topic": "10 Fragen zu {t}",
+ "rar_b": "Bronze",
+ "rar_p": "Silber",
+ "rar_o": "Gold",
+ "loginT": "Tägliche Belohnungen",
+ "loginS": "Belohnung",
+ "loginP": "Komm jeden Tag vorbei und sammle Belohnungen. Reißt die Serie, geht es zurück zu Tag 1.",
+ "loginDay": "Tag {n}",
+ "loginClaim": "Tag {n} abholen",
+ "loginDone": "Komm morgen für Tag {n} wieder",
+ "loginX2": "Mit Video verdoppeln",
+ "loginPrem": "Premium: doppelte Belohnung jeden Tag",
+ "loginStreak": "Serie: {n} Tage",
+ "events": {
+  "verano": [
+   "Sommerpokal",
+   "Eine Woche Spiele in der Sonne. Gewonnene Spiele zählen doppelt."
+  ],
+  "clasicos": [
+   "Derby-Woche",
+   "Alte Rivalitäten. Duelle zählen doppelt."
+  ],
+  "arquero": [
+   "Torwart-Woche",
+   "Halten, schießen, wieder halten. Elfmetertore zählen doppelt."
+  ],
+  "pizarra": [
+   "Taktiktafel-Woche",
+   "Kreide, Pfeile und Entscheidungen. Trainer-Level zählen doppelt."
+  ],
+  "noche": [
+   "Stadionnacht",
+   "Flutlicht an, Ränge voll. Gewonnene Spiele zählen doppelt."
+  ],
+  "barrio": [
+   "Kiez-Turnier",
+   "Das für jeden Tag. Die Tagesaufgabe zählt doppelt."
+  ],
+  "goleador": [
+   "Torjäger-Woche",
+   "Jede richtige Antwort ist ein Tor. Richtige Antworten zählen doppelt."
+  ],
+  "invierno": [
+   "Winterpokal",
+   "Draußen kalt, drinnen Fußball. Gewonnene Spiele zählen doppelt."
+  ],
+  "historia": [
+   "Geschichtswoche",
+   "Weltmeisterschaften und große Daten. Richtige Antworten zählen doppelt."
+  ],
+  "tecnicos": [
+   "Trainerpokal",
+   "Denk wie ein Trainer. Trainer-Level zählen doppelt."
+  ],
+  "penales": [
+   "Elfmeterpokal",
+   "Alles entscheidet sich vom Punkt. Elfmetertore zählen doppelt."
+  ],
+  "leyendas": [
+   "Legenden-Woche",
+   "Große Turniere und Meister. Gewonnene Spiele zählen doppelt."
+  ]
+ }
 }

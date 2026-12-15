@@ -395,7 +395,19 @@
   "b1": "Chalkboard",
   "b2": "Whiteboard",
   "b3": "Wood",
-  "b4": "Neon"
+  "b4": "Neon",
+  "e1": "Golden sand",
+  "e4": "Green board",
+  "e5": "Blue night",
+  "e8": "Frost",
+  "e11": "Penalty checks",
+  "e2": "Derby",
+  "e3": "Neon keeper",
+  "e6": "Neighborhood",
+  "e7": "Top scorer",
+  "e9": "Retro",
+  "e10": "Coach",
+  "e12": "Legend"
  },
  "cardsT": "Your cards",
  "cardsP": "Choose which cards to bring. Tap them under the question to use them; each use spends one point (●).",
@@ -608,5 +620,100 @@
  "albumPl": "Player cards",
  "albumDt": "Coach cards",
  "onlyPl": "Pitch only",
- "onlyDt": "Coach mode only"
+ "onlyDt": "Coach mode only",
+ "evT": "Event",
+ "evLeft": "{d} d {h} h left",
+ "evPts": "{n} points",
+ "evHow": "How to score",
+ "evPrizes": "Rewards",
+ "evFree": "Free",
+ "evPass": "Pass",
+ "evPassT": "Event pass",
+ "evPassD": "Unlock the gold row (gold cards and an exclusive item) and card slot 3 while the event lasts.",
+ "evPassBuy": "Event pass · 1 USD",
+ "evClaim": "Claim",
+ "evx2": "x2 in this event",
+ "evAct_ok": "Correct answer",
+ "evAct_lv": "Match won",
+ "evAct_dt": "Coach level cleared",
+ "evAct_daily": "Daily challenge",
+ "evAct_pen": "Penalty goal",
+ "evAct_duel": "Duel played",
+ "evOnly": "Event",
+ "evOnlyP": "Only available in an event.",
+ "evCupsT": "Event cups",
+ "evCupS": "Cup",
+ "evExcl": "Exclusive",
+ "evGot": "Reward!",
+ "evNextT": "Next event",
+ "evStarts": "starts in {d} d",
+ "evQT": "Event challenge",
+ "evQDone": "Already played today, come back tomorrow",
+ "evQEnd": "Challenge over",
+ "evRule_fast": "Time attack: 10 questions, 8 seconds each",
+ "evRule_sd": "Sudden death: one mistake and it's over",
+ "evRule_hard": "Hard questions only",
+ "evRule_topic": "10 questions about {t}",
+ "rar_b": "Bronze",
+ "rar_p": "Silver",
+ "rar_o": "Gold",
+ "loginT": "Daily rewards",
+ "loginS": "Rewards",
+ "loginP": "Log in every day to collect rewards. Break the streak and you go back to day 1.",
+ "loginDay": "Day {n}",
+ "loginClaim": "Claim day {n}",
+ "loginDone": "Come back tomorrow for day {n}",
+ "loginX2": "Double with a video",
+ "loginPrem": "Premium: double reward every day",
+ "loginStreak": "Streak: {n} days",
+ "events": {
+  "verano": [
+   "Summer Cup",
+   "A week of matches in the sun. Won matches count double."
+  ],
+  "clasicos": [
+   "Derby Week",
+   "Old rivalries. Duels count double."
+  ],
+  "arquero": [
+   "Goalkeeper Week",
+   "Save, shoot, save again. Penalty goals count double."
+  ],
+  "pizarra": [
+   "Tactics Board Week",
+   "Chalk, arrows and decisions. Coach levels count double."
+  ],
+  "noche": [
+   "Stadium Night",
+   "Lights on, stands packed. Won matches count double."
+  ],
+  "barrio": [
+   "Neighborhood Cup",
+   "The everyday one. The daily challenge counts double."
+  ],
+  "goleador": [
+   "Top Scorer Week",
+   "Every right answer is a goal. Correct answers count double."
+  ],
+  "invierno": [
+   "Winter Cup",
+   "Cold outside, football inside. Won matches count double."
+  ],
+  "historia": [
+   "History Week",
+   "World Cups and dates to remember. Correct answers count double."
+  ],
+  "tecnicos": [
+   "Coaches Cup",
+   "Think like a coach. Coach levels count double."
+  ],
+  "penales": [
+   "Penalty Cup",
+   "Everything is decided from the spot. Penalty goals count double."
+  ],
+  "leyendas": [
+   "Legends Week",
+   "Classic tournaments and champions. Won matches count double."
+  ]
+ }
 }

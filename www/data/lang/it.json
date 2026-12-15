@@ -395,7 +395,19 @@
   "b1": "Lavagna di gesso",
   "b2": "Lavagna bianca",
   "b3": "Legno",
-  "b4": "Neon"
+  "b4": "Neon",
+  "e1": "Sabbia dorata",
+  "e4": "Lavagna verde",
+  "e5": "Notte blu",
+  "e8": "Brina",
+  "e11": "Scacchi rigore",
+  "e2": "Derby",
+  "e3": "Portiere neon",
+  "e6": "Quartiere",
+  "e7": "Bomber",
+  "e9": "Retrò",
+  "e10": "Mister",
+  "e12": "Leggenda"
  },
  "cardsT": "Le tue carte",
  "cardsP": "Scegli le carte da portare. Toccale sotto la domanda per usarle; ogni uso consuma un punto (●).",
@@ -608,5 +620,100 @@
  "albumPl": "Carte giocatore",
  "albumDt": "Carte del mister",
  "onlyPl": "Solo in campo",
- "onlyDt": "Solo in modalità mister"
+ "onlyDt": "Solo in modalità mister",
+ "evT": "Evento",
+ "evLeft": "mancano {d} g {h} h",
+ "evPts": "{n} punti",
+ "evHow": "Come fare punti",
+ "evPrizes": "Premi",
+ "evFree": "Gratis",
+ "evPass": "Pass",
+ "evPassT": "Pass dell'evento",
+ "evPassD": "Sblocca la fila dorata (carte oro e un oggetto esclusivo) e lo slot carta 3 per tutto l'evento.",
+ "evPassBuy": "Pass dell'evento · 1 USD",
+ "evClaim": "Riscatta",
+ "evx2": "x2 in questo evento",
+ "evAct_ok": "Risposta giusta",
+ "evAct_lv": "Partita vinta",
+ "evAct_dt": "Livello mister superato",
+ "evAct_daily": "Sfida del giorno",
+ "evAct_pen": "Gol su rigore",
+ "evAct_duel": "Duello giocato",
+ "evOnly": "Evento",
+ "evOnlyP": "Si ottiene solo in un evento.",
+ "evCupsT": "Coppe degli eventi",
+ "evCupS": "Coppa",
+ "evExcl": "Esclusivo",
+ "evGot": "Premio!",
+ "evNextT": "Prossimo evento",
+ "evStarts": "inizia tra {d} g",
+ "evQT": "Sfida dell'evento",
+ "evQDone": "Già giocata oggi, torna domani",
+ "evQEnd": "Sfida finita",
+ "evRule_fast": "A tempo: 10 domande, 8 secondi l'una",
+ "evRule_sd": "Morte improvvisa: al primo errore è finita",
+ "evRule_hard": "Solo domande difficili",
+ "evRule_topic": "10 domande su {t}",
+ "rar_b": "Bronzo",
+ "rar_p": "Argento",
+ "rar_o": "Oro",
+ "loginT": "Premi giornalieri",
+ "loginS": "Premi",
+ "loginP": "Entra ogni giorno e raccogli premi. Se interrompi la serie, torni al giorno 1.",
+ "loginDay": "Giorno {n}",
+ "loginClaim": "Riscatta giorno {n}",
+ "loginDone": "Torna domani per il giorno {n}",
+ "loginX2": "Raddoppia con un video",
+ "loginPrem": "Premium: premio doppio ogni giorno",
+ "loginStreak": "Serie: {n} giorni",
+ "events": {
+  "verano": [
+   "Coppa d'Estate",
+   "Una settimana di partite al sole. Le partite vinte valgono doppio."
+  ],
+  "clasicos": [
+   "Settimana dei Derby",
+   "Le rivalità di sempre. I duelli valgono doppio."
+  ],
+  "arquero": [
+   "Settimana del Portiere",
+   "Para, tira e para ancora. I gol su rigore valgono doppio."
+  ],
+  "pizarra": [
+   "Settimana della Lavagna",
+   "Gesso, frecce e decisioni. I livelli mister valgono doppio."
+  ],
+  "noche": [
+   "Notte allo Stadio",
+   "Luci accese e tribune piene. Le partite vinte valgono doppio."
+  ],
+  "barrio": [
+   "Torneo di Quartiere",
+   "Quello di tutti i giorni. La sfida del giorno vale doppio."
+  ],
+  "goleador": [
+   "Settimana del Bomber",
+   "Ogni risposta giusta è un gol. Le risposte giuste valgono doppio."
+  ],
+  "invierno": [
+   "Coppa d'Inverno",
+   "Freddo fuori, calcio dentro. Le partite vinte valgono doppio."
+  ],
+  "historia": [
+   "Settimana della Storia",
+   "Mondiali e date da ricordare. Le risposte giuste valgono doppio."
+  ],
+  "tecnicos": [
+   "Coppa dei Mister",
+   "Pensa come un mister. I livelli mister valgono doppio."
+  ],
+  "penales": [
+   "Coppa dei Rigori",
+   "Tutto si decide dal dischetto. I gol su rigore valgono doppio."
+  ],
+  "leyendas": [
+   "Settimana delle Leggende",
+   "Grandi tornei e campioni. Le partite vinte valgono doppio."
+  ]
+ }
 }

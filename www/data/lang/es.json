@@ -288,7 +288,19 @@
   "b1": "Pizarra de tiza",
   "b2": "Pizarra blanca",
   "b3": "Madera",
-  "b4": "Neón"
+  "b4": "Neón",
+  "e1": "Arena dorada",
+  "e4": "Pizarra verde",
+  "e5": "Noche azul",
+  "e8": "Escarcha",
+  "e11": "Cuadros de penal",
+  "e2": "Clásico",
+  "e3": "Arquero neón",
+  "e6": "Barrio",
+  "e7": "Goleador",
+  "e9": "Retro",
+  "e10": "Técnico",
+  "e12": "Leyenda"
  },
  "cardsT": "Tus cartas",
  "cardsP": "Elegí qué cartas llevás. Se usan tocándolas debajo de la pregunta y cada uso gasta un punto (●).",
@@ -501,5 +513,100 @@
  "albumPl": "Cartas de jugador",
  "albumDt": "Cartas del DT",
  "onlyPl": "Solo en la cancha",
- "onlyDt": "Solo en el modo DT"
+ "onlyDt": "Solo en el modo DT",
+ "evT": "Evento",
+ "evLeft": "quedan {d} d {h} h",
+ "evPts": "{n} puntos",
+ "evHow": "Cómo sumar",
+ "evPrizes": "Premios",
+ "evFree": "Gratis",
+ "evPass": "Pase",
+ "evPassT": "Pase del evento",
+ "evPassD": "Desbloqueá la fila dorada (cartas oro y un objeto exclusivo) y la casilla 3 de cartas mientras dure el evento.",
+ "evPassBuy": "Pase del evento · 1 USD",
+ "evClaim": "Reclamar",
+ "evx2": "x2 en este evento",
+ "evAct_ok": "Respuesta correcta",
+ "evAct_lv": "Partido ganado",
+ "evAct_dt": "Nivel DT superado",
+ "evAct_daily": "Desafío diario",
+ "evAct_pen": "Gol de penal",
+ "evAct_duel": "Duelo jugado",
+ "evOnly": "Evento",
+ "evOnlyP": "Se consigue solo en un evento.",
+ "evCupsT": "Copas de eventos",
+ "evCupS": "Copa",
+ "evExcl": "Exclusivo",
+ "evGot": "¡Premio!",
+ "evNextT": "Próximo evento",
+ "evStarts": "empieza en {d} d",
+ "evQT": "Desafío del evento",
+ "evQDone": "Ya lo jugaste hoy, volvé mañana",
+ "evQEnd": "Desafío terminado",
+ "evRule_fast": "Contrarreloj: 10 preguntas, 8 segundos cada una",
+ "evRule_sd": "Muerte súbita: al primer error se termina",
+ "evRule_hard": "Solo preguntas difíciles",
+ "evRule_topic": "10 preguntas de {t}",
+ "rar_b": "Bronce",
+ "rar_p": "Plata",
+ "rar_o": "Oro",
+ "loginT": "Premios diarios",
+ "loginS": "Premios",
+ "loginP": "Entrá todos los días y juntá premios. Si cortás la racha, vuelve al día 1.",
+ "loginDay": "Día {n}",
+ "loginClaim": "Reclamar día {n}",
+ "loginDone": "Volvé mañana por el día {n}",
+ "loginX2": "Duplicar con video",
+ "loginPrem": "Premium: premio doble cada día",
+ "loginStreak": "Racha: {n} días",
+ "events": {
+  "verano": [
+   "Copa de Verano",
+   "Una semana de partidos al sol. Los partidos ganados valen doble."
+  ],
+  "clasicos": [
+   "Semana de Clásicos",
+   "Rivalidades de siempre. Los duelos valen doble."
+  ],
+  "arquero": [
+   "Semana del Arquero",
+   "Atajá, patea y volvé a atajar. Los goles de penal valen doble."
+  ],
+  "pizarra": [
+   "Semana de la Pizarra",
+   "Tiza, flechas y decisiones. Los niveles DT valen doble."
+  ],
+  "noche": [
+   "Noche de Estadio",
+   "Luces encendidas y tribunas llenas. Los partidos ganados valen doble."
+  ],
+  "barrio": [
+   "Torneo del Barrio",
+   "El de todos los días. El desafío diario vale doble."
+  ],
+  "goleador": [
+   "Semana del Goleador",
+   "Cada acierto es un gol. Las respuestas correctas valen doble."
+  ],
+  "invierno": [
+   "Copa de Invierno",
+   "Frío afuera, fútbol adentro. Los partidos ganados valen doble."
+  ],
+  "historia": [
+   "Semana de la Historia",
+   "Mundiales y fechas que quedaron. Las respuestas correctas valen doble."
+  ],
+  "tecnicos": [
+   "Copa de Técnicos",
+   "Pensá como DT. Los niveles DT valen doble."
+  ],
+  "penales": [
+   "Copa de Penales",
+   "Todo se define desde los once metros. Los goles de penal valen doble."
+  ],
+  "leyendas": [
+   "Semana de Leyendas",
+   "Torneos y campeones de siempre. Los partidos ganados valen doble."
+  ]
+ }
 }
