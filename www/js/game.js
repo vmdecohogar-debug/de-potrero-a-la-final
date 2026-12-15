@@ -199,18 +199,22 @@ function home(){const lv=curLevel(),zi=zOf(lv),z=ZS[zi],ZL=ZLEN[zi],inZ=iZ(lv),f
 
 /* ===== mapa: cancha con el camino de niveles, sin jugadores ===== */
 function mapView(){const zi=mapZone,z=ZS[zi],cur=curLevel(),dirt=z.look==="potrero";
-  const ZL=ZLEN[zi],W=390,H=640,stp=(H-72)/(ZL-1),nodes=[...Array(ZL)].map((_,i)=>[195+Math.sin(i*.9)*95,H-36-i*stp,i]);
+  const ZL=ZLEN[zi],W=390,M=z.map,H=M?Math.round(W*1344/756):640;let nodes;
+  if(M){/* niveles solo dentro de las líneas de la cancha: zigzag de filas desde abajo y el último (la final) frente al arco */
+    const k=W/756,[x0,y0,x1,y1]=M.box.map(v=>v*k),cols=ZL>12?4:3,n=ZL-1,rows=Math.ceil(n/cols),top=y0+62,rh=rows>1?(y1-top)/(rows-1):0,cw=(x1-x0)/(cols-1);
+    nodes=[...Array(n)].map((_,i)=>{const r=Math.floor(i/cols),c=i%cols,cc=r%2?cols-1-c:c;return [x0+cc*cw,y1-r*rh+(c%2?-10:10)*(r<rows-1?1:0),i]});nodes.push([(x0+x1)/2,y0,n])}
+  else{const stp=(H-72)/(ZL-1);nodes=[...Array(ZL)].map((_,i)=>[195+Math.sin(i*.9)*95,H-36-i*stp,i])}
   const path="M"+nodes.map(([x,y])=>`${x.toFixed(0)} ${y.toFixed(0)}`).join(" L");
   const gi=dirt&&save.eq.grass==="g0"?["dirt",0,"#7a4424","#4a2612","rayas"]:eqItem("grass"),gl=grassLayer(gi,18,10,W-36,H-20,"m");
   let ns="";for(const[x,y,i]of nodes){const lv=ZST[zi]+i,st=save.stars[lv]>0?"done":lv===cur?"cur":"lock",r=lv===cur?20:14;
     let stars="";if(st==="done")stars=[0,1,2].map(j=>`<path transform="translate(${(x-14+j*10).toFixed(0)} ${(y+r-2).toFixed(0)}) scale(.42)" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" class="${j<save.stars[lv]?"sf":"se"}"/>`).join("");
     ns+=`<g class="nd ${st}" ${st!=="lock"?`data-lv="${lv}" role="button" tabindex="0" aria-label="${T("levelT",{n:lv+1})}"`:""}><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}"/><text x="${x.toFixed(0)}" y="${(y+5).toFixed(0)}">${st==="lock"?"🔒":lv+1}</text>${stars}</g>`;
-    if(i===ZL-1)ns+=`<text class="goaltxt" x="${W-36}" y="${(y+5).toFixed(0)}">${T("finalZone")}</text>`}
+    if(i===ZL-1)ns+=M?`<text class="goaltxt" x="${x.toFixed(0)}" y="${(y+r+(st==="done"?24:16)).toFixed(0)}" text-anchor="middle">${T("finalZone")}</text>`:`<text class="goaltxt" x="${W-36}" y="${(y+5).toFixed(0)}">${T("finalZone")}</text>`}
   return `${topbar()}<div class="mhead"><div><div class="tag">${T("zone")} ${zi+1} · ${esc(zShort(z))}</div><div class="mt">${T("mapT")}</div></div></div>
   <div class="zones">${ZS.map((q,k)=>`<button data-act="zone" data-v="${k}" aria-pressed="${k===zi}" ${zoneOpen(k)?"":"disabled"}>${zoneOpen(k)?k+1:"🔒"}</button>`).join("")}</div>
-  <div class="pw"><svg class="pitch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><defs>${gl.defs}</defs>${gl.body}
+  <div class="pw"><svg class="pitch${M?" art":""}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${M?`<image href="${M.img}" width="${W}" height="${H}"/>`:`<defs>${gl.defs}</defs>${gl.body}
   <g stroke="#fff" stroke-opacity="${dirt?.28:.22}" stroke-width="2" fill="none"><rect x="30" y="22" width="${W-60}" height="${H-44}" rx="4"/><line x1="30" y1="${H/2}" x2="${W-30}" y2="${H/2}"/><circle cx="195" cy="${H/2}" r="48"/>
-  <rect x="105" y="22" width="180" height="80"/><rect x="150" y="22" width="90" height="30"/><rect x="105" y="${H-102}" width="180" height="80"/><rect x="150" y="${H-52}" width="90" height="30"/></g>
+  <rect x="105" y="22" width="180" height="80"/><rect x="150" y="22" width="90" height="30"/><rect x="105" y="${H-102}" width="180" height="80"/><rect x="150" y="${H-52}" width="90" height="30"/></g>`}
   <path d="${path}" class="trail"/><path d="${path}" class="trail2"/>${ns}</svg></div>`}
 
 /* ===== desafíos: diario, duelos y ranking ===== */

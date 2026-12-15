@@ -512,3 +512,5 @@ body.calm .pimg{animation:none}
 .mrow .sellb{flex-direction:column;gap:0;min-height:48px;padding:2px 10px;line-height:1}
 .mrow .sellb small{font-size:10px}.mrow .sellb span{display:flex;align-items:center;gap:3px;font-size:15px}
 .mrow .sellb small{color:#04140b;opacity:.8}
+.pitch.art .goaltxt{text-anchor:middle;paint-order:stroke;stroke:#000c;stroke-width:3px}
+.pitch.art .trail{stroke-opacity:.9}

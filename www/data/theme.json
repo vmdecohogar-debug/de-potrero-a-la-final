@@ -59,7 +59,16 @@
         "Los Pibes del 5"
       ],
       "videos": true,
-      "prize": "Se desbloqueó la Zona 2: la canchita de barrio."
+      "prize": "Se desbloqueó la Zona 2: la canchita de barrio.",
+      "map": {
+        "img": "img/canchas/potrero.webp",
+        "box": [
+          140,
+          250,
+          615,
+          1105
+        ]
+      }
     },
     {
       "id": "z2",
@@ -117,7 +126,16 @@
         "Deportivo Esquina"
       ],
       "videos": false,
-      "prize": "Se desbloqueó la Zona 3: el club de ascenso."
+      "prize": "Se desbloqueó la Zona 3: el club de ascenso.",
+      "map": {
+        "img": "img/canchas/barrio.webp",
+        "box": [
+          140,
+          250,
+          615,
+          1105
+        ]
+      }
     },
     {
       "id": "z3",
@@ -175,7 +193,16 @@
         "Estrella del Norte"
       ],
       "videos": false,
-      "prize": "Se desbloqueó la Zona 4: primera división."
+      "prize": "Se desbloqueó la Zona 4: primera división.",
+      "map": {
+        "img": "img/canchas/ascenso.webp",
+        "box": [
+          140,
+          250,
+          615,
+          1105
+        ]
+      }
     },
     {
       "id": "z4",
@@ -233,7 +260,16 @@
         "Atlético Metropolitano"
       ],
       "videos": false,
-      "prize": "Se desbloqueó la Zona 5: la copa continental."
+      "prize": "Se desbloqueó la Zona 5: la copa continental.",
+      "map": {
+        "img": "img/canchas/estadio.webp",
+        "box": [
+          190,
+          365,
+          566,
+          1015
+        ]
+      }
     },
     {
       "id": "z5",
@@ -291,7 +327,16 @@
         "Pumas del Altiplano"
       ],
       "videos": false,
-      "prize": "Se desbloqueó la Zona 6: la final del mundo."
+      "prize": "Se desbloqueó la Zona 6: la final del mundo.",
+      "map": {
+        "img": "img/canchas/noche.webp",
+        "box": [
+          190,
+          365,
+          566,
+          1015
+        ]
+      }
     },
     {
       "id": "z6",
@@ -349,7 +394,16 @@
         "Selección del Hielo"
       ],
       "videos": false,
-      "prize": "¡Sos campeón del mundo!"
+      "prize": "¡Sos campeón del mundo!",
+      "map": {
+        "img": "img/canchas/noche.webp",
+        "box": [
+          190,
+          365,
+          566,
+          1015
+        ]
+      }
     }
   ],
   "local": {
