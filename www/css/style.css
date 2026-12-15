@@ -467,7 +467,7 @@ body.calm .pimg{animation:none}
 .frs .inp{margin:0;padding:12px 14px;font-size:17px;flex:1;min-width:0}
 .frs .bigbtn{width:auto;margin:0;min-height:50px;padding:0 16px;font-size:14px}
 .frav{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#00e676,#00a854);color:#04140b;font:800 14px var(--tf)}
-.offer.fr>div{min-width:0}.offer.fr b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.offer.fr>div{min-width:0;flex:1}.offer.fr b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .offer .bigbtn.x{min-width:44px;padding:0;margin-left:8px}
 .offer .bigbtn.sm+.bigbtn.x{margin-left:6px}
 .offer.dim,.trow.dim{opacity:.6}
