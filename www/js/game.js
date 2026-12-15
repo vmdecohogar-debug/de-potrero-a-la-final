@@ -284,7 +284,7 @@ function tDone(g,quit){G=null;clearInterval(tick);const ms=Date.now()-g.t0+(quit
 
 /* ===== tienda ===== */
 function shop(){return `${topbar()}<div class="sect">${T("navShop")}</div><div class="list">
-  <div class="offer prem">${IC("trofeo")}<div><b>${T("shopPremium")}</b><small>${T("shopPremiumD")}</small></div><button class="bigbtn gold" data-act="buy" data-v="prem" ${save.noAds?"disabled":""}>${save.noAds?T("bought"):"4,99 USD"}</button></div>
+  <div class="offer prem">${IC("trofeo")}<div><b>${T("shopPremium")}</b><small>${T("shopPremiumD")}</small></div><button class="bigbtn gold" data-act="buy" data-v="prem" ${save.noAds?"disabled":""}>${save.noAds?T("bought"):"2,99 USD"}</button></div>
   <div class="offer">${IC("moneda")}<div><b>${T("shopCoins1")}</b><small>${T("shopCoins1D")}</small></div><button class="bigbtn" data-act="buy" data-v="c1">0,99 USD</button></div>
   <div class="offer">${IC("moneda")}<div><b>${T("shopCoins2")}</b><small>${T("shopCoins2D")}</small></div><button class="bigbtn" data-act="buy" data-v="c2">3,99 USD</button></div>
   <div class="offer">${IC("corazon")}<div><b>${T("shopRefill")}</b><small>${T("shopRefillD")}</small></div><button class="bigbtn" data-act="buy" data-v="refill">${IC("moneda")} 300</button></div></div>
@@ -891,7 +891,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="closerender"){closeModal();return render()}
   if(a==="close")return closeModal();
   if(a==="adlife")return fakeAd("rewarded",()=>{save.lives++;persist();render()});
-  if(a==="buy"){if(v==="prem"){save.noAds=true;save.coins+=1000}if(v==="c1")save.coins+=1000;if(v==="c2"){save.coins+=5000;save.lives+=3}
+  if(a==="buy"){if(v==="prem"){if(save.noAds)return;save.noAds=true;save.coins+=3000;save.packs=(save.packs||0)+1;save.dtPacks=(save.dtPacks||0)+1}if(v==="c1")save.coins+=1000;if(v==="c2"){save.coins+=5000;save.lives+=3}
     if(v==="refill"){if(save.coins<300)return needCoins();save.coins-=300;save.lives=Math.max(5,save.lives)}
     persist();sfx("coin");return render()}
   if(a==="reset")return modal(`<h2>${T("resetT")}</h2><p>${T("resetP")}</p><button class="bigbtn ghost" data-act="close">${T("cancel")}</button><button class="bigbtn" style="background:var(--bad);box-shadow:0 5px 0 #8a1d26" data-act="resetyes">${T("resetYes")}</button>`);
