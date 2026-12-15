@@ -2523,7 +2523,7 @@
       {
         "id": "verano",
         "focus": "lv",
-        "cup": "copa2",
+        "cup": "ev-verano",
         "cos": "e1",
         "free": [
           "c80",
@@ -2552,7 +2552,7 @@
       {
         "id": "clasicos",
         "focus": "duel",
-        "cup": "copa3",
+        "cup": "ev-clasicos",
         "cos": "e2",
         "free": [
           "c60",
@@ -2582,7 +2582,7 @@
       {
         "id": "arquero",
         "focus": "pen",
-        "cup": "copa1",
+        "cup": "ev-arquero",
         "cos": "e3",
         "free": [
           "c80",
@@ -2611,7 +2611,7 @@
       {
         "id": "pizarra",
         "focus": "dt",
-        "cup": "copa4",
+        "cup": "ev-pizarra",
         "cos": "e4",
         "free": [
           "c80",
@@ -2640,7 +2640,7 @@
       {
         "id": "noche",
         "focus": "lv",
-        "cup": "copa5",
+        "cup": "ev-noche",
         "cos": "e5",
         "free": [
           "c100",
@@ -2669,7 +2669,7 @@
       {
         "id": "barrio",
         "focus": "daily",
-        "cup": "copa-alas",
+        "cup": "ev-barrio",
         "cos": "e6",
         "free": [
           "c60",
@@ -2699,7 +2699,7 @@
       {
         "id": "goleador",
         "focus": "ok",
-        "cup": "copa2",
+        "cup": "ev-goleador",
         "cos": "e7",
         "free": [
           "c80",
@@ -2728,7 +2728,7 @@
       {
         "id": "invierno",
         "focus": "lv",
-        "cup": "copa3",
+        "cup": "ev-invierno",
         "cos": "e8",
         "free": [
           "c80",
@@ -2757,7 +2757,7 @@
       {
         "id": "historia",
         "focus": "ok",
-        "cup": "copa1",
+        "cup": "ev-historia",
         "cos": "e9",
         "free": [
           "c60",
@@ -2787,7 +2787,7 @@
       {
         "id": "tecnicos",
         "focus": "dt",
-        "cup": "copa4",
+        "cup": "ev-tecnicos",
         "cos": "e10",
         "free": [
           "c80",
@@ -2817,7 +2817,7 @@
       {
         "id": "penales",
         "focus": "pen",
-        "cup": "copa5",
+        "cup": "ev-penales",
         "cos": "e11",
         "free": [
           "c80",
@@ -2846,7 +2846,7 @@
       {
         "id": "leyendas",
         "focus": "lv",
-        "cup": "copa-alas",
+        "cup": "ev-leyendas",
         "cos": "e12",
         "free": [
           "c100",
