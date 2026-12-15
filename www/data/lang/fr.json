@@ -510,5 +510,7 @@
  "dtLast": "Demander une dernière chance à la direction",
  "dtAccept": "Accepter",
  "dtStay": "Tu restes en poste !",
- "dtDemoEnd": "C'était le match d'essai. Le mode coach se débloque en gagnant la finale du terrain vague, ou avec Premium."
+ "dtDemoEnd": "C'était le match d'essai. Le mode coach se débloque en gagnant la finale du terrain vague, ou avec Premium.",
+ "tapGo": "Touche pour continuer",
+ "dtCareer": "Carrière d'entraîneur"
 }

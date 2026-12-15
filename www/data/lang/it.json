@@ -510,5 +510,7 @@
  "dtLast": "Chiedi un'ultima possibilità alla dirigenza",
  "dtAccept": "Accetta",
  "dtStay": "Resti in panchina!",
- "dtDemoEnd": "Questa era la partita di prova. La modalità Mister si sblocca vincendo la finale del campetto, o con Premium."
+ "dtDemoEnd": "Questa era la partita di prova. La modalità Mister si sblocca vincendo la finale del campetto, o con Premium.",
+ "tapGo": "Tocca per continuare",
+ "dtCareer": "Carriera da mister"
 }

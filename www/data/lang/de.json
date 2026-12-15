@@ -510,5 +510,7 @@
  "dtLast": "Den Vorstand um eine letzte Chance bitten",
  "dtAccept": "Akzeptieren",
  "dtStay": "Du bleibst im Amt!",
- "dtDemoEnd": "Das war das Probespiel. Der Trainermodus wird freigeschaltet, wenn du das Bolzplatz-Finale gewinnst, oder mit Premium."
+ "dtDemoEnd": "Das war das Probespiel. Der Trainermodus wird freigeschaltet, wenn du das Bolzplatz-Finale gewinnst, oder mit Premium.",
+ "tapGo": "Tippen zum Fortfahren",
+ "dtCareer": "Trainerkarriere"
 }

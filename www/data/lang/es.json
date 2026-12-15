@@ -403,5 +403,7 @@
  "dtLast": "Pedir una última oportunidad a la dirigencia",
  "dtAccept": "Aceptar",
  "dtStay": "¡Seguís en el cargo!",
- "dtDemoEnd": "Esta fue la partida de prueba. El modo DT se desbloquea al ganar la final del potrero o con Premium."
+ "dtDemoEnd": "Esta fue la partida de prueba. El modo DT se desbloquea al ganar la final del potrero o con Premium.",
+ "tapGo": "Tocá para seguir",
+ "dtCareer": "Carrera de DT"
 }

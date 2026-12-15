@@ -326,14 +326,22 @@ function finish(){const g=G;clearInterval(tick);const d=g.us-g.them,stars=starsF
   if(!g.counted){save.played++;g.counted=true}persist();checkGlobalAch();
   const last=g.lv===NLV-1,title=win?(g.fin?(last?T("champion"):T("wonFinal")):T("won")):d===0?T("drew"):T("lostM");
   const share=`De potrero a la final ⚽ ${T("levelT",{n:g.lv+1})}: ${g.us}-${g.them} ${"⭐".repeat(stars)}`;G.share=share;
-  modal(`<h2>${title}</h2><div class="fscore">${g.us} – ${g.them}</div><div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>
+  const show=()=>{modal(`<h2>${title}</h2><div class="fscore">${g.us} – ${g.them}</div><div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>
   ${coins?`<div class="coins">${IC("moneda")}+${coins}</div>`:""}${d<0?`<p>${T("lifeLost")}</p>`:""}${win&&g.fin?`<p><b>${esc(g.z.prize)}</b></p>`:""}
   ${newAch.length?`<div class="achrow">${IC("trofeo")}${newAch.map(a=>esc(L.achList[a][0])).join(" · ")}</div>`:""}
   ${win&&!last?`<button class="bigbtn" data-act="nextlv">${T("nextLevel")}</button>`:""}
   ${!win&&!g.extra?`<button class="bigbtn gold" data-act="extra"><span>${T("extraTime")}</span></button><p style="margin-top:4px;font-size:13px">${T("extraTimeD")}</p>`:""}
   ${!win?`<button class="bigbtn ghost" data-act="retry">${T("retry")}</button>`:""}
-  <button class="bigbtn ghost" data-act="share">${T("share")}</button><button class="bigbtn ghost" data-act="tomap">${T("toMap")}</button><p class="note" id="cp"></p>`);
-  if(win){sfx("crowd",2);haptic("goal")}}
+  <button class="bigbtn ghost" data-act="share">${T("share")}</button><button class="bigbtn ghost" data-act="tomap">${T("toMap")}</button><p class="note" id="cp"></p>`);};
+  if(win){sfx("crowd",2);haptic("goal")}
+  if(win&&g.fin&&!g.pano){g.pano=true;return panorama(g.z,g.zi,last,show)}show()}
+
+/* panorámica de la cancha conquistada al ganar la final de cada zona */
+function panorama(z,zi,last,then){closeModal();const el=document.createElement("div");el.className="pano";
+  el.innerHTML=`<div class="pimg" style="background-image:url(${z.background})"></div><div class="pshade"></div><div class="ptxt"><div class="tag">${T("zone")} ${zi+1}</div><h1>${esc(zShort(z))}</h1><b>${last?T("champion"):T("wonFinal")}</b><p>${esc(z.prize||"")}</p></div><small class="ptap">${T("tapGo")}</small>`;
+  document.body.appendChild(el);if(!save.a11y.calm)setTimeout(()=>sparkle(el.querySelector("h1"),30),900);
+  let done=false;const go=()=>{if(done)return;done=true;el.classList.add("out");setTimeout(()=>{el.remove();then()},400)};
+  setTimeout(()=>el.addEventListener("click",go),1200);setTimeout(go,7000)}
 /* tiempo de descuento: una jugada más en ataque, después de mirar un video */
 function extraTime(){const g=G;closeModal();g.extra=true;g.sec=3;g.phase="act";sfx("whistle");renderMatch()}
 
@@ -540,7 +548,7 @@ function penShoot(dx,len){if(PEN.busy||penLeft()<=0)return;PEN.busy=true;save.pe
    Confianza de la directiva arranca en 100: bien +5, arriesgado -15, mal -35, error mal tocado -25. En 0, despedido. */
 const DTS=(await getJSON("data/dt/situaciones.json").catch(()=>[])).map(x=>{const tr=x[LG]||x.es;return {...x,q:sl(tr.q),o:tr.o.map(sl),x:sl(tr.x)}});
 save.dt=save.dt||{stars:{}};
-const DT_N=15,dtOpen=()=>save.noAds||save.stars[ZLEN[0]-1]>0,dtLic=lv=>Math.floor(lv/5);
+const DT_N=15,dtOpen=()=>save.noAds||save.stars[ZLEN[0]-1]>0;
 const FMS=["4-4-2","4-3-3","4-2-3-1","3-5-2","5-3-2","4-1-4-1"];
 function fmPos(f,top,bot){const ls=f.split("-").map(Number),n=ls.length,out=[{x:100,y:bot,l:-1}];
   ls.forEach((c,li)=>{const y=bot-(bot-top)*(li+1)/n,w=Math.min(156,(c-1)*46);for(let i=0;i<c;i++)out.push({x:c===1?100:100-w/2+w*i/(c-1),y,l:li})});
@@ -556,13 +564,21 @@ function dtErrQ(){const f=FMS[Math.floor(Math.random()*FMS.length)],ps=fmPos(f,4
   if(type==="dup"){const others=ps.filter((o,i)=>i&&i!==v&&o.l!==p.l),o=others[Math.floor(Math.random()*others.length)];p.x=o.x+7;p.y=o.y-6;ok=[v,ps.indexOf(o)]}
   else{const ys=[...new Set(ps.filter(o=>o.l>=0&&o.l!==p.l).map(o=>o.y))],far=ys.sort((a,b)=>Math.abs(b-p.y)-Math.abs(a-p.y))[0];p.y=Math.abs(far-p.y)>60?far:(p.y>140?p.y-70:p.y+60)}
   return {type:"err",f,ps,ok,v}}
-function dtPlan(lv){const lic=dtLic(lv)+1,n=lv%5===4?8:6,pool=shuffle(DTS.filter(s=>s.lic===lic)).concat(shuffle(DTS.filter(s=>s.lic<lic))),sits=pool.slice(0,n-2);
-  const qs=sits.slice();qs.splice(2,0,dtErrQ());qs.splice(5,0,dtErrQ());return qs.slice(0,n)}
+/* niveles del DT: cada nivel es de un solo tipo y van rotando (situación, contra-táctica, encontrá el error).
+   La dificultad sube cada 5 niveles. El último nivel es la final: mezcla los tres tipos. */
+const DT_TYPES=["sit","counter","err"],dtType=lv=>lv===DT_N-1?"mix":DT_TYPES[lv%3],dtTier=lv=>Math.min(3,Math.floor(lv/5)+1);
+function dtPick(type,tier,n){const seen=new Set(save.dtSeen||[]),all=DTS.filter(s=>s.type===type);
+  const rank=s=>(seen.has(s.id)?10:0)+Math.abs(s.lic-tier)+(s.lic>tier?.5:0)+Math.random()*.4;
+  const out=all.slice().sort((x,y)=>rank(x)-rank(y)).slice(0,n);save.dtSeen=[...seen,...out.map(s=>s.id)];if(save.dtSeen.length>=DTS.length-2)save.dtSeen=[];return out}
+function dtPlan(lv){const t=dtType(lv),tier=dtTier(lv);
+  if(t==="err")return [dtErrQ(),dtErrQ(),dtErrQ()];
+  if(t==="mix"){const sits=dtPick("sit",3,2),cs=dtPick("counter",3,2);return [sits[0],cs[0],dtErrQ(),sits[1],cs[1],dtErrQ()].filter(Boolean)}
+  return dtPick(t,tier,3)}
 function dtStart(lv,demo){if(demo){save.dtDemo=true;persist()}
   G={mode:"dt",lv,demo,qs:dtPlan(lv),i:0,conf:100,good:0,zi:Math.min(3,zOf(curLevel())),phase:"q",rival:""};
   loader(()=>handPick(()=>{sfx("whistle");dtRender()}))}
-function dtRender(){const g=G;if(!g)return;busy=false;clearInterval(tick);const q=g.qs[g.i],n=g.qs.length,lic=dtLic(g.lv);g.second=false;
-  const head=`<div class="qtop"><button class="back" data-act="quit" aria-label="${T("quit")}">‹</button><div class="dthd"><small>${esc((L.dtLic||[])[lic]||"")}${g.demo?" · "+T("dtDemoTag"):""}</small><b>${T("dtLv",{n:g.lv%5+1})}${g.lv%5===4?" · "+T("dtFinal"):""}</b></div><span class="clock">${g.i+1}/${n}</span></div>
+function dtRender(){const g=G;if(!g)return;busy=false;clearInterval(tick);const q=g.qs[g.i],n=g.qs.length,lic=dtTier(g.lv)-1;g.second=false;
+  const head=`<div class="qtop"><button class="back" data-act="quit" aria-label="${T("quit")}">‹</button><div class="dthd"><small>${T("dtT")}${g.demo?" · "+T("dtDemoTag"):""}</small><b>${T("dtLv",{n:g.lv+1})}${g.lv===DT_N-1?" · "+T("dtFinal"):""}</b></div><span class="clock">${g.i+1}/${n}</span></div>
   <div class="conf"><span>${T("dtConf")}</span><div class="cbar"><i style="width:${g.conf}%" class="${g.conf<35?"lo":g.conf<65?"mid":""}"></i></div><b>${g.conf}%</b></div>`;
   let body;
   if(q.type==="err"){body=`<div class="qcard slidein dtc"><div class="qcat"><span>${T("dtErr")}</span><span>${esc(q.f)}</span></div><div class="qq">${T("dtErrQ",{f:q.f})}</div><div class="tbar"><i id="tb"></i></div></div>
@@ -575,7 +591,7 @@ function dtRender(){const g=G;if(!g)return;busy=false;clearInterval(tick);const 
 function dtCard(c){const g=G,q=g.qs[g.i];
   if(c==="t10")g.tl=(g.tl||0)+10;
   if(c==="x2")g.second=true;
-  if(c==="sw"){clearInterval(tick);g.qs[g.i]=q.type==="err"?dtErrQ():(shuffle(DTS.filter(s=>!g.qs.includes(s)&&s.lic<=dtLic(g.lv)+1))[0]||dtErrQ());return dtRender()}
+  if(c==="sw"){clearInterval(tick);g.qs[g.i]=q.type==="err"?dtErrQ():(dtPick(q.type,dtTier(g.lv),4).find(s=>!g.qs.includes(s))||dtErrQ());return dtRender()}
   if(c==="ff"){if(q.type==="err"){shuffle(q.ps.map((_,i)=>i).filter(i=>!q.ok.includes(i))).slice(0,6).forEach(i=>document.querySelector(`.chip[data-v="${i}"]`)?.classList.add("gone"))}
     else{const k=q.r.indexOf(0),e=document.querySelector(`.ans[data-v="${k}"]`);if(e){e.disabled=true;e.classList.add("gone")}}}}
 function dtAnswer(k,isChip){if(busy||!G||G.mode!=="dt")return;const g=G,q=g.qs[g.i];
@@ -594,7 +610,7 @@ function dtNext(){const g=G;if(!g)return;
   if(g.conf<=0)return modal(`<h2>${T("dtFiredT")}</h2><p>${T("dtFiredP")}</p>${g.last?"":`<button class="bigbtn gold" data-act="dtlast">${T("dtLast")}</button>`}<button class="bigbtn ghost" data-act="dtfired">${T("dtAccept")}</button>`);
   g.i++;if(g.i>=g.qs.length)return dtEnd(true);dtRender()}
 function dtEnd(ok){const g=G;clearInterval(tick);const stars=ok?(g.conf>=85?3:g.conf>=55?2:1):0,prev=save.dt.stars[g.lv]||0;let coins=0;
-  if(!g.demo&&ok){save.dt.stars[g.lv]=Math.max(prev,stars);coins=Math.max(0,stars-prev)*25+(g.lv%5===4&&!prev?150:0);save.coins+=coins}
+  if(!g.demo&&ok){save.dt.stars[g.lv]=Math.max(prev,stars);coins=Math.max(0,stars-prev)*25+(g.lv===DT_N-1&&!prev?300:0);save.coins+=coins}
   persist();if(ok){sfx("crowd",2);haptic("goal")}
   modal(`<h2>${ok?T("dtStay"):T("dtFiredT")}</h2><div class="fscore">${g.conf}%</div><p>${T("dtConf")}</p>${ok?`<div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>`:""}
   ${coins?`<div class="coins">${IC("moneda")}+${coins}</div>`:""}
@@ -606,8 +622,9 @@ function dtView(){const open=dtOpen(),st=save.dt.stars;
   if(!open&&!save.dtDemo)top+=`<button class="bigbtn gold" data-act="dtdemo">${T("dtDemoB")}</button><p class="note">${T("dtDemoP")}</p>`;
   else if(!open)top+=`<div class="dtlock">🔒 <div><b>${T("dtLockT")}</b><small>${T("dtLockP")}</small></div></div><div class="row2"><button class="bigbtn" data-act="playnext">${T("dtGoPotrero")}</button>${save.noAds?"":`<button class="bigbtn gold" data-act="shopgo">${T("shopPremium")}</button>`}</div>`;
   top+=`</div>`;
-  const lic=[0,1,2].map(l=>`<div class="sect">${esc((L.dtLic||[])[l]||"")}</div><div class="dtrow">${[0,1,2,3,4].map(i=>{const lv=l*5+i,s=st[lv]||0,av=open&&(lv===0||st[lv-1]>0);
-    return `<button class="dtn ${s?"done":av?"cur":""} ${i===4?"fin":""}" ${av?`data-act="dtlv" data-v="${lv}"`:"disabled"}><b>${av||s?(i===4?"🏆":lv+1):"🔒"}</b><span>${"★".repeat(s)}${"☆".repeat(s?3-s:0)}</span></button>`}).join("")}</div>`).join("");
+  const TI={sit:"♟",counter:"⇄",err:"🔍",mix:"🏆"};
+  const lic=`<div class="sect">${T("dtCareer")}</div><div class="dtleg">${["sit","counter","err"].map(k=>`<span>${TI[k]} ${T({sit:"dtSit",counter:"dtCounter",err:"dtErr"}[k])}</span>`).join("")}</div><div class="dtrow">${[...Array(DT_N)].map((_,lv)=>{const s=st[lv]||0,av=open&&(lv===0||st[lv-1]>0),t=dtType(lv);
+    return `<button class="dtn ${s?"done":av?"cur":""} ${t==="mix"?"fin":""}" ${av?`data-act="dtlv" data-v="${lv}"`:"disabled"} aria-label="${T("dtLv",{n:lv+1})}"><i>${TI[t]}</i><b>${av||s?lv+1:"🔒"}</b><span>${"★".repeat(s)}${"☆".repeat(s?3-s:0)}</span></button>`}).join("")}</div>`;
   return `${topbar()}${top}${lic}`}
 
 /* ===== clics ===== */
@@ -687,6 +704,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
 document.addEventListener("input",e=>{if(e.target.id==="nm"&&save.onb){save.name=e.target.value.trim().slice(0,14)||save.name;persist()}});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".nd[data-lv]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 setInterval(()=>{if(!G&&save.lives<5){const b=save.lives;regen();if(save.lives!==b&&document.querySelector(".top"))render()}},60e3);
+if(D.testTools)window.__t={panorama:(i,l)=>panorama(ZS[i],i,l,()=>{})};
 applyCos();
 const skipIntro=new URLSearchParams(location.search).has("rapido");
 if(skipIntro){if(!save.onb)onboarding(save.onbStep||0);else render()}else intro();

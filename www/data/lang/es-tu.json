@@ -141,5 +141,6 @@
  "dtErrQ": "Tu equipo tiene que formar {f}. Toca al jugador que está mal ubicado.",
  "dtUs": "Tú",
  "dtFiredP": "La directiva perdió la confianza en ti.",
- "dtStay": "¡Sigues en el cargo!"
+ "dtStay": "¡Sigues en el cargo!",
+ "tapGo": "Toca para seguir"
 }

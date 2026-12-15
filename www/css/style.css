@@ -443,3 +443,16 @@ body.calm .kidle,body.calm .gl1,body.calm .gl2,body.calm .pack,body.calm .bl img
 .scr.dt .qcard .qq{font-size:calc(16px*var(--fs))}
 body.penon .scr>*:not(.panor),body.penon .nav{visibility:hidden}
 body.penon .pengoal{top:24%}
+/* panorámica al ganar la final de zona */
+.pano{position:fixed;inset:0;z-index:70;overflow:hidden;background:#050814;animation:fade .5s}
+.pimg{position:absolute;inset:0 -30% 0 0;background-size:cover;background-position:0 50%;animation:panx 7s ease-in-out forwards}
+@keyframes panx{from{transform:translateX(0) scale(1.08)}to{transform:translateX(-23%) scale(1)}}
+.pshade{position:absolute;inset:0;background:linear-gradient(#05081400 35%,#050814e6 85%)}
+.ptxt{position:absolute;left:20px;right:20px;bottom:calc(90px + var(--safe-b));text-align:center;animation:pop .6s .5s both}
+.ptxt h1{font:900 calc(38px*var(--fs))/1.05 var(--tf);text-transform:uppercase;margin:6px 0;text-shadow:0 3px 12px #000}
+.ptxt b{display:block;font:900 22px var(--tf);color:var(--gold);text-transform:uppercase}.ptxt p{margin-top:8px;color:#dbe2f2}
+.ptap{position:absolute;left:0;right:0;bottom:calc(36px + var(--safe-b));text-align:center;color:var(--gold);font-weight:700;animation:blink 1.6s infinite}
+.pano.out{animation:fadeout .4s forwards}
+body.calm .pimg{animation:none}
+.dtn{position:relative}.dtn i{position:absolute;left:5px;top:3px;font-style:normal;font-size:11px;opacity:.85}
+.dtleg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:12px;color:var(--mut)}
