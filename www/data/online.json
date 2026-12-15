@@ -1,5 +1,12 @@
 {
   "enabled": false,
-  "note": "Pegá acá la configuración web de tu proyecto de Firebase y poné enabled en true.",
-  "firebase": { "apiKey": "", "authDomain": "", "projectId": "", "storageBucket": "", "messagingSenderId": "", "appId": "" }
+  "note": "Config cargada. Se activa (enabled true) cuando estén subidas las reglas de Firestore.",
+  "firebase": {
+    "apiKey": "AIzaSyBIax1zA0HEqTeM8P6PeE1fPyOV9woCwMQ",
+    "authDomain": "de-potrero-a-la-final.firebaseapp.com",
+    "projectId": "de-potrero-a-la-final",
+    "storageBucket": "de-potrero-a-la-final.firebasestorage.app",
+    "messagingSenderId": "65069990338",
+    "appId": "1:65069990338:web:d48b08e2656bf19b0ad65b"
+  }
 }
