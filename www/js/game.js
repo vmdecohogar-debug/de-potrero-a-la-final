@@ -734,13 +734,14 @@ function dtScene(q){const t=((q.es&&q.es.q)||"").toLowerCase(),has=(...w)=>w.som
   const against=has("en contra","rival","te ","les ","del otro equipo")&&!has("a favor","tu equipo tiene");
   if(has("córner","corner","tiro de esquina")){if(has("a favor")||!against){ball=[270,12];arr(268,14,246,82,"y",-10);zone(238,45,34,80,"y")}else{ball=[10,12];arr(12,14,30,82,"r",-10);zone(8,45,34,80,"r")}}
   else if(has("tiro libre")){if(has("a favor")){ball=[205,70];arr(207,70,262,82,"y",18)}else{ball=[75,70];arr(73,70,18,82,"r",18)}}
-  else if(has("penal")){ball=has("a favor")?[250,85]:[30,85]}
-  else if(has("centro","centros","cabeza","aéreo")){if(against||has("rival")){arr(70,18,24,80,"r",14);arr(70,152,24,92,"r",-14);zone(8,45,34,80,"r");ball=[72,18]}else{arr(210,18,254,80,"g",14);arr(210,152,254,92,"g",-14);zone(238,45,34,80,"g");ball=[208,18]}}
+  else if(has("penal")){const ag=has("en contra","te cobran","cobran un penal para el rival");ball=ag?[30,85]:[250,85];arr(ag?40:240,85,ag?14:266,80,ag?"r":"y")}
+  else if(has("centro","centros","cabeza","aéreo")){if(has("te tiran","te llenan","centros del rival","rival tira","te cruzan","te llegan","te ganan de arriba")||(against&&!has("rival defiende","defiende muy bien"))){arr(70,18,24,80,"r",14);arr(70,152,24,92,"r",-14);zone(8,45,34,80,"r");ball=[72,18]}else{arr(210,18,254,80,"g",14);arr(210,152,254,92,"g",-14);zone(238,45,34,80,"g");ball=[208,18]}}
   else if(has("contraataque","contragolpe","de contra","contra ")){if(has("rival","te ","sufr","te llegan","te agarran")){arr(190,85,40,80,"r");arr(170,40,60,60,"r");ball=[190,85]}else{arr(80,85,240,85,"g");arr(100,130,220,110,"g");ball=[80,85]}}
   else if(has("presión","presiona","presionar","salida","hombre a hombre en tu salida")){if(has("rival","te presiona","te presionan","presionan")&&!has("presionás","presionar arriba")){zone(8,8,90,154,"r");arr(130,50,60,60,"r");arr(130,120,60,110,"r");ball=[40,85]}else{zone(182,8,90,154,"g");arr(150,50,220,60,"g");arr(150,120,220,110,"g");ball=[230,85]}}
   else if(has("pelotazo","pelota larga","pelotas largas","balón largo","juego largo")){arr(40,85,230,40,"y",30);ball=[40,85]}
   else if(has("banda","bandas","lateral","laterales","extremo","extremos","costado")){zone(60,8,160,28,"g");zone(60,134,160,28,"g");arr(80,20,220,20,"g");arr(80,150,220,150,"g");ball=[80,20]}
   else if(has("medio","mediocampo","mitad")){zone(100,8,80,154,"y");ball=[140,85]}
+  if(!ball&&has("patea","remate","de lejos","de afuera","rematar")){arr(175,85,266,82,"y",12);ball=[175,85]}
   if(!ball&&has("offside","adelantado","línea muy adelantada","espalda","línea alta")){Z.push(`<line class="sl" x1="200" y1="10" x2="200" y2="160"/>`);arr(150,70,250,95,"g",-25);ball=[150,70]}
   if(!ball&&has("se encierra","5-4-1","dos líneas","se metió atrás","muy bajo","bloque bajo","se cierra")){zone(195,8,77,154,"r");arr(150,20,240,25,"g",10);arr(150,150,240,145,"g",-10);ball=[150,85]}
   if(!ball&&has("entre líneas","enganche","el 10","de 10","el 5","un 5","volante","volantes","distribuye","gambetea","mejor jugador")){Z.push(`<circle class="sz r ring" cx="${has("el 5","un 5","volante","distribuye")?165:110}" cy="85" r="24"/>`);ball=[has("el 5","un 5","volante","distribuye")?165:110,85]}
