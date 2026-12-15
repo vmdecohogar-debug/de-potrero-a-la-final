@@ -573,3 +573,31 @@ body.calm .pimg{animation:none}
 body.calm .pcard,body.calm .pcard>img,body.calm .pcard:after,body.calm .pack.art,body.calm .flip3 .fin,body.calm .flip3 .burst{animation:none!important}
 .flip3 .pc-hd b{font-size:clamp(9px,2.9vw,12px);letter-spacing:0}.flip3 .pc-hd small{font-size:clamp(7px,2.3vw,9.5px)}.flip3 .pc-hd{padding-left:5%;left:5%;right:5%}
 .slot .pcard.mini .pc-hd b{font-size:9.5px;letter-spacing:0}.slot .pcard.mini .pc-hd small{font-size:8.5px}
+/* transiciones de pestaña (theme.json tabFx o ?tr=a|b|c) */
+.tfx{position:fixed;inset:0;z-index:9000;pointer-events:auto;overflow:hidden}
+.tfx i,.tfx b,.tfx img{position:absolute;display:block}
+/* A: compuertas diagonales con costura dorada */
+.tfx-a .p1,.tfx-a .p2{inset:-10%;background:linear-gradient(135deg,#101b3d,#050814 70%);box-shadow:0 0 0 2px #ffd60055 inset}
+.tfx-a .p1{clip-path:polygon(0 0,100% 0,100% 38%,0 62%);animation:tfA1 .3s cubic-bezier(.7,0,.3,1) both}
+.tfx-a .p2{clip-path:polygon(0 62%,100% 38%,100% 100%,0 100%);animation:tfA2 .3s cubic-bezier(.7,0,.3,1) both}
+.tfx-a .p1:after,.tfx-a .p2:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ffffff07 0 2px,transparent 2px 14px)}
+.tfx-a .seam{left:-10%;right:-10%;top:50%;height:4px;margin-top:-2px;transform:rotate(-13deg) scaleX(0);background:linear-gradient(90deg,transparent,#ffd600,#fff,#ffd600,transparent);box-shadow:0 0 18px #ffd600,0 0 40px #ffd60099;animation:tfSeam .18s .26s ease-out both}
+.tfx-a .tfx-logo{left:50%;top:50%;width:64px;height:64px;margin:-32px;filter:drop-shadow(0 0 14px #ffd600);animation:tfLogo .32s .24s cubic-bezier(.3,1.6,.5,1) both}
+.tfx-a.open .p1{animation:tfA1o .38s cubic-bezier(.7,0,.3,1) both}.tfx-a.open .p2{animation:tfA2o .38s cubic-bezier(.7,0,.3,1) both}
+.tfx-a.open .seam,.tfx-a.open .tfx-logo{animation:tfOut .15s both}
+@keyframes tfA1{from{transform:translate(-30%,-100%)}to{transform:none}}@keyframes tfA2{from{transform:translate(30%,100%)}to{transform:none}}
+@keyframes tfA1o{to{transform:translate(30%,-100%)}}@keyframes tfA2o{to{transform:translate(-30%,100%)}}
+@keyframes tfSeam{to{transform:rotate(-13deg) scaleX(1)}}@keyframes tfLogo{from{transform:scale(0) rotate(-180deg)}to{transform:none}}@keyframes tfOut{to{opacity:0}}
+/* B: escáner neón verde */
+.tfx-b .p1{inset:0;background:#050814;clip-path:inset(0 100% 0 0);animation:tfB .26s cubic-bezier(.6,0,.4,1) both}
+.tfx-b .p1:after{content:"";position:absolute;inset:0;background:linear-gradient(#00e67614 1px,transparent 1px) 0 0/100% 22px,linear-gradient(90deg,#00e67614 1px,transparent 1px) 0 0/22px 100%}
+.tfx-b .p2{display:none}
+.tfx-b .seam{top:0;bottom:0;width:6px;left:0;background:#b9ffd9;box-shadow:0 0 14px #00e676,0 0 40px #00e676,0 0 90px #00e67688;animation:tfBl .26s cubic-bezier(.6,0,.4,1) both}
+.tfx-b.open .p1{animation:tfBo .34s cubic-bezier(.6,0,.4,1) both}.tfx-b.open .seam{animation:tfBlo .34s cubic-bezier(.6,0,.4,1) both}
+@keyframes tfB{to{clip-path:inset(0 0 0 0)}}@keyframes tfBo{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+@keyframes tfBl{from{left:0}to{left:calc(100% - 6px)}}@keyframes tfBlo{from{left:0}to{left:calc(100% - 6px)}}
+/* C: persianas que giran */
+.tfx-c{perspective:900px;display:flex}
+.tfx-c i{position:relative;flex:1;height:100%;background:linear-gradient(180deg,#0f1a3a,#050814);border-left:1px solid #00e67633;transform-origin:center;animation:tfC .26s calc(var(--i)*.014s) cubic-bezier(.6,0,.4,1) both;box-shadow:inset 3px 0 0 #ffd60066}
+.tfx-c.open i{animation:tfCo .3s calc(var(--i)*.014s) cubic-bezier(.6,0,.4,1) both}
+@keyframes tfC{from{transform:rotateY(90deg)}to{transform:none}}@keyframes tfCo{to{transform:rotateY(-90deg)}}

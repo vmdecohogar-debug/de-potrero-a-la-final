@@ -85,6 +85,7 @@ const ac=()=>{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(
 function noise(a,dur){const b=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=b;return s}
 function env(a,g,t0,peak,att,dec){g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(peak,t0+att);g.gain.exponentialRampToValueAtTime(0.0001,t0+att+dec)}
 const SFX={
+  whoosh(){const a=ac();if(!a)return;const t=a.currentTime,s=noise(a,.45),f=a.createBiquadFilter(),g=a.createGain();f.type="bandpass";f.Q.value=1.4;f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(3200,t+.3);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.12);g.gain.exponentialRampToValueAtTime(.0001,t+.42);s.connect(f).connect(g).connect(a.destination);s.start(t);s.stop(t+.45)},
   whistle(n=1){const a=ac();if(!a)return;for(let k=0;k<n;k++){const t=a.currentTime+k*.42,o=a.createOscillator(),g=a.createGain(),l=a.createOscillator(),lg=a.createGain();
     o.frequency.value=2750;l.frequency.value=32;lg.gain.value=140;l.connect(lg).connect(o.frequency);o.connect(g).connect(a.destination);env(a,g,t,.16,.02,k===n-1&&n>1?.7:.3);o.start(t);l.start(t);o.stop(t+1.2);l.stop(t+1.2)}},
   kick(){const a=ac();if(!a)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(50,t+.12);o.connect(g).connect(a.destination);env(a,g,t,.5,.005,.14);o.start(t);o.stop(t+.2);
@@ -733,8 +734,15 @@ function dtView(){const open=dtOpen(),st=save.dt.stars;
   return `${topbar()}${top}${lic}`}
 
 /* ===== clics ===== */
+/* transición entre pestañas: a = compuertas diagonales, b = escáner neón, c = persianas */
+const TRFX=(()=>{const q=new URLSearchParams(location.search).get("tr");return q!==null?q:(D.tabFx||"")})();let trBusy=false;
+function tabFx(go){const v=TRFX;if(!v||v==="0"||save.a11y.calm||trBusy||matchMedia("(prefers-reduced-motion: reduce)").matches)return go();
+  trBusy=true;const o=document.createElement("div");o.className="tfx tfx-"+v;o.setAttribute("aria-hidden","true");
+  o.innerHTML=v==="c"?Array.from({length:6},(_,i)=>`<i style="--i:${i}"></i>`).join(""):`<i class="p1"></i><i class="p2"></i><b class="seam"></b>${v==="a"?`<img class="tfx-logo" src="img/icons/pelota.webp" alt="">`:""}`;
+  document.body.appendChild(o);sfx("whoosh");const close={a:300,b:260,c:330}[v]||300,hold=v==="a"?140:60;
+  setTimeout(()=>{go();o.classList.add("open");setTimeout(()=>{o.remove();trBusy=false},420)},close+hold)}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data-act],[data-lv]");if(!t||t.disabled)return;ac();
-  if(t.dataset.tab){tab=t.dataset.tab;if(tab==="dt"){let z=0;while(z<ZS.length-1&&dtZoneOpen(z+1))z++;dtZone=z}if(tab==="cancha")mapZone=zOf(curLevel());return render()}
+  if(t.dataset.tab){tab=t.dataset.tab;if(tab==="dt"){let z=0;while(z<ZS.length-1&&dtZoneOpen(z+1))z++;dtZone=z}if(tab==="cancha")mapZone=zOf(curLevel());return tabFx(render)}
   if(t.dataset.lv!==undefined){const lv=+t.dataset.lv,z=ZS[zOf(lv)];return modal(`<div class="tag">${T("zone")} ${zOf(lv)+1}${isFin(lv)?" · "+T("final"):""}</div><h2>${T("levelT",{n:lv+1})}</h2><p>${T("vs")} <b>${esc(botName(lv+1))}</b></p><p>${T("levelP")}</p><button class="bigbtn" data-act="startlv" data-v="${lv}">${IC("pelota")}${T("play")}</button><button class="bigbtn ghost" data-act="close">${T("back")}</button>`)}
   const a=t.dataset.act,v=t.dataset.v;
   if(a==="lang"){if(save.lang===v)return;save.lang=v;save.onbStep=0;persist();return relaunch()}
