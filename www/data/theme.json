@@ -68,7 +68,8 @@
           615,
           1105
         ]
-      }
+      },
+      "board": "img/canchas/h-potrero.webp"
     },
     {
       "id": "z2",
@@ -135,7 +136,8 @@
           615,
           1105
         ]
-      }
+      },
+      "board": "img/canchas/h-barrio.webp"
     },
     {
       "id": "z3",
@@ -202,7 +204,8 @@
           615,
           1105
         ]
-      }
+      },
+      "board": "img/canchas/h-ascenso.webp"
     },
     {
       "id": "z4",
@@ -269,7 +272,8 @@
           566,
           1015
         ]
-      }
+      },
+      "board": "img/canchas/h-estadio.webp"
     },
     {
       "id": "z5",
@@ -336,7 +340,8 @@
           566,
           1015
         ]
-      }
+      },
+      "board": "img/canchas/h-noche.webp"
     },
     {
       "id": "z6",
@@ -403,7 +408,8 @@
           560,
           1015
         ]
-      }
+      },
+      "board": "img/canchas/h-final.webp"
     }
   ],
   "local": {
@@ -2884,5 +2890,317 @@
       "p1+c300"
     ],
     "every": 2
+  },
+  "teams": {
+    "es": {
+      "p": [
+        "Villa Esperanza",
+        "Barrio Sur",
+        "Los Álamos",
+        "La Costanera",
+        "El Molino",
+        "Puente Viejo",
+        "Las Acacias",
+        "Monte Chico",
+        "La Estación",
+        "Los Pinos",
+        "Santa Rita",
+        "El Mirador",
+        "Villa Alegre",
+        "Las Toscas",
+        "El Cruce",
+        "La Loma",
+        "Bajo Flores Norte",
+        "Los Aromos",
+        "Punta Brava",
+        "Cerro Azul"
+      ],
+      "f": [
+        [
+          "Los Pibes de {p}",
+          "La Banda de {p}",
+          "Los del Fondo de {p}",
+          "La Esquina de {p}"
+        ],
+        [
+          "Club Social {p}",
+          "Defensores de {p}",
+          "Juventud de {p}",
+          "Los Vecinos de {p}"
+        ],
+        [
+          "Deportivo {p}",
+          "Atlético {p}",
+          "Sportivo {p}",
+          "Unión de {p}"
+        ],
+        [
+          "Club Atlético {p}",
+          "Deportivo {p}",
+          "Unión {p}",
+          "Ferro de {p}"
+        ],
+        [
+          "Atlético {p}",
+          "Sporting {p}",
+          "Real {p}",
+          "Estrella de {p}"
+        ],
+        [
+          "Selección de {p}",
+          "Combinado de {p}",
+          "Estrella de {p}",
+          "Real {p}"
+        ]
+      ]
+    },
+    "en": {
+      "p": [
+        "Millbrook",
+        "Ashford Vale",
+        "Kingsbridge",
+        "Elmwood",
+        "Harbour Point",
+        "Stonegate",
+        "Redcliffe",
+        "Oakfield",
+        "Westmoor",
+        "Brightwater",
+        "Hollow Lane",
+        "Fairhaven",
+        "Northgate",
+        "Larkspur",
+        "Ravenhill",
+        "Copper Bay",
+        "Thornbury",
+        "Silverdale",
+        "Eastfield",
+        "Highcliff"
+      ],
+      "f": [
+        [
+          "{p} Street Kids",
+          "{p} Lads",
+          "{p} Park Crew",
+          "{p} Corner Boys"
+        ],
+        [
+          "{p} Social Club",
+          "{p} Youth",
+          "{p} Villagers",
+          "{p} Amateurs"
+        ],
+        [
+          "{p} Athletic",
+          "{p} Rovers",
+          "{p} Town",
+          "{p} Wanderers"
+        ],
+        [
+          "{p} United",
+          "{p} Athletic",
+          "{p} City",
+          "{p} Rovers"
+        ],
+        [
+          "{p} United",
+          "{p} Albion",
+          "{p} City",
+          "Sporting {p}"
+        ],
+        [
+          "{p} Select XI",
+          "{p} All-Stars",
+          "Real {p}",
+          "{p} Royals"
+        ]
+      ]
+    },
+    "de": {
+      "p": [
+        "Lindenau",
+        "Birkenfeld",
+        "Steinbach",
+        "Rosenheide",
+        "Waldhausen",
+        "Eichendorf",
+        "Mühlbach",
+        "Sonnenberg",
+        "Kieselstein",
+        "Talheim",
+        "Grünwiese",
+        "Hafenstadt",
+        "Bergtal",
+        "Wiesengrund",
+        "Brunnhof",
+        "Schlossberg",
+        "Erlenbruch",
+        "Morgenrot",
+        "Falkenau",
+        "Silbersee"
+      ],
+      "f": [
+        [
+          "Bolzplatz {p}",
+          "Die Jungs aus {p}",
+          "Kicker {p}",
+          "Hinterhof {p}"
+        ],
+        [
+          "SV {p}",
+          "Sportfreunde {p}",
+          "DJK {p}",
+          "Jugend {p}"
+        ],
+        [
+          "TSV {p}",
+          "FC {p}",
+          "SpVgg {p}",
+          "Viktoria {p}"
+        ],
+        [
+          "FC {p}",
+          "1. FC {p}",
+          "SC {p}",
+          "Union {p}"
+        ],
+        [
+          "FC {p}",
+          "Borussia {p}",
+          "Sportclub {p}",
+          "Eintracht {p}"
+        ],
+        [
+          "Auswahl {p}",
+          "Stars {p}",
+          "Real {p}",
+          "Royal {p}"
+        ]
+      ]
+    },
+    "fr": {
+      "p": [
+        "Saint-Aubin",
+        "Belleville-sur-Mer",
+        "Les Tilleuls",
+        "Roche-Haute",
+        "Val-Fleuri",
+        "Pont-Neuf",
+        "Les Peupliers",
+        "Mont-Clair",
+        "Bois-Joli",
+        "Port-Lumière",
+        "Champ-Doré",
+        "La Garenne",
+        "Vieux-Moulin",
+        "Côte-Rouge",
+        "Beausoleil",
+        "Les Cerisiers",
+        "Pré-Vert",
+        "Haute-Rive",
+        "Clairefont",
+        "Sablons"
+      ],
+      "f": [
+        [
+          "Les Gamins de {p}",
+          "La Bande de {p}",
+          "City Stade {p}",
+          "Les Potes de {p}"
+        ],
+        [
+          "AS {p}",
+          "Jeunesse {p}",
+          "Amicale {p}",
+          "Union {p}"
+        ],
+        [
+          "US {p}",
+          "FC {p}",
+          "Stade {p}",
+          "Olympique {p}"
+        ],
+        [
+          "FC {p}",
+          "Racing {p}",
+          "Stade {p}",
+          "Sporting {p}"
+        ],
+        [
+          "Olympique {p}",
+          "AS {p}",
+          "Racing {p}",
+          "Sporting {p}"
+        ],
+        [
+          "Sélection {p}",
+          "Étoile de {p}",
+          "Royal {p}",
+          "All-Stars {p}"
+        ]
+      ]
+    },
+    "it": {
+      "p": [
+        "Borgo Alto",
+        "Valfiorita",
+        "San Mauro Basso",
+        "Pietrachiara",
+        "Montebello Vecchio",
+        "Riva Serena",
+        "Castelpino",
+        "Poggio Verde",
+        "Acquaviva Nord",
+        "Collerotondo",
+        "Ponte Lungo",
+        "Fontanella",
+        "Roccabruna",
+        "Campolargo",
+        "Vigna Nuova",
+        "Lago Chiaro",
+        "Torre Antica",
+        "Sassoferro",
+        "Prato Fiorito",
+        "Marina Grande"
+      ],
+      "f": [
+        [
+          "I Ragazzi di {p}",
+          "La Banda di {p}",
+          "Oratorio {p}",
+          "Quelli di {p}"
+        ],
+        [
+          "Polisportiva {p}",
+          "Giovani {p}",
+          "Amatori {p}",
+          "US {p}"
+        ],
+        [
+          "AC {p}",
+          "Sporting {p}",
+          "Virtus {p}",
+          "Unione {p}"
+        ],
+        [
+          "Calcio {p}",
+          "AC {p}",
+          "Atletico {p}",
+          "Real {p}"
+        ],
+        [
+          "Sporting {p}",
+          "Atletico {p}",
+          "Real {p}",
+          "Stella {p}"
+        ],
+        [
+          "Selezione {p}",
+          "Stelle di {p}",
+          "Real {p}",
+          "Reale {p}"
+        ]
+      ]
+    }
   }
 }

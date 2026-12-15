@@ -313,7 +313,7 @@ const effD=(base,zi)=>Math.min(3,base+Math.floor(zi/2));
    Si errás, el rival contraataca: pregunta de defensa. Cada pregunta son 10 minutos. */
 function startLevel(lv){regen();if(save.lives<=0)return modal(`<h2>${T("noLivesT")}</h2><p>${T("noLivesP")}</p><button class="bigbtn gold" data-act="adlife">${T("adLife")}</button><button class="bigbtn ghost" data-act="close">${T("back")}</button>`);
   const zi=zOf(lv),z=ZS[zi];
-  G={mode:"level",lv,zi,z,fin:isFin(lv),rival:botName(lv+1),us:0,them:0,min:0,sec:2,phase:"act",errors:0,longGoals:0,behind:false,half:false,extra:false};
+  G={mode:"level",lv,zi,z,fin:isFin(lv),rival:teamName(lv+1,zi),us:0,them:0,min:0,sec:2,phase:"act",errors:0,longGoals:0,behind:false,half:false,extra:false};
   loader(()=>{if(!save.tut)return tutorial(0);kickoff()})}
 function loader(then){const f=FACTS[Math.floor(Math.random()*FACTS.length)],el=document.createElement("div");el.className="loader";
   el.innerHTML=`<img class="spin" src="img/icons/pelota.webp" alt=""><h3>${T("fact")}</h3><p>${esc(f)}</p><small>${T("tapToPlay")}</small>`;document.body.appendChild(el);
@@ -324,7 +324,7 @@ function kickoff(){handPick(()=>{sfx("whistle");renderMatch()})}
 function matchHead(){const g=G,mode=g.mode==="level";
   return `<div class="mbg" style="background-image:url(${mode?g.z.background:ZS[0].background})"></div>
   <div class="qtop"><button class="back" data-act="quit" aria-label="${T("quit")}">‹</button><div class="score"><span>${shirt(eqItem("kit"),20)}<br><em class="tmn ${(save.team||"").length>12?"long":""}">${esc(save.team?save.team.toUpperCase():T("us"))}</em></span><b>${g.us} – ${g.them}</b><span>${esc(g.rival.toUpperCase())}</span></div><span class="clock">${Math.min(90,g.min)}'</span></div>
-  ${mode?`<div class="strip ${g.z.look==="potrero"&&save.eq.grass==="g0"?"dirt":""}" style="${g.z.look==="potrero"&&save.eq.grass==="g0"?"":`background:linear-gradient(90deg,${eqItem("grass")[3]},${eqItem("grass")[2]} 50%,${eqItem("grass")[3]})`}"><span class="gl"></span><span class="gr"></span>${[0,1,2,3,4].map(i=>`<i class="${i===g.sec?"on":""}"></i>`).join("")}<span class="ball" style="left:${10+g.sec*20}%"><img src="img/icons/pelota.webp" alt=""></span></div>
+  ${mode?`<div class="strip ${save.eq.grass==="g0"&&g.z.board?"img":g.z.look==="potrero"&&save.eq.grass==="g0"?"dirt":""}" style="${save.eq.grass==="g0"&&g.z.board?`background:url(${g.z.board}) center/100% 100%`:g.z.look==="potrero"&&save.eq.grass==="g0"?"":`background:linear-gradient(90deg,${eqItem("grass")[3]},${eqItem("grass")[2]} 50%,${eqItem("grass")[3]})`}"><span class="gl"></span><span class="gr"></span>${[0,1,2,3,4].map(i=>`<i class="${i===g.sec?"on":""}"></i>`).join("")}<span class="ball" style="left:${10+g.sec*20}%"><img src="img/icons/pelota.webp" alt=""></span></div>
   <div class="secname"><span>${T("sec")[g.sec]}</span><b>${g.phase==="def"?"🛡 "+T("defendT"):""}</b></div>`:""}`}
 function renderMatch(){busy=false;clearInterval(tick);const g=G;let body="";
   if(g.phase==="act"){const s=g.sec,shotD=s===4?2:3,shotL=s===4?"aShotNear":s===3?"aShotFar":s===2?"aShotMid":"aShotNo";
@@ -460,6 +460,9 @@ function cupInfo(i){const c=CUPS[i];
   <div class="prz"><div><span>🥇</span><b>${IC("moneda")}${cupPrize(i,0)}</b></div><div><span>🥈</span><b>${IC("moneda")}${cupPrize(i,1)}</b></div><div><span>🥉</span><b>${IC("moneda")}${cupPrize(i,2)}</b></div></div>
   <button class="bigbtn gold" data-act="cupgo" data-v="${i}">${T("cupPay")} ${IC("moneda")}${c.fee}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`)}
 /* rivales con nombre de usuario creíble (nombre + número, nombre_apellido...), según idioma y país; el mismo nivel siempre tiene el mismo */
+/* rivales de los niveles: nombres de equipo inventados según la zona; en duelos y copas se usan nombres de usuario (botName) */
+function teamName(seed,zi){const B=(D.teams||{})[LG]||(D.teams||{}).es;if(!B)return botName(seed);let h=Math.imul(seed+0x9E3779B1,0x85EBCA6B)>>>0;const r=m=>{h=Math.imul(h^h>>>15,0x2C1B3C6D)>>>0;h=(h+0x6D2B79F5)>>>0;return h%m};r(5);
+  const fs=B.f[Math.min(zi,B.f.length-1)];return fs[r(fs.length)].replace("{p}",B.p[r(B.p.length)])}
 function botName(seed){const B=D.bots||{},k=LG==="es"?((save.country==="ES")?"esES":"es"):LG,[N,A,Wd]=B[k]||B.es||[["Jugador"],["x"],["Crack"]];
   let h=Math.imul(seed+0x632BE5AB,0x85EBCA6B)>>>0;h^=h>>>13;h=Math.imul(h,0xC2B2AE35)>>>0;const r=m=>{h=(h+0x6D2B79F5)>>>0;let t=Math.imul(h^h>>>15,1|h);t^=t+Math.imul(t^t>>>7,61|t);return ((t^t>>>14)>>>0)%m};r(7);r(11);const n=N[r(N.length)],a=A[r(A.length)],plain=n.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   const yy=String(r(2)?80+r(20):r(13)).padStart(2,"0"),num=[5,7,8,9,10,11,14,17,19,22,23,33,77,99][r(14)],w=Wd[r(Wd.length)],wl=w.toLowerCase();
@@ -721,11 +724,37 @@ function fmPos(f,top,bot){const ls=f.split("-").map(Number),n=ls.length,out=[{x:
   const nums=[1],d=out.filter(p=>p.l===0).length,def={3:[6,2,4],4:[3,6,2,4],5:[3,6,2,5,4]}[d]||[2,3,4,6,5].slice(0,d);nums.push(...def);
   const rest=[5,8,7,11,10,9,4,6,2,3].filter(x=>!nums.includes(x));for(let i=nums.length;i<out.length;i++)nums.push(rest.shift()||i+1);
   out.forEach((p,i)=>p.n=nums[i]);return out}
-function pitchSVG(inner){return `<svg class="board" viewBox="0 0 280 170"><rect x="2" y="2" width="276" height="166" rx="6" class="pf"/><g class="pl"><rect x="8" y="8" width="264" height="154"/><line x1="140" y1="8" x2="140" y2="162"/><circle cx="140" cy="85" r="20"/><rect x="8" y="45" width="34" height="80"/><rect x="238" y="45" width="34" height="80"/><rect x="8" y="68" width="12" height="34"/><rect x="260" y="68" width="12" height="34"/></g>${inner}</svg>`}
+function pitchSVG(inner,bg){return `<svg class="board${bg?" img":""}" viewBox="0 0 280 170"><defs><clipPath id="bclip"><rect x="2" y="2" width="276" height="166" rx="6"/></clipPath><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><rect x="2" y="2" width="276" height="166" rx="6" class="pf"/>${bg?`<image href="${bg}" x="2" y="2" width="276" height="166" preserveAspectRatio="none" clip-path="url(#bclip)"/>`:""}<g class="pl"><rect x="8" y="8" width="264" height="154"/><line x1="140" y1="8" x2="140" y2="162"/><circle cx="140" cy="85" r="20"/><rect x="8" y="45" width="34" height="80"/><rect x="238" y="45" width="34" height="80"/><rect x="8" y="68" width="12" height="34"/><rect x="260" y="68" width="12" height="34"/></g>${inner}</svg>`}
 /* las posiciones se calculan en una cancha vertical (200x280) y se dibujan acostadas: tu equipo ataca hacia la derecha */
 const chip=(p,cls,extra="")=>{const X=(280-p.y).toFixed(1),Y=(8+p.x*.77).toFixed(1);return `<g class="chip ${cls}" ${extra}><circle cx="${X}" cy="${Y}" r="8.5"/><text x="${X}" y="${(+Y+3.4).toFixed(1)}">${p.n}</text></g>`};
-function dtBoard(q){const us=fmPos(q.us,166,268),th=fmPos(q.them,166,268).map(p=>({...p,y:280-p.y,x:200-p.x}));
-  return pitchSVG(th.map(p=>chip(p,"them")).join("")+us.map(p=>chip(p,"us")).join(""))+`<div class="fms"><span class="us">${esc(T("dtUs"))} ${esc(q.us)} →</span><span class="them">← ${esc(T("dtThem"))} ${esc(q.them)}</span></div>`}
+/* la jugada de la situación: se arma con palabras clave del texto (en español) — pelota, flechas, zona marcada, minuto y resultado */
+function dtScene(q){const t=((q.es&&q.es.q)||"").toLowerCase(),has=(...w)=>w.some(x=>t.includes(x)),A=[],Z=[];let ball=null;
+  const arr=(x1,y1,x2,y2,c="g",curve=0)=>{const mx=(x1+x2)/2,my=(y1+y2)/2-curve;A.push(`<path class="sa ${c}" d="M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}"/>`)};
+  const zone=(x,y,w,h,c="g")=>Z.push(`<rect class="sz ${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`);
+  const against=has("en contra","rival","te ","les ","del otro equipo")&&!has("a favor","tu equipo tiene");
+  if(has("córner","corner","tiro de esquina")){if(has("a favor")||!against){ball=[270,12];arr(268,14,246,82,"y",-10);zone(238,45,34,80,"y")}else{ball=[10,12];arr(12,14,30,82,"r",-10);zone(8,45,34,80,"r")}}
+  else if(has("tiro libre")){if(has("a favor")){ball=[205,70];arr(207,70,262,82,"y",18)}else{ball=[75,70];arr(73,70,18,82,"r",18)}}
+  else if(has("penal")){ball=has("a favor")?[250,85]:[30,85]}
+  else if(has("centro","centros","cabeza","aéreo")){if(against||has("rival")){arr(70,18,24,80,"r",14);arr(70,152,24,92,"r",-14);zone(8,45,34,80,"r");ball=[72,18]}else{arr(210,18,254,80,"g",14);arr(210,152,254,92,"g",-14);zone(238,45,34,80,"g");ball=[208,18]}}
+  else if(has("contraataque","contragolpe","de contra","contra ")){if(has("rival","te ","sufr","te llegan","te agarran")){arr(190,85,40,80,"r");arr(170,40,60,60,"r");ball=[190,85]}else{arr(80,85,240,85,"g");arr(100,130,220,110,"g");ball=[80,85]}}
+  else if(has("presión","presiona","presionar","salida","hombre a hombre en tu salida")){if(has("rival","te presiona","te presionan","presionan")&&!has("presionás","presionar arriba")){zone(8,8,90,154,"r");arr(130,50,60,60,"r");arr(130,120,60,110,"r");ball=[40,85]}else{zone(182,8,90,154,"g");arr(150,50,220,60,"g");arr(150,120,220,110,"g");ball=[230,85]}}
+  else if(has("pelotazo","pelota larga","pelotas largas","balón largo","juego largo")){arr(40,85,230,40,"y",30);ball=[40,85]}
+  else if(has("banda","bandas","lateral","laterales","extremo","extremos","costado")){zone(60,8,160,28,"g");zone(60,134,160,28,"g");arr(80,20,220,20,"g");arr(80,150,220,150,"g");ball=[80,20]}
+  else if(has("medio","mediocampo","mitad")){zone(100,8,80,154,"y");ball=[140,85]}
+  if(!ball&&has("offside","adelantado","línea muy adelantada","espalda","línea alta")){Z.push(`<line class="sl" x1="200" y1="10" x2="200" y2="160"/>`);arr(150,70,250,95,"g",-25);ball=[150,70]}
+  if(!ball&&has("se encierra","5-4-1","dos líneas","se metió atrás","muy bajo","bloque bajo","se cierra")){zone(195,8,77,154,"r");arr(150,20,240,25,"g",10);arr(150,150,240,145,"g",-10);ball=[150,85]}
+  if(!ball&&has("entre líneas","enganche","el 10","de 10","el 5","un 5","volante","volantes","distribuye","gambetea","mejor jugador")){Z.push(`<circle class="sz r ring" cx="${has("el 5","un 5","volante","distribuye")?165:110}" cy="85" r="24"/>`);ball=[has("el 5","un 5","volante","distribuye")?165:110,85]}
+  if(!ball&&has("carrileros","tres defensores","tres centrales","3-4-3","3-5-2")){zone(180,8,92,32,"g");zone(180,130,92,32,"g");arr(120,30,240,24,"g");arr(120,140,240,146,"g");ball=[120,30]}
+  if(!ball&&has("alto","altos","de arriba","aéreo")){arr(60,85,200,60,"y",45);ball=[60,85]}
+  if(!ball&&has("ganando","1-0","defender el resultado","aguantar")&&!has("perdiendo")){zone(8,8,95,154,"b");arr(130,60,80,60,"b");arr(130,110,80,110,"b");ball=[150,85]}
+  if(!ball&&has("perdiendo","empatar","dar vuelta","remontar")){arr(110,50,200,50,"g");arr(110,85,220,85,"g");arr(110,120,200,120,"g");ball=[110,85]}
+  const icon=has("se quedó con 10","con diez","con 10","expuls","roja")?"🟥":has("amarilla")?"🟨":has("var")?"📺":has("árbitro")?"🧑‍⚖️":has("embarrada","lluvia")?"🌧️":has("viento")?"💨":has("cansad","cansancio")?"🔋":has("nervios","calentando","discute")?"😤":has("cambio")?"🔄":has("hostil","cancha llena","visitante")?"📣":has("banco")?"🪑":"";
+  if(icon==="💨")arr(20,40,260,40,"b"),arr(20,130,260,130,"b");
+  const m=/minuto (\d+)/.exec(t),sc=/(\d)\s*-\s*(\d)/.exec(t);const badge=m||sc?`<g class="sbadge"><rect x="104" y="5" width="72" height="16" rx="8"/><text x="140" y="16.5">${m?m[1]+"'":""}${m&&sc?" · ":""}${sc?sc[1]+"-"+sc[2]:""}</text></g>`:"";
+  return {svg:Z.join("")+A.join("")+(icon?`<text class="sicon" x="262" y="27">${icon}</text>`:""),ball:ball?`<g class="sball"><circle cx="${ball[0]}" cy="${ball[1]}" r="5"/><circle cx="${ball[0]}" cy="${ball[1]}" r="9" class="halo"/></g>`:"",badge,any:!!(Z.length||A.length),hi:!Z.length&&!A.length&&q.type==="counter"}}
+const dtBg=()=>{const g=G;return g?ZS[dtZ(g.lv)].board:""};
+function dtBoard(q){const us=fmPos(q.us,166,268),th=fmPos(q.them,166,268).map(p=>({...p,y:280-p.y,x:200-p.x})),sc=dtScene(q);
+  return pitchSVG(sc.svg+`<g class="${sc.any?"fade":sc.hi?"hith":""}">`+th.map(p=>chip(p,"them")).join("")+us.map(p=>chip(p,"us")).join("")+"</g>"+sc.ball+sc.badge,dtBg())+`<div class="fms"><span class="us">${esc(T("dtUs"))} ${esc(q.us)} →</span><span class="them">← ${esc(T("dtThem"))} ${esc(q.them)}</span></div>`}
 function dtErrQ(){const f=FMS[Math.floor(Math.random()*FMS.length)],ps=fmPos(f,40,264),v=1+Math.floor(Math.random()*10),p=ps[v],type=Math.random()<.5?"dup":"out";let ok=[v];
   if(type==="dup"){const others=ps.filter((o,i)=>i&&i!==v&&o.l!==p.l),o=others[Math.floor(Math.random()*others.length)];p.x=o.x+7;p.y=o.y-6;ok=[v,ps.indexOf(o)]}
   else{const ys=[...new Set(ps.filter(o=>o.l>=0&&o.l!==p.l).map(o=>o.y))],far=ys.sort((a,b)=>Math.abs(b-p.y)-Math.abs(a-p.y))[0];p.y=Math.abs(far-p.y)>60?far:(p.y>140?p.y-70:p.y+60)}
@@ -743,14 +772,14 @@ function dtPlan(lv){const t=dtType(lv),tier=dtTier(lv);
   if(t==="mix"){const sits=dtPick("sit",tier,2),cs=dtPick("counter",tier,2);return [sits[0],cs[0],dtErrQ(),sits[1],cs[1],dtErrQ()].filter(Boolean)}
   return dtPick(t,tier,3)}
 function dtStart(lv,demo){if(demo){save.dtDemo=true;persist()}
-  G={mode:"dt",lv,demo,qs:dtPlan(lv),i:0,conf:100,good:0,zi:Math.min(3,zOf(curLevel())),phase:"q",rival:""};
+  G={mode:"dt",lv,demo,qs:demo?[dtPick("sit",1,1)[0],dtPick("counter",1,1)[0],dtErrQ()].filter(Boolean):dtPlan(lv),i:0,conf:100,good:0,zi:Math.min(3,zOf(curLevel())),phase:"q",rival:""};
   loader(()=>handPick(()=>{sfx("whistle");dtRender()}))}
 function dtRender(){const g=G;if(!g)return;busy=false;clearInterval(tick);const q=g.qs[g.i],n=g.qs.length,lic=dtTier(g.lv)-1;g.second=false;
   const head=`<div class="qtop"><button class="back" data-act="quit" aria-label="${T("quit")}">‹</button><div class="dthd"><small>${T("dtT")} · ${T("zone")} ${dtZ(g.lv)+1}${g.demo?" · "+T("dtDemoTag"):""}</small><b>${esc(zShort(ZS[dtZ(g.lv)]))} · ${T("dtLv",{n:dtI(g.lv)+1})}${dtI(g.lv)===DT_ZL-1?" · "+T("dtFinal"):""}</b></div><span class="clock">${g.i+1}/${n}</span></div>
   <div class="conf"><span>${T("dtConf")}</span><div class="cbar"><i style="width:${g.conf}%" class="${g.conf<35?"lo":g.conf<65?"mid":""}"></i></div><b>${g.conf}%</b></div>`;
   let body;
   if(q.type==="err"){body=`<div class="qcard slidein dtc"><div class="qcat"><span>${T("dtErr")}</span><span>${esc(q.f)}</span></div><div class="qq">${T("dtErrQ",{f:q.f})}</div><div class="tbar"><i id="tb"></i></div></div>
-    <div class="bwrap">${pitchSVG(q.ps.map((p,i)=>chip(p,"us tap",`data-act="dtchip" data-v="${i}" role="button" tabindex="0"`)).join(""))}</div>`}
+    <div class="bwrap">${pitchSVG(q.ps.map((p,i)=>chip(p,"us tap",`data-act="dtchip" data-v="${i}" role="button" tabindex="0"`)).join(""),dtBg())}</div>`}
   else{const ord=shuffle(q.o.map((_,i)=>i));g.ord=ord;
     body=`<div class="bwrap">${dtBoard(q)}</div><div class="qcard slidein dtc"><div class="qcat"><span>${T(q.type==="counter"?"dtCounter":"dtSit")}</span></div><div class="qq">${esc(q.q)}</div><div class="tbar"><i id="tb"></i></div></div>
     <div class="answers">${ord.map((k,i)=>`<button class="ans slidein" data-act="dtans" data-v="${k}"><span class="lt">${"ABCD"[i]}</span><span class="tx">${esc(q.o[k])}</span><span class="mk"></span></button>`).join("")}</div>`}
@@ -815,7 +844,7 @@ document.addEventListener("dragstart",e=>{if(!isField(e.target))e.preventDefault
 document.addEventListener("selectstart",e=>{if(!isField(e.target))e.preventDefault()});
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data-act],[data-lv]");if(!t||t.disabled)return;ac();
   if(t.dataset.tab){tab=t.dataset.tab;if(tab==="dt"){let z=0;while(z<ZS.length-1&&dtZoneOpen(z+1))z++;dtZone=z}if(tab==="cancha")mapZone=zOf(curLevel());return tabFx(render)}
-  if(t.dataset.lv!==undefined){const lv=+t.dataset.lv,z=ZS[zOf(lv)];return modal(`<div class="tag">${T("zone")} ${zOf(lv)+1}${isFin(lv)?" · "+T("final"):""}</div><h2>${T("levelT",{n:lv+1})}</h2><p>${T("vs")} <b>${esc(botName(lv+1))}</b></p><p>${T("levelP")}</p><button class="bigbtn" data-act="startlv" data-v="${lv}">${IC("pelota")}${T("play")}</button><button class="bigbtn ghost" data-act="close">${T("back")}</button>`)}
+  if(t.dataset.lv!==undefined){const lv=+t.dataset.lv,z=ZS[zOf(lv)];return modal(`<div class="tag">${T("zone")} ${zOf(lv)+1}${isFin(lv)?" · "+T("final"):""}</div><h2>${T("levelT",{n:lv+1})}</h2><p>${T("vs")} <b>${esc(teamName(lv+1,zOf(lv)))}</b></p><p>${T("levelP")}</p><button class="bigbtn" data-act="startlv" data-v="${lv}">${IC("pelota")}${T("play")}</button><button class="bigbtn ghost" data-act="close">${T("back")}</button>`)}
   const a=t.dataset.act,v=t.dataset.v;
   if(a==="lang"){if(save.lang===v)return;save.lang=v;save.onbStep=0;persist();return relaunch()}
   if(a==="setlang"){if(save.lang===v)return closeModal();save.lang=v;persist();return relaunch()}

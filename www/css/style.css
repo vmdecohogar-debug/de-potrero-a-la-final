@@ -661,3 +661,22 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .lbin{display:block;margin:10px 0 4px;font:700 12px var(--bf);color:var(--mut)}
 .score em.tmn{font-style:normal;display:inline-block;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 .score em.tmn.long{font-size:.82em;white-space:normal;line-height:1.05;max-width:96px}
+/* pizarra DT: cancha de la zona + jugada */
+.board.img .pf{fill:#0c3a1e}.board.img .pl{stroke:#ffffff00}
+.board .fade{opacity:.8}
+.board .sa{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:7 5;marker-end:url(#ah);animation:sadash 1s linear infinite}
+.board .sa.g{stroke:#00E676}.board .sa.r{stroke:#ff4d5a}.board .sa.y{stroke:#FFD600}.board .sa.b{stroke:#7fd3ff}
+@keyframes sadash{to{stroke-dashoffset:-24}}
+.board .sz{stroke-width:1.5;stroke-dasharray:4 3}.board .sz.g{fill:#00E67626;stroke:#00E676}.board .sz.r{fill:#ff4d5a26;stroke:#ff4d5a}.board .sz.y{fill:#FFD60026;stroke:#FFD600}.board .sz.b{fill:#7fd3ff22;stroke:#7fd3ff}
+.board .sball circle{fill:#fff;stroke:#111;stroke-width:1.2}.board .sball .halo{fill:none;stroke:#fff;stroke-width:1.5;opacity:.7;animation:halo 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes halo{from{transform:scale(.6);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.board .sbadge rect{fill:#050814d0;stroke:#FFD600}.board .sbadge text{fill:#FFD600;font:800 9.5px var(--tf);text-anchor:middle}
+.calm .board .sa,.calm .board .sball .halo{animation:none}
+/* respuestas del DT hasta 3 líneas */
+.scr.dt .ans .tx{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2;text-overflow:clip}
+.scr.dt .ans{min-height:52px;height:auto;padding-top:8px;padding-bottom:8px}
+.board .sl{stroke:#ff4d5a;stroke-width:2;stroke-dasharray:5 4}
+.board .ring{fill:#ff4d5a22;stroke:#ff4d5a;stroke-width:2;animation:chipp 1.6s infinite}
+.board .sicon{font-size:18px;text-anchor:middle}
+.board .hith .chip.them circle{stroke:#ff4d5a;stroke-width:2.5;animation:chipp 1.6s infinite}
+.strip.img:before{display:none}.strip.img{box-shadow:inset 0 0 0 1px #ffffff30}
