@@ -322,5 +322,104 @@
   "IT": "Italy",
   "GB": "United Kingdom",
   "XX": "Other country"
+ },
+ "shopGrass": "Pitches",
+ "shopKits": "Shirts",
+ "shopBoards": "Question boards",
+ "equip": "Use",
+ "equipped": "In use",
+ "free": "Free",
+ "buyFor": "Buy for",
+ "boughtOk": "Done! You're using it now",
+ "needCoinsP": "Earn coins by playing matches, tournaments and the daily challenge.",
+ "adCoins": "Watch a video: +{n} coins",
+ "cupsT": "Tournaments",
+ "cupEntry": "Entry",
+ "cupP": "{n}-player tournament: quarter-finals, semis and final. Lose the semi and you play for 3rd place. Each match is 5 questions; a tie goes to sudden-death penalties.",
+ "cupPool": "Prize pool: {p} coins. The organisers keep {h} (10%).",
+ "cupPay": "Enter for",
+ "cupHouse": "All 8 players' entries make the prize pool. {p}% goes to the organisers and the rest is shared by the top 3.",
+ "cupRound": [
+  "Quarter-final",
+  "Semi-final",
+  "Final",
+  "Third-place match"
+ ],
+ "cupShort": [
+  "Quarters",
+  "Semi",
+  "Final"
+ ],
+ "cupWinT": "You're through!",
+ "cupSemiLoss": "You lost the semi. You can still take bronze.",
+ "cupNext": "Next match",
+ "cupPlace": [
+  "",
+  "Champion!",
+  "Runner-up",
+  "Third place"
+ ],
+ "cupOut": "You're out",
+ "cupOutP": "Not this time. Try again whenever you like.",
+ "cupFourth": "Fourth place: one step away from the podium.",
+ "cupToRoom": "The trophy is now in your trophy room.",
+ "cupPenT": "Penalties! Sudden death",
+ "cupQuitT": "Leave the tournament?",
+ "cupQuitP": "You lose the entry you paid.",
+ "trophyRoom": "Trophy room",
+ "trophyNone": "Not yet",
+ "backExit": "Press back again to exit",
+ "cups": [
+  "Neighbourhood Cup",
+  "League Cup",
+  "Regional Cup",
+  "National Cup",
+  "Champions Cup"
+ ],
+ "cos": {
+  "g0": "Classic",
+  "g1": "Wide stripes",
+  "g2": "Checkered",
+  "g3": "Stadium night",
+  "g4": "Diagonal",
+  "g5": "Golden",
+  "k0": "White",
+  "k1": "Red",
+  "k2": "Blue",
+  "k3": "Green",
+  "k4": "Yellow",
+  "k5": "Black & gold",
+  "k6": "Maroon",
+  "k7": "Orange",
+  "k8": "Sky-blue stripes",
+  "k9": "Red & black",
+  "b0": "Night",
+  "b1": "Chalkboard",
+  "b2": "Whiteboard",
+  "b3": "Wood",
+  "b4": "Neon"
+ },
+ "cardsT": "Your cards",
+ "cardsP": "Choose your cards for this match. Each one can be used once, during a question.",
+ "slotAd": "Unlock with a video",
+ "slotEmpty": "Empty slot",
+ "tryAgain": "Second chance! Try again",
+ "cards": {
+  "ff": [
+   "50/50",
+   "Removes two wrong answers"
+  ],
+  "t10": [
+   "+10 seconds",
+   "More time to think"
+  ],
+  "sw": [
+   "Swap",
+   "Changes the question"
+  ],
+  "x2": [
+   "Second chance",
+   "Miss and you get another try"
+  ]
  }
 }

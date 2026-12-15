@@ -8,11 +8,11 @@ const D=await getJSON("data/theme.json");
 const KEY="potrero-v1",OLDKEY="potrero-proto-v1";
 const DEF={lives:5,lifeT:0,stars:{},coins:500,played:0,streak:0,lastDaily:"",seen:{},onb:false,lang:"es",country:"",
   a11y:{cb:false,big:false,calm:false,sound:true,vib:true},name:"",tut:false,ach:{},st:{goals:0,long:0,perfect:0,correct:0,answered:0},
-  noAds:false,week:"",weekStars:0,chatSeen:{}};
+  noAds:false,week:"",weekStars:0,chatSeen:{},inv:["g0","k0","b0"],eq:{grass:"g0",kit:"k0",board:"b0"},cups:{}};
 let save=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)save={...save,...s};
   else{const o=JSON.parse(localStorage.getItem(OLDKEY));if(o){["stars","coins","streak","lastDaily","played","noAds","weekStars","week"].forEach(k=>{if(o[k]!==undefined)save[k]=o[k]});if(o.me&&o.me.name&&o.me.name!=="Vos")save.name=o.me.name}}}catch(e){}
-save.a11y={...DEF.a11y,...save.a11y};save.st={...DEF.st,...save.st};
+save.a11y={...DEF.a11y,...save.a11y};save.eq={...DEF.eq,...save.eq};if(!Array.isArray(save.inv))save.inv=DEF.inv.slice();save.st={...DEF.st,...save.st};
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 /* idiomas: textos en data/lang/<idioma>.json; preguntas por ID con todas las traducciones adentro.
    Español: voseo para AR/UY/PY, tuteo (es-tu) para el resto, y jerga por país (slang.es.json). */
@@ -126,7 +126,7 @@ const sv=(k,w=24)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}">${SV[k]}
 /* ===== pantallas comunes ===== */
 let tab="inicio",G=null,tick=null,busy=false,mapZone=Math.floor(curLevel()/ZL);
 function topbar(){const lv=curLevel(),z=ZS[Math.floor(lv/ZL)];regen();
-  return `<header class="top"><div class="av">${esc((save.name||"?").slice(0,2).toUpperCase())}</div><div class="who"><b>${esc(save.name||"")}</b><small>${T("levelT",{n:lv+1})} · ${esc(zShort(z))}</small></div>
+  return `<header class="top"><div class="av kit">${esc((save.name||"?").slice(0,2).toUpperCase())}</div><div class="who"><b>${esc(save.name||"")}</b><small>${T("levelT",{n:lv+1})} · ${esc(zShort(z))}</small></div>
   <span class="chip gold">${IC("moneda")}${save.coins.toLocaleString("es-AR")}</span><span class="chip">${IC("corazon")}${save.lives}</span>
   <button class="gear" data-tab="perfil" aria-label="${T("profile")}">⚙</button></header>`}
 function nav(){return `<nav class="nav">${[["inicio","home","navHome"],["cancha","pitch","navMap"],["desafios","swords","navChallenges"],["tienda","bag","navShop"],["perfil","user","navProfile"]]
@@ -182,16 +182,14 @@ function home(){const lv=curLevel(),zi=Math.floor(lv/ZL),z=ZS[zi],inZ=lv%ZL,fin=
 function mapView(){const zi=mapZone,z=ZS[zi],cur=curLevel(),dirt=z.look==="potrero";
   const W=390,H=640,nodes=[...Array(ZL)].map((_,i)=>[195+Math.sin(i*.9)*95,H-36-i*29.5,i]);
   const path="M"+nodes.map(([x,y])=>`${x.toFixed(0)} ${y.toFixed(0)}`).join(" L");
-  const c1=dirt?"#7a4424":"#1f6b37",c2=dirt?"#4a2612":"#124526";
+  const gi=dirt&&save.eq.grass==="g0"?["dirt",0,"#7a4424","#4a2612","rayas"]:eqItem("grass"),gl=grassLayer(gi,18,10,W-36,H-20,"m");
   let ns="";for(const[x,y,i]of nodes){const lv=zi*ZL+i,st=save.stars[lv]>0?"done":lv===cur?"cur":"lock",r=lv===cur?20:14;
     let stars="";if(st==="done")stars=[0,1,2].map(j=>`<path transform="translate(${(x-14+j*10).toFixed(0)} ${(y+r-2).toFixed(0)}) scale(.42)" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" class="${j<save.stars[lv]?"sf":"se"}"/>`).join("");
     ns+=`<g class="nd ${st}" ${st!=="lock"?`data-lv="${lv}" role="button" tabindex="0" aria-label="${T("levelT",{n:lv+1})}"`:""}><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}"/><text x="${x.toFixed(0)}" y="${(y+5).toFixed(0)}">${st==="lock"?"🔒":lv+1}</text>${stars}</g>`;
     if(i===ZL-1)ns+=`<text class="goaltxt" x="${W-36}" y="${(y+5).toFixed(0)}">${T("finalZone")}</text>`}
-  const stripes=[...Array(9)].map((_,i)=>`<rect x="18" y="${10+i*70}" width="${W-36}" height="35" fill="#fff" opacity=".03"/>`).join("");
   return `${topbar()}<div class="mhead"><div><div class="tag">${T("zone")} ${zi+1} · ${esc(zShort(z))}</div><div class="mt">${T("mapT")}</div></div></div>
   <div class="zones">${ZS.map((q,k)=>`<button data-act="zone" data-v="${k}" aria-pressed="${k===zi}" ${zoneOpen(k)?"":"disabled"}>${zoneOpen(k)?k+1:"🔒"}</button>`).join("")}</div>
-  <div class="pw"><svg class="pitch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
-  <rect x="18" y="10" width="${W-36}" height="${H-20}" rx="14" fill="url(#pg)"/>${stripes}
+  <div class="pw"><svg class="pitch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><defs>${gl.defs}</defs>${gl.body}
   <g stroke="#fff" stroke-opacity="${dirt?.28:.22}" stroke-width="2" fill="none"><rect x="30" y="22" width="${W-60}" height="${H-44}" rx="4"/><line x1="30" y1="${H/2}" x2="${W-30}" y2="${H/2}"/><circle cx="195" cy="${H/2}" r="48"/>
   <rect x="105" y="22" width="180" height="80"/><rect x="150" y="22" width="90" height="30"/><rect x="105" y="${H-102}" width="180" height="80"/><rect x="150" y="${H-52}" width="90" height="30"/></g>
   <path d="${path}" class="trail"/><path d="${path}" class="trail2"/>${ns}</svg></div>`}
@@ -201,6 +199,7 @@ let duels=[],online=false,duelLoading=false;
 function challenges(){const done=save.lastDaily===today,c=cname(save.country||"AR");
   return `${topbar()}<div class="sect">${T("dailyT")}</div><div class="card" style="margin-top:10px"><div class="ct">${IC("llama")}${T("dailyStreak",{n:save.streak,d:T(save.streak===1?"day":"days")})}</div><p class="mut" style="margin-top:8px;font-size:14px">${T("dailyP")}</p>
   <button class="bigbtn gold" data-act="daily" ${done?"disabled":""}>${done?T("dailyDoneB")+" · "+untilMidnight():T("dailyPlay")}</button></div>
+  <div class="sect">${T("cupsT")}</div>${cupsBox()}
   <div class="sect">${T("duels")}</div><div id="duelbox">${duelBox()}</div>
   <div class="sect">${T("rankCountry",{c:c[2]+" "+c[1]})}</div><div class="list"><div class="offer">${IC("trofeo")}<div><b>${esc(save.name)}</b><small>${T("rankWeek")}</small></div><b style="margin-left:auto;font-size:22px">${save.weekStars}</b></div>
   <div class="offer">${IC("estrella")}<div><b>${T("rankTotal")}</b></div><b style="margin-left:auto;font-size:22px">${totalStars()}</b></div></div><p class="note">${T("rankSoon")}</p>`}
@@ -220,16 +219,16 @@ function shop(){return `${topbar()}<div class="sect">${T("navShop")}</div><div c
   <div class="offer">${IC("moneda")}<div><b>${T("shopCoins1")}</b><small>${T("shopCoins1D")}</small></div><button class="bigbtn" data-act="buy" data-v="c1">0,99 USD</button></div>
   <div class="offer">${IC("moneda")}<div><b>${T("shopCoins2")}</b><small>${T("shopCoins2D")}</small></div><button class="bigbtn" data-act="buy" data-v="c2">3,99 USD</button></div>
   <div class="offer">${IC("corazon")}<div><b>${T("shopRefill")}</b><small>${T("shopRefillD")}</small></div><button class="bigbtn" data-act="buy" data-v="refill">${IC("moneda")} 300</button></div></div>
-  <p class="note">${T("fakeBuy")}</p>`}
+  ${cosSection("grass","shopGrass")}${cosSection("kit","shopKits")}${cosSection("board","shopBoards")}<p class="note">${T("fakeBuy")}</p>`}
 
 /* ===== perfil: logros, idioma, país y accesibilidad ===== */
 function profile(){const c=cname(save.country||"AR");
-  return `${topbar()}<div class="sect">${T("medals")} · ${Object.keys(save.ach).length}/${ACH.length}</div><div class="medals">${ACH.map(id=>{const[n,d]=L.achList[id];return `<div class="medal ${save.ach[id]?"on":""}"><img src="img/icons/${ACH_ICON[id]}.webp" alt=""><b>${esc(n)}</b><small>${esc(d)}</small></div>`}).join("")}</div>
+  return `${topbar()}${trophyRoom()}<div class="sect">${T("medals")} · ${Object.keys(save.ach).length}/${ACH.length}</div><div class="medals">${ACH.map(id=>{const[n,d]=L.achList[id];return `<div class="medal ${save.ach[id]?"on":""}"><img src="img/icons/${ACH_ICON[id]}.webp" alt=""><b>${esc(n)}</b><small>${esc(d)}</small></div>`}).join("")}</div>
   <div class="sect">${T("profile")}</div><input class="inp" id="nm" maxlength="14" value="${esc(save.name)}" aria-label="${T("name")}" style="margin-top:10px">
   <div class="list"><button class="opt" data-act="pickcountry"><span class="fl">${c[2]}</span><div>${T("country")}<small>${c[1]}</small></div></button>
-  <button class="opt" data-act="picklang"><span class="fl">🇪🇸</span><div>${T("language")}<small>Español</small></div></button>
+  <button class="opt" data-act="picklang"><span class="fl">${(LANGS.find(x=>x[0]===save.lang)||LANGS[0])[2]}</span><div>${T("language")}<small>${(LANGS.find(x=>x[0]===save.lang)||LANGS[0])[1]}</small></div></button>
   <button class="opt" disabled><span class="fl">☁</span><div>${T("saveGoogle")}<small>${T("saveGoogleD")}</small></div><span class="pill">${T("soon")}</span></button></div>
-  <div class="sect">${T("a11y")}</div>${a11yOpts()}<button class="bigbtn ghost" data-act="reset" style="margin-top:18px">${T("resetB")}</button><p class="note">${T("version")} ${esc(String(D.version||""))}</p>`}
+  <div class="sect">${T("a11y")}</div>${a11yOpts()}${D.testTools?`<button class="bigbtn ghost" data-act="reset" style="margin-top:18px">${T("resetB")}</button>`:""}<p class="note">${T("version")} ${esc(String(D.version||""))}</p>`}
 
 /* ===== preguntas sin repetir, según dificultad ===== */
 function pickQ(d,key="m"){const local=LOCAL_AR.length&&Math.random()<.25,pool=local?LOCAL_AR:GENERAL,seen=new Set(save.seen[key]||[]);
@@ -250,11 +249,11 @@ function loader(then){const f=FACTS[Math.floor(Math.random()*FACTS.length)],el=d
   let gone=false;const go=()=>{if(gone)return;gone=true;el.remove();then()};el.addEventListener("click",go);setTimeout(go,3800)}
 function tutorial(i){const s=[["⏱","tutT1","tutP1"],["⚽","tutT2","tutP2"],["🛡","tutT3","tutP3"]][i];
   modal(`<div class="coach">${s[0]}</div><h2>${T(s[1])}</h2><p>${T(s[2])}</p><button class="bigbtn" data-act="tut" data-v="${i+1}">${i<2?T("next"):T("gotIt")}</button>`)}
-function kickoff(){sfx("whistle");renderMatch()}
+function kickoff(){handPick(()=>{sfx("whistle");renderMatch()})}
 function matchHead(){const g=G,mode=g.mode==="level";
   return `<div class="mbg" style="background-image:url(${mode?g.z.background:ZS[0].background})"></div>
-  <div class="qtop"><button class="back" data-act="quit" aria-label="${T("quit")}">‹</button><div class="score"><span>${T("us")}</span><b>${g.us} – ${g.them}</b><span>${esc(g.rival.toUpperCase())}</span></div><span class="clock">${Math.min(90,g.min)}'</span></div>
-  ${mode?`<div class="strip ${g.z.look==="potrero"?"dirt":""}"><span class="gl"></span><span class="gr"></span>${[0,1,2,3,4].map(i=>`<i class="${i===g.sec?"on":""}"></i>`).join("")}<span class="ball" style="left:${10+g.sec*20}%"><img src="img/icons/pelota.webp" alt=""></span></div>
+  <div class="qtop"><button class="back" data-act="quit" aria-label="${T("quit")}">‹</button><div class="score"><span>${shirt(eqItem("kit"),20)}<br>${T("us")}</span><b>${g.us} – ${g.them}</b><span>${esc(g.rival.toUpperCase())}</span></div><span class="clock">${Math.min(90,g.min)}'</span></div>
+  ${mode?`<div class="strip ${g.z.look==="potrero"&&save.eq.grass==="g0"?"dirt":""}" style="${g.z.look==="potrero"&&save.eq.grass==="g0"?"":`background:linear-gradient(90deg,${eqItem("grass")[3]},${eqItem("grass")[2]} 50%,${eqItem("grass")[3]})`}"><span class="gl"></span><span class="gr"></span>${[0,1,2,3,4].map(i=>`<i class="${i===g.sec?"on":""}"></i>`).join("")}<span class="ball" style="left:${10+g.sec*20}%"><img src="img/icons/pelota.webp" alt=""></span></div>
   <div class="secname"><span>${T("sec")[g.sec]}</span><b>${g.phase==="def"?"🛡 "+T("defendT"):""}</b></div>`:""}`}
 function renderMatch(){busy=false;clearInterval(tick);const g=G;let body="";
   if(g.phase==="act"){const s=g.sec,shotD=s===4?2:3,shotL=s===4?"aShotNear":s===3?"aShotFar":s===2?"aShotMid":"aShotNo";
@@ -268,10 +267,12 @@ function renderMatch(){busy=false;clearInterval(tick);const g=G;let body="";
 function qCard(){const g=G,q=g.q,order=shuffle([0,1,2,3]);g.order=order;
   const lbl=g.mode==="level"?(g.phase==="def"?T("defendT"):T({short:"aShort",long:"aLong",shot:"aShot"}[g.action])):T("question",{i:g.i+1,n:g.qs.length});
   return `<div class="qcard slidein"><div class="qcat"><span>${esc(lbl)}</span><span>${esc(q.t)}</span></div><div class="qq">${esc(q.q)}</div><div class="tbar"><i id="tb"></i></div></div>
-  <div class="answers">${order.map((k,i)=>`<button class="ans slidein" data-act="ans" data-v="${k}"><span class="lt">${"ABCD"[i]}</span><span class="tx">${esc(q.o[k])}</span><span class="mk"></span></button>`).join("")}</div>`}
-function startTimer(){const per=D.perQ||15;let t=per;const tb=$("#tb");tick=setInterval(()=>{t-=.1;if(tb)tb.style.width=Math.max(0,t/per*100)+"%";if(t<=0){clearInterval(tick);answer(-1)}},100)}
+  <div class="answers">${order.map((k,i)=>`<button class="ans slidein" data-act="ans" data-v="${k}"><span class="lt">${"ABCD"[i]}</span><span class="tx">${esc(q.o[k])}</span><span class="mk"></span></button>`).join("")}</div>${handBar()}`}
+function startTimer(){const per=D.perQ||15;let t=per;G.tl=0;const tb=$("#tb");tick=setInterval(()=>{if(G&&G.tl){t+=G.tl;G.tl=0}t-=.1;if(tb)tb.style.width=Math.max(0,Math.min(1,t/per)*100)+"%";if(t<=0){clearInterval(tick);answer(-1)}},100)}
 function choose(a){const g=G,s=g.sec;g.action=a;const base=a==="short"?1:a==="long"?2:(s===4?2:3);g.q=pickQ(effD(base,g.zi));g.phase="q";sfx("kick");renderMatch()}
-function answer(k){if(busy||!G)return;busy=true;clearInterval(tick);const g=G,q=g.q||g.qs[g.i],right=k===q.c;
+function answer(k){if(busy||!G)return;const g=G,q=g.q||g.qs[g.i],right=k===q.c;
+  if(!right&&k>=0&&g.second){g.second=false;const e=document.querySelector(`.ans[data-v="${k}"]`);if(e){e.disabled=true;e.classList.add("bad","gone");e.querySelector(".mk").textContent="✗"}sfx("bad");haptic("bad");banner(T("tryAgain"),"small");return}
+  busy=true;clearInterval(tick);g.second=false;
   save.st.answered++;if(right)save.st.correct++;persist();
   document.querySelectorAll(".ans").forEach(b=>{b.disabled=true;const bk=+b.dataset.v,mk=b.querySelector(".mk");if(bk===q.c){b.classList.add("ok");mk.textContent="✓"}else if(bk===k){b.classList.add("bad");mk.textContent="✗"}else b.classList.add("dim")});
   if(right){sfx("ok");haptic("ok");sparkle(document.querySelector(".ans.ok"))}
@@ -318,7 +319,8 @@ function extraTime(){const g=G;closeModal();g.extra=true;g.sec=3;g.phase="act";s
 /* ===== desafío diario y duelos: preguntas en fila ===== */
 function startDaily(){if(save.lastDaily===today)return;const seed=[...today].reduce((a,c)=>(a*31+c.charCodeAt(0))%233280,7),r=rng(seed);
   const qs=shuffle(GENERAL,r).slice(0,5);G={mode:"daily",qs,i:0,ok:0,res:[],us:0,them:0,min:0,rival:T("daily"),phase:"q"};loader(()=>{G.q=G.qs[0];renderMatch()})}
-function nextQuiz(){const g=G;if(!g)return;g.i++;g.us=g.ok;if(g.i<g.qs.length){g.q=g.qs[g.i];return renderMatch()}
+function nextQuiz(){const g=G;if(!g)return;if(g.mode==="cup"){const r=cupAfterQ(g,g.res[g.res.length-1]);if(r===undefined)return}g.i++;g.us=g.ok;
+  if(g.mode==="cup"&&g.i>=g.qs.length&&!g.pen){if(g.us!==g.them)return cupEnd(g.us>g.them);g.pen=true;banner(T("cupPenT"));g.qs.push(pickQ(CUPS[CUP.i].d[3],"cup"))}if(g.i<g.qs.length){g.q=g.qs[g.i];return renderMatch()}
   if(g.mode==="duel"){const id=g.duel,ok=g.ok,n=g.qs.length,res=g.res;G=null;Duel.submit(id,res).then(r=>modal(`<h2>${r.done?"¡Terminó el duelo!":"Turno jugado"}</h2><p>${ok} / ${n}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`)).catch(e=>modal(`<p>${esc(e.message)}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`));return}
   save.streak=(save.lastDaily?save.streak:0)+1;save.lastDaily=today;save.coins+=50;persist();newAch=[];checkGlobalAch();scheduleStreak();
   modal(`<h2>${T("dailyT")}</h2><div class="fscore">${g.ok}/${g.qs.length}</div><div class="coins">${IC("moneda")}+50</div><p>${T("dailyStreak",{n:save.streak,d:T(save.streak===1?"day":"days")})} ${IC("llama")}</p><button class="bigbtn" data-act="closerender">${T("continue")}</button>`)}
@@ -329,6 +331,112 @@ function startDuel(d){const t=Duel.myTurn(d);if(!t)return;const o=d.players.find
 function fakeAd(label,then){closeModal();if(window.NativeAds&&NativeAds.ready){const inter=label==="inter";NativeAds.show(inter?"interstitial":"rewarded").then(ok=>{if(ok||inter)then()});return}
   modal(`<div class="ad">${T("adTest")}<br><span id="adc">3</span></div>`);let c=3;const iv=setInterval(()=>{c--;const e=$("#adc");if(e)e.textContent=c;if(c<=0){clearInterval(iv);closeModal();then()}},1000)}
 function maybeInter(then){const g=G;if(!save.noAds&&g&&g.mode==="level"&&g.lv>=D.interstitial.fromLevel-1&&!g.fin&&save.played%D.interstitial.every===0)fakeAd("inter",then);else then()}
+
+/* ===== cosméticos de la tienda: césped, camiseta y pizarra de preguntas ===== */
+const COS={
+ grass:[["g0",0,"#1f6b37","#124526","rayas"],["g1",150,"#2b8040","#165a2a","anchas"],["g2",200,"#25773d","#145027","cuadros"],["g3",250,"#1b5a3a","#0a2a22","noche"],["g4",300,"#3a8f30","#21611b","diag"],["g5",500,"#6f8f22","#3d5a10","oro"]],
+ kit:[["k0",0,"#f4f7ff","#1b2a4a"],["k1",100,"#e53935","#ffffff"],["k2",100,"#1e5bd6","#ffffff"],["k3",100,"#1fa34a","#ffffff"],["k4",120,"#ffd600","#14213d"],["k5",120,"#151515","#ffd600"],["k6",150,"#7b1e3a","#ffffff"],["k7",150,"#ff7a1a","#14213d"],["k8",200,"#7fd3ff","#ffffff",1],["k9",200,"#e53935","#151515",1]],
+ board:[["b0",0],["b1",150],["b2",200],["b3",250],["b4",300]]};
+const cosItem=(kind,id)=>COS[kind].find(x=>x[0]===id)||COS[kind][0];
+const eqItem=kind=>cosItem(kind,save.eq[kind]);
+const shirt=(it,w=22)=>{const[,,c1,c2,st]=it;return `<svg class="shirt" viewBox="0 0 24 24" width="${w}" height="${w}"><defs><clipPath id="sc${it[0]}"><path d="M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-1 2-2.4 3-4 3S9 5 8 3z"/></clipPath></defs><path d="M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-1 2-2.4 3-4 3S9 5 8 3z" fill="${c1}"/>${st?`<g clip-path="url(#sc${it[0]})" fill="${c2}"><rect x="9" y="0" width="2.2" height="24"/><rect x="13" y="0" width="2.2" height="24"/><rect x="5" y="0" width="2.2" height="24"/><rect x="17" y="0" width="2.2" height="24"/></g>`:""}<path d="M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-1 2-2.4 3-4 3S9 5 8 3z" fill="none" stroke="${st?"#0006":c2}" stroke-width="1.2"/></svg>`};
+/* dibuja el pasto: devuelve <defs> y la capa de dibujo para un rectángulo */
+function grassLayer(it,x,y,w,h,uid){const[id,,c1,c2,pat]=it;let defs=`<linearGradient id="gg${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`,over="";
+  if(pat==="rayas"||pat==="noche"||pat==="oro")over=[...Array(9)].map((_,i)=>`<rect x="${x}" y="${y+i*h/9}" width="${w}" height="${h/18}" fill="#fff" opacity="${pat==="oro"?.07:.04}"/>`).join("");
+  if(pat==="anchas")over=[...Array(5)].map((_,i)=>`<rect x="${x}" y="${y+i*h/5}" width="${w}" height="${h/10}" fill="#fff" opacity=".06"/>`).join("");
+  if(pat==="cuadros"){defs+=`<pattern id="gp${uid}" width="${w/6}" height="${w/6}" patternUnits="userSpaceOnUse"><rect width="${w/12}" height="${w/12}" fill="#fff" opacity=".06"/><rect x="${w/12}" y="${w/12}" width="${w/12}" height="${w/12}" fill="#fff" opacity=".06"/></pattern>`;over=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#gp${uid})"/>`}
+  if(pat==="diag"){defs+=`<pattern id="gp${uid}" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="20" height="40" fill="#fff" opacity=".06"/></pattern>`;over=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#gp${uid})"/>`}
+  if(pat==="noche"){defs+=`<radialGradient id="gl${uid}"><stop offset="0" stop-color="#fff8d0" stop-opacity=".35"/><stop offset="1" stop-color="#fff8d0" stop-opacity="0"/></radialGradient>`;over+=[[x,y],[x+w,y],[x,y+h],[x+w,y+h]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="${w*.45}" fill="url(#gl${uid})"/>`).join("")}
+  if(pat==="oro")over+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#FFD600" opacity=".08"/>`;
+  return {defs,body:`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(14,w/12)}" fill="url(#gg${uid})"/>${over}`}}
+function applyCos(){const k=eqItem("kit");document.documentElement.style.setProperty("--kit1",k[2]);document.documentElement.style.setProperty("--kit2",k[3]);
+  document.body.dataset.board=save.eq.board}
+function cosPreview(kind,it){
+  if(kind==="grass"){const g=grassLayer(it,0,0,96,60,"p"+it[0]);return `<svg viewBox="0 0 96 60" width="96" height="60"><defs>${g.defs}</defs>${g.body}<g stroke="#fff" stroke-opacity=".35" fill="none" stroke-width="1.5"><rect x="5" y="5" width="86" height="50" rx="2"/><line x1="48" y1="5" x2="48" y2="55"/><circle cx="48" cy="30" r="9"/></g></svg>`}
+  if(kind==="kit")return shirt(it,54);
+  return `<div class="qprev" data-board="${it[0]}"><span>?</span></div>`}
+function cosSection(kind,title){return `<div class="sect">${T(title)}</div><div class="cosg">${COS[kind].map(it=>{const[id,price]=it,own=save.inv.includes(id),on=save.eq[kind]===id;
+  return `<button class="cz ${on?"on":""}" data-act="cos" data-v="${kind}:${id}"><div class="pv">${cosPreview(kind,it)}</div><b>${esc((L.cos||{})[id]||id)}</b><small>${on?"✓ "+T("equipped"):own?T("equip"):price?IC("moneda")+price:T("free")}</small></button>`}).join("")}</div>`}
+function cosTap(kind,id){const it=cosItem(kind,id),price=it[1];
+  if(save.inv.includes(id)||!price){if(!save.inv.includes(id))save.inv.push(id);save.eq[kind]=id;persist();applyCos();sfx("ok");return render()}
+  modal(`<h2>${esc((L.cos||{})[id]||id)}</h2><div class="pvbig">${cosPreview(kind,it)}</div><button class="bigbtn gold" data-act="cosbuy" data-v="${kind}:${id}">${T("buyFor")} ${IC("moneda")}${price}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`)}
+function cosBuy(kind,id){const price=cosItem(kind,id)[1];if(save.coins<price)return needCoins();save.coins-=price;save.inv.push(id);save.eq[kind]=id;persist();applyCos();sfx("coin");closeModal();render();banner(T("boughtOk"),"small good")}
+function needCoins(){modal(`<h2>${T("needCoins")}</h2><p>${T("needCoinsP")}</p>${save.noAds?"":`<button class="bigbtn gold" data-act="adcoins">${T("adCoins",{n:D.adCoins||100})}</button>`}<button class="bigbtn ghost" data-act="shopgo">${T("navShop")}</button><button class="bigbtn ghost" data-act="close">${T("close")}</button>`)}
+
+/* ===== torneos: 8 jugadores, cuartos, semis, final y 3.er puesto =====
+   La entrada de todos forma el pozo. La organización se queda con el 10 % y el resto se reparte 1.º/2.º/3.º. */
+const CUPS=[{fee:100,d:[1,1,1,2],acc:.45},{fee:250,d:[1,2,2,2],acc:.55},{fee:500,d:[2,2,2,3],acc:.62},{fee:1000,d:[2,2,3,3],acc:.68},{fee:2500,d:[2,3,3,3],acc:.75}];
+const CUP_N=8,CUP_HOUSE=.10,CUP_SPLIT=[.55,.25,.10];
+const cupPrize=(c,p)=>Math.round(CUPS[c].fee*CUP_N*CUP_SPLIT[p]);
+const cupName=i=>(L.cups||[])[i]||("Copa "+(i+1));
+const cupImg=i=>`img/trofeos/copa${i+1}.webp`;
+let CUP=null;
+function cupsBox(){return `<div class="list">${CUPS.map((c,i)=>{const t=(save.cups||{})[i]||[0,0,0];
+  return `<div class="offer cup"><img class="cupimg" src="${cupImg(i)}" alt=""><div><b>${esc(cupName(i))}</b><small>${T("cupEntry")}: ${IC("moneda")}${c.fee}</small><small>🥇${cupPrize(i,0)} · 🥈${cupPrize(i,1)} · 🥉${cupPrize(i,2)}</small>${t[0]+t[1]+t[2]?`<small class="won">🏆 ${t[0]} · 🥈 ${t[1]} · 🥉 ${t[2]}</small>`:""}</div><button class="bigbtn" data-act="cupinfo" data-v="${i}">${T("play")}</button></div>`}).join("")}</div><p class="note">${T("cupHouse",{p:Math.round(CUP_HOUSE*100)})}</p>`}
+function cupInfo(i){const c=CUPS[i],pool=c.fee*CUP_N;
+  modal(`<img class="cupbig" src="${cupImg(i)}" alt=""><h2>${esc(cupName(i))}</h2><p>${T("cupP",{n:CUP_N})}</p>
+  <div class="prz"><div><span>🥇</span><b>${IC("moneda")}${cupPrize(i,0)}</b></div><div><span>🥈</span><b>${IC("moneda")}${cupPrize(i,1)}</b></div><div><span>🥉</span><b>${IC("moneda")}${cupPrize(i,2)}</b></div></div>
+  <p class="note" style="margin-top:6px">${T("cupPool",{p:pool,h:Math.round(pool*CUP_HOUSE)})}</p>
+  <button class="bigbtn gold" data-act="cupgo" data-v="${i}">${T("cupPay")} ${IC("moneda")}${c.fee}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`)}
+function cupStart(i){const c=CUPS[i];if(save.coins<c.fee)return needCoins();save.coins-=c.fee;persist();sfx("coin");closeModal();
+  const names=shuffle([...new Set(D.zones.flatMap((z,k)=>(L.zones&&L.zones[k]&&L.zones[k].rivals)||z.rivals))]);
+  CUP={i,round:0,opps:names.slice(0,4),done:[]};cupMatch()}
+function cupMatch(){const c=CUPS[CUP.i],r=CUP.round,opp=CUP.opps[r],qs=[];for(let k=0;k<5;k++)qs.push(pickQ(c.d[Math.min(3,r+(k>2?1:0))],"cup"));
+  G={mode:"cup",qs,i:0,ok:0,res:[],us:0,them:0,min:0,rival:opp,phase:"q",acc:c.acc+(r===2?.05:0)};
+  modal(`<div class="tag">${esc(cupName(CUP.i))}</div><h2>${T("cupRound")[r]}</h2><p>${T("vs")} <b>${esc(opp)}</b></p>${cupBracket()}<button class="bigbtn" data-act="cupplay">${T("play")}</button>`)}
+function cupBracket(){const r=CUP.round;return `<div class="brk">${[0,1,2].map(k=>`<i class="${k<r&&r!==3||(r===3&&k<2)?"ok":k===Math.min(r,2)?"cur":""}">${T("cupShort")[k]}</i>`).join("")}</div>`}
+/* después de cada pregunta del torneo: el rival también responde */
+function cupAfterQ(g,right){const bot=Math.random()<g.acc;
+  if(g.pen){g.penN=(g.penN||0)+1;if(right!==bot||g.penN>=5){const win=right!==bot?right:Math.random()<.5;return cupEnd(win)}
+    g.qs.push(pickQ(CUPS[CUP.i].d[3],"cup"));return false}
+  if(bot)g.them++;return null}
+function cupEnd(win){const r=CUP.round;G=null;let place=0,next=null;
+  if(r===0){if(win)next=1}else if(r===1){next=win?2:3}else if(r===2)place=win?1:2;else place=win?3:4;
+  if(next!==null){CUP.round=next;sfx(win?"crowd":"bad",win?2:0);const t=win?T("cupWinT"):T("cupSemiLoss");
+    return modal(`<h2>${t}</h2>${cupBracket()}<button class="bigbtn" data-act="cupnext">${T("cupNext")}</button>`)}
+  const i=CUP.i;CUP=null;if(place>=1&&place<=3){const prize=cupPrize(i,place-1);save.coins+=prize;save.cups=save.cups||{};const t=save.cups[i]||[0,0,0];t[place-1]++;save.cups[i]=t;persist();sfx("crowd",2);haptic("goal");
+    return modal(`<img class="cupbig ${place===1?"":"p"+place}" src="${cupImg(i)}" alt=""><h2>${T("cupPlace")[place]}</h2><p>${esc(cupName(i))}</p><div class="coins">${IC("moneda")}+${prize}</div><p class="note">${T("cupToRoom")}</p><button class="bigbtn" data-act="closerender">${T("continue")}</button><button class="bigbtn ghost" data-act="room">${T("trophyRoom")}</button>`)}
+  persist();modal(`<h2>${T("cupOut")}</h2><p>${place===4?T("cupFourth"):T("cupOutP")}</p><button class="bigbtn" data-act="closerender">${T("continue")}</button>`)}
+
+/* ===== sala de trofeos ===== */
+function trophyRoom(){const cups=save.cups||{};return `<div class="sect">${T("trophyRoom")}</div><div class="room">${CUPS.map((c,i)=>{const t=cups[i]||[0,0,0],any=t[0]+t[1]+t[2];
+  return `<div class="tro ${t[0]?"gold":any?"some":""}"><img src="${cupImg(i)}" alt=""><b>${esc(cupName(i))}</b><small>${any?`🏆${t[0]} 🥈${t[1]} 🥉${t[2]}`:T("trophyNone")}</small></div>`}).join("")}</div>`}
+
+/* ===== botón atrás del celular ===== */
+let backAt=0;
+function onBack(){if(document.querySelector(".vm,.title,.loader"))return;
+  if(G){const q=document.querySelector(".veil");if(q&&q.querySelector('[data-act="quityes"]'))return closeModal();if(q&&!q.querySelector('[data-act="tut"],[data-act="second"]'))return;return document.querySelector('[data-act="quit"]')?.click()}
+  if(document.querySelector(".veil")){if(CUP&&document.querySelector('[data-act="cupplay"],[data-act="cupnext"]'))return modal(`<h2>${T("cupQuitT")}</h2><p>${T("cupQuitP")}</p><button class="bigbtn" data-act="close" onclick="">${T("quitNo")}</button><button class="bigbtn ghost" data-act="cupquit">${T("quitYes")}</button>`);return closeModal()}
+  if(document.querySelector(".onb"))return;
+  if(tab!=="inicio"){tab="inicio";return render()}
+  const now=Date.now();if(now-backAt<2000){if(CAP.App)CAP.App.exitApp();return}backAt=now;banner(T("backExit"),"small")}
+if(CAP.App)CAP.App.addListener("backButton",onBack);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")onBack()});
+
+/* ===== cartas bonus: casillas que se eligen antes del partido =====
+   Zona 1: una casilla, solo con video. Desde la zona 2: una casilla libre por zona superada y una más con video.
+   Premium: arranca con una fija y suma una por zona superada (sin videos). Máximo 4. */
+const CARDS=["ff","t10","sw","x2"],CARD_ICON={ff:"½",t10:"⏱",sw:"🔄",x2:"♻"};
+function handSlots(zi){const free=Math.min(4,save.noAds?1+zi:zi),ad=save.noAds||free>=4?0:1;return {free,ad}}
+let HAND=null;
+function cardHTML(c,cls=""){const[n,d]=(L.cards||{})[c]||[c,""];return `<div class="bcard ${cls}" data-c="${c}"><span class="bi">${CARD_ICON[c]}</span><div><b>${esc(n)}</b><small>${esc(d)}</small></div></div>`}
+function handPick(then){const zi=G.zi,{free,ad}=handSlots(zi);if(!free&&!ad)return then();
+  if(!HAND||HAND.zi!==zi)HAND={zi,adOpen:false,cards:(save.hand||[]).slice(0,free)};
+  const n=free+(HAND.adOpen?ad:0),slots=[...Array(free+ad)].map((_,i)=>{
+    if(i>=free&&!HAND.adOpen)return `<button class="slot ad" data-act="slotad">▶<small>${T("slotAd")}</small></button>`;
+    const c=HAND.cards[i];return c?`<button class="slot full" data-act="slotrm" data-v="${i}">${cardHTML(c,"mini")}</button>`:`<button class="slot" disabled><small>${T("slotEmpty")}</small></button>`}).join("");
+  HAND.then=then;HAND.n=n;
+  modal(`<h2>${T("cardsT")}</h2><p>${T("cardsP")}</p><div class="slots">${slots}</div><div class="deck">${CARDS.map(c=>`<button class="dk" data-act="cardpick" data-v="${c}" ${HAND.cards.length>=n||HAND.cards.includes(c)?"disabled":""}>${cardHTML(c)}</button>`).join("")}</div>
+  <button class="bigbtn" data-act="handgo">${IC("pelota")}${T("letsGo")}</button>`)}
+function handGo(){save.hand=HAND.cards.slice(0,handSlots(HAND.zi).free);persist();G.hand=HAND.cards.slice(0,HAND.n).map(c=>({c,used:false}));HAND.adOpen=false;const t=HAND.then;closeModal();t()}
+function handBar(){const g=G;if(!g||!g.hand||!g.hand.length)return "";return `<div class="hand">${g.hand.map((h,i)=>`<button class="hc ${h.used?"used":""}" data-act="usecard" data-v="${i}" ${h.used?"disabled":""}>${cardHTML(h.c,"mini")}</button>`).join("")}</div>`}
+function useCard(i){const g=G,h=g&&g.hand&&g.hand[i];if(!h||h.used||busy||g.phase==="act")return;h.used=true;sfx("coin");haptic("ok");
+  const b=document.querySelector(`.hc[data-v="${i}"]`);if(b){b.classList.add("used");b.disabled=true}
+  if(h.c==="ff"){const q=g.q;shuffle([0,1,2,3].filter(k=>k!==q.c)).slice(0,2).forEach(k=>{const e=document.querySelector(`.ans[data-v="${k}"]`);if(e){e.disabled=true;e.classList.add("gone")}})}
+  if(h.c==="t10")g.tl=(g.tl||0)+10;
+  if(h.c==="sw"){g.q=pickQ(g.q.d||2);clearInterval(tick);return renderMatch()}
+  if(h.c==="x2")g.second=true;
+  banner((L.cards||{})[h.c]?.[0]||"","small good")}
 
 /* ===== clics ===== */
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data-act],[data-lv]");if(!t||t.disabled)return;ac();
@@ -348,7 +456,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="play")return choose(v);
   if(a==="ans")return answer(+v);
   if(a==="second"){closeModal();sfx("whistle");return renderMatch()}
-  if(a==="quit"){if(!G||G.mode!=="level"){G=null;return render()}return modal(`<h2>${T("quitT")}</h2><p>${T("quitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="quityes">${T("quitYes")}</button>`)}
+  if(a==="quit"){if(G&&G.mode==="cup")return modal(`<h2>${T("cupQuitT")}</h2><p>${T("cupQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="cupquit">${T("quitYes")}</button>`);if(!G||G.mode!=="level"){G=null;return render()}return modal(`<h2>${T("quitT")}</h2><p>${T("quitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="quityes">${T("quitYes")}</button>`)}
   if(a==="quityes"){clearInterval(tick);save.lives=Math.max(0,save.lives-1);if(!save.lifeT)save.lifeT=Date.now();save.played++;persist();closeModal();G=null;tab="cancha";return render()}
   if(a==="nextlv"){const lv=G.lv+1;closeModal();return maybeInter(()=>startLevel(lv))}
   if(a==="retry"){const lv=G.lv;closeModal();return startLevel(lv)}
@@ -356,11 +464,25 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="tomap"){closeModal();tab="cancha";mapZone=Math.floor(curLevel()/ZL);return maybeInter(render)}
   if(a==="share"){const s=G&&G.share||"";try{if(navigator.share)navigator.share({text:s}).catch(()=>{});else navigator.clipboard.writeText(s).then(()=>{$("#cp").textContent=T("copied")})}catch(err){$("#cp").textContent=s}return}
   if(a==="daily")return startDaily();
+  if(a==="cardpick"){if(HAND.cards.length<HAND.n&&!HAND.cards.includes(v))HAND.cards.push(v);return handPick(HAND.then)}
+  if(a==="slotrm"){HAND.cards.splice(+v,1);return handPick(HAND.then)}
+  if(a==="slotad"){const t=HAND.then;return fakeAd("rewarded",()=>{HAND.adOpen=true;handPick(t)})}
+  if(a==="handgo")return handGo();
+  if(a==="usecard")return useCard(+v);
+  if(a==="cos"){const[k,id]=v.split(":");return cosTap(k,id)}
+  if(a==="cosbuy"){const[k,id]=v.split(":");return cosBuy(k,id)}
+  if(a==="adcoins")return fakeAd("rewarded",()=>{save.coins+=D.adCoins||100;persist();sfx("coin");render();banner("+"+(D.adCoins||100),"small good")});
+  if(a==="shopgo"){closeModal();tab="tienda";return render()}
+  if(a==="cupinfo")return cupInfo(+v);
+  if(a==="cupgo")return cupStart(+v);
+  if(a==="cupplay"||a==="cupnext"){closeModal();if(a==="cupnext")return cupMatch();return loader(()=>{G.q=G.qs[0];renderMatch()})}
+  if(a==="cupquit"){clearInterval(tick);G=null;CUP=null;closeModal();return render()}
+  if(a==="room"){closeModal();tab="perfil";return render()}
   if(a==="closerender"){closeModal();return render()}
   if(a==="close")return closeModal();
   if(a==="adlife")return fakeAd("rewarded",()=>{save.lives++;persist();render()});
   if(a==="buy"){if(v==="prem"){save.noAds=true;save.coins+=1000}if(v==="c1")save.coins+=1000;if(v==="c2"){save.coins+=5000;save.lives+=3}
-    if(v==="refill"){if(save.coins<300)return modal(`<h2>${T("needCoins")}</h2><button class="bigbtn ghost" data-act="close">${T("close")}</button>`);save.coins-=300;save.lives=Math.max(5,save.lives)}
+    if(v==="refill"){if(save.coins<300)return needCoins();save.coins-=300;save.lives=Math.max(5,save.lives)}
     persist();sfx("coin");return render()}
   if(a==="reset")return modal(`<h2>${T("resetT")}</h2><p>${T("resetP")}</p><button class="bigbtn ghost" data-act="close">${T("cancel")}</button><button class="bigbtn" style="background:var(--bad);box-shadow:0 5px 0 #8a1d26" data-act="resetyes">${T("resetYes")}</button>`);
   if(a==="resetyes"){try{localStorage.removeItem(KEY);localStorage.removeItem(OLDKEY)}catch(e){}location.reload();return}
@@ -374,6 +496,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
 document.addEventListener("input",e=>{if(e.target.id==="nm"&&save.onb){save.name=e.target.value.trim().slice(0,14)||save.name;persist()}});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".nd[data-lv]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 setInterval(()=>{if(!G&&save.lives<5){const b=save.lives;regen();if(save.lives!==b&&document.querySelector(".top"))render()}},60e3);
+applyCos();
 const skipIntro=new URLSearchParams(location.search).has("rapido");
 if(skipIntro){if(!save.onb)onboarding(save.onbStep||0);else render()}else intro();
 if(save.onb)scheduleStreak();

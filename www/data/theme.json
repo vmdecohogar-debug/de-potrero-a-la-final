@@ -1,6 +1,6 @@
 {
  "id": "potrero",
- "version": "1.0.0",
+ "version": "1.2.0",
  "lang": "es",
  "zones": [
   {
@@ -1897,5 +1897,7 @@
   "😂 Jajaja",
   "😱 ¡No puede ser!",
   "🏆 ¡Campeón!"
- ]
+ ],
+ "testTools": true,
+ "adCoins": 100
 }

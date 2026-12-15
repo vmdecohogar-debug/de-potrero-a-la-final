@@ -101,5 +101,33 @@
   {
    "prize": "¡Eres campeón del mundo!"
   }
- ]
+ ],
+ "needCoinsP": "Ganas monedas jugando partidos, torneos y el desafío diario.",
+ "cupP": "Torneo de {n} jugadores: cuartos, semis y final. Si pierdes la semi, juegas por el 3.er puesto. Cada partido son 5 preguntas; si empatan, penales a muerte súbita.",
+ "cupSemiLoss": "Perdiste la semi. Todavía puedes quedarte con el bronce.",
+ "cupOutP": "Esta vez no alcanzó. Prueba de nuevo cuando quieras.",
+ "cupFourth": "Cuarto puesto: te quedaste a un paso del podio.",
+ "cupQuitP": "Pierdes la entrada que pagaste.",
+ "backExit": "Toca atrás de nuevo para salir",
+ "cupWinT": "¡Pasaste de ronda!",
+ "cardsP": "Elige las cartas para este partido. Cada una se usa una sola vez, durante una pregunta.",
+ "tryAgain": "¡Segunda chance! Prueba otra vez",
+ "cards": {
+  "ff": [
+   "50/50",
+   "Saca dos respuestas incorrectas"
+  ],
+  "t10": [
+   "+10 segundos",
+   "Más tiempo para pensar"
+  ],
+  "sw": [
+   "Cambio",
+   "Cambia la pregunta por otra"
+  ],
+  "x2": [
+   "Segunda chance",
+   "Si fallas, tienes otro intento"
+  ]
+ }
 }

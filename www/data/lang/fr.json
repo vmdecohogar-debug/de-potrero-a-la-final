@@ -322,5 +322,104 @@
   "IT": "Italie",
   "GB": "Royaume-Uni",
   "XX": "Autre pays"
+ },
+ "shopGrass": "Pelouses",
+ "shopKits": "Maillots",
+ "shopBoards": "Tableaux de questions",
+ "equip": "Utiliser",
+ "equipped": "Utilisé",
+ "free": "Gratuit",
+ "buyFor": "Acheter pour",
+ "boughtOk": "C'est fait ! Tu l'utilises",
+ "needCoinsP": "Gagne des pièces en jouant des matchs, des tournois et le défi du jour.",
+ "adCoins": "Regarder une vidéo : +{n} pièces",
+ "cupsT": "Tournois",
+ "cupEntry": "Inscription",
+ "cupP": "Tournoi à {n} joueurs : quarts, demies et finale. Si tu perds la demie, tu joues pour la 3e place. Chaque match compte 5 questions ; en cas d'égalité, tirs au but en mort subite.",
+ "cupPool": "Cagnotte : {p} pièces. L'organisation garde {h} (10 %).",
+ "cupPay": "S'inscrire pour",
+ "cupHouse": "Les inscriptions des 8 joueurs forment la cagnotte. {p} % vont à l'organisation, le reste est partagé entre les 3 premiers.",
+ "cupRound": [
+  "Quart de finale",
+  "Demi-finale",
+  "Finale",
+  "Match pour la 3e place"
+ ],
+ "cupShort": [
+  "Quarts",
+  "Demie",
+  "Finale"
+ ],
+ "cupWinT": "Qualifié !",
+ "cupSemiLoss": "Demie perdue. Le bronze est encore possible.",
+ "cupNext": "Match suivant",
+ "cupPlace": [
+  "",
+  "Champion !",
+  "Finaliste",
+  "Troisième place"
+ ],
+ "cupOut": "Éliminé",
+ "cupOutP": "Pas cette fois. Réessaie quand tu veux.",
+ "cupFourth": "Quatrième place : à un pas du podium.",
+ "cupToRoom": "Le trophée est dans ta salle des trophées.",
+ "cupPenT": "Tirs au but ! Mort subite",
+ "cupQuitT": "Quitter le tournoi ?",
+ "cupQuitP": "Tu perds ton inscription.",
+ "trophyRoom": "Salle des trophées",
+ "trophyNone": "Pas encore",
+ "backExit": "Appuie encore sur retour pour quitter",
+ "cups": [
+  "Coupe du Quartier",
+  "Coupe de la Ligue",
+  "Coupe Régionale",
+  "Coupe Nationale",
+  "Coupe des Champions"
+ ],
+ "cos": {
+  "g0": "Classique",
+  "g1": "Larges bandes",
+  "g2": "Damier",
+  "g3": "Nuit de stade",
+  "g4": "Diagonale",
+  "g5": "Doré",
+  "k0": "Blanc",
+  "k1": "Rouge",
+  "k2": "Bleu",
+  "k3": "Vert",
+  "k4": "Jaune",
+  "k5": "Noir et or",
+  "k6": "Bordeaux",
+  "k7": "Orange",
+  "k8": "Rayé ciel",
+  "k9": "Rouge et noir",
+  "b0": "Nuit",
+  "b1": "Tableau noir",
+  "b2": "Tableau blanc",
+  "b3": "Bois",
+  "b4": "Néon"
+ },
+ "cardsT": "Tes cartes",
+ "cardsP": "Choisis tes cartes pour ce match. Chacune s'utilise une fois, pendant une question.",
+ "slotAd": "Débloquer avec une vidéo",
+ "slotEmpty": "Case libre",
+ "tryAgain": "Deuxième chance ! Réessaie",
+ "cards": {
+  "ff": [
+   "50/50",
+   "Enlève deux mauvaises réponses"
+  ],
+  "t10": [
+   "+10 secondes",
+   "Plus de temps pour réfléchir"
+  ],
+  "sw": [
+   "Changement",
+   "Change la question"
+  ],
+  "x2": [
+   "Deuxième chance",
+   "Si tu te trompes, un autre essai"
+  ]
  }
 }

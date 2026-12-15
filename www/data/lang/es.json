@@ -215,5 +215,104 @@
  "resetT": "¿Empezar de cero?",
  "resetP": "Se borra todo tu progreso en este dispositivo: niveles, estrellas, monedas, medallas y racha. Vuelve a aparecer la bienvenida para elegir idioma y país.",
  "resetYes": "Sí, borrar todo",
- "cancel": "Cancelar"
+ "cancel": "Cancelar",
+ "shopGrass": "Céspedes",
+ "shopKits": "Camisetas",
+ "shopBoards": "Pizarras de preguntas",
+ "equip": "Usar",
+ "equipped": "En uso",
+ "free": "Gratis",
+ "buyFor": "Comprar por",
+ "boughtOk": "¡Listo! Ya lo estás usando",
+ "needCoinsP": "Ganás monedas jugando partidos, torneos y el desafío diario.",
+ "adCoins": "Ver un video: +{n} monedas",
+ "cupsT": "Torneos",
+ "cupEntry": "Entrada",
+ "cupP": "Torneo de {n} jugadores: cuartos, semis y final. Si perdés la semi, jugás por el 3.er puesto. Cada partido son 5 preguntas; si empatan, penales a muerte súbita.",
+ "cupPool": "Pozo: {p} monedas. La organización se queda con {h} (10 %).",
+ "cupPay": "Inscribirme por",
+ "cupHouse": "Las entradas de los 8 jugadores forman el pozo. El {p} % queda para la organización y el resto se reparte entre los 3 primeros.",
+ "cupRound": [
+  "Cuartos de final",
+  "Semifinal",
+  "Final",
+  "Partido por el 3.er puesto"
+ ],
+ "cupShort": [
+  "Cuartos",
+  "Semi",
+  "Final"
+ ],
+ "cupWinT": "¡Pasaste de ronda!",
+ "cupSemiLoss": "Perdiste la semi. Todavía podés quedarte con el bronce.",
+ "cupNext": "Siguiente partido",
+ "cupPlace": [
+  "",
+  "¡Campeón!",
+  "Subcampeón",
+  "Tercer puesto"
+ ],
+ "cupOut": "Quedaste afuera",
+ "cupOutP": "Esta vez no alcanzó. Probá de nuevo cuando quieras.",
+ "cupFourth": "Cuarto puesto: te quedaste a un paso del podio.",
+ "cupToRoom": "El trofeo ya está en tu sala de trofeos.",
+ "cupPenT": "¡Penales! Muerte súbita",
+ "cupQuitT": "¿Abandonar el torneo?",
+ "cupQuitP": "Perdés la entrada que pagaste.",
+ "trophyRoom": "Sala de trofeos",
+ "trophyNone": "Todavía no",
+ "backExit": "Tocá atrás de nuevo para salir",
+ "cups": [
+  "Copa del Barrio",
+  "Copa de la Liga",
+  "Copa Regional",
+  "Copa Nacional",
+  "Copa de Campeones"
+ ],
+ "cos": {
+  "g0": "Clásico",
+  "g1": "Rayas anchas",
+  "g2": "A cuadros",
+  "g3": "Noche de estadio",
+  "g4": "Diagonal",
+  "g5": "Dorado",
+  "k0": "Blanca",
+  "k1": "Roja",
+  "k2": "Azul",
+  "k3": "Verde",
+  "k4": "Amarilla",
+  "k5": "Negra y oro",
+  "k6": "Bordó",
+  "k7": "Naranja",
+  "k8": "Celeste a rayas",
+  "k9": "Roja y negra",
+  "b0": "Noche",
+  "b1": "Pizarra de tiza",
+  "b2": "Pizarra blanca",
+  "b3": "Madera",
+  "b4": "Neón"
+ },
+ "cardsT": "Tus cartas",
+ "cardsP": "Elegí las cartas para este partido. Cada una se usa una sola vez, durante una pregunta.",
+ "slotAd": "Abrir con un video",
+ "slotEmpty": "Casilla libre",
+ "tryAgain": "¡Segunda chance! Probá otra vez",
+ "cards": {
+  "ff": [
+   "50/50",
+   "Saca dos respuestas incorrectas"
+  ],
+  "t10": [
+   "+10 segundos",
+   "Más tiempo para pensar"
+  ],
+  "sw": [
+   "Cambio",
+   "Cambia la pregunta por otra"
+  ],
+  "x2": [
+   "Segunda chance",
+   "Si errás, tenés otro intento"
+  ]
+ }
 }

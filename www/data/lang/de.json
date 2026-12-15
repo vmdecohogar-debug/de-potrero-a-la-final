@@ -322,5 +322,104 @@
   "IT": "Italien",
   "GB": "Vereinigtes Königreich",
   "XX": "Anderes Land"
+ },
+ "shopGrass": "Rasen",
+ "shopKits": "Trikots",
+ "shopBoards": "Fragetafeln",
+ "equip": "Benutzen",
+ "equipped": "Aktiv",
+ "free": "Gratis",
+ "buyFor": "Kaufen für",
+ "boughtOk": "Fertig! Jetzt aktiv",
+ "needCoinsP": "Münzen gibt es für Spiele, Turniere und die Tagesaufgabe.",
+ "adCoins": "Video ansehen: +{n} Münzen",
+ "cupsT": "Turniere",
+ "cupEntry": "Startgeld",
+ "cupP": "Turnier mit {n} Spielern: Viertelfinale, Halbfinale und Finale. Wer das Halbfinale verliert, spielt um Platz 3. Jedes Spiel hat 5 Fragen; bei Gleichstand gibt es Elfmeterschießen mit Sudden Death.",
+ "cupPool": "Preistopf: {p} Münzen. Der Veranstalter behält {h} (10 %).",
+ "cupPay": "Anmelden für",
+ "cupHouse": "Das Startgeld aller 8 Spieler bildet den Preistopf. {p} % gehen an den Veranstalter, der Rest an die besten 3.",
+ "cupRound": [
+  "Viertelfinale",
+  "Halbfinale",
+  "Finale",
+  "Spiel um Platz 3"
+ ],
+ "cupShort": [
+  "Viertel",
+  "Halb",
+  "Finale"
+ ],
+ "cupWinT": "Runde geschafft!",
+ "cupSemiLoss": "Halbfinale verloren. Bronze ist noch drin.",
+ "cupNext": "Nächstes Spiel",
+ "cupPlace": [
+  "",
+  "Meister!",
+  "Vizemeister",
+  "Dritter Platz"
+ ],
+ "cupOut": "Ausgeschieden",
+ "cupOutP": "Diesmal hat es nicht gereicht. Versuch es jederzeit wieder.",
+ "cupFourth": "Vierter Platz: knapp am Podest vorbei.",
+ "cupToRoom": "Der Pokal steht jetzt in deinem Trophäenraum.",
+ "cupPenT": "Elfmeterschießen! Sudden Death",
+ "cupQuitT": "Turnier verlassen?",
+ "cupQuitP": "Dein Startgeld ist dann weg.",
+ "trophyRoom": "Trophäenraum",
+ "trophyNone": "Noch nicht",
+ "backExit": "Zum Beenden nochmal Zurück drücken",
+ "cups": [
+  "Kiez-Pokal",
+  "Liga-Pokal",
+  "Regional-Pokal",
+  "Landespokal",
+  "Pokal der Meister"
+ ],
+ "cos": {
+  "g0": "Klassisch",
+  "g1": "Breite Streifen",
+  "g2": "Kariert",
+  "g3": "Flutlicht",
+  "g4": "Diagonal",
+  "g5": "Gold",
+  "k0": "Weiß",
+  "k1": "Rot",
+  "k2": "Blau",
+  "k3": "Grün",
+  "k4": "Gelb",
+  "k5": "Schwarz-Gold",
+  "k6": "Weinrot",
+  "k7": "Orange",
+  "k8": "Hellblau gestreift",
+  "k9": "Rot-Schwarz",
+  "b0": "Nacht",
+  "b1": "Kreidetafel",
+  "b2": "Whiteboard",
+  "b3": "Holz",
+  "b4": "Neon"
+ },
+ "cardsT": "Deine Karten",
+ "cardsP": "Wähle die Karten für dieses Spiel. Jede kann einmal bei einer Frage benutzt werden.",
+ "slotAd": "Mit Video freischalten",
+ "slotEmpty": "Freier Platz",
+ "tryAgain": "Zweite Chance! Nochmal versuchen",
+ "cards": {
+  "ff": [
+   "50/50",
+   "Entfernt zwei falsche Antworten"
+  ],
+  "t10": [
+   "+10 Sekunden",
+   "Mehr Zeit zum Nachdenken"
+  ],
+  "sw": [
+   "Wechsel",
+   "Tauscht die Frage aus"
+  ],
+  "x2": [
+   "Zweite Chance",
+   "Bei einem Fehler ein weiterer Versuch"
+  ]
  }
 }

@@ -322,5 +322,104 @@
   "IT": "Italia",
   "GB": "Regno Unito",
   "XX": "Altro paese"
+ },
+ "shopGrass": "Prati",
+ "shopKits": "Maglie",
+ "shopBoards": "Lavagne delle domande",
+ "equip": "Usa",
+ "equipped": "In uso",
+ "free": "Gratis",
+ "buyFor": "Compra per",
+ "boughtOk": "Fatto! Ora lo stai usando",
+ "needCoinsP": "Guadagni monete giocando partite, tornei e la sfida del giorno.",
+ "adCoins": "Guarda un video: +{n} monete",
+ "cupsT": "Tornei",
+ "cupEntry": "Iscrizione",
+ "cupP": "Torneo a {n} giocatori: quarti, semifinali e finale. Se perdi la semi, giochi per il 3° posto. Ogni partita ha 5 domande; in caso di pareggio, rigori a oltranza.",
+ "cupPool": "Montepremi: {p} monete. L'organizzazione trattiene {h} (10%).",
+ "cupPay": "Iscriviti per",
+ "cupHouse": "Le iscrizioni degli 8 giocatori formano il montepremi. Il {p}% va all'organizzazione, il resto ai primi 3.",
+ "cupRound": [
+  "Quarti di finale",
+  "Semifinale",
+  "Finale",
+  "Finale per il 3° posto"
+ ],
+ "cupShort": [
+  "Quarti",
+  "Semi",
+  "Finale"
+ ],
+ "cupWinT": "Turno superato!",
+ "cupSemiLoss": "Hai perso la semi. Puoi ancora prendere il bronzo.",
+ "cupNext": "Prossima partita",
+ "cupPlace": [
+  "",
+  "Campione!",
+  "Secondo posto",
+  "Terzo posto"
+ ],
+ "cupOut": "Eliminato",
+ "cupOutP": "Non stavolta. Riprova quando vuoi.",
+ "cupFourth": "Quarto posto: a un passo dal podio.",
+ "cupToRoom": "Il trofeo è nella tua sala dei trofei.",
+ "cupPenT": "Rigori! A oltranza",
+ "cupQuitT": "Abbandonare il torneo?",
+ "cupQuitP": "Perdi l'iscrizione pagata.",
+ "trophyRoom": "Sala dei trofei",
+ "trophyNone": "Non ancora",
+ "backExit": "Premi di nuovo indietro per uscire",
+ "cups": [
+  "Coppa del Quartiere",
+  "Coppa di Lega",
+  "Coppa Regionale",
+  "Coppa Nazionale",
+  "Coppa dei Campioni"
+ ],
+ "cos": {
+  "g0": "Classico",
+  "g1": "Strisce larghe",
+  "g2": "A scacchi",
+  "g3": "Notte allo stadio",
+  "g4": "Diagonale",
+  "g5": "Dorato",
+  "k0": "Bianca",
+  "k1": "Rossa",
+  "k2": "Blu",
+  "k3": "Verde",
+  "k4": "Gialla",
+  "k5": "Nera e oro",
+  "k6": "Granata",
+  "k7": "Arancione",
+  "k8": "Celeste a righe",
+  "k9": "Rossonera",
+  "b0": "Notte",
+  "b1": "Lavagna di gesso",
+  "b2": "Lavagna bianca",
+  "b3": "Legno",
+  "b4": "Neon"
+ },
+ "cardsT": "Le tue carte",
+ "cardsP": "Scegli le carte per questa partita. Ognuna si usa una volta, durante una domanda.",
+ "slotAd": "Sblocca con un video",
+ "slotEmpty": "Casella libera",
+ "tryAgain": "Seconda occasione! Riprova",
+ "cards": {
+  "ff": [
+   "50/50",
+   "Toglie due risposte sbagliate"
+  ],
+  "t10": [
+   "+10 secondi",
+   "Più tempo per pensare"
+  ],
+  "sw": [
+   "Cambio",
+   "Cambia la domanda"
+  ],
+  "x2": [
+   "Seconda occasione",
+   "Se sbagli, hai un altro tentativo"
+  ]
  }
 }
