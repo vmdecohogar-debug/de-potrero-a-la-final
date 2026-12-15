@@ -336,9 +336,7 @@
  "cupsT": "Tornei",
  "cupEntry": "Iscrizione",
  "cupP": "Torneo a {n} giocatori: quarti, semifinali e finale. Se perdi la semi, giochi per il 3° posto. Ogni partita ha 5 domande; in caso di pareggio, rigori a oltranza.",
- "cupPool": "Montepremi: {p} monete. L'organizzazione trattiene {h} (10%).",
  "cupPay": "Iscriviti per",
- "cupHouse": "Le iscrizioni degli 8 giocatori formano il montepremi. Il {p}% va all'organizzazione, il resto ai primi 3.",
  "cupRound": [
   "Quarti di finale",
   "Semifinale",

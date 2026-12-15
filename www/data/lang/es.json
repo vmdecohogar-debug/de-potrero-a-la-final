@@ -1,6 +1,6 @@
 {
  "title": [
-  "DE",
+  "DEL",
   "POTRERO",
   "A LA",
   "FINAL"
@@ -229,9 +229,7 @@
  "cupsT": "Torneos",
  "cupEntry": "Entrada",
  "cupP": "Torneo de {n} jugadores: cuartos, semis y final. Si perdés la semi, jugás por el 3.er puesto. Cada partido son 5 preguntas; si empatan, penales a muerte súbita.",
- "cupPool": "Pozo: {p} monedas. La organización se queda con {h} (10 %).",
  "cupPay": "Inscribirme por",
- "cupHouse": "Las entradas de los 8 jugadores forman el pozo. El {p} % queda para la organización y el resto se reparte entre los 3 primeros.",
  "cupRound": [
   "Cuartos de final",
   "Semifinal",

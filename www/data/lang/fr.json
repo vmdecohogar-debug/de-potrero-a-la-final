@@ -336,9 +336,7 @@
  "cupsT": "Tournois",
  "cupEntry": "Inscription",
  "cupP": "Tournoi à {n} joueurs : quarts, demies et finale. Si tu perds la demie, tu joues pour la 3e place. Chaque match compte 5 questions ; en cas d'égalité, tirs au but en mort subite.",
- "cupPool": "Cagnotte : {p} pièces. L'organisation garde {h} (10 %).",
  "cupPay": "S'inscrire pour",
- "cupHouse": "Les inscriptions des 8 joueurs forment la cagnotte. {p} % vont à l'organisation, le reste est partagé entre les 3 premiers.",
  "cupRound": [
   "Quart de finale",
   "Demi-finale",

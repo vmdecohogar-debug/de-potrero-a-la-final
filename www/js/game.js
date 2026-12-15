@@ -1,4 +1,4 @@
-/* De potrero a la final · v1.0
+/* Del potrero a la final · v1.0
    Motor del juego. El contenido (zonas, preguntas, textos, datos curiosos) se carga desde /data.
    Los textos de la interfaz están en data/lang/<idioma>.json. */
 (async()=>{
@@ -325,7 +325,7 @@ function finish(){const g=G;clearInterval(tick);const d=g.us-g.them,stars=starsF
   if(save.lives<5&&!save.lifeT)save.lifeT=Date.now();
   if(!g.counted){save.played++;g.counted=true}persist();checkGlobalAch();
   const last=g.lv===NLV-1,title=win?(g.fin?(last?T("champion"):T("wonFinal")):T("won")):d===0?T("drew"):T("lostM");
-  const share=`De potrero a la final ⚽ ${T("levelT",{n:g.lv+1})}: ${g.us}-${g.them} ${"⭐".repeat(stars)}`;G.share=share;
+  const share=`Del potrero a la final ⚽ ${T("levelT",{n:g.lv+1})}: ${g.us}-${g.them} ${"⭐".repeat(stars)}`;G.share=share;
   const show=()=>{modal(`<h2>${title}</h2><div class="fscore">${g.us} – ${g.them}</div><div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>
   ${coins?`<div class="coins">${IC("moneda")}+${coins}</div><button class="bigbtn gold x2b" data-act="x2" data-v="${coins}">${save.noAds?"":"▶ "}${T("x2coins",{n:coins})}</button>`:""}${d<0?`<p>${T("lifeLost")}</p>`:""}${win&&g.fin?`<p><b>${esc(g.z.prize)}</b></p>`:""}
   ${newAch.length?`<div class="achrow">${IC("trofeo")}${newAch.map(a=>esc(L.achList[a][0])).join(" · ")}</div>`:""}
@@ -401,11 +401,10 @@ const cupName=i=>(L.cups||[])[i]||("Copa "+(i+1));
 const cupImg=i=>`img/trofeos/copa${i+1}.webp`;
 let CUP=null;
 function cupsBox(){return `<div class="list">${CUPS.map((c,i)=>{const t=(save.cups||{})[i]||[0,0,0];
-  return `<div class="offer cup"><img class="cupimg" src="${cupImg(i)}" alt=""><div><b>${esc(cupName(i))}</b><small>${T("cupEntry")}: ${IC("moneda")}${c.fee}</small><small>🥇${cupPrize(i,0)} · 🥈${cupPrize(i,1)} · 🥉${cupPrize(i,2)}</small>${t[0]+t[1]+t[2]?`<small class="won">🏆 ${t[0]} · 🥈 ${t[1]} · 🥉 ${t[2]}</small>`:""}</div><button class="bigbtn" data-act="cupinfo" data-v="${i}">${T("play")}</button></div>`}).join("")}</div><p class="note">${T("cupHouse",{p:Math.round(CUP_HOUSE*100)})}</p>`}
-function cupInfo(i){const c=CUPS[i],pool=c.fee*CUP_N;
+  return `<div class="offer cup"><img class="cupimg" src="${cupImg(i)}" alt=""><div><b>${esc(cupName(i))}</b><small>${T("cupEntry")}: ${IC("moneda")}${c.fee}</small><small>🥇${cupPrize(i,0)} · 🥈${cupPrize(i,1)} · 🥉${cupPrize(i,2)}</small>${t[0]+t[1]+t[2]?`<small class="won">🏆 ${t[0]} · 🥈 ${t[1]} · 🥉 ${t[2]}</small>`:""}</div><button class="bigbtn" data-act="cupinfo" data-v="${i}">${T("play")}</button></div>`}).join("")}</div>`}
+function cupInfo(i){const c=CUPS[i];
   modal(`<img class="cupbig" src="${cupImg(i)}" alt=""><h2>${esc(cupName(i))}</h2><p>${T("cupP",{n:CUP_N})}</p>
   <div class="prz"><div><span>🥇</span><b>${IC("moneda")}${cupPrize(i,0)}</b></div><div><span>🥈</span><b>${IC("moneda")}${cupPrize(i,1)}</b></div><div><span>🥉</span><b>${IC("moneda")}${cupPrize(i,2)}</b></div></div>
-  <p class="note" style="margin-top:6px">${T("cupPool",{p:pool,h:Math.round(pool*CUP_HOUSE)})}</p>
   <button class="bigbtn gold" data-act="cupgo" data-v="${i}">${T("cupPay")} ${IC("moneda")}${c.fee}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`)}
 function cupStart(i){const c=CUPS[i];if(save.coins<c.fee)return needCoins();save.coins-=c.fee;persist();sfx("coin");closeModal();
   const names=shuffle([...new Set(D.zones.flatMap((z,k)=>(L.zones&&L.zones[k]&&L.zones[k].rivals)||z.rivals))]);
@@ -706,7 +705,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="picklang")return modal(`<h2>${T("language")}</h2><div class="opts" style="text-align:left">${LANGS.map(([k,n,f])=>`<button class="opt" data-act="setlang" data-v="${k}" aria-pressed="${save.lang===k}"><span class="fl">${f}</span>${n}</button>`).join("")}</div>`);
   if(a==="duelplay"){const d=duels.find(x=>x.id===v);if(d)startDuel(d);return}
   if(a==="duelrandom"){t.disabled=true;Duel.random(save.name,duelQids()).then(id=>Duel.get(id)).then(d=>{if(d&&Duel.myTurn(d))startDuel(d);else render()});return}
-  if(a==="duelinvite"){t.disabled=true;Duel.create(save.name,duelQids(),false).then(async id=>{const url=(ONLINE.shareUrl||`https://${ONLINE.firebase.projectId}.web.app/`)+"?duelo="+id,txt=`Te desafío a un duelo en De potrero a la final ⚽ ${url}`;
+  if(a==="duelinvite"){t.disabled=true;Duel.create(save.name,duelQids(),false).then(async id=>{const url=(ONLINE.shareUrl||`https://${ONLINE.firebase.projectId}.web.app/`)+"?duelo="+id,txt=`Te desafío a un duelo en Del potrero a la final ⚽ ${url}`;
     try{if(navigator.share)await navigator.share({text:txt});else location.href="https://wa.me/?text="+encodeURIComponent(txt)}catch(e){}const d=await Duel.get(id);if(d)startDuel(d)});return}
 });
 document.addEventListener("input",e=>{if(e.target.id==="nm"&&save.onb){save.name=e.target.value.trim().slice(0,14)||save.name;persist()}});

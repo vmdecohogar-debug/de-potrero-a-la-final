@@ -336,9 +336,7 @@
  "cupsT": "Turniere",
  "cupEntry": "Startgeld",
  "cupP": "Turnier mit {n} Spielern: Viertelfinale, Halbfinale und Finale. Wer das Halbfinale verliert, spielt um Platz 3. Jedes Spiel hat 5 Fragen; bei Gleichstand gibt es Elfmeterschießen mit Sudden Death.",
- "cupPool": "Preistopf: {p} Münzen. Der Veranstalter behält {h} (10 %).",
  "cupPay": "Anmelden für",
- "cupHouse": "Das Startgeld aller 8 Spieler bildet den Preistopf. {p} % gehen an den Veranstalter, der Rest an die besten 3.",
  "cupRound": [
   "Viertelfinale",
   "Halbfinale",

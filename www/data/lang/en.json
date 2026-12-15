@@ -336,9 +336,7 @@
  "cupsT": "Tournaments",
  "cupEntry": "Entry",
  "cupP": "{n}-player tournament: quarter-finals, semis and final. Lose the semi and you play for 3rd place. Each match is 5 questions; a tie goes to sudden-death penalties.",
- "cupPool": "Prize pool: {p} coins. The organisers keep {h} (10%).",
  "cupPay": "Enter for",
- "cupHouse": "All 8 players' entries make the prize pool. {p}% goes to the organisers and the rest is shared by the top 3.",
  "cupRound": [
   "Quarter-final",
   "Semi-final",

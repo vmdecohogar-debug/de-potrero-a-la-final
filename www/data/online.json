@@ -1,6 +1,6 @@
 {
-  "enabled": false,
-  "note": "Config cargada. Se activa (enabled true) cuando estén subidas las reglas de Firestore.",
+  "enabled": true,
+  "note": "Duelos online activos (reglas de Firestore subidas 2026-12-15).",
   "firebase": {
     "apiKey": "AIzaSyBIax1zA0HEqTeM8P6PeE1fPyOV9woCwMQ",
     "authDomain": "de-potrero-a-la-final.firebaseapp.com",

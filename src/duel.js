@@ -28,7 +28,9 @@ function init(cfg) {
 
 async function saveProfile(p) {
   await ready;
-  await setDoc(doc(db, "players", me), { nick: p.nick, base: p.base, color: p.color, num: p.num, updated: serverTimestamp() }, { merge: true });
+  const d = { updated: serverTimestamp() };
+  for (const k of ["nick", "base", "color", "num"]) if (p[k] !== undefined) d[k] = p[k];
+  await setDoc(doc(db, "players", me), d, { merge: true });
 }
 async function saveToken(token, platform) {
   await ready;
