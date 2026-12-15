@@ -337,8 +337,8 @@ function finish(){const g=G;clearInterval(tick);const d=g.us-g.them,stars=starsF
   if(win&&g.fin&&!g.pano){g.pano=true;return panorama(g.z,g.zi,last,show)}show()}
 
 /* panorámica de la cancha conquistada al ganar la final de cada zona */
-function panorama(z,zi,last,then){closeModal();const el=document.createElement("div");el.className="pano";
-  el.innerHTML=`<div class="pimg" style="background-image:url(${z.background})"></div><div class="pshade"></div><div class="ptxt"><div class="tag">${T("zone")} ${zi+1}</div><h1>${esc(zShort(z))}</h1><b>${last?T("champion"):T("wonFinal")}</b><p>${esc(z.prize||"")}</p></div><small class="ptap">${T("tapGo")}</small>`;
+function panorama(z,zi,last,then,prize){closeModal();const el=document.createElement("div");el.className="pano";
+  el.innerHTML=`<div class="pimg" style="background-image:url(${z.background})"></div><div class="pshade"></div><div class="ptxt"><div class="tag">${T("zone")} ${zi+1}</div><h1>${esc(zShort(z))}</h1><b>${last?T("champion"):T("wonFinal")}</b><p>${esc(prize??z.prize??"")}</p></div><small class="ptap">${T("tapGo")}</small>`;
   document.body.appendChild(el);if(!save.a11y.calm)setTimeout(()=>sparkle(el.querySelector("h1"),30),900);
   let done=false;const go=()=>{if(done)return;done=true;el.classList.add("out");setTimeout(()=>{el.remove();then()},400)};
   setTimeout(()=>el.addEventListener("click",go),1200);setTimeout(go,7000)}
@@ -548,7 +548,7 @@ function penShoot(dx,len){if(PEN.busy||penLeft()<=0)return;PEN.busy=true;save.pe
    Confianza de la directiva arranca en 100: bien +5, arriesgado -15, mal -35, error mal tocado -25. En 0, despedido. */
 const DTS=(await getJSON("data/dt/situaciones.json").catch(()=>[])).map(x=>{const tr=x[LG]||x.es;return {...x,q:sl(tr.q),o:tr.o.map(sl),x:sl(tr.x)}});
 save.dt=save.dt||{stars:{}};
-const DT_N=15,dtOpen=()=>save.noAds||save.stars[ZLEN[0]-1]>0;
+const DT_ZL=20,DT_N=ZS.length*DT_ZL,dtZ=lv=>Math.floor(lv/DT_ZL),dtI=lv=>lv%DT_ZL,dtOpen=()=>save.noAds||save.stars[ZLEN[0]-1]>0;
 const FMS=["4-4-2","4-3-3","4-2-3-1","3-5-2","5-3-2","4-1-4-1"];
 function fmPos(f,top,bot){const ls=f.split("-").map(Number),n=ls.length,out=[{x:100,y:bot,l:-1}];
   ls.forEach((c,li)=>{const y=bot-(bot-top)*(li+1)/n,w=Math.min(156,(c-1)*46);for(let i=0;i<c;i++)out.push({x:c===1?100:100-w/2+w*i/(c-1),y,l:li})});
@@ -566,19 +566,21 @@ function dtErrQ(){const f=FMS[Math.floor(Math.random()*FMS.length)],ps=fmPos(f,4
   return {type:"err",f,ps,ok,v}}
 /* niveles del DT: cada nivel es de un solo tipo y van rotando (situación, contra-táctica, encontrá el error).
    La dificultad sube cada 5 niveles. El último nivel es la final: mezcla los tres tipos. */
-const DT_TYPES=["sit","counter","err"],dtType=lv=>lv===DT_N-1?"mix":DT_TYPES[lv%3],dtTier=lv=>Math.min(3,Math.floor(lv/5)+1);
+const DT_TYPES=["sit","counter","err"],dtType=lv=>dtI(lv)===DT_ZL-1?"mix":DT_TYPES[dtI(lv)%3],dtTier=lv=>[1,1,2,2,3,3][dtZ(lv)]||3;
+/* DT por canchas: 20 niveles en cada una, del potrero a la final del mundo; la dificultad sube con la cancha */
+let dtZone=0;const dtZoneOpen=z=>z===0||(save.dt.stars[z*DT_ZL-1]||0)>0;
 function dtPick(type,tier,n){const seen=new Set(save.dtSeen||[]),all=DTS.filter(s=>s.type===type);
   const rank=s=>(seen.has(s.id)?10:0)+Math.abs(s.lic-tier)+(s.lic>tier?.5:0)+Math.random()*.4;
   const out=all.slice().sort((x,y)=>rank(x)-rank(y)).slice(0,n);save.dtSeen=[...seen,...out.map(s=>s.id)];if(save.dtSeen.length>=DTS.length-2)save.dtSeen=[];return out}
 function dtPlan(lv){const t=dtType(lv),tier=dtTier(lv);
   if(t==="err")return [dtErrQ(),dtErrQ(),dtErrQ()];
-  if(t==="mix"){const sits=dtPick("sit",3,2),cs=dtPick("counter",3,2);return [sits[0],cs[0],dtErrQ(),sits[1],cs[1],dtErrQ()].filter(Boolean)}
+  if(t==="mix"){const sits=dtPick("sit",tier,2),cs=dtPick("counter",tier,2);return [sits[0],cs[0],dtErrQ(),sits[1],cs[1],dtErrQ()].filter(Boolean)}
   return dtPick(t,tier,3)}
 function dtStart(lv,demo){if(demo){save.dtDemo=true;persist()}
   G={mode:"dt",lv,demo,qs:dtPlan(lv),i:0,conf:100,good:0,zi:Math.min(3,zOf(curLevel())),phase:"q",rival:""};
   loader(()=>handPick(()=>{sfx("whistle");dtRender()}))}
 function dtRender(){const g=G;if(!g)return;busy=false;clearInterval(tick);const q=g.qs[g.i],n=g.qs.length,lic=dtTier(g.lv)-1;g.second=false;
-  const head=`<div class="qtop"><button class="back" data-act="quit" aria-label="${T("quit")}">‹</button><div class="dthd"><small>${T("dtT")}${g.demo?" · "+T("dtDemoTag"):""}</small><b>${T("dtLv",{n:g.lv+1})}${g.lv===DT_N-1?" · "+T("dtFinal"):""}</b></div><span class="clock">${g.i+1}/${n}</span></div>
+  const head=`<div class="qtop"><button class="back" data-act="quit" aria-label="${T("quit")}">‹</button><div class="dthd"><small>${T("dtT")} · ${T("zone")} ${dtZ(g.lv)+1}${g.demo?" · "+T("dtDemoTag"):""}</small><b>${esc(zShort(ZS[dtZ(g.lv)]))} · ${T("dtLv",{n:dtI(g.lv)+1})}${dtI(g.lv)===DT_ZL-1?" · "+T("dtFinal"):""}</b></div><span class="clock">${g.i+1}/${n}</span></div>
   <div class="conf"><span>${T("dtConf")}</span><div class="cbar"><i style="width:${g.conf}%" class="${g.conf<35?"lo":g.conf<65?"mid":""}"></i></div><b>${g.conf}%</b></div>`;
   let body;
   if(q.type==="err"){body=`<div class="qcard slidein dtc"><div class="qcat"><span>${T("dtErr")}</span><span>${esc(q.f)}</span></div><div class="qq">${T("dtErrQ",{f:q.f})}</div><div class="tbar"><i id="tb"></i></div></div>
@@ -586,8 +588,8 @@ function dtRender(){const g=G;if(!g)return;busy=false;clearInterval(tick);const 
   else{const ord=shuffle(q.o.map((_,i)=>i));g.ord=ord;
     body=`<div class="bwrap">${dtBoard(q)}</div><div class="qcard slidein dtc"><div class="qcat"><span>${T(q.type==="counter"?"dtCounter":"dtSit")}</span></div><div class="qq">${esc(q.q)}</div><div class="tbar"><i id="tb"></i></div></div>
     <div class="answers">${ord.map((k,i)=>`<button class="ans slidein" data-act="dtans" data-v="${k}"><span class="lt">${"ABCD"[i]}</span><span class="tx">${esc(q.o[k])}</span><span class="mk"></span></button>`).join("")}</div>`}
-  $("#app").innerHTML=`<main class="scr match dt"><div class="mbg" style="background-image:url(${ZS[Math.min(ZS.length-1,2+lic)].background})"></div>${head}${body}<div id="fb"></div>${handBar()}</main>`;
-  const per=q.type==="err"?12:20;let t=per;g.tl=0;const tb=$("#tb");tick=setInterval(()=>{if(G&&G.tl){t+=G.tl;G.tl=0}t-=.1;if(tb)tb.style.width=Math.max(0,Math.min(1,t/per)*100)+"%";if(t<=0){clearInterval(tick);dtAnswer(-1)}},100)}
+  $("#app").innerHTML=`<main class="scr match dt"><div class="mbg" style="background-image:url(${ZS[dtZ(g.lv)].background})"></div>${head}${body}<div id="fb"></div>${handBar()}</main>`;
+  const per=q.type==="err"?Math.max(7,12-dtZ(g.lv)):Math.max(14,20-dtZ(g.lv));let t=per;g.tl=0;const tb=$("#tb");tick=setInterval(()=>{if(G&&G.tl){t+=G.tl;G.tl=0}t-=.1;if(tb)tb.style.width=Math.max(0,Math.min(1,t/per)*100)+"%";if(t<=0){clearInterval(tick);dtAnswer(-1)}},100)}
 function dtCard(c){const g=G,q=g.qs[g.i];
   if(c==="t10")g.tl=(g.tl||0)+10;
   if(c==="x2")g.second=true;
@@ -610,26 +612,29 @@ function dtNext(){const g=G;if(!g)return;
   if(g.conf<=0)return modal(`<h2>${T("dtFiredT")}</h2><p>${T("dtFiredP")}</p>${g.last?"":`<button class="bigbtn gold" data-act="dtlast">${T("dtLast")}</button>`}<button class="bigbtn ghost" data-act="dtfired">${T("dtAccept")}</button>`);
   g.i++;if(g.i>=g.qs.length)return dtEnd(true);dtRender()}
 function dtEnd(ok){const g=G;clearInterval(tick);const stars=ok?(g.conf>=85?3:g.conf>=55?2:1):0,prev=save.dt.stars[g.lv]||0;let coins=0;
-  if(!g.demo&&ok){save.dt.stars[g.lv]=Math.max(prev,stars);coins=Math.max(0,stars-prev)*25+(g.lv===DT_N-1&&!prev?300:0);save.coins+=coins}
+  if(!g.demo&&ok){save.dt.stars[g.lv]=Math.max(prev,stars);coins=Math.max(0,stars-prev)*(25+5*dtZ(g.lv))+(dtI(g.lv)===DT_ZL-1&&!prev?300:0);save.coins+=coins}
   persist();if(ok){sfx("crowd",2);haptic("goal")}
-  modal(`<h2>${ok?T("dtStay"):T("dtFiredT")}</h2><div class="fscore">${g.conf}%</div><p>${T("dtConf")}</p>${ok?`<div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>`:""}
+  const show=()=>{modal(`<h2>${ok?T("dtStay"):T("dtFiredT")}</h2><div class="fscore">${g.conf}%</div><p>${T("dtConf")}</p>${ok?`<div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>`:""}
   ${coins?`<div class="coins">${IC("moneda")}+${coins}</div>`:""}
   ${g.demo?`<p>${T("dtDemoEnd")}</p>${save.noAds?"":`<button class="bigbtn gold" data-act="shopgo">${T("shopPremium")}</button>`}`:ok&&g.lv<DT_N-1?`<button class="bigbtn" data-act="dtlv" data-v="${g.lv+1}">${T("nextLevel")}</button>`:""}
-  ${!ok&&!g.demo?`<button class="bigbtn" data-act="dtlv" data-v="${g.lv}">${T("retry")}</button>`:""}<button class="bigbtn ghost" data-act="dttab">${T("back")}</button>`);
-  G=null}
+  ${!ok&&!g.demo?`<button class="bigbtn" data-act="dtlv" data-v="${g.lv}">${T("retry")}</button>`:""}<button class="bigbtn ghost" data-act="dttab">${T("back")}</button>`)};
+  const fin=ok&&!g.demo&&dtI(g.lv)===DT_ZL-1&&!prev,z=dtZ(g.lv);G=null;if(fin){dtZone=Math.min(ZS.length-1,z+1);return panorama(ZS[z],z,z===ZS.length-1,show,z<ZS.length-1?T("dtZoneNext",{n:z+2}):T("dtChamp"))}show()}
 function dtView(){const open=dtOpen(),st=save.dt.stars;
   let top=`<div class="card dtintro"><div class="ct">${sv("clip",20)}${T("dtT")}</div><p class="mut">${T("dtP")}</p>`;
   if(!open&&!save.dtDemo)top+=`<button class="bigbtn gold" data-act="dtdemo">${T("dtDemoB")}</button><p class="note">${T("dtDemoP")}</p>`;
   else if(!open)top+=`<div class="dtlock">🔒 <div><b>${T("dtLockT")}</b><small>${T("dtLockP")}</small></div></div><div class="row2"><button class="bigbtn" data-act="playnext">${T("dtGoPotrero")}</button>${save.noAds?"":`<button class="bigbtn gold" data-act="shopgo">${T("shopPremium")}</button>`}</div>`;
   top+=`</div>`;
   const TI={sit:"♟",counter:"⇄",err:"🔍",mix:"🏆"};
-  const lic=`<div class="sect">${T("dtCareer")}</div><div class="dtleg">${["sit","counter","err"].map(k=>`<span>${TI[k]} ${T({sit:"dtSit",counter:"dtCounter",err:"dtErr"}[k])}</span>`).join("")}</div><div class="dtrow">${[...Array(DT_N)].map((_,lv)=>{const s=st[lv]||0,av=open&&(lv===0||st[lv-1]>0),t=dtType(lv);
-    return `<button class="dtn ${s?"done":av?"cur":""} ${t==="mix"?"fin":""}" ${av?`data-act="dtlv" data-v="${lv}"`:"disabled"} aria-label="${T("dtLv",{n:lv+1})}"><i>${TI[t]}</i><b>${av||s?lv+1:"🔒"}</b><span>${"★".repeat(s)}${"☆".repeat(s?3-s:0)}</span></button>`}).join("")}</div>`;
+  const zi=dtZone,base=zi*DT_ZL;
+  const lic=`<div class="sect">${T("dtCareer")}</div><div class="zones">${ZS.map((q,k)=>`<button data-act="dtzone" data-v="${k}" aria-pressed="${k===zi}" ${dtZoneOpen(k)?"":"disabled"}>${dtZoneOpen(k)?k+1:"🔒"}</button>`).join("")}</div>
+  <div class="dtzt"><b>${esc(zShort(ZS[zi]))}</b><span>${IC("estrella")}${[...Array(DT_ZL)].reduce((a,_,i)=>a+(st[base+i]||0),0)}/${DT_ZL*3}</span></div>
+  <div class="dtleg">${["sit","counter","err"].map(k=>`<span>${TI[k]} ${T({sit:"dtSit",counter:"dtCounter",err:"dtErr"}[k])}</span>`).join("")}</div><div class="dtrow">${[...Array(DT_ZL)].map((_,i)=>{const lv=base+i,s=st[lv]||0,av=open&&(lv===0||st[lv-1]>0),t=dtType(lv);
+    return `<button class="dtn ${s?"done":av?"cur":""} ${t==="mix"?"fin":""}" ${av?`data-act="dtlv" data-v="${lv}"`:"disabled"} aria-label="${T("dtLv",{n:i+1})}"><i>${TI[t]}</i><b>${av||s?i+1:"🔒"}</b><span>${"★".repeat(s)}${"☆".repeat(s?3-s:0)}</span></button>`}).join("")}</div>`;
   return `${topbar()}${top}${lic}`}
 
 /* ===== clics ===== */
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data-act],[data-lv]");if(!t||t.disabled)return;ac();
-  if(t.dataset.tab){tab=t.dataset.tab;if(tab==="cancha")mapZone=zOf(curLevel());return render()}
+  if(t.dataset.tab){tab=t.dataset.tab;if(tab==="dt"){let z=0;while(z<ZS.length-1&&dtZoneOpen(z+1))z++;dtZone=z}if(tab==="cancha")mapZone=zOf(curLevel());return render()}
   if(t.dataset.lv!==undefined){const lv=+t.dataset.lv,z=ZS[zOf(lv)];return modal(`<div class="tag">${T("zone")} ${zOf(lv)+1}${isFin(lv)?" · "+T("final"):""}</div><h2>${T("levelT",{n:lv+1})}</h2><p>${T("vs")} <b>${esc(z.rivals[iZ(lv)%z.rivals.length])}</b></p><p>${T("levelP")}</p><button class="bigbtn" data-act="startlv" data-v="${lv}">${IC("pelota")}${T("play")}</button><button class="bigbtn ghost" data-act="close">${T("back")}</button>`)}
   const a=t.dataset.act,v=t.dataset.v;
   if(a==="lang"){if(save.lang===v)return;save.lang=v;save.onbStep=0;persist();return relaunch()}
@@ -669,6 +674,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="pen")return penalty();
   if(a==="penclose"){document.querySelector(".penov")?.remove();document.body.classList.remove("penon");PEN=null;return render()}
   if(a==="penad")return fakeAd("rewarded",()=>{save.penAd++;persist();penalty()});
+  if(a==="dtzone"){dtZone=+v;return render()}
   if(a==="dtdemo")return dtStart(0,true);
   if(a==="dtlv"){closeModal();if(!dtOpen())return render();return dtStart(+v,false)}
   if(a==="dtans")return dtAnswer(+v);

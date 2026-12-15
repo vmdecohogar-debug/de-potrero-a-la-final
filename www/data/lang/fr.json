@@ -512,5 +512,7 @@
  "dtStay": "Tu restes en poste !",
  "dtDemoEnd": "C'était le match d'essai. Le mode coach se débloque en gagnant la finale du terrain vague, ou avec Premium.",
  "tapGo": "Touche pour continuer",
- "dtCareer": "Carrière d'entraîneur"
+ "dtCareer": "Carrière d'entraîneur",
+ "dtZoneNext": "Terrain {n} du mode coach débloqué.",
+ "dtChamp": "Tu es le meilleur coach du monde !"
 }

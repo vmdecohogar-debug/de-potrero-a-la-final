@@ -142,5 +142,7 @@
  "dtUs": "Tú",
  "dtFiredP": "La directiva perdió la confianza en ti.",
  "dtStay": "¡Sigues en el cargo!",
- "tapGo": "Toca para seguir"
+ "tapGo": "Toca para seguir",
+ "dtZoneNext": "Se desbloqueó la cancha {n} del modo DT.",
+ "dtChamp": "¡Eres el mejor DT del mundo!"
 }

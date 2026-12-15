@@ -512,5 +512,7 @@
  "dtStay": "You keep your job!",
  "dtDemoEnd": "That was the trial match. Coach mode unlocks when you win the street pitch final, or with Premium.",
  "tapGo": "Tap to continue",
- "dtCareer": "Coaching career"
+ "dtCareer": "Coaching career",
+ "dtZoneNext": "Coach mode pitch {n} unlocked.",
+ "dtChamp": "You're the best coach in the world!"
 }

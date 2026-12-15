@@ -512,5 +512,7 @@
  "dtStay": "Du bleibst im Amt!",
  "dtDemoEnd": "Das war das Probespiel. Der Trainermodus wird freigeschaltet, wenn du das Bolzplatz-Finale gewinnst, oder mit Premium.",
  "tapGo": "Tippen zum Fortfahren",
- "dtCareer": "Trainerkarriere"
+ "dtCareer": "Trainerkarriere",
+ "dtZoneNext": "Trainermodus: Platz {n} freigeschaltet.",
+ "dtChamp": "Du bist der beste Trainer der Welt!"
 }

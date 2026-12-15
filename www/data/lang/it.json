@@ -512,5 +512,7 @@
  "dtStay": "Resti in panchina!",
  "dtDemoEnd": "Questa era la partita di prova. La modalità Mister si sblocca vincendo la finale del campetto, o con Premium.",
  "tapGo": "Tocca per continuare",
- "dtCareer": "Carriera da mister"
+ "dtCareer": "Carriera da mister",
+ "dtZoneNext": "Sbloccato il campo {n} della modalità Mister.",
+ "dtChamp": "Sei il miglior mister del mondo!"
 }
