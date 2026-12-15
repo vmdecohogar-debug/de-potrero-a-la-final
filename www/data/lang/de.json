@@ -219,7 +219,7 @@
  "zones": [
   {
    "name": "Zone 1 · Der Bolzplatz",
-   "sub": "Staub, Steine und Rohrtore · Level 1 bis 20",
+   "sub": "Staub, Steine und Rohrtore · Level 1 bis 12",
    "rivals": [
     "Die vom Hinterhof",
     "Die Ecke",
@@ -231,7 +231,7 @@
   },
   {
    "name": "Zone 2 · Der Platz im Viertel",
-   "sub": "Löchriger Rasen, Maschendraht und eine Mini-Tribüne · Level 21 bis 40",
+   "sub": "Löchriger Rasen, Maschendraht und eine Mini-Tribüne · Level 13 bis 32",
    "rivals": [
     "Sozial Vereint",
     "Am Spielplatz",
@@ -243,7 +243,7 @@
   },
   {
    "name": "Zone 3 · Der Amateurverein",
-   "sub": "Betonstufen und Flutlichtmasten · Level 41 bis 60",
+   "sub": "Betonstufen und Flutlichtmasten · Level 33 bis 52",
    "rivals": [
     "Eisenbahn SV",
     "Hafen Sport",
@@ -255,7 +255,7 @@
   },
   {
    "name": "Zone 4 · Die erste Liga",
-   "sub": "Volles Stadion und Konfetti · Level 61 bis 80",
+   "sub": "Volles Stadion und Konfetti · Level 53 bis 72",
    "rivals": [
     "Racing am Fluss",
     "Real Hauptstadt",
@@ -267,7 +267,7 @@
   },
   {
    "name": "Zone 5 · Der Kontinentalpokal",
-   "sub": "Pokalnächte unter Flutlicht · Level 81 bis 100",
+   "sub": "Pokalnächte unter Flutlicht · Level 73 bis 92",
    "rivals": [
     "Riesen des Kontinents",
     "Pazifik-Tiger",
@@ -279,7 +279,7 @@
   },
   {
    "name": "Zone 6 · Das WM-Finale",
-   "sub": "Das größte Spiel überhaupt · Level 101 bis 120",
+   "sub": "Das größte Spiel überhaupt · Level 93 bis 112",
    "rivals": [
     "Auswahl des Nordens",
     "Auswahl des Ostens",
@@ -400,7 +400,7 @@
   "b4": "Neon"
  },
  "cardsT": "Deine Karten",
- "cardsP": "Wähle die Karten für dieses Spiel. Jede kann einmal bei einer Frage benutzt werden.",
+ "cardsP": "Wähle, welche Spieler du in dieses Spiel mitnimmst. Jeder Einsatz kostet einen Punkt der Karte (●).",
  "slotAd": "Mit Video freischalten",
  "slotEmpty": "Freier Platz",
  "tryAgain": "Zweite Chance! Nochmal versuchen",
@@ -432,5 +432,83 @@
  "chatPhrD": "Vorgegebene Schnellnachrichten",
  "chatOff": "Keine Nachrichten",
  "chatOffD": "Niemand kann dir schreiben",
- "chatMinor": "Wegen deines Alters ist der Chat auf Sätze und Emojis beschränkt."
+ "chatMinor": "Wegen deines Alters ist der Chat auf Sätze und Emojis beschränkt.",
+ "players": [
+  "Stachel",
+  "Blondi",
+  "Panzer",
+  "Locke",
+  "Rotschopf",
+  "Stirnband",
+  "Zopf",
+  "Lulatsch",
+  "Pferdeschwanz",
+  "Knirps"
+ ],
+ "pos": [
+  "TW",
+  "ABW",
+  "MF",
+  "ST"
+ ],
+ "cardsShort": "Karten",
+ "packT": "Kartenpäckchen",
+ "packD": "3 zufällige Spielerkarten",
+ "packOpen": "Päckchen öffnen",
+ "packAgain": "Noch eins öffnen",
+ "packTap": "Tippe auf das Päckchen, um es zu öffnen.",
+ "packs": "Ungeöffnete Päckchen: {n}",
+ "albumT": "Meine Karten",
+ "albumD": "{n} von {t} entdeckt",
+ "usesN": "Einsätze: {n}",
+ "welcomePackT": "Geschenkpäckchen!",
+ "welcomePackP": "Karten sind jetzt Spieler. Jeder hat eine Fähigkeit: Bronze wirkt einmal, Silber zweimal, Gold dreimal. Hier ist ein Päckchen zum Start.",
+ "penT": "Elfmeter",
+ "penHint": "Wische Richtung Tor, um zu schießen",
+ "penGoal": "TOR! Du gewinnst ein Päckchen",
+ "penSaved": "Gehalten!",
+ "penWide": "Daneben!",
+ "penLeft": "Elfmeter heute: {n}",
+ "penAd": "Noch ein Elfmeter (Video)",
+ "penNone": "Komm morgen für den nächsten Schuss wieder.",
+ "ballsT": "Glücksbälle",
+ "ballsP": "Wähle einen Ball: Es gibt Karten, Münzen und Leben.",
+ "ballCoins": "+{n} Münzen",
+ "ballLife": "+{n} Leben",
+ "ballCard": "Neue Karte!",
+ "navDT": "Trainer",
+ "dtT": "Trainermodus",
+ "dtP": "Du bist der Trainer: Lies das Spiel, triff Entscheidungen und behalte das Vertrauen des Vorstands.",
+ "dtDemoB": "Probespiel spielen",
+ "dtDemoP": "Du kannst es einmal kostenlos testen.",
+ "dtDemoTag": "Probe",
+ "dtLockT": "Trainermodus gesperrt",
+ "dtLockP": "Wird freigeschaltet, wenn du das Bolzplatz-Finale gewinnst, oder mit Premium.",
+ "dtGoPotrero": "Zum Bolzplatz",
+ "dtLic": [
+  "Jugend-Lizenz",
+  "Erstliga-Lizenz",
+  "Elite-Lizenz · Pokalfinale"
+ ],
+ "dtLv": "Spiel {n}",
+ "dtFinal": "Finale",
+ "dtConf": "Vertrauen des Vorstands",
+ "dtSit": "Spielsituation",
+ "dtCounter": "Gegentaktik",
+ "dtErr": "Finde den Fehler",
+ "dtErrQ": "Dein Team soll im {f} stehen. Tippe auf den Spieler, der falsch steht.",
+ "dtErrX": "Auf der Taktiktafel braucht jede Reihe genau die richtige Anzahl Spieler.",
+ "dtUs": "Du",
+ "dtThem": "Gegner",
+ "dtGood": "Gut gelesen!",
+ "dtRisk": "Riskant",
+ "dtBad": "Falsche Entscheidung",
+ "dtTime": "Zeit abgelaufen",
+ "dtNext": "Weiter",
+ "dtFiredT": "Du bist entlassen!",
+ "dtFiredP": "Der Vorstand hat das Vertrauen in dich verloren.",
+ "dtLast": "Den Vorstand um eine letzte Chance bitten",
+ "dtAccept": "Akzeptieren",
+ "dtStay": "Du bleibst im Amt!",
+ "dtDemoEnd": "Das war das Probespiel. Der Trainermodus wird freigeschaltet, wenn du das Bolzplatz-Finale gewinnst, oder mit Premium."
 }

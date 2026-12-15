@@ -219,7 +219,7 @@
  "zones": [
   {
    "name": "Zone 1 · The street pitch",
-   "sub": "Dirt, stones and pipe goals · levels 1 to 20",
+   "sub": "Dirt, stones and pipe goals · levels 1 to 12",
    "rivals": [
     "Back Alley Rovers",
     "The Corner",
@@ -231,7 +231,7 @@
   },
   {
    "name": "Zone 2 · The local park pitch",
-   "sub": "Patchy grass, wire fence and a tiny stand · levels 21 to 40",
+   "sub": "Patchy grass, wire fence and a tiny stand · levels 13 to 32",
    "rivals": [
     "Social United",
     "Park Rangers",
@@ -243,7 +243,7 @@
   },
   {
    "name": "Zone 3 · The lower-league club",
-   "sub": "Concrete terraces and floodlights · levels 41 to 60",
+   "sub": "Concrete terraces and floodlights · levels 33 to 52",
    "rivals": [
     "Railway Athletic",
     "Port Sporting",
@@ -255,7 +255,7 @@
   },
   {
    "name": "Zone 4 · The top flight",
-   "sub": "Packed stadium and confetti · levels 61 to 80",
+   "sub": "Packed stadium and confetti · levels 53 to 72",
    "rivals": [
     "River Racing",
     "Capital Real",
@@ -267,7 +267,7 @@
   },
   {
    "name": "Zone 5 · The continental cup",
-   "sub": "Cup nights under the floodlights · levels 81 to 100",
+   "sub": "Cup nights under the floodlights · levels 73 to 92",
    "rivals": [
     "Giants of the Continent",
     "Pacific Tigers",
@@ -279,7 +279,7 @@
   },
   {
    "name": "Zone 6 · The World Cup final",
-   "sub": "The biggest match of all · levels 101 to 120",
+   "sub": "The biggest match of all · levels 93 to 112",
    "rivals": [
     "Northern National Team",
     "Eastern National Team",
@@ -400,7 +400,7 @@
   "b4": "Neon"
  },
  "cardsT": "Your cards",
- "cardsP": "Choose your cards for this match. Each one can be used once, during a question.",
+ "cardsP": "Pick which players you take to this match. Each use spends one point of the card (●).",
  "slotAd": "Unlock with a video",
  "slotEmpty": "Empty slot",
  "tryAgain": "Second chance! Try again",
@@ -432,5 +432,83 @@
  "chatPhrD": "Preset quick messages",
  "chatOff": "No messages",
  "chatOffD": "Nobody can message you",
- "chatMinor": "Because of your age, chat is limited to phrases and emojis."
+ "chatMinor": "Because of your age, chat is limited to phrases and emojis.",
+ "players": [
+  "Spike",
+  "Blondie",
+  "Tank",
+  "Curly",
+  "Red",
+  "Headband",
+  "Braids",
+  "Slim",
+  "Ponytail",
+  "Shorty"
+ ],
+ "pos": [
+  "GK",
+  "DEF",
+  "MID",
+  "FWD"
+ ],
+ "cardsShort": "Cards",
+ "packT": "Card pack",
+ "packD": "3 random player cards",
+ "packOpen": "Open pack",
+ "packAgain": "Open another",
+ "packTap": "Tap the pack to open it.",
+ "packs": "Unopened packs: {n}",
+ "albumT": "My cards",
+ "albumD": "{n} of {t} discovered",
+ "usesN": "Uses: {n}",
+ "welcomePackT": "Free pack!",
+ "welcomePackP": "Cards are now players. Each one has a power: bronze works once, silver twice and gold three times. Here's a pack to get you started.",
+ "penT": "Penalty",
+ "penHint": "Swipe towards the goal to shoot",
+ "penGoal": "GOAL! You won a pack",
+ "penSaved": "Saved!",
+ "penWide": "Wide!",
+ "penLeft": "Penalties today: {n}",
+ "penAd": "Another penalty (video)",
+ "penNone": "Come back tomorrow for another shot.",
+ "ballsT": "Lucky balls",
+ "ballsP": "Pick a ball: there are cards, coins and lives.",
+ "ballCoins": "+{n} coins",
+ "ballLife": "+{n} life",
+ "ballCard": "New card!",
+ "navDT": "Coach",
+ "dtT": "Coach mode",
+ "dtP": "You're the manager: read the game, make decisions and keep the board's confidence.",
+ "dtDemoB": "Play a trial match",
+ "dtDemoP": "You can try it once for free.",
+ "dtDemoTag": "trial",
+ "dtLockT": "Coach mode locked",
+ "dtLockP": "Unlocks when you win the street pitch final, or with Premium.",
+ "dtGoPotrero": "Go to the pitch",
+ "dtLic": [
+  "Youth licence",
+  "First Division licence",
+  "Elite licence · Cup Final"
+ ],
+ "dtLv": "Match {n}",
+ "dtFinal": "Final",
+ "dtConf": "Board confidence",
+ "dtSit": "Match situation",
+ "dtCounter": "Counter-tactic",
+ "dtErr": "Spot the mistake",
+ "dtErrQ": "Your team should line up in a {f}. Tap the player who is out of position.",
+ "dtErrX": "On the board, every line needs exactly the right number of players.",
+ "dtUs": "You",
+ "dtThem": "Rival",
+ "dtGood": "Well read!",
+ "dtRisk": "Risky",
+ "dtBad": "Bad call",
+ "dtTime": "Time's up",
+ "dtNext": "Next",
+ "dtFiredT": "You're fired!",
+ "dtFiredP": "The board has lost confidence in you.",
+ "dtLast": "Ask the board for one last chance",
+ "dtAccept": "Accept",
+ "dtStay": "You keep your job!",
+ "dtDemoEnd": "That was the trial match. Coach mode unlocks when you win the street pitch final, or with Premium."
 }

@@ -219,7 +219,7 @@
  "zones": [
   {
    "name": "Zona 1 · Il campetto",
-   "sub": "Terra, sassi e porte di tubi · livelli 1-20",
+   "sub": "Terra, sassi e porte di tubi · livelli 1-12",
    "rivals": [
     "Quelli del Cortile",
     "L'Angolo",
@@ -231,7 +231,7 @@
   },
   {
    "name": "Zona 2 · Il campo di quartiere",
-   "sub": "Erba rada, rete metallica e una tribunetta · livelli 21-40",
+   "sub": "Erba rada, rete metallica e una tribunetta · livelli 13-32",
    "rivals": [
     "Sociale Uniti",
     "La Piazzetta",
@@ -243,7 +243,7 @@
   },
   {
    "name": "Zona 3 · La squadra dilettante",
-   "sub": "Gradinate di cemento e torri faro · livelli 41-60",
+   "sub": "Gradinate di cemento e torri faro · livelli 33-52",
    "rivals": [
     "Atletica Ferroviaria",
     "Sportiva Porto",
@@ -255,7 +255,7 @@
   },
   {
    "name": "Zona 4 · La serie maggiore",
-   "sub": "Stadio pieno e coriandoli · livelli 61-80",
+   "sub": "Stadio pieno e coriandoli · livelli 53-72",
    "rivals": [
     "Racing del Fiume",
     "Real Capitale",
@@ -267,7 +267,7 @@
   },
   {
    "name": "Zona 5 · La coppa continentale",
-   "sub": "Notti di coppa sotto i riflettori · livelli 81-100",
+   "sub": "Notti di coppa sotto i riflettori · livelli 73-92",
    "rivals": [
     "Giganti del Continente",
     "Tigri del Pacifico",
@@ -279,7 +279,7 @@
   },
   {
    "name": "Zona 6 · La finale mondiale",
-   "sub": "La partita più grande di tutte · livelli 101-120",
+   "sub": "La partita più grande di tutte · livelli 93-112",
    "rivals": [
     "Nazionale del Nord",
     "Nazionale dell'Est",
@@ -400,7 +400,7 @@
   "b4": "Neon"
  },
  "cardsT": "Le tue carte",
- "cardsP": "Scegli le carte per questa partita. Ognuna si usa una volta, durante una domanda.",
+ "cardsP": "Scegli quali giocatori portare in questa partita. Ogni uso consuma un punto della carta (●).",
  "slotAd": "Sblocca con un video",
  "slotEmpty": "Casella libera",
  "tryAgain": "Seconda occasione! Riprova",
@@ -432,5 +432,83 @@
  "chatPhrD": "Messaggi rapidi predefiniti",
  "chatOff": "Nessun messaggio",
  "chatOffD": "Nessuno può scriverti",
- "chatMinor": "Per la tua età, la chat è solo con frasi ed emoji."
+ "chatMinor": "Per la tua età, la chat è solo con frasi ed emoji.",
+ "players": [
+  "Spillo",
+  "Biondo",
+  "Carro",
+  "Ricciolo",
+  "Rosso",
+  "Fascia",
+  "Treccia",
+  "Spilungone",
+  "Codino",
+  "Piccoletto"
+ ],
+ "pos": [
+  "POR",
+  "DIF",
+  "CEN",
+  "ATT"
+ ],
+ "cardsShort": "Carte",
+ "packT": "Bustina di carte",
+ "packD": "3 carte giocatore a caso",
+ "packOpen": "Apri la bustina",
+ "packAgain": "Aprine un'altra",
+ "packTap": "Tocca la bustina per aprirla.",
+ "packs": "Bustine da aprire: {n}",
+ "albumT": "Le mie carte",
+ "albumD": "{n} su {t} scoperte",
+ "usesN": "Usi: {n}",
+ "welcomePackT": "Bustina in regalo!",
+ "welcomePackP": "Ora le carte sono giocatori. Ognuno ha un potere: bronzo vale 1 volta, argento 2 e oro 3. Ecco una bustina per iniziare.",
+ "penT": "Rigore",
+ "penHint": "Scorri verso la porta per tirare",
+ "penGoal": "GOL! Hai vinto una bustina",
+ "penSaved": "Parato!",
+ "penWide": "Fuori!",
+ "penLeft": "Rigori oggi: {n}",
+ "penAd": "Un altro rigore (video)",
+ "penNone": "Torna domani per un altro tiro.",
+ "ballsT": "Palloni fortunati",
+ "ballsP": "Scegli un pallone: ci sono carte, monete e vite.",
+ "ballCoins": "+{n} monete",
+ "ballLife": "+{n} vita",
+ "ballCard": "Nuova carta!",
+ "navDT": "Mister",
+ "dtT": "Modalità Mister",
+ "dtP": "Sei l'allenatore: leggi la partita, prendi decisioni e mantieni la fiducia della società.",
+ "dtDemoB": "Gioca una partita di prova",
+ "dtDemoP": "Puoi provarla gratis una volta.",
+ "dtDemoTag": "prova",
+ "dtLockT": "Modalità Mister bloccata",
+ "dtLockP": "Si sblocca vincendo la finale del campetto, o con Premium.",
+ "dtGoPotrero": "Vai al campetto",
+ "dtLic": [
+  "Patentino Giovanili",
+  "Patentino Serie A",
+  "Patentino Élite · Finale di coppa"
+ ],
+ "dtLv": "Partita {n}",
+ "dtFinal": "Finale",
+ "dtConf": "Fiducia della società",
+ "dtSit": "Situazione di gioco",
+ "dtCounter": "Contromossa",
+ "dtErr": "Trova l'errore",
+ "dtErrQ": "La tua squadra deve schierarsi con il {f}. Tocca il giocatore fuori posizione.",
+ "dtErrX": "Sulla lavagna ogni linea deve avere il numero giusto di giocatori.",
+ "dtUs": "Tu",
+ "dtThem": "Avversario",
+ "dtGood": "Ben letto!",
+ "dtRisk": "Rischioso",
+ "dtBad": "Scelta sbagliata",
+ "dtTime": "Tempo scaduto",
+ "dtNext": "Avanti",
+ "dtFiredT": "Sei esonerato!",
+ "dtFiredP": "La società ha perso fiducia in te.",
+ "dtLast": "Chiedi un'ultima possibilità alla dirigenza",
+ "dtAccept": "Accetta",
+ "dtStay": "Resti in panchina!",
+ "dtDemoEnd": "Questa era la partita di prova. La modalità Mister si sblocca vincendo la finale del campetto, o con Premium."
 }

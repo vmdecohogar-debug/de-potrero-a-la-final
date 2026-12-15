@@ -110,7 +110,7 @@
  "cupQuitP": "Pierdes la entrada que pagaste.",
  "backExit": "Toca atrás de nuevo para salir",
  "cupWinT": "¡Pasaste de ronda!",
- "cardsP": "Elige las cartas para este partido. Cada una se usa una sola vez, durante una pregunta.",
+ "cardsP": "Elige qué jugadores llevas a este partido. Cada uso gasta un punto de la carta (●).",
  "tryAgain": "¡Segunda chance! Prueba otra vez",
  "cards": {
   "ff": [
@@ -130,5 +130,16 @@
    "Si fallas, tienes otro intento"
   ]
  },
- "yearPh": "Elige el año"
+ "yearPh": "Elige el año",
+ "packTap": "Toca el sobre para abrirlo.",
+ "welcomePackP": "Ahora las cartas son jugadores. Cada uno tiene un poder: bronce sirve 1 vez, plata 2 y oro 3. Te regalamos un sobre para empezar.",
+ "penHint": "Desliza hacia el arco para patear",
+ "penNone": "Vuelve mañana para patear otro.",
+ "ballsP": "Elige una pelota: hay cartas, monedas y vidas.",
+ "dtP": "Eres el técnico: lee el partido, toma decisiones y cuida la confianza de la directiva.",
+ "dtDemoP": "Puedes probarlo gratis una vez.",
+ "dtErrQ": "Tu equipo tiene que formar {f}. Toca al jugador que está mal ubicado.",
+ "dtUs": "Tú",
+ "dtFiredP": "La directiva perdió la confianza en ti.",
+ "dtStay": "¡Sigues en el cargo!"
 }

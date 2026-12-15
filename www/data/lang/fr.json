@@ -219,7 +219,7 @@
  "zones": [
   {
    "name": "Zone 1 · Le terrain vague",
-   "sub": "Terre, cailloux et buts en tuyaux · niveaux 1 à 20",
+   "sub": "Terre, cailloux et buts en tuyaux · niveaux 1 à 12",
    "rivals": [
     "Ceux du Fond",
     "Le Coin de la rue",
@@ -231,7 +231,7 @@
   },
   {
    "name": "Zone 2 · Le terrain du quartier",
-   "sub": "Herbe pelée, grillage et une mini-tribune · niveaux 21 à 40",
+   "sub": "Herbe pelée, grillage et une mini-tribune · niveaux 13 à 32",
    "rivals": [
     "Social Unis",
     "La Placette",
@@ -243,7 +243,7 @@
   },
   {
    "name": "Zone 3 · Le club amateur",
-   "sub": "Gradins en béton et pylônes d'éclairage · niveaux 41 à 60",
+   "sub": "Gradins en béton et pylônes d'éclairage · niveaux 33 à 52",
    "rivals": [
     "Athlétique Cheminot",
     "Sporting du Port",
@@ -255,7 +255,7 @@
   },
   {
    "name": "Zone 4 · La première division",
-   "sub": "Stade plein et confettis · niveaux 61 à 80",
+   "sub": "Stade plein et confettis · niveaux 53 à 72",
    "rivals": [
     "Racing du Fleuve",
     "Real Capitale",
@@ -267,7 +267,7 @@
   },
   {
    "name": "Zone 5 · La coupe continentale",
-   "sub": "Soirées de coupe sous les projecteurs · niveaux 81 à 100",
+   "sub": "Soirées de coupe sous les projecteurs · niveaux 73 à 92",
    "rivals": [
     "Les Géants du Continent",
     "Tigres du Pacifique",
@@ -279,7 +279,7 @@
   },
   {
    "name": "Zone 6 · La finale du monde",
-   "sub": "Le plus grand match de tous · niveaux 101 à 120",
+   "sub": "Le plus grand match de tous · niveaux 93 à 112",
    "rivals": [
     "Sélection du Nord",
     "Sélection de l'Est",
@@ -400,7 +400,7 @@
   "b4": "Néon"
  },
  "cardsT": "Tes cartes",
- "cardsP": "Choisis tes cartes pour ce match. Chacune s'utilise une fois, pendant une question.",
+ "cardsP": "Choisis les joueurs que tu emmènes pour ce match. Chaque utilisation coûte un point de la carte (●).",
  "slotAd": "Débloquer avec une vidéo",
  "slotEmpty": "Case libre",
  "tryAgain": "Deuxième chance ! Réessaie",
@@ -432,5 +432,83 @@
  "chatPhrD": "Messages rapides prédéfinis",
  "chatOff": "Aucun message",
  "chatOffD": "Personne ne peut t'écrire",
- "chatMinor": "À cause de ton âge, le chat est limité aux phrases et emojis."
+ "chatMinor": "À cause de ton âge, le chat est limité aux phrases et emojis.",
+ "players": [
+  "Pique",
+  "Le Blond",
+  "Tank",
+  "Frisé",
+  "Rouquin",
+  "Bandeau",
+  "Tresses",
+  "Échalas",
+  "Couette",
+  "Petit"
+ ],
+ "pos": [
+  "GB",
+  "DÉF",
+  "MIL",
+  "ATT"
+ ],
+ "cardsShort": "Cartes",
+ "packT": "Pochette de cartes",
+ "packD": "3 cartes joueur au hasard",
+ "packOpen": "Ouvrir la pochette",
+ "packAgain": "En ouvrir une autre",
+ "packTap": "Touche la pochette pour l'ouvrir.",
+ "packs": "Pochettes non ouvertes : {n}",
+ "albumT": "Mes cartes",
+ "albumD": "{n} sur {t} découvertes",
+ "usesN": "Utilisations : {n}",
+ "welcomePackT": "Pochette offerte !",
+ "welcomePackP": "Les cartes sont maintenant des joueurs. Chacun a un pouvoir : bronze sert 1 fois, argent 2 et or 3. Voici une pochette pour commencer.",
+ "penT": "Penalty",
+ "penHint": "Glisse vers le but pour tirer",
+ "penGoal": "BUT ! Tu gagnes une pochette",
+ "penSaved": "Arrêté !",
+ "penWide": "À côté !",
+ "penLeft": "Penalties aujourd'hui : {n}",
+ "penAd": "Un autre penalty (vidéo)",
+ "penNone": "Reviens demain pour un autre tir.",
+ "ballsT": "Ballons chanceux",
+ "ballsP": "Choisis un ballon : il y a des cartes, des pièces et des vies.",
+ "ballCoins": "+{n} pièces",
+ "ballLife": "+{n} vie",
+ "ballCard": "Nouvelle carte !",
+ "navDT": "Coach",
+ "dtT": "Mode coach",
+ "dtP": "Tu es l'entraîneur : lis le match, prends des décisions et garde la confiance de la direction.",
+ "dtDemoB": "Jouer un match d'essai",
+ "dtDemoP": "Tu peux l'essayer une fois gratuitement.",
+ "dtDemoTag": "essai",
+ "dtLockT": "Mode coach verrouillé",
+ "dtLockP": "Se débloque en gagnant la finale du terrain vague, ou avec Premium.",
+ "dtGoPotrero": "Aller au terrain",
+ "dtLic": [
+  "Licence Jeunes",
+  "Licence Première division",
+  "Licence Élite · Finale de coupe"
+ ],
+ "dtLv": "Match {n}",
+ "dtFinal": "Finale",
+ "dtConf": "Confiance de la direction",
+ "dtSit": "Situation de match",
+ "dtCounter": "Contre-tactique",
+ "dtErr": "Trouve l'erreur",
+ "dtErrQ": "Ton équipe doit jouer en {f}. Touche le joueur mal placé.",
+ "dtErrX": "Sur le tableau, chaque ligne doit avoir le bon nombre de joueurs.",
+ "dtUs": "Toi",
+ "dtThem": "Adversaire",
+ "dtGood": "Bien vu !",
+ "dtRisk": "Risqué",
+ "dtBad": "Mauvais choix",
+ "dtTime": "Temps écoulé",
+ "dtNext": "Suivant",
+ "dtFiredT": "Tu es viré !",
+ "dtFiredP": "La direction n'a plus confiance en toi.",
+ "dtLast": "Demander une dernière chance à la direction",
+ "dtAccept": "Accepter",
+ "dtStay": "Tu restes en poste !",
+ "dtDemoEnd": "C'était le match d'essai. Le mode coach se débloque en gagnant la finale du terrain vague, ou avec Premium."
 }
