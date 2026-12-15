@@ -396,11 +396,11 @@
       "videos": false,
       "prize": "¡Sos campeón del mundo!",
       "map": {
-        "img": "img/canchas/noche.webp",
+        "img": "img/canchas/final.webp",
         "box": [
-          190,
+          195,
           365,
-          566,
+          560,
           1015
         ]
       }
