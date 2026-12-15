@@ -808,6 +808,11 @@ function tabFx(go){const v=TRFX;if(!v||v==="0"||save.a11y.calm||trBusy||matchMed
   o.innerHTML=v==="c"?Array.from({length:6},(_,i)=>`<i style="--i:${i}"></i>`).join(""):`<i class="p1"></i><i class="p2"></i><b class="seam"></b>${v==="a"?`<img class="tfx-logo" src="img/icons/pelota.webp" alt="">`:""}`;
   document.body.appendChild(o);sfx("whoosh");const close={a:300,b:260,c:330}[v]||300,hold=v==="a"?140:60;
   setTimeout(()=>{go();o.classList.add("open");setTimeout(()=>{o.remove();trBusy=false},420)},close+hold)}
+/* sin menú contextual ni arrastre de imágenes (salvo en los campos de texto) */
+const isField=el=>el&&el.closest&&el.closest("input,textarea,[contenteditable]");
+document.addEventListener("contextmenu",e=>{if(!isField(e.target))e.preventDefault()});
+document.addEventListener("dragstart",e=>{if(!isField(e.target))e.preventDefault()});
+document.addEventListener("selectstart",e=>{if(!isField(e.target))e.preventDefault()});
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data-act],[data-lv]");if(!t||t.disabled)return;ac();
   if(t.dataset.tab){tab=t.dataset.tab;if(tab==="dt"){let z=0;while(z<ZS.length-1&&dtZoneOpen(z+1))z++;dtZone=z}if(tab==="cancha")mapZone=zOf(curLevel());return tabFx(render)}
   if(t.dataset.lv!==undefined){const lv=+t.dataset.lv,z=ZS[zOf(lv)];return modal(`<div class="tag">${T("zone")} ${zOf(lv)+1}${isFin(lv)?" · "+T("final"):""}</div><h2>${T("levelT",{n:lv+1})}</h2><p>${T("vs")} <b>${esc(botName(lv+1))}</b></p><p>${T("levelP")}</p><button class="bigbtn" data-act="startlv" data-v="${lv}">${IC("pelota")}${T("play")}</button><button class="bigbtn ghost" data-act="close">${T("back")}</button>`)}
