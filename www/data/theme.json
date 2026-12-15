@@ -2394,5 +2394,55 @@
         "Oratorio"
       ]
     ]
-  }
+  },
+  "cards": [
+    {
+      "pow": "ff",
+      "img": "delantero",
+      "col": [
+        "#ef4b3c",
+        "#8e1d18"
+      ]
+    },
+    {
+      "pow": "t10",
+      "img": "defensa",
+      "col": [
+        "#2fbf6a",
+        "#0f6b3a"
+      ]
+    },
+    {
+      "pow": "sw",
+      "img": "medio",
+      "col": [
+        "#20b3c2",
+        "#0b5f74"
+      ]
+    },
+    {
+      "pow": "sh",
+      "img": "arquero",
+      "col": [
+        "#3f7cf0",
+        "#18348f"
+      ]
+    },
+    {
+      "pow": "ht",
+      "img": "dt",
+      "col": [
+        "#f5b52a",
+        "#a3650a"
+      ]
+    },
+    {
+      "pow": "x2",
+      "img": "var",
+      "col": [
+        "#9b5cf0",
+        "#4b2394"
+      ]
+    }
+  ]
 }

@@ -404,19 +404,27 @@
  "tryAgain": "Zweite Chance! Nochmal versuchen",
  "cards": {
   "ff": [
-   "50/50",
+   "−2 Optionen",
    "Entfernt zwei falsche Antworten"
   ],
   "t10": [
-   "+10 Sekunden",
+   "+{s} Sekunden",
    "Mehr Zeit zum Nachdenken"
   ],
   "sw": [
-   "Wechsel",
+   "Frage tauschen",
    "Tauscht die Frage aus"
   ],
+  "sh": [
+   "Schild",
+   "Der Torwart hält das nächste Gegentor"
+  ],
+  "ht": [
+   "Tipp",
+   "Das Publikum flüstert die Antwort"
+  ],
   "x2": [
-   "Zweite Chance",
+   "Überprüfung",
    "Bei einem Fehler ein weiterer Versuch"
   ]
  },
@@ -580,5 +588,13 @@
  "mineCups": "Pokale",
  "mineCards": "Deine Karten",
  "mineUsed": "{n}-mal benutzt",
- "sell": "Verkaufen"
+ "sell": "Verkaufen",
+ "cardN_ff": "Stürmer",
+ "cardN_t10": "Verteidiger",
+ "cardN_sw": "Mittelfeld",
+ "cardN_sh": "Torwart",
+ "cardN_ht": "Trainer",
+ "cardN_x2": "VAR",
+ "shieldSave": "Der Torwart hält! 🧤",
+ "shieldDt": "Der Schild hat dein Vertrauen geschützt 🧤"
 }

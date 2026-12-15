@@ -357,6 +357,7 @@ function resolve(right){const g=G;if(!g)return;g.min+=10;
     banner(g.action==="shot"?T("saved"):T("lost"),"small bad");g.phase="def";g.sec=Math.max(1,g.sec-2);g.q=pickQ(effD(2,g.zi));return after(1300)}
   if(g.phase==="def"){
     if(right){banner(T("recovered"),"small good");g.sec=1;g.phase="act";return after(1100)}
+    if(g.shield){g.shield=false;banner(T("shieldSave"),"small good");sfx("kick");g.sec=1;g.phase="act";return after(1300)}
     g.them++;if(g.them>g.us)g.behind=true;banner(T("goalThem"),"bad");sfx("crowd",1);haptic("bad");g.sec=2;g.phase="act";return after(1600)}}
 function after(ms,msg){setTimeout(()=>{if(!G)return;const g=G;
   if(g.extra&&g.phase==="def")return finish();
@@ -501,7 +502,14 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")onBack()});
    Bronce 1 uso, plata 2, oro 3. Un sobre trae 3 cartas (70 % bronce, 25 % plata, 5 % oro).
    Casillas en el partido: zona 1 una sola, con video. Desde la zona 2, una libre por zona superada y una más con video.
    Premium: arranca con una fija y suma una por zona superada (sin videos). Máximo 4. Lo mismo en el modo DT. */
-const CARD_ICON={ff:"½",t10:"⏱",sw:"🔄",x2:"♻"},PL=D.players||[],RAR=["b","p","o"],RUSE={b:1,p:2,o:3};
+const CARD_ICON={ff:"½",t10:"⏱",sw:"🔄",sh:"🧤",ht:"💡",x2:"📺"},PL=D.cards||[],RAR=["b","p","o"],RUSE={b:1,p:2,o:3};
+/* 6 cartas de poder (theme.json cards): Delantero −2 opciones, Defensa +tiempo (10/15/20 s según rareza), Medio cambia la pregunta,
+   Arquero escudo (salva el próximo gol en contra; en el DT no baja la confianza), DT pista (la tribuna sopla: más confiable según rareza), VAR otro intento.
+   Las claves del mazo son índice de carta + rareza (ej. "3o"). Las viejas cartas de jugador se pasan a la carta con el mismo poder. */
+const TSEC={b:10,p:15,o:20},HTREL={b:.45,p:.6,o:.78};
+if((save.cv||1)<2&&save.deck){const OLD=(D.players||[]).map(p=>p.pow),idx=pw=>Math.max(0,PL.findIndex(c=>c.pow===pw));
+  const mv=o=>{const n={};for(const[k,v]of Object.entries(o||{})){const m=/^(\d+)([bpo])$/.exec(k);if(!m)continue;const nk=idx(OLD[+m[1]]||"ff")+m[2];n[nk]=(n[nk]||0)+v}return n};
+  save.deck=mv(save.deck);save.cardUse=mv(save.cardUse);const dx={};for(const k of Object.keys(mv(save.dex)))dx[k]=1;save.dex=dx;save.hand=[];save.cv=2;persist()}
 const PLN=i=>(L.players||[])[i]||"#"+(i+1),POS=p=>(L.pos||["ARQ","DEF","MED","DEL"])[p];
 const cpar=k=>[+String(k).slice(0,-1),String(k).slice(-1)];
 if(save.deck===undefined){save.deck={};save.packs=(save.packs||0)+1;save.welcome=true}
@@ -509,8 +517,9 @@ save.dex=save.dex||{};
 function deckList(){return Object.entries(save.deck||{}).filter(([,u])=>u>0).map(([k])=>k).sort((a,b)=>RAR.indexOf(cpar(b)[1])-RAR.indexOf(cpar(a)[1])||cpar(a)[0]-cpar(b)[0])}
 function addCard(k){save.deck[k]=(save.deck[k]||0)+RUSE[cpar(k)[1]];save.dex[k]=1}
 function drawCard(){const x=Math.random(),r=x<.05?"o":x<.30?"p":"b";return Math.floor(Math.random()*PL.length)+r}
-function cardHTML(k,cls="",uses){const[i,r]=cpar(k),p=PL[i]||PL[0],pw=p.pow,[pn,pd]=(L.cards||{})[pw]||[pw,""],u=uses??(save.deck||{})[k]??RUSE[r];
-  return `<div class="pcard r${r} ${cls}" data-c="${pw}"><div class="pc-top"><b>${p.ovr[RAR.indexOf(r)]}</b><span>${esc(POS(p.pos))}</span></div><img src="img/cartas/${p.img}.webp" alt=""><div class="pc-name">${esc(PLN(i))}</div><div class="pc-pow"><span class="bi">${CARD_ICON[pw]}</span><div><b>${esc(pn)}</b><small>${esc(pd)}</small></div></div>${u>0?`<div class="pc-use">${"●".repeat(Math.min(u,9))}</div>`:""}</div>`}
+const cardTxt=(pw,r)=>{const[pn,pd]=(L.cards||{})[pw]||[pw,""];return [T("cardN_"+pw),String(pn).replace("{s}",TSEC[r]||10),pd]};
+function cardHTML(k,cls="",uses){const[i,r]=cpar(k),c=PL[i]||PL[0],pw=c.pow,[nm,pn]=cardTxt(pw,r),u=uses??(save.deck||{})[k]??RUSE[r];
+  return `<div class="pcard r${r} ${cls}" data-c="${pw}" style="--a:${c.col[0]};--b:${c.col[1]}"><div class="pc-hd"><b>${esc(nm)}</b><small>${esc(pn)}</small></div><img src="img/cartas/${c.img}.webp" alt="">${u>0?`<div class="pc-use">${u}</div>`:""}</div>`}
 /* 3 lugares de cartas debajo de las preguntas.
    Cancha 1: el 1.º se abre con un video (también en medio de una pregunta); el 2.º y el 3.º se ven bloqueados hasta la cancha 2 y 3.
    Desde la cancha 2: el 1.º libre, el 2.º con video; desde la cancha 3 el 3.º también con video.
@@ -538,7 +547,7 @@ function handPick(then){const zi=G.zi||0,st=handSlots(zi),deck=deckSorted();if(!
   modal(`<h2>${T("cardsT")}</h2><p>${T("cardsP")}</p><div class="slots s3">${[0,1,2].map(k=>slotHTML(can(k)?"free":st[k],HAND.cards[k],k,"slotrm")).join("")}</div>${sortBar()}<div class="deck">${deck.map(c=>`<button class="dk" data-act="cardpick" data-v="${c}" ${full||HAND.cards.includes(c)?"disabled":""}>${cardHTML(c,"mini")}</button>`).join("")}</div>
   <button class="bigbtn" data-act="handgo">${IC("pelota")}${T("letsGo")}</button>`)}
 function handGo(){const st=handSlots(HAND.zi);save.hand=HAND.cards.filter(Boolean);persist();
-  G.hand=[0,1,2].map(k=>HAND.cards[k]?{k:HAND.cards[k],c:PL[cpar(HAND.cards[k])[0]].pow,used:false}:null);
+  G.hand=[0,1,2].map(k=>HAND.cards[k]?{k:HAND.cards[k],c:PL[cpar(HAND.cards[k])[0]].pow,r:cpar(HAND.cards[k])[1],used:false}:null);
   G.slots=[0,1,2].map(k=>st[k]==="ad"&&HAND.open[k]?"free":st[k]);HAND.touched=false;const t=HAND.then;closeModal();t()}
 function handBar(){const g=G;if(!g||(g.mode!=="level"&&g.mode!=="dt"))return "";if(!g.slots)g.slots=handSlots(g.zi||0);if(!g.hand)g.hand=[null,null,null];if(!deckList().length&&!g.hand.some(Boolean))return "";
   return `<div class="hand">${[0,1,2].map(i=>{const h=g.hand[i];if(h)return `<button class="hc ${h.used?"used":""}" data-act="usecard" data-v="${i}" ${h.used?"disabled":""}>${cardHTML(h.k,"mini",0)}</button>`;return slotHTML(g.slots[i],null,i,"hand")}).join("")}</div>`}
@@ -546,18 +555,24 @@ function handBar(){const g=G;if(!g||(g.mode!=="level"&&g.mode!=="dt"))return "";
 function midPick(i){const g=G;if(!g||busy)return;g.paused=true;const deck=deckSorted().filter(c=>!g.hand.some(h=>h&&h.k===c));
   if(!deck.length){g.paused=false;return banner(T("noCards"),"small")}
   modal(`<h2>${T("cardsT")}</h2>${sortBar()}<div class="deck">${deck.map(c=>`<button class="dk" data-act="midcard" data-v="${i}:${c}">${cardHTML(c,"mini")}</button>`).join("")}</div><button class="bigbtn ghost" data-act="midclose">${T("back")}</button>`);G.midSlot=i}
-function midSet(i,c){const g=G;closeModal();g.paused=false;g.slots[i]="free";g.hand[i]={k:c,c:PL[cpar(c)[0]].pow,used:false};const b=document.querySelector(".hand");if(b)b.outerHTML=handBar()}
+function midSet(i,c){const g=G;closeModal();g.paused=false;g.slots[i]="free";g.hand[i]={k:c,c:PL[cpar(c)[0]].pow,r:cpar(c)[1],used:false};const b=document.querySelector(".hand");if(b)b.outerHTML=handBar()}
 function useCard(i){const g=G,h=g&&g.hand&&g.hand[i];if(!h||h.used||busy||g.phase==="act")return;h.used=true;sfx("coin");haptic("ok");save.cardUse=save.cardUse||{};save.cardUse[h.k]=(save.cardUse[h.k]||0)+1;
   save.deck[h.k]=Math.max(0,(save.deck[h.k]||0)-1);if(!save.deck[h.k])delete save.deck[h.k];persist();
-  const b=document.querySelector(`.hc[data-v="${i}"]`);if(b){b.classList.add("used");b.disabled=true}
-  banner((L.cards||{})[h.c]?.[0]||"","small good");
-  if(g.mode==="dt")return dtCard(h.c);
+  const b=document.querySelector(`.hc[data-v="${i}"]`);if(b){b.disabled=true;sparkle(b,16);if(!save.a11y.calm){const f=b.querySelector(".pcard")?.cloneNode(true);if(f){const r0=b.getBoundingClientRect();f.className+=" flyuse";f.style.cssText+=`;position:fixed;left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;z-index:90`;document.body.appendChild(f);setTimeout(()=>f.remove(),900)}}b.classList.add("used")}
+  banner(cardTxt(h.c,h.r)[1],"small good");
+  if(g.mode==="dt")return dtCard(h.c,h.r);
+  if(h.c==="sh")g.shield=true;
+  if(h.c==="ht")return poll(g.q.o.map((_,k)=>k===g.q.c?1:0),h.r);
   if(h.c==="ff"){const q=g.q;shuffle([0,1,2,3].filter(k=>k!==q.c)).slice(0,2).forEach(k=>{const e=document.querySelector(`.ans[data-v="${k}"]`);if(e){e.disabled=true;e.classList.add("gone")}})}
-  if(h.c==="t10")g.tl=(g.tl||0)+10;
+  if(h.c==="t10")g.tl=(g.tl||0)+TSEC[h.r||"b"];
   if(h.c==="sw"){g.q=pickQ(g.q.d||2);clearInterval(tick);return renderMatch()}
   if(h.c==="x2")g.second=true}
 
 
+/* pista del DT: la tribuna vota; la respuesta buena se lleva más votos cuanto mejor la rareza */
+function poll(good,r){const n=good.length,rel=HTREL[r||"b"],w=good.map(x=>x?0:Math.random()+.2),sw=w.reduce((a,b)=>a+b,0)||1;
+  const pct=good.map((x,k)=>x?rel:(1-rel)*w[k]/sw).map(v=>Math.round(v*100));
+  document.querySelectorAll(".ans").forEach(b=>{const k=+b.dataset.v;if(isNaN(k)||k>=n||b.classList.contains("gone"))return;b.querySelector(".pollb")?.remove();b.insertAdjacentHTML("beforeend",`<span class="pollb"><i style="width:${pct[k]}%"></i><em>${pct[k]}%</em></span>`)})}
 /* ===== Mis cosas: cartas, sobres, cosméticos y copas; las cartas se pueden vender por monedas ===== */
 const SELL={b:10,p:25,o:60};
 function mineView(){const deck=deckSorted(),cups=Object.values(save.cups||{}).reduce((a,t)=>a+(t[0]||0)+(t[1]||0)+(t[2]||0),0),cos=(save.inv||[]).length;
@@ -567,22 +582,22 @@ function mineView(){const deck=deckSorted(),cups=Object.values(save.cups||{}).re
   <button class="bigbtn ghost" data-act="closerender">${T("back")}</button>`)}
 /* ===== sobres ===== */
 function packModal(){if((save.packs||0)<=0)return closeModal();
-  modal(`<h2>${T("packT")}</h2><p>${T("packTap")}</p><button class="pack" data-act="packopen" aria-label="${T("packOpen")}"><span class="pk-top"></span>${IC("pelota")}<b>${T("packT")}</b><small>3 ×</small></button><p class="note">${T("packs",{n:save.packs})}</p>`)}
+  modal(`<h2>${T("packT")}</h2><p>${T("packTap")}</p><button class="pack art" data-act="packopen" aria-label="${T("packOpen")}"><img src="img/cartas/sobre.webp" alt=""><b>${T("packT")}</b><small>3 ×</small></button><p class="note">${T("packs",{n:save.packs})}</p>`)}
 function packOpen(){if((save.packs||0)<=0)return;const p=document.querySelector(".pack");if(p&&!save.a11y.calm){p.classList.add("tear");p.disabled=true}
   const ks=[drawCard(),drawCard(),drawCard()];save.packs--;ks.forEach(addCard);persist();sfx("coin");haptic("goal");
-  setTimeout(()=>{modal(`<h2>${T("packT")}</h2><div class="reveal">${ks.map((k,i)=>`<div class="flip" style="animation-delay:${i*.35}s">${cardHTML(k,"",RUSE[cpar(k)[1]])}</div>`).join("")}</div>
+  setTimeout(()=>{modal(`<h2>${T("packT")}</h2><div class="reveal">${ks.map((k,i)=>`<div class="flip3 f${cpar(k)[1]}" style="--d:${.25+i*.45}s"><div class="burst"></div><div class="fin"><img class="fback" src="img/cartas/dorso.webp" alt="">${cardHTML(k,"",RUSE[cpar(k)[1]])}</div></div>`).join("")}</div>
   ${save.packs>0?`<button class="bigbtn gold" data-act="pack">${T("packAgain")} (${save.packs})</button>`:""}<button class="bigbtn ghost" data-act="closerender">${T("continue")}</button>`);
-  if(ks.some(k=>cpar(k)[1]==="o"))setTimeout(()=>sparkle(document.querySelector(".pcard.ro"),24),1100)},save.a11y.calm?0:650)}
+  ks.forEach((k,i)=>{const r=cpar(k)[1];if(r!=="b")setTimeout(()=>{const e=document.querySelectorAll(".reveal .pcard")[i];if(e){sparkle(e,r==="o"?30:14);sfx(r==="o"?"net":"coin")}},(save.a11y.calm?0:(.25+i*.45+.5)*1000))})},save.a11y.calm?0:650)}
 function album(){const all=[];for(let i=0;i<PL.length;i++)for(const r of RAR)all.push(i+r);const got=all.filter(k=>save.dex[k]).length;
-  modal(`<h2>${T("albumT")}</h2><p>${T("albumD",{n:got,t:all.length})}</p><div class="album">${all.map(k=>save.dex[k]?`<div class="al">${cardHTML(k,"mini")}<small>${(save.deck||{})[k]?T("usesN",{n:save.deck[k]}):"—"}</small></div>`:`<div class="al"><div class="pcard back mini"><span>?</span></div><small>&nbsp;</small></div>`).join("")}</div>
+  modal(`<h2>${T("albumT")}</h2><p>${T("albumD",{n:got,t:all.length})}</p><div class="album">${all.map(k=>save.dex[k]?`<div class="al">${cardHTML(k,"mini")}<small>${(save.deck||{})[k]?T("usesN",{n:save.deck[k]}):"—"}</small></div>`:`<div class="al"><div class="pcard back mini"><img src="img/cartas/dorso.webp" alt=""><span>?</span></div><small>&nbsp;</small></div>`).join("")}</div>
   ${(save.packs||0)>0?`<button class="bigbtn gold" data-act="pack">${T("packOpen")} (${save.packs})</button>`:""}<button class="bigbtn ghost" data-act="close">${T("back")}</button>`)}
 function buyPack(){const pr=D.packPrice||150;if(save.coins<pr)return needCoins();save.coins-=pr;save.packs=(save.packs||0)+1;persist();packModal()}
 
 /* ===== pelotas de la suerte: una vez por día, 9 pelotas, una se elige ===== */
 function ballPrizes(){return [...Array(9)].map(()=>{const x=Math.random();return x<.3?["card",drawCard()]:x<.75?["coins",[30,50,80,120][Math.floor(Math.random()*4)]]:["life",Math.random()<.75?1:2]})}
-function prizeHTML([t,v],mine){return `<div class="prz ${mine?"mine":""}">${t==="card"?`<span class="pc-mini r${cpar(v)[1]}">${CARD_ICON[PL[cpar(v)[0]].pow]}</span>`:t==="coins"?IC("moneda")+"<b>"+v+"</b>":IC("corazon")+"<b>+"+v+"</b>"}</div>`}
+function prizeHTML([t,v],mine){return `<div class="prz ${mine?"mine":""}">${t==="card"?`<span class="pc-mini r${cpar(v)[1]}"><img src="img/cartas/${(PL[cpar(v)[0]]||PL[0]).img}.webp" alt=""></span>`:t==="coins"?IC("moneda")+"<b>"+v+"</b>":IC("corazon")+"<b>+"+v+"</b>"}</div>`}
 function dailyBalls(){if(save.ballDay===today)return;BALLS=ballPrizes();
-  modal(`<h2>${T("ballsT")}</h2><p>${T("ballsP")}</p><div class="balls">${BALLS.map((_,i)=>`<button class="bl" data-act="ball" data-v="${i}" style="animation-delay:${i*.07}s"><img src="img/icons/pelota.webp" alt=""></button>`).join("")}</div>`)}
+  modal(`<h2>${T("ballsT")}</h2><p>${T("ballsP")}</p><div class="balls">${BALLS.map((_,i)=>`<button class="bl" data-act="ball" data-v="${i}" style="animation-delay:${i*.07}s"><img src="img/icons/pelota-suerte.webp" alt=""></button>`).join("")}</div>`)}
 let BALLS=null;
 function pickBall(i){if(save.ballDay===today||!BALLS)return;save.ballDay=today;const[t,v]=BALLS[i];let msg="";
   if(t==="card"){addCard(v);msg=T("ballCard")}if(t==="coins"){save.coins+=v;msg=T("ballCoins",{n:v})}if(t==="life"){save.lives+=v;msg=T("ballLife",{n:v})}
@@ -600,8 +615,7 @@ function penalty(){closeModal();document.querySelector(".penov")?.remove();penLe
   el.innerHTML=`<button class="penx" data-act="penclose" aria-label="${T("back")}">✕</button><div class="penhud"><b>${T("penT")}</b><small id="penl">${T("penLeft",{n:penLeft()})}</small></div>
   <svg class="pengoal" viewBox="0 0 360 260"><g class="net" stroke="#fff" stroke-opacity=".28" stroke-width="1">${[...Array(15)].map((_,i)=>`<line x1="${40+i*20}" y1="60" x2="${40+i*20}" y2="200"/>`).join("")}${[...Array(7)].map((_,i)=>`<line x1="40" y1="${60+i*20}" x2="320" y2="${60+i*20}"/>`).join("")}</g>
   <path d="M40 200V60h280v140" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><line x1="10" y1="203" x2="350" y2="203" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
-  <g id="kp" transform="translate(180 150)"><g class="kidle"><g class="eyes" transform="translate(0 -40)"><ellipse cx="-11" cy="0" rx="9" ry="11" fill="#fff" stroke="#0B132B" stroke-width="2"/><ellipse cx="11" cy="0" rx="9" ry="11" fill="#fff" stroke="#0B132B" stroke-width="2"/><g id="pup"><circle cx="-10" cy="3" r="4.5" fill="#0B132B"/><circle cx="12" cy="3" r="4.5" fill="#0B132B"/><circle cx="-8.5" cy="1.5" r="1.5" fill="#fff"/><circle cx="13.5" cy="1.5" r="1.5" fill="#fff"/></g><path class="lid" d="M-21 -12h42v0h-42z" fill="#0B132B"/></g>
-  <g class="gl1" transform="translate(-30 0)">${GLOVE(1)}</g><g class="gl2" transform="translate(30 0)">${GLOVE(-1)}</g></g></g></svg>
+  <g id="kp" transform="translate(180 150)"><g class="kidle"><image href="img/icons/guantes.webp" x="-62" y="-58" width="124" height="90"/><g id="pup"></g></g></g></svg>
   <img class="penball" id="pb" src="img/icons/pelota.webp" alt=""><div class="penmsg" id="pm">${T("penHint")}</div><div class="penbtns" id="pbt"></div>`;
   document.body.appendChild(el);document.body.classList.add("penon");penBtns();
   let st=null;el.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;st=[e.clientX,e.clientY,Date.now()]});
@@ -674,8 +688,10 @@ function dtRender(){const g=G;if(!g)return;busy=false;clearInterval(tick);const 
     <div class="answers">${ord.map((k,i)=>`<button class="ans slidein" data-act="dtans" data-v="${k}"><span class="lt">${"ABCD"[i]}</span><span class="tx">${esc(q.o[k])}</span><span class="mk"></span></button>`).join("")}</div>`}
   $("#app").innerHTML=`<main class="scr match dt"><div class="mbg" style="background-image:url(${ZS[dtZ(g.lv)].background})"></div>${head}${body}<div id="fb"></div>${handBar()}</main>`;
   const per=q.type==="err"?Math.max(7,12-dtZ(g.lv)):Math.max(14,20-dtZ(g.lv));let t=per;g.tl=0;const tb=$("#tb");tick=setInterval(()=>{if(G&&G.paused)return;if(G&&G.tl){t+=G.tl;G.tl=0}t-=.1;if(tb)tb.style.width=Math.max(0,Math.min(1,t/per)*100)+"%";if(t<=0){clearInterval(tick);dtAnswer(-1)}},100)}
-function dtCard(c){const g=G,q=g.qs[g.i];
-  if(c==="t10")g.tl=(g.tl||0)+10;
+function dtCard(c,r){const g=G,q=g.qs[g.i];
+  if(c==="t10")g.tl=(g.tl||0)+TSEC[r||"b"];
+  if(c==="sh")g.shieldQ=g.i;
+  if(c==="ht"){if(q.type==="err"){const t=q.ok[0],e=document.querySelector(`.chip[data-v="${t}"]`);if(e)e.classList.add("hint");return}return poll(q.r.map(v=>v===2?1:0),r)}
   if(c==="x2")g.second=true;
   if(c==="sw"){clearInterval(tick);g.qs[g.i]=q.type==="err"?dtErrQ():(dtPick(q.type,dtTier(g.lv),4).find(s=>!g.qs.includes(s))||dtErrQ());return dtRender()}
   if(c==="ff"){if(q.type==="err"){shuffle(q.ps.map((_,i)=>i).filter(i=>!q.ok.includes(i))).slice(0,6).forEach(i=>document.querySelector(`.chip[data-v="${i}"]`)?.classList.add("gone"))}
@@ -684,7 +700,7 @@ function dtAnswer(k,isChip){if(busy||!G||G.mode!=="dt")return;const g=G,q=g.qs[g
   let r;if(q.type==="err")r=k>=0&&q.ok.includes(k)?2:0;else r=k<0?0:q.r[k];
   if(r<2&&k>=0&&g.second){g.second=false;const e=document.querySelector(isChip?`.chip[data-v="${k}"]`:`.ans[data-v="${k}"]`);if(e){e.classList.add("gone");if(e.disabled!==undefined)e.disabled=true}sfx("bad");haptic("bad");banner(T("tryAgain"),"small");return}
   busy=true;clearInterval(tick);
-  const d=q.type==="err"?(r===2?5:-25):[-35,-15,5][r];g.conf=Math.max(0,Math.min(100,g.conf+d));if(r===2)g.good++;
+  let d=q.type==="err"?(r===2?5:-25):[-35,-15,5][r];if(d<0&&g.shieldQ===g.i){d=0;banner(T("shieldDt"),"small good")}g.conf=Math.max(0,Math.min(100,g.conf+d));if(r===2)g.good++;
   if(q.type==="err"){document.querySelectorAll(".chip.tap").forEach(c=>{const i=+c.dataset.v;c.classList.remove("tap");if(q.ok.includes(i))c.classList.add("ok");else if(i===k)c.classList.add("bad");else c.classList.add("dim")})}
   else document.querySelectorAll(".ans").forEach(b=>{b.disabled=true;const bk=+b.dataset.v,mk=b.querySelector(".mk"),rr=q.r[bk];if(rr===2){b.classList.add("ok");mk.textContent="✓"}else if(bk===k){b.classList.add(rr===1?"risk":"bad");mk.textContent=rr===1?"⚠":"✗"}else b.classList.add("dim")});
   if(r===2){sfx("ok");haptic("ok")}else{sfx("bad");haptic("bad")}

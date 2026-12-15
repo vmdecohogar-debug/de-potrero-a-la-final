@@ -404,19 +404,27 @@
  "tryAgain": "Deuxième chance ! Réessaie",
  "cards": {
   "ff": [
-   "50/50",
+   "−2 options",
    "Enlève deux mauvaises réponses"
   ],
   "t10": [
-   "+10 secondes",
+   "+{s} secondes",
    "Plus de temps pour réfléchir"
   ],
   "sw": [
-   "Changement",
+   "Changer la question",
    "Change la question"
   ],
+  "sh": [
+   "Bouclier",
+   "Le gardien arrête le prochain but encaissé"
+  ],
+  "ht": [
+   "Indice",
+   "Le public te souffle la réponse"
+  ],
   "x2": [
-   "Deuxième chance",
+   "Vérification",
    "Si tu te trompes, un autre essai"
   ]
  },
@@ -580,5 +588,13 @@
  "mineCups": "Coupes",
  "mineCards": "Tes cartes",
  "mineUsed": "Utilisée {n} fois",
- "sell": "Vendre"
+ "sell": "Vendre",
+ "cardN_ff": "Attaquant",
+ "cardN_t10": "Défenseur",
+ "cardN_sw": "Milieu",
+ "cardN_sh": "Gardien",
+ "cardN_ht": "Coach",
+ "cardN_x2": "VAR",
+ "shieldSave": "Le gardien l'arrête ! 🧤",
+ "shieldDt": "Le bouclier a protégé ta confiance 🧤"
 }

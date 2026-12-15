@@ -297,19 +297,27 @@
  "tryAgain": "¡Segunda chance! Probá otra vez",
  "cards": {
   "ff": [
-   "50/50",
+   "−2 opciones",
    "Saca dos respuestas incorrectas"
   ],
   "t10": [
-   "+10 segundos",
+   "+{s} segundos",
    "Más tiempo para pensar"
   ],
   "sw": [
-   "Cambio",
+   "Cambiar pregunta",
    "Cambia la pregunta por otra"
   ],
+  "sh": [
+   "Escudo",
+   "El arquero salva el próximo gol en contra"
+  ],
+  "ht": [
+   "Pista",
+   "La tribuna te sopla la respuesta"
+  ],
   "x2": [
-   "Segunda chance",
+   "Revisión",
    "Si errás, tenés otro intento"
   ]
  },
@@ -473,5 +481,13 @@
  "mineCups": "Copas",
  "mineCards": "Tus cartas",
  "mineUsed": "Usada {n} veces",
- "sell": "Vender"
+ "sell": "Vender",
+ "cardN_ff": "Delantero",
+ "cardN_t10": "Defensa",
+ "cardN_sw": "Medio",
+ "cardN_sh": "Arquero",
+ "cardN_ht": "DT",
+ "cardN_x2": "VAR",
+ "shieldSave": "¡Atajó el arquero! 🧤",
+ "shieldDt": "El escudo te cuidó la confianza 🧤"
 }

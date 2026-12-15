@@ -113,20 +113,8 @@
  "cardsP": "Elige qué cartas llevas. Se usan tocándolas debajo de la pregunta y cada uso gasta un punto (●).",
  "tryAgain": "¡Segunda chance! Prueba otra vez",
  "cards": {
-  "ff": [
-   "50/50",
-   "Saca dos respuestas incorrectas"
-  ],
-  "t10": [
-   "+10 segundos",
-   "Más tiempo para pensar"
-  ],
-  "sw": [
-   "Cambio",
-   "Cambia la pregunta por otra"
-  ],
   "x2": [
-   "Segunda chance",
+   "Revisión",
    "Si fallas, tienes otro intento"
   ]
  },

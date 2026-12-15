@@ -404,19 +404,27 @@
  "tryAgain": "Second chance! Try again",
  "cards": {
   "ff": [
-   "50/50",
+   "−2 options",
    "Removes two wrong answers"
   ],
   "t10": [
-   "+10 seconds",
+   "+{s} seconds",
    "More time to think"
   ],
   "sw": [
-   "Swap",
+   "Swap question",
    "Changes the question"
   ],
+  "sh": [
+   "Shield",
+   "The keeper saves the next goal against"
+  ],
+  "ht": [
+   "Hint",
+   "The crowd whispers the answer"
+  ],
   "x2": [
-   "Second chance",
+   "Review",
    "Miss and you get another try"
   ]
  },
@@ -580,5 +588,13 @@
  "mineCups": "Cups",
  "mineCards": "Your cards",
  "mineUsed": "Used {n} times",
- "sell": "Sell"
+ "sell": "Sell",
+ "cardN_ff": "Striker",
+ "cardN_t10": "Defender",
+ "cardN_sw": "Midfielder",
+ "cardN_sh": "Goalkeeper",
+ "cardN_ht": "Coach",
+ "cardN_x2": "VAR",
+ "shieldSave": "The keeper saved it! 🧤",
+ "shieldDt": "The shield protected your trust 🧤"
 }
