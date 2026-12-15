@@ -421,5 +421,16 @@
    "Second chance",
    "Miss and you get another try"
   ]
- }
+ },
+ "onbAgeT": "What year were you born?",
+ "onbAgeP": "We use it to keep chat and ads safe. It isn't shared with anyone.",
+ "yearPh": "Choose the year",
+ "chatT": "Chat in duels and teams",
+ "chatFree": "Free chat",
+ "chatFreeD": "Write and receive messages",
+ "chatPhr": "Phrases and emojis only",
+ "chatPhrD": "Preset quick messages",
+ "chatOff": "No messages",
+ "chatOffD": "Nobody can message you",
+ "chatMinor": "Because of your age, chat is limited to phrases and emojis."
 }

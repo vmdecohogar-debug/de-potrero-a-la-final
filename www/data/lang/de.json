@@ -421,5 +421,16 @@
    "Zweite Chance",
    "Bei einem Fehler ein weiterer Versuch"
   ]
- }
+ },
+ "onbAgeT": "In welchem Jahr bist du geboren?",
+ "onbAgeP": "Damit schützen wir Chat und Werbung. Es wird mit niemandem geteilt.",
+ "yearPh": "Jahr wählen",
+ "chatT": "Chat in Duellen und Teams",
+ "chatFree": "Freier Chat",
+ "chatFreeD": "Nachrichten schreiben und empfangen",
+ "chatPhr": "Nur Sätze und Emojis",
+ "chatPhrD": "Vorgegebene Schnellnachrichten",
+ "chatOff": "Keine Nachrichten",
+ "chatOffD": "Niemand kann dir schreiben",
+ "chatMinor": "Wegen deines Alters ist der Chat auf Sätze und Emojis beschränkt."
 }

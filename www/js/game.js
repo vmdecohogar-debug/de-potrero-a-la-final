@@ -43,7 +43,7 @@ if(L.zones)D.zones=D.zones.map((z,i)=>({...z,...(L.zones[i]||{})}));
 if(SL)D.zones=D.zones.map(z=>{const o={...z};for(const k of ["name","sub","rivals","prize"])if(o[k]!=null)o[k]=slDeep(o[k]);return o});
 const ZS=D.zones,ZL=20,NLV=ZS.length*ZL;
 const ONLINE=await getJSON("data/online.json").catch(()=>({enabled:false}));
-if(window.NativeAds)NativeAds.init();
+window.AD_AGE=save.byear?new Date().getFullYear()-save.byear:0;if(window.NativeAds)NativeAds.init();
 const CAP=window.Capacitor&&Capacitor.Plugins||{};
 /* países: los que tienen preguntas propias van primero */
 const COUNTRIES0=[["AR","Argentina","🇦🇷",1],["UY","Uruguay","🇺🇾"],["CL","Chile","🇨🇱"],["PY","Paraguay","🇵🇾"],["MX","México","🇲🇽"],["CO","Colombia","🇨🇴"],["PE","Perú","🇵🇪"],["EC","Ecuador","🇪🇨"],["BO","Bolivia","🇧🇴"],["VE","Venezuela","🇻🇪"],["ES","España","🇪🇸"],["US","Estados Unidos","🇺🇸"],["BR","Brasil","🇧🇷"],["DE","Alemania","🇩🇪"],["FR","Francia","🇫🇷"],["IT","Italia","🇮🇹"],["GB","Reino Unido","🇬🇧"],["XX","Otro país","🌎"]];
@@ -148,11 +148,19 @@ function titleScreen(){const[a,b,c,d]=L.title;const el=document.createElement("d
 
 /* ===== bienvenida: idioma, país, accesibilidad y nombre ===== */
 let onbCountry=save.country||detectCountry();
-function onboarding(step){const dots=`<div class="dots">${[0,1,2,3].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>`;let h="";
+/* edad: año de nacimiento con selector neutral; menores de 18 solo frases y emojis en el chat */
+const yearSel=()=>{const y=new Date().getFullYear();return `<select class="inp" id="by" aria-label="${T("onbAgeT")}"><option value="">${T("yearPh")}</option>${[...Array(97)].map((_,i)=>y-4-i).map(v=>`<option value="${v}" ${save.byear===v?"selected":""}>${v}</option>`).join("")}</select>`};
+const ageNow=()=>save.byear?new Date().getFullYear()-save.byear:0;
+const isMinor=()=>!save.byear||ageNow()<18;
+const chatMode=()=>{const c=save.chat||(isMinor()?"phrases":"free");return isMinor()&&c==="free"?"phrases":c};
+window.CHAT_MODE=()=>chatMode();
+function readYear(){const v=+(($("#by")||{}).value||0);if(!v){banner(T("yearPh"),"small bad");return false}save.byear=v;if(isMinor()&&save.chat==="free")save.chat="phrases";persist();return true}
+function onboarding(step){const dots=`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>`;let h="";
   if(step===0)h=`${dots}<h2>${T("onbLangT")}</h2><p>${T("onbLangP")}</p><div class="opts">${LANGS.map(([k,n,f])=>`<button class="opt" data-act="lang" data-v="${k}" aria-pressed="${save.lang===k}"><span class="fl">${f}</span>${n}</button>`).join("")}</div><button class="bigbtn" data-act="onb" data-v="1">${T("next")}</button>`;
   if(step===1){const det=detectCountry();h=`${dots}<h2>${T("onbCountryT")}</h2><p>${T("onbCountryP")}</p><div class="opts">${COUNTRIES.map(([k,n,f])=>`<button class="opt" data-act="country" data-v="${k}" aria-pressed="${onbCountry===k}"><span class="fl">${f}</span>${n}${k===det?`<span class="pill g">${T("detected")}</span>`:""}</button>`).join("")}</div><button class="bigbtn" data-act="onb" data-v="2">${T("next")}</button>`}
   if(step===2)h=`${dots}<h2>${T("onbA11yT")}</h2><p>${T("onbA11yP")}</p>${a11yOpts()}<button class="bigbtn" data-act="onb" data-v="3">${T("next")}</button>`;
-  if(step===3)h=`${dots}<h2>${T("onbNameT")}</h2><p>${T("onbNameP")}</p><input class="inp" id="nm" maxlength="14" placeholder="${T("namePh")}" value="${esc(save.name)}" autocomplete="off"><div style="flex:1"></div><button class="bigbtn" data-act="onbend">${IC("pelota")}${T("letsGo")}</button>`;
+  if(step===3)h=`${dots}<h2>${T("onbAgeT")}</h2><p>${T("onbAgeP")}</p>${yearSel()}<div style="flex:1"></div><button class="bigbtn" data-act="onbage">${T("next")}</button>`;
+  if(step===4)h=`${dots}<h2>${T("onbNameT")}</h2><p>${T("onbNameP")}</p><input class="inp" id="nm" maxlength="14" placeholder="${T("namePh")}" value="${esc(save.name)}" autocomplete="off"><div style="flex:1"></div><button class="bigbtn" data-act="onbend">${IC("pelota")}${T("letsGo")}</button>`;
   $("#app").innerHTML=`<div class="onb">${h}</div>`;scrollTo(0,0);if(step===1){const s=document.querySelector(`[data-v="${onbCountry}"]`);if(s)s.scrollIntoView({block:"center"})}}
 const a11yOpts=()=>`<div class="opts">${[["cb","a11yCb"],["big","a11yBig"],["calm","a11yCalm"],["sound","a11ySound"],["vib","a11yVib"]].map(([k,l])=>`<button class="opt" data-act="a11y" data-v="${k}" aria-pressed="${!!save.a11y[k]}"><div>${T(l)}<small>${T(l+"D")}</small></div><span class="sw"></span></button>`).join("")}</div>`;
 
@@ -228,6 +236,7 @@ function profile(){const c=cname(save.country||"AR");
   <div class="list"><button class="opt" data-act="pickcountry"><span class="fl">${c[2]}</span><div>${T("country")}<small>${c[1]}</small></div></button>
   <button class="opt" data-act="picklang"><span class="fl">${(LANGS.find(x=>x[0]===save.lang)||LANGS[0])[2]}</span><div>${T("language")}<small>${(LANGS.find(x=>x[0]===save.lang)||LANGS[0])[1]}</small></div></button>
   <button class="opt" disabled><span class="fl">☁</span><div>${T("saveGoogle")}<small>${T("saveGoogleD")}</small></div><span class="pill">${T("soon")}</span></button></div>
+  <div class="sect">${T("chatT")}</div><div class="opts">${[["free","chatFree"],["phrases","chatPhr"],["off","chatOff"]].map(([k,l])=>`<button class="opt" data-act="chatset" data-v="${k}" aria-pressed="${chatMode()===k}" ${k==="free"&&isMinor()?"disabled":""}><div>${T(l)}<small>${T(l+"D")}</small></div></button>`).join("")}</div>${isMinor()?`<p class="note">${T("chatMinor")}</p>`:""}
   <div class="sect">${T("a11y")}</div>${a11yOpts()}${D.testTools?`<button class="bigbtn ghost" data-act="reset" style="margin-top:18px">${T("resetB")}</button>`:""}<p class="note">${T("version")} ${esc(String(D.version||""))}</p>`}
 
 /* ===== preguntas sin repetir, según dificultad ===== */
@@ -448,6 +457,9 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="country"){onbCountry=v;if(document.querySelector(".onb"))return onboarding(1);const ch=save.country!==v;save.country=v;persist();closeModal();return ch&&save.lang==="es"?relaunch():render()}
   if(a==="a11y"){save.a11y[v]=!save.a11y[v];persist();applyA11y();t.setAttribute("aria-pressed",save.a11y[v]);if(v==="sound"&&save.a11y.sound)sfx("ok");if(v==="vib")haptic("ok");return}
   if(a==="onb"){if(+v===2){const ch=save.country!==onbCountry;save.country=onbCountry;save.onbStep=2;persist();if(ch&&save.lang==="es")return relaunch()}return onboarding(+v)}
+  if(a==="onbage"){if(!readYear())return;save.onbStep=4;persist();return onboarding(4)}
+  if(a==="ageset"){if(!readYear())return;closeModal();return render()}
+  if(a==="chatset"){if(v==="free"&&isMinor())return;save.chat=v;persist();return render()}
   if(a==="onbend"){const n=($("#nm").value||"").trim().slice(0,14);save.name=n||"Crack";save.country=save.country||onbCountry;save.onb=true;persist();tab="inicio";scheduleStreak();return render()}
   if(a==="playnext")return startLevel(curLevel());
   if(a==="startlv"){closeModal();return startLevel(+v)}
@@ -500,4 +512,5 @@ applyCos();
 const skipIntro=new URLSearchParams(location.search).has("rapido");
 if(skipIntro){if(!save.onb)onboarding(save.onbStep||0);else render()}else intro();
 if(save.onb)scheduleStreak();
+if(save.onb&&!save.byear)setTimeout(()=>{if(!document.querySelector(".veil"))modal(`<h2>${T("onbAgeT")}</h2><p>${T("onbAgeP")}</p>${yearSel()}<button class="bigbtn" data-act="ageset">${T("continue")}</button>`)},skipIntro?600:6500);
 })().catch(e=>{document.getElementById('app').textContent='No se pudo cargar el juego: '+e.message});

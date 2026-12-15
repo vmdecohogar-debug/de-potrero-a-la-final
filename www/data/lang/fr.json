@@ -421,5 +421,16 @@
    "Deuxième chance",
    "Si tu te trompes, un autre essai"
   ]
- }
+ },
+ "onbAgeT": "En quelle année es-tu né(e) ?",
+ "onbAgeP": "On l'utilise pour protéger le chat et les pubs. Ce n'est partagé avec personne.",
+ "yearPh": "Choisis l'année",
+ "chatT": "Chat en duels et équipes",
+ "chatFree": "Chat libre",
+ "chatFreeD": "Écrire et recevoir des messages",
+ "chatPhr": "Phrases et emojis seulement",
+ "chatPhrD": "Messages rapides prédéfinis",
+ "chatOff": "Aucun message",
+ "chatOffD": "Personne ne peut t'écrire",
+ "chatMinor": "À cause de ton âge, le chat est limité aux phrases et emojis."
 }
