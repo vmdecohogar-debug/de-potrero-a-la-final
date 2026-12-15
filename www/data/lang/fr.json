@@ -398,7 +398,7 @@
   "b4": "Néon"
  },
  "cardsT": "Tes cartes",
- "cardsP": "Choisis les joueurs que tu emmènes pour ce match. Chaque utilisation coûte un point de la carte (●).",
+ "cardsP": "Choisis tes cartes. Touche-les sous la question pour les utiliser ; chaque usage coûte un point (●).",
  "slotAd": "Débloquer avec une vidéo",
  "slotEmpty": "Case libre",
  "tryAgain": "Deuxième chance ! Réessaie",
@@ -566,5 +566,19 @@
  "tPlayed": "Match joué !",
  "tPlayedP": "Les prix sont versés quand tout le monde a joué.",
  "tTable": "Voir le classement",
- "tQuitP": "Si tu quittes maintenant, ton score actuel reste et tu ne peux pas rejouer."
+ "tQuitP": "Si tu quittes maintenant, ton score actuel reste et tu ne peux pas rejouer.",
+ "sortFav": "Favorites",
+ "sortMost": "Plus d'usages",
+ "sortRar": "Rareté",
+ "slotLock": "Terrain {n}",
+ "noCards": "Pas encore de cartes. Trouve-les dans les paquets.",
+ "mineT": "Mes affaires",
+ "mineD": "Cartes, paquets, cosmétiques et coupes",
+ "minePacks": "Paquets",
+ "mineUses": "Usages de cartes",
+ "mineCos": "Cosmétiques",
+ "mineCups": "Coupes",
+ "mineCards": "Tes cartes",
+ "mineUsed": "Utilisée {n} fois",
+ "sell": "Vendre"
 }

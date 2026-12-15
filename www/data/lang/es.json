@@ -291,7 +291,7 @@
   "b4": "Neón"
  },
  "cardsT": "Tus cartas",
- "cardsP": "Elegí qué jugadores llevás a este partido. Cada uso gasta un punto de la carta (●).",
+ "cardsP": "Elegí qué cartas llevás. Se usan tocándolas debajo de la pregunta y cada uso gasta un punto (●).",
  "slotAd": "Abrir con un video",
  "slotEmpty": "Casilla libre",
  "tryAgain": "¡Segunda chance! Probá otra vez",
@@ -459,5 +459,19 @@
  "tPlayed": "¡Partido jugado!",
  "tPlayedP": "Cuando jueguen todos, se reparten los premios.",
  "tTable": "Ver tabla",
- "tQuitP": "Si salís ahora, queda el puntaje que llevás y no podés volver a jugar."
+ "tQuitP": "Si salís ahora, queda el puntaje que llevás y no podés volver a jugar.",
+ "sortFav": "Favoritas",
+ "sortMost": "Más usos",
+ "sortRar": "Rareza",
+ "slotLock": "Cancha {n}",
+ "noCards": "Todavía no tenés cartas. Conseguilas en sobres.",
+ "mineT": "Mis cosas",
+ "mineD": "Cartas, sobres, cosméticos y copas",
+ "minePacks": "Sobres",
+ "mineUses": "Usos de cartas",
+ "mineCos": "Cosméticos",
+ "mineCups": "Copas",
+ "mineCards": "Tus cartas",
+ "mineUsed": "Usada {n} veces",
+ "sell": "Vender"
 }

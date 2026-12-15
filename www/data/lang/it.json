@@ -398,7 +398,7 @@
   "b4": "Neon"
  },
  "cardsT": "Le tue carte",
- "cardsP": "Scegli quali giocatori portare in questa partita. Ogni uso consuma un punto della carta (●).",
+ "cardsP": "Scegli le carte da portare. Toccale sotto la domanda per usarle; ogni uso consuma un punto (●).",
  "slotAd": "Sblocca con un video",
  "slotEmpty": "Casella libera",
  "tryAgain": "Seconda occasione! Riprova",
@@ -566,5 +566,19 @@
  "tPlayed": "Partita giocata!",
  "tPlayedP": "I premi arrivano quando hanno giocato tutti.",
  "tTable": "Vedi classifica",
- "tQuitP": "Se esci ora, resta il punteggio attuale e non puoi rigiocare."
+ "tQuitP": "Se esci ora, resta il punteggio attuale e non puoi rigiocare.",
+ "sortFav": "Preferite",
+ "sortMost": "Più usi",
+ "sortRar": "Rarità",
+ "slotLock": "Campo {n}",
+ "noCards": "Ancora nessuna carta. Trovale nelle bustine.",
+ "mineT": "Le mie cose",
+ "mineD": "Carte, bustine, cosmetici e coppe",
+ "minePacks": "Bustine",
+ "mineUses": "Usi delle carte",
+ "mineCos": "Cosmetici",
+ "mineCups": "Coppe",
+ "mineCards": "Le tue carte",
+ "mineUsed": "Usata {n} volte",
+ "sell": "Vendi"
 }

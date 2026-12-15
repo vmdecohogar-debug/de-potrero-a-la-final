@@ -398,7 +398,7 @@
   "b4": "Neon"
  },
  "cardsT": "Deine Karten",
- "cardsP": "Wähle, welche Spieler du in dieses Spiel mitnimmst. Jeder Einsatz kostet einen Punkt der Karte (●).",
+ "cardsP": "Wähle deine Karten. Tippe sie unter der Frage an; jeder Einsatz kostet einen Punkt (●).",
  "slotAd": "Mit Video freischalten",
  "slotEmpty": "Freier Platz",
  "tryAgain": "Zweite Chance! Nochmal versuchen",
@@ -566,5 +566,19 @@
  "tPlayed": "Spiel gespielt!",
  "tPlayedP": "Die Preise gibt es, wenn alle gespielt haben.",
  "tTable": "Tabelle ansehen",
- "tQuitP": "Wenn du jetzt gehst, zählt dein aktueller Stand und du kannst nicht nochmal spielen."
+ "tQuitP": "Wenn du jetzt gehst, zählt dein aktueller Stand und du kannst nicht nochmal spielen.",
+ "sortFav": "Favoriten",
+ "sortMost": "Meiste Einsätze",
+ "sortRar": "Seltenheit",
+ "slotLock": "Platz {n}",
+ "noCards": "Noch keine Karten. Hol sie dir aus Päckchen.",
+ "mineT": "Meine Sachen",
+ "mineD": "Karten, Päckchen, Kosmetik und Pokale",
+ "minePacks": "Päckchen",
+ "mineUses": "Karteneinsätze",
+ "mineCos": "Kosmetik",
+ "mineCups": "Pokale",
+ "mineCards": "Deine Karten",
+ "mineUsed": "{n}-mal benutzt",
+ "sell": "Verkaufen"
 }

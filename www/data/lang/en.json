@@ -398,7 +398,7 @@
   "b4": "Neon"
  },
  "cardsT": "Your cards",
- "cardsP": "Pick which players you take to this match. Each use spends one point of the card (●).",
+ "cardsP": "Choose which cards to bring. Tap them under the question to use them; each use spends one point (●).",
  "slotAd": "Unlock with a video",
  "slotEmpty": "Empty slot",
  "tryAgain": "Second chance! Try again",
@@ -566,5 +566,19 @@
  "tPlayed": "Match played!",
  "tPlayedP": "Prizes are paid when everyone has played.",
  "tTable": "See table",
- "tQuitP": "If you leave now, your current score stays and you can't play again."
+ "tQuitP": "If you leave now, your current score stays and you can't play again.",
+ "sortFav": "Favourites",
+ "sortMost": "Most uses",
+ "sortRar": "Rarity",
+ "slotLock": "Pitch {n}",
+ "noCards": "No cards yet. Get them from packs.",
+ "mineT": "My stuff",
+ "mineD": "Cards, packs, cosmetics and cups",
+ "minePacks": "Packs",
+ "mineUses": "Card uses",
+ "mineCos": "Cosmetics",
+ "mineCups": "Cups",
+ "mineCards": "Your cards",
+ "mineUsed": "Used {n} times",
+ "sell": "Sell"
 }

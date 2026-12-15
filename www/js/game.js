@@ -288,7 +288,7 @@ function shop(){return `${topbar()}<div class="sect">${T("navShop")}</div><div c
 
 /* ===== perfil: logros, idioma, país y accesibilidad ===== */
 function profile(){const c=cname(save.country||"AR");
-  return `${topbar()}${trophyRoom()}<button class="offer albumb" data-act="album">${IC("estrella")}<div><b>${T("albumT")}</b><small>${T("albumD",{n:Object.keys(save.dex||{}).length,t:PL.length*3})}</small></div></button><div class="sect">${T("medals")} · ${Object.keys(save.ach).length}/${ACH.length}</div><div class="medals">${ACH.map(id=>{const[n,d]=L.achList[id];return `<div class="medal ${save.ach[id]?"on":""}"><img src="img/icons/${ACH_ICON[id]}.webp" alt=""><b>${esc(n)}</b><small>${esc(d)}</small></div>`}).join("")}</div>
+  return `${topbar()}${trophyRoom()}<button class="offer albumb" data-act="mine">${IC("trofeo")}<div><b>${T("mineT")}</b><small>${T("mineD")}</small></div></button><button class="offer albumb" data-act="album">${IC("estrella")}<div><b>${T("albumT")}</b><small>${T("albumD",{n:Object.keys(save.dex||{}).length,t:PL.length*3})}</small></div></button><div class="sect">${T("medals")} · ${Object.keys(save.ach).length}/${ACH.length}</div><div class="medals">${ACH.map(id=>{const[n,d]=L.achList[id];return `<div class="medal ${save.ach[id]?"on":""}"><img src="img/icons/${ACH_ICON[id]}.webp" alt=""><b>${esc(n)}</b><small>${esc(d)}</small></div>`}).join("")}</div>
   <div class="sect">${T("profile")}</div><input class="inp" id="nm" maxlength="14" value="${esc(save.name)}" aria-label="${T("name")}" style="margin-top:10px">
   <div class="list"><button class="opt" data-act="pickcountry"><span class="fl">${c[2]}</span><div>${T("country")}<small>${c[1]}</small></div></button>
   <button class="opt" data-act="picklang"><span class="fl">${(LANGS.find(x=>x[0]===save.lang)||LANGS[0])[2]}</span><div>${T("language")}<small>${(LANGS.find(x=>x[0]===save.lang)||LANGS[0])[1]}</small></div></button>
@@ -334,7 +334,7 @@ function qCard(){const g=G,q=g.q,order=shuffle([0,1,2,3]);g.order=order;
   const lbl=g.mode==="level"?(g.phase==="def"?T("defendT"):T({short:"aShort",long:"aLong",shot:"aShot"}[g.action])):T("question",{i:g.i+1,n:g.qs.length});
   return `<div class="qcard slidein"><div class="qcat"><span>${esc(lbl)}</span><span>${esc(q.t)}</span></div><div class="qq">${esc(q.q)}</div><div class="tbar"><i id="tb"></i></div></div>
   <div class="answers">${order.map((k,i)=>`<button class="ans slidein" data-act="ans" data-v="${k}"><span class="lt">${"ABCD"[i]}</span><span class="tx">${esc(q.o[k])}</span><span class="mk"></span></button>`).join("")}</div>${handBar()}`}
-function startTimer(){const per=D.perQ||15;let t=per;G.tl=0;const tb=$("#tb");tick=setInterval(()=>{if(G&&G.tl){t+=G.tl;G.tl=0}t-=.1;if(tb)tb.style.width=Math.max(0,Math.min(1,t/per)*100)+"%";if(t<=0){clearInterval(tick);answer(-1)}},100)}
+function startTimer(){const per=D.perQ||15;let t=per;G.tl=0;const tb=$("#tb");tick=setInterval(()=>{if(G&&G.paused)return;if(G&&G.tl){t+=G.tl;G.tl=0}t-=.1;if(tb)tb.style.width=Math.max(0,Math.min(1,t/per)*100)+"%";if(t<=0){clearInterval(tick);answer(-1)}},100)}
 function choose(a){const g=G,s=g.sec;g.action=a;const base=a==="short"?1:a==="long"?2:(s===4?2:3);g.q=pickQ(effD(base,g.zi));g.phase="q";sfx("kick");renderMatch()}
 function answer(k){if(busy||!G)return;const g=G,q=g.q||g.qs[g.i],right=k===q.c;
   if(!right&&k>=0&&g.second){g.second=false;const e=document.querySelector(`.ans[data-v="${k}"]`);if(e){e.disabled=true;e.classList.add("bad","gone");e.querySelector(".mk").textContent="✗"}sfx("bad");haptic("bad");banner(T("tryAgain"),"small");return}
@@ -403,7 +403,7 @@ function duelQids(){return shuffle(GENERAL.filter(q=>q.d>=2)).slice(0,9).map(q=>
 function startDuel(d){const t=Duel.myTurn(d);if(!t)return;const o=d.players.find(u=>u!==Duel.me);G={mode:"duel",duel:d.id,qs:t.qids.map(id=>QBYID[id]).filter(Boolean),i:0,ok:0,res:[],us:0,them:0,min:0,rival:o?d.names[o]:"Rival",phase:"q"};G.q=G.qs[0];renderMatch()}
 
 /* ===== anuncios ===== */
-function fakeAd(label,then){closeModal();if(window.NativeAds&&NativeAds.ready){const inter=label==="inter";NativeAds.show(inter?"interstitial":"rewarded").then(ok=>{if(ok||inter)then()});return}
+function fakeAd(label,then,fail){closeModal();if(window.NativeAds&&NativeAds.ready){const inter=label==="inter";NativeAds.show(inter?"interstitial":"rewarded").then(ok=>{if(ok||inter)then();else if(fail)fail()}).catch(()=>{if(fail)fail()});return}
   modal(`<div class="ad">${T("adTest")}<br><span id="adc">3</span></div>`);let c=3;const iv=setInterval(()=>{c--;const e=$("#adc");if(e)e.textContent=c;if(c<=0){clearInterval(iv);closeModal();then()}},1000)}
 function maybeInter(then){const g=G;if(!save.noAds&&g&&g.mode==="level"&&g.lv>=D.interstitial.fromLevel-1&&!g.fin&&save.played%D.interstitial.every===0)fakeAd("inter",then);else then()}
 
@@ -507,21 +507,43 @@ function addCard(k){save.deck[k]=(save.deck[k]||0)+RUSE[cpar(k)[1]];save.dex[k]=
 function drawCard(){const x=Math.random(),r=x<.05?"o":x<.30?"p":"b";return Math.floor(Math.random()*PL.length)+r}
 function cardHTML(k,cls="",uses){const[i,r]=cpar(k),p=PL[i]||PL[0],pw=p.pow,[pn,pd]=(L.cards||{})[pw]||[pw,""],u=uses??(save.deck||{})[k]??RUSE[r];
   return `<div class="pcard r${r} ${cls}" data-c="${pw}"><div class="pc-top"><b>${p.ovr[RAR.indexOf(r)]}</b><span>${esc(POS(p.pos))}</span></div><img src="img/cartas/${p.img}.webp" alt=""><div class="pc-name">${esc(PLN(i))}</div><div class="pc-pow"><span class="bi">${CARD_ICON[pw]}</span><div><b>${esc(pn)}</b><small>${esc(pd)}</small></div></div>${u>0?`<div class="pc-use">${"●".repeat(Math.min(u,9))}</div>`:""}</div>`}
-function handSlots(zi){const free=Math.min(4,save.noAds?1+zi:zi),ad=save.noAds||free>=4?0:1;return {free,ad}}
+/* 3 lugares de cartas debajo de las preguntas.
+   Cancha 1: el 1.º se abre con un video (también en medio de una pregunta); el 2.º y el 3.º se ven bloqueados hasta la cancha 2 y 3.
+   Desde la cancha 2: el 1.º libre, el 2.º con video; desde la cancha 3 el 3.º también con video.
+   Premium: libres según la cancha (1, 2 y 3). Estados: "free", "ad" o el número de cancha que lo desbloquea. */
+function handSlots(zi){if(save.noAds)return [0,1,2].map(k=>zi>=k?"free":k+1);
+  return [zi>=1?"free":"ad",zi>=1?"ad":2,zi>=2?"ad":3]}
 let HAND=null;
-function handPick(then){const zi=G.zi,{free,ad}=handSlots(zi),deck=deckList();if((!free&&!ad)||!deck.length)return then();
-  if(!HAND||HAND.zi!==zi)HAND={zi,adOpen:false,cards:[]};
-  if(!HAND.cards.length&&!HAND.touched)HAND.cards=(save.hand||[]).filter(k=>deck.includes(k)).slice(0,free);
-  HAND.cards=HAND.cards.filter(k=>deck.includes(k));
-  const n=free+(HAND.adOpen?ad:0),slots=[...Array(free+ad)].map((_,i)=>{
-    if(i>=free&&!HAND.adOpen)return `<button class="slot ad" data-act="slotad">▶<small>${T("slotAd")}</small></button>`;
-    const c=HAND.cards[i];return c?`<button class="slot full" data-act="slotrm" data-v="${i}">${cardHTML(c,"mini")}</button>`:`<button class="slot" disabled><small>${T("slotEmpty")}</small></button>`}).join("");
-  HAND.then=then;HAND.n=n;
-  modal(`<h2>${T("cardsT")}</h2><p>${T("cardsP")}</p><div class="slots">${slots}</div><div class="deck">${deck.map(c=>`<button class="dk" data-act="cardpick" data-v="${c}" ${HAND.cards.length>=n||HAND.cards.includes(c)?"disabled":""}>${cardHTML(c,"mini")}</button>`).join("")}</div>
+const cardUse=k=>(save.cardUse||{})[k]||0;
+function deckSorted(){const by=save.deckSort||"fav",d=deckList();
+  if(by==="fav")return d.sort((a,b)=>cardUse(b)-cardUse(a)||(save.deck[b]||0)-(save.deck[a]||0));
+  if(by==="most")return d.sort((a,b)=>(save.deck[b]||0)-(save.deck[a]||0));
+  return d}
+const sortBar=()=>`<div class="dsort">${[["fav","sortFav"],["most","sortMost"],["rar","sortRar"]].map(([k,l])=>`<button class="chip" data-act="dsort" data-v="${k}" aria-pressed="${(save.deckSort||"fav")===k}">${T(l)}</button>`).join("")}</div>`;
+function slotHTML(st,c,i,act){if(c)return `<button class="slot full" data-act="${act}" data-v="${i}">${cardHTML(c,"mini")}</button>`;
+  if(typeof st==="number")return `<button class="slot lock" disabled>🔒<small>${T("slotLock",{n:st})}</small></button>`;
+  if(st==="ad")return `<button class="slot ad" data-act="${act==="slotrm"?"slotad":"hslotad"}" data-v="${i}">▶<small>${T("slotAd")}</small></button>`;
+  return `<button class="slot" ${act==="slotrm"?"disabled":`data-act="hslot" data-v="${i}"`}><small>${T("slotEmpty")}</small></button>`}
+function handPick(then){const zi=G.zi||0,st=handSlots(zi),deck=deckSorted();if(!deck.length)return then(),void 0;
+  if(!HAND||HAND.zi!==zi)HAND={zi,open:{},cards:[null,null,null]};
+  const can=k=>st[k]==="free"||(st[k]==="ad"&&HAND.open[k]);
+  if(!HAND.touched){const pref=(save.hand||[]).filter(k=>deck.includes(k));HAND.cards=[0,1,2].map(k=>can(k)?pref.shift()||null:null)}
+  HAND.cards=HAND.cards.map((c,k)=>c&&deck.includes(c)&&can(k)?c:null);
+  const full=[0,1,2].every(k=>!can(k)||HAND.cards[k]);
+  HAND.then=then;
+  modal(`<h2>${T("cardsT")}</h2><p>${T("cardsP")}</p><div class="slots s3">${[0,1,2].map(k=>slotHTML(can(k)?"free":st[k],HAND.cards[k],k,"slotrm")).join("")}</div>${sortBar()}<div class="deck">${deck.map(c=>`<button class="dk" data-act="cardpick" data-v="${c}" ${full||HAND.cards.includes(c)?"disabled":""}>${cardHTML(c,"mini")}</button>`).join("")}</div>
   <button class="bigbtn" data-act="handgo">${IC("pelota")}${T("letsGo")}</button>`)}
-function handGo(){save.hand=HAND.cards.slice(0,handSlots(HAND.zi).free);persist();G.hand=HAND.cards.slice(0,HAND.n).map(k=>({k,c:PL[cpar(k)[0]].pow,used:false}));HAND.adOpen=false;HAND.touched=false;const t=HAND.then;closeModal();t()}
-function handBar(){const g=G;if(!g||!g.hand||!g.hand.length)return "";return `<div class="hand">${g.hand.map((h,i)=>`<button class="hc ${h.used?"used":""}" data-act="usecard" data-v="${i}" ${h.used?"disabled":""}>${cardHTML(h.k,"mini",0)}</button>`).join("")}</div>`}
-function useCard(i){const g=G,h=g&&g.hand&&g.hand[i];if(!h||h.used||busy||g.phase==="act")return;h.used=true;sfx("coin");haptic("ok");
+function handGo(){const st=handSlots(HAND.zi);save.hand=HAND.cards.filter(Boolean);persist();
+  G.hand=[0,1,2].map(k=>HAND.cards[k]?{k:HAND.cards[k],c:PL[cpar(HAND.cards[k])[0]].pow,used:false}:null);
+  G.slots=[0,1,2].map(k=>st[k]==="ad"&&HAND.open[k]?"free":st[k]);HAND.touched=false;const t=HAND.then;closeModal();t()}
+function handBar(){const g=G;if(!g||(g.mode!=="level"&&g.mode!=="dt"))return "";if(!g.slots)g.slots=handSlots(g.zi||0);if(!g.hand)g.hand=[null,null,null];if(!deckList().length&&!g.hand.some(Boolean))return "";
+  return `<div class="hand">${[0,1,2].map(i=>{const h=g.hand[i];if(h)return `<button class="hc ${h.used?"used":""}" data-act="usecard" data-v="${i}" ${h.used?"disabled":""}>${cardHTML(h.k,"mini",0)}</button>`;return slotHTML(g.slots[i],null,i,"hand")}).join("")}</div>`}
+/* en medio de una pregunta: el reloj se frena mientras elegís la carta */
+function midPick(i){const g=G;if(!g||busy)return;g.paused=true;const deck=deckSorted().filter(c=>!g.hand.some(h=>h&&h.k===c));
+  if(!deck.length){g.paused=false;return banner(T("noCards"),"small")}
+  modal(`<h2>${T("cardsT")}</h2>${sortBar()}<div class="deck">${deck.map(c=>`<button class="dk" data-act="midcard" data-v="${i}:${c}">${cardHTML(c,"mini")}</button>`).join("")}</div><button class="bigbtn ghost" data-act="midclose">${T("back")}</button>`);G.midSlot=i}
+function midSet(i,c){const g=G;closeModal();g.paused=false;g.slots[i]="free";g.hand[i]={k:c,c:PL[cpar(c)[0]].pow,used:false};const b=document.querySelector(".hand");if(b)b.outerHTML=handBar()}
+function useCard(i){const g=G,h=g&&g.hand&&g.hand[i];if(!h||h.used||busy||g.phase==="act")return;h.used=true;sfx("coin");haptic("ok");save.cardUse=save.cardUse||{};save.cardUse[h.k]=(save.cardUse[h.k]||0)+1;
   save.deck[h.k]=Math.max(0,(save.deck[h.k]||0)-1);if(!save.deck[h.k])delete save.deck[h.k];persist();
   const b=document.querySelector(`.hc[data-v="${i}"]`);if(b){b.classList.add("used");b.disabled=true}
   banner((L.cards||{})[h.c]?.[0]||"","small good");
@@ -531,6 +553,14 @@ function useCard(i){const g=G,h=g&&g.hand&&g.hand[i];if(!h||h.used||busy||g.phas
   if(h.c==="sw"){g.q=pickQ(g.q.d||2);clearInterval(tick);return renderMatch()}
   if(h.c==="x2")g.second=true}
 
+
+/* ===== Mis cosas: cartas, sobres, cosméticos y copas; las cartas se pueden vender por monedas ===== */
+const SELL={b:10,p:25,o:60};
+function mineView(){const deck=deckSorted(),cups=Object.values(save.cups||{}).reduce((a,t)=>a+(t[0]||0)+(t[1]||0)+(t[2]||0),0),cos=(save.inv||[]).length;
+  modal(`<h2>${T("mineT")}</h2><div class="mine"><div><b>${save.packs||0}</b><small>${T("minePacks")}</small></div><div><b>${deck.reduce((a,k)=>a+(save.deck[k]||0),0)}</b><small>${T("mineUses")}</small></div><div><b>${cos}</b><small>${T("mineCos")}</small></div><div><b>${cups}</b><small>${T("mineCups")}</small></div></div>
+  ${(save.packs||0)>0?`<button class="bigbtn gold" data-act="pack">${T("packOpen")}</button>`:""}
+  <div class="sub">${T("mineCards")}</div>${deck.length?sortBar()+`<div class="list minel">${deck.map(k=>{const r=cpar(k)[1];return `<div class="offer mrow">${cardHTML(k,"mini")}<div><b>${T("usesN",{n:save.deck[k]})}</b><small>${T("mineUsed",{n:cardUse(k)})}</small></div><button class="bigbtn sm sellb" data-act="sell" data-v="${k}"><small>${T("sell")}</small><span>${IC("moneda")}${SELL[r]}</span></button></div>`}).join("")}</div>`:`<p class="note">${T("noCards")}</p>`}
+  <button class="bigbtn ghost" data-act="closerender">${T("back")}</button>`)}
 /* ===== sobres ===== */
 function packModal(){if((save.packs||0)<=0)return closeModal();
   modal(`<h2>${T("packT")}</h2><p>${T("packTap")}</p><button class="pack" data-act="packopen" aria-label="${T("packOpen")}"><span class="pk-top"></span>${IC("pelota")}<b>${T("packT")}</b><small>3 ×</small></button><p class="note">${T("packs",{n:save.packs})}</p>`)}
@@ -639,7 +669,7 @@ function dtRender(){const g=G;if(!g)return;busy=false;clearInterval(tick);const 
     body=`<div class="bwrap">${dtBoard(q)}</div><div class="qcard slidein dtc"><div class="qcat"><span>${T(q.type==="counter"?"dtCounter":"dtSit")}</span></div><div class="qq">${esc(q.q)}</div><div class="tbar"><i id="tb"></i></div></div>
     <div class="answers">${ord.map((k,i)=>`<button class="ans slidein" data-act="dtans" data-v="${k}"><span class="lt">${"ABCD"[i]}</span><span class="tx">${esc(q.o[k])}</span><span class="mk"></span></button>`).join("")}</div>`}
   $("#app").innerHTML=`<main class="scr match dt"><div class="mbg" style="background-image:url(${ZS[dtZ(g.lv)].background})"></div>${head}${body}<div id="fb"></div>${handBar()}</main>`;
-  const per=q.type==="err"?Math.max(7,12-dtZ(g.lv)):Math.max(14,20-dtZ(g.lv));let t=per;g.tl=0;const tb=$("#tb");tick=setInterval(()=>{if(G&&G.tl){t+=G.tl;G.tl=0}t-=.1;if(tb)tb.style.width=Math.max(0,Math.min(1,t/per)*100)+"%";if(t<=0){clearInterval(tick);dtAnswer(-1)}},100)}
+  const per=q.type==="err"?Math.max(7,12-dtZ(g.lv)):Math.max(14,20-dtZ(g.lv));let t=per;g.tl=0;const tb=$("#tb");tick=setInterval(()=>{if(G&&G.paused)return;if(G&&G.tl){t+=G.tl;G.tl=0}t-=.1;if(tb)tb.style.width=Math.max(0,Math.min(1,t/per)*100)+"%";if(t<=0){clearInterval(tick);dtAnswer(-1)}},100)}
 function dtCard(c){const g=G,q=g.qs[g.i];
   if(c==="t10")g.tl=(g.tl||0)+10;
   if(c==="x2")g.second=true;
@@ -711,9 +741,16 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="tomap"){closeModal();tab="cancha";mapZone=zOf(curLevel());return maybeInter(render)}
   if(a==="share"){const s=G&&G.share||"";try{if(navigator.share)navigator.share({text:s}).catch(()=>{});else navigator.clipboard.writeText(s).then(()=>{$("#cp").textContent=T("copied")})}catch(err){$("#cp").textContent=s}return}
   if(a==="daily")return startDaily();
-  if(a==="cardpick"){HAND.touched=true;if(HAND.cards.length<HAND.n&&!HAND.cards.includes(v))HAND.cards.push(v);return handPick(HAND.then)}
-  if(a==="slotrm"){HAND.touched=true;HAND.cards.splice(+v,1);return handPick(HAND.then)}
-  if(a==="slotad"){const t=HAND.then;return fakeAd("rewarded",()=>{HAND.adOpen=true;handPick(t)})}
+  if(a==="cardpick"){HAND.touched=true;const st=handSlots(HAND.zi),k=[0,1,2].find(k=>!HAND.cards[k]&&(st[k]==="free"||(st[k]==="ad"&&HAND.open[k])));if(k!==undefined&&!HAND.cards.includes(v))HAND.cards[k]=v;return handPick(HAND.then)}
+  if(a==="slotrm"){HAND.touched=true;HAND.cards[+v]=null;return handPick(HAND.then)}
+  if(a==="slotad"){const t=HAND.then;HAND.touched=true;return fakeAd("rewarded",()=>{HAND.open[+v]=true;handPick(t)})}
+  if(a==="dsort"){save.deckSort=v;persist();if($(".modal .minel"))return mineView();if($(".modal .dk[data-act=midcard]"))return midPick(G.midSlot);if(HAND&&HAND.then&&$(".modal .slots"))return handPick(HAND.then);return render()}
+  if(a==="hslotad"){if(!G||busy)return;G.paused=true;const i=+v;return fakeAd("rewarded",()=>midPick(i),()=>{if(G)G.paused=false})}
+  if(a==="hslot")return midPick(+v);
+  if(a==="mine")return mineView();
+  if(a==="sell"){const r=cpar(v)[1];if(!(save.deck[v]>0))return;save.deck[v]--;if(!save.deck[v])delete save.deck[v];save.coins+=SELL[r];persist();sfx("coin");banner(`+${SELL[r]}`,"small");return mineView()}
+  if(a==="midcard"){const[i,c]=v.split(":");return midSet(+i,c)}
+  if(a==="midclose"){closeModal();if(G)G.paused=false;return}
   if(a==="handgo")return handGo();
   if(a==="usecard")return useCard(+v);
   if(a==="pack")return packModal();
