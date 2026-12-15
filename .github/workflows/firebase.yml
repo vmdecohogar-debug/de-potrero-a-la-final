@@ -1,0 +1,23 @@
+name: Subir reglas de Firebase
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - firestore.rules
+      - firestore.indexes.json
+      - .github/workflows/firebase.yml
+  workflow_dispatch:
+
+jobs:
+  firestore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Desplegar reglas e índices de Firestore
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: npx --yes firebase-tools@latest deploy --only firestore --project de-potrero-a-la-final --token "$FIREBASE_TOKEN" --non-interactive
