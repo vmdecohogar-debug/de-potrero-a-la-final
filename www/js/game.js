@@ -124,7 +124,7 @@ const SV={
  pitch:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>',
  swords:'<path d="M4 4l9 9M4 4h4M4 4v4M20 4l-9 9M20 4h-4M20 4v4M8 15l-3 3 1 1 3-3M16 15l3 3-1 1-3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
  bag:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
- clip:'<rect x="5" y="4" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 4V3h6v1" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M13 9l3 3M16 9l-3 3M9 17c2-3 5-3 7-1" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+ clip:'<rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 2.5h6v2H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 9l2.5 2.5M9.5 9L7 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="1.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 14c1.5 3 3.5 3 5.2 2.3M12.8 14.8l1.4 1.5-1.8.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
  user:'<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/>',
  short:'<circle cx="6" cy="17" r="3" fill="#fff"/><path d="M10 15l8-6" stroke="#00E676" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 3"/><path d="M15 8h4v4" fill="none" stroke="#00E676" stroke-width="2.5" stroke-linecap="round"/>',
  long:'<circle cx="5" cy="19" r="3" fill="#fff"/><path d="M8 16C10 6 16 4 20 6" fill="none" stroke="#FFD600" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 3"/><path d="M17 3l3 3-3 3" fill="none" stroke="#FFD600" stroke-width="2.5" stroke-linecap="round"/>',
@@ -327,7 +327,7 @@ function finish(){const g=G;clearInterval(tick);const d=g.us-g.them,stars=starsF
   const last=g.lv===NLV-1,title=win?(g.fin?(last?T("champion"):T("wonFinal")):T("won")):d===0?T("drew"):T("lostM");
   const share=`De potrero a la final ⚽ ${T("levelT",{n:g.lv+1})}: ${g.us}-${g.them} ${"⭐".repeat(stars)}`;G.share=share;
   const show=()=>{modal(`<h2>${title}</h2><div class="fscore">${g.us} – ${g.them}</div><div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>
-  ${coins?`<div class="coins">${IC("moneda")}+${coins}</div>`:""}${d<0?`<p>${T("lifeLost")}</p>`:""}${win&&g.fin?`<p><b>${esc(g.z.prize)}</b></p>`:""}
+  ${coins?`<div class="coins">${IC("moneda")}+${coins}</div><button class="bigbtn gold x2b" data-act="x2" data-v="${coins}">${save.noAds?"":"▶ "}${T("x2coins",{n:coins})}</button>`:""}${d<0?`<p>${T("lifeLost")}</p>`:""}${win&&g.fin?`<p><b>${esc(g.z.prize)}</b></p>`:""}
   ${newAch.length?`<div class="achrow">${IC("trofeo")}${newAch.map(a=>esc(L.achList[a][0])).join(" · ")}</div>`:""}
   ${win&&!last?`<button class="bigbtn" data-act="nextlv">${T("nextLevel")}</button>`:""}
   ${!win&&!g.extra?`<button class="bigbtn gold" data-act="extra"><span>${T("extraTime")}</span></button><p style="margin-top:4px;font-size:13px">${T("extraTimeD")}</p>`:""}
@@ -566,7 +566,7 @@ function dtErrQ(){const f=FMS[Math.floor(Math.random()*FMS.length)],ps=fmPos(f,4
   return {type:"err",f,ps,ok,v}}
 /* niveles del DT: cada nivel es de un solo tipo y van rotando (situación, contra-táctica, encontrá el error).
    La dificultad sube cada 5 niveles. El último nivel es la final: mezcla los tres tipos. */
-const DT_TYPES=["sit","counter","err"],dtType=lv=>dtI(lv)===DT_ZL-1?"mix":DT_TYPES[dtI(lv)%3],dtTier=lv=>[1,1,2,2,3,3][dtZ(lv)]||3;
+const DT_TYPES=["sit","counter","err"],dtType=lv=>dtI(lv)===DT_ZL-1?"mix":DT_TYPES[dtI(lv)%3],dtTier=lv=>Math.min(6,dtZ(lv)+1);
 /* DT por canchas: 20 niveles en cada una, del potrero a la final del mundo; la dificultad sube con la cancha */
 let dtZone=0;const dtZoneOpen=z=>z===0||(save.dt.stars[z*DT_ZL-1]||0)>0;
 function dtPick(type,tier,n){const seen=new Set(save.dtSeen||[]),all=DTS.filter(s=>s.type===type);
@@ -606,7 +606,7 @@ function dtAnswer(k,isChip){if(busy||!G||G.mode!=="dt")return;const g=G,q=g.qs[g
   if(r===2){sfx("ok");haptic("ok")}else{sfx("bad");haptic("bad")}
   const ttl=k<0?T("dtTime"):r===2?T("dtGood"):r===1?T("dtRisk"):T("dtBad"),why=q.type==="err"?T("dtErrX"):q.x;
   const bar=document.querySelector(".cbar i");if(bar){bar.style.width=g.conf+"%";bar.className=g.conf<35?"lo":g.conf<65?"mid":""}const cb=document.querySelector(".conf b");if(cb)cb.textContent=g.conf+"%";
-  $("#fb").innerHTML=`<div class="dtfb r${r} slidein"><b>${r===2?"✓":r===1?"⚠":"✗"} ${esc(ttl)} <span>${d>0?"+":""}${d}%</span></b><p>${esc(why)}</p><button class="bigbtn" data-act="dtnext">${T("dtNext")}</button></div>`;
+  $("#fb").innerHTML=`<div class="dtfb r${r} slidein"><b>${r===2?"✓":r===1?"⚠":"✗"} ${esc(ttl)} <span>${d>0?"+":""}${d}%</span></b><p>${esc(why)}</p>${d<0&&!g.saved?`<button class="bigbtn gold" data-act="dtsave" data-v="${-d}">${save.noAds?"":"▶ "}${T("dtSaveConf")}</button>`:""}<button class="bigbtn" data-act="dtnext">${T("dtNext")}</button></div>`;
   $("#fb").scrollIntoView({block:"nearest",behavior:save.a11y.calm?"auto":"smooth"})}
 function dtNext(){const g=G;if(!g)return;
   if(g.conf<=0)return modal(`<h2>${T("dtFiredT")}</h2><p>${T("dtFiredP")}</p>${g.last?"":`<button class="bigbtn gold" data-act="dtlast">${T("dtLast")}</button>`}<button class="bigbtn ghost" data-act="dtfired">${T("dtAccept")}</button>`);
@@ -615,7 +615,7 @@ function dtEnd(ok){const g=G;clearInterval(tick);const stars=ok?(g.conf>=85?3:g.
   if(!g.demo&&ok){save.dt.stars[g.lv]=Math.max(prev,stars);coins=Math.max(0,stars-prev)*(25+5*dtZ(g.lv))+(dtI(g.lv)===DT_ZL-1&&!prev?300:0);save.coins+=coins}
   persist();if(ok){sfx("crowd",2);haptic("goal")}
   const show=()=>{modal(`<h2>${ok?T("dtStay"):T("dtFiredT")}</h2><div class="fscore">${g.conf}%</div><p>${T("dtConf")}</p>${ok?`<div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>`:""}
-  ${coins?`<div class="coins">${IC("moneda")}+${coins}</div>`:""}
+  ${coins?`<div class="coins">${IC("moneda")}+${coins}</div><button class="bigbtn gold x2b" data-act="x2" data-v="${coins}">${save.noAds?"":"▶ "}${T("x2coins",{n:coins})}</button>`:""}
   ${g.demo?`<p>${T("dtDemoEnd")}</p>${save.noAds?"":`<button class="bigbtn gold" data-act="shopgo">${T("shopPremium")}</button>`}`:ok&&g.lv<DT_N-1?`<button class="bigbtn" data-act="dtlv" data-v="${g.lv+1}">${T("nextLevel")}</button>`:""}
   ${!ok&&!g.demo?`<button class="bigbtn" data-act="dtlv" data-v="${g.lv}">${T("retry")}</button>`:""}<button class="bigbtn ghost" data-act="dttab">${T("back")}</button>`)};
   const fin=ok&&!g.demo&&dtI(g.lv)===DT_ZL-1&&!prev,z=dtZ(g.lv);G=null;if(fin){dtZone=Math.min(ZS.length-1,z+1);return panorama(ZS[z],z,z===ZS.length-1,show,z<ZS.length-1?T("dtZoneNext",{n:z+2}):T("dtChamp"))}show()}
@@ -680,6 +680,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="dtans")return dtAnswer(+v);
   if(a==="dtchip")return dtAnswer(+v,true);
   if(a==="dtnext")return dtNext();
+  if(a==="dtsave"){const go=()=>{const g=G;if(!g||g.saved)return;g.saved=true;g.conf=Math.min(100,g.conf+(+v));const bar=document.querySelector(".cbar i");if(bar){bar.style.width=g.conf+"%";bar.className=g.conf<35?"lo":g.conf<65?"mid":""}const cb=document.querySelector(".conf b");if(cb)cb.textContent=g.conf+"%";document.querySelector('[data-act="dtsave"]')?.remove();banner(T("dtSaved"),"small good");sfx("coin")};return save.noAds?go():fakeAd("rewarded",go)}
+  if(a==="x2"){const m=document.querySelector(".veil .modal"),html=m?m.innerHTML:"",n=+v;const go=()=>{save.coins+=n;persist();sfx("coin");haptic("ok");modal(html.replace(/<div class="coins">(?:(?!<\/div>)[^])*<\/div><button class="bigbtn gold x2b"[^]*?<\/button>/,`<div class="coins">${IC("moneda")}+${n*2} <small>×2</small></div>`));banner("+"+n,"small good")};return save.noAds?go():fakeAd("rewarded",go)}
   if(a==="dtlast"){const go=()=>{if(!G)return;G.last=true;G.conf=40;closeModal();G.i++;if(G.i>=G.qs.length)return dtEnd(true);dtRender()};return save.noAds?go():fakeAd("rewarded",go)}
   if(a==="dtfired"){closeModal();return dtEnd(false)}
   if(a==="dttab"){closeModal();G=null;tab="dt";return render()}

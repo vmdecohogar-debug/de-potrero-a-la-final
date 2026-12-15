@@ -514,5 +514,8 @@
  "tapGo": "Tippen zum Fortfahren",
  "dtCareer": "Trainerkarriere",
  "dtZoneNext": "Trainermodus: Platz {n} freigeschaltet.",
- "dtChamp": "Du bist der beste Trainer der Welt!"
+ "dtChamp": "Du bist der beste Trainer der Welt!",
+ "x2coins": "Verdoppeln: +{n} mit einem Video",
+ "dtSaveConf": "Video ansehen und kein Vertrauen verlieren",
+ "dtSaved": "Der Vorstand verzeiht dir!"
 }

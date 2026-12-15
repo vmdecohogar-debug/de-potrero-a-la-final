@@ -514,5 +514,8 @@
  "tapGo": "Tocca per continuare",
  "dtCareer": "Carriera da mister",
  "dtZoneNext": "Sbloccato il campo {n} della modalità Mister.",
- "dtChamp": "Sei il miglior mister del mondo!"
+ "dtChamp": "Sei il miglior mister del mondo!",
+ "x2coins": "Raddoppia: +{n} con un video",
+ "dtSaveConf": "Guarda un video e non perdere fiducia",
+ "dtSaved": "La società ti perdona!"
 }

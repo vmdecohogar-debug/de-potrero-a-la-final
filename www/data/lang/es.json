@@ -407,5 +407,8 @@
  "tapGo": "Tocá para seguir",
  "dtCareer": "Carrera de DT",
  "dtZoneNext": "Se desbloqueó la cancha {n} del modo DT.",
- "dtChamp": "¡Sos el mejor DT del mundo!"
+ "dtChamp": "¡Sos el mejor DT del mundo!",
+ "x2coins": "Duplicar: +{n} con un video",
+ "dtSaveConf": "Ver video y no perder confianza",
+ "dtSaved": "¡La directiva te perdonó!"
 }

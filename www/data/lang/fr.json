@@ -514,5 +514,8 @@
  "tapGo": "Touche pour continuer",
  "dtCareer": "Carrière d'entraîneur",
  "dtZoneNext": "Terrain {n} du mode coach débloqué.",
- "dtChamp": "Tu es le meilleur coach du monde !"
+ "dtChamp": "Tu es le meilleur coach du monde !",
+ "x2coins": "Doubler : +{n} avec une vidéo",
+ "dtSaveConf": "Regarder une vidéo pour garder la confiance",
+ "dtSaved": "La direction te pardonne !"
 }

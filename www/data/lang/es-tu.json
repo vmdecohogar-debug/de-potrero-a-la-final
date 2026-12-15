@@ -144,5 +144,8 @@
  "dtStay": "¡Sigues en el cargo!",
  "tapGo": "Toca para seguir",
  "dtZoneNext": "Se desbloqueó la cancha {n} del modo DT.",
- "dtChamp": "¡Eres el mejor DT del mundo!"
+ "dtChamp": "¡Eres el mejor DT del mundo!",
+ "x2coins": "Duplicar: +{n} con un video",
+ "dtSaveConf": "Ver video y no perder confianza",
+ "dtSaved": "¡La directiva te perdonó!"
 }

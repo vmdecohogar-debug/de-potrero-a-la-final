@@ -514,5 +514,8 @@
  "tapGo": "Tap to continue",
  "dtCareer": "Coaching career",
  "dtZoneNext": "Coach mode pitch {n} unlocked.",
- "dtChamp": "You're the best coach in the world!"
+ "dtChamp": "You're the best coach in the world!",
+ "x2coins": "Double it: +{n} with a video",
+ "dtSaveConf": "Watch a video to keep the confidence",
+ "dtSaved": "The board forgives you!"
 }
