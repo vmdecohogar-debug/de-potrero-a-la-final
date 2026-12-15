@@ -1,2006 +1,2344 @@
 {
- "id": "potrero",
- "version": "1.3.0",
- "lang": "es",
- "zones": [
-  {
-   "id": "z1",
-   "name": "Zona 1 · El potrero",
-   "sub": "Tierra, piedras y arcos de caño · niveles 1 a 12",
-   "levels": 12,
-   "halves": [
+  "id": "potrero",
+  "version": "1.3.0",
+  "lang": "es",
+  "zones": [
     {
-     "name": "1er tiempo",
-     "seq": [
-      0,
-      3,
-      4,
-      7,
-      5,
-      2,
-      1,
-      6,
-      8,
-      9,
-      10
-     ],
-     "shot": false
+      "id": "z1",
+      "name": "Zona 1 · El potrero",
+      "sub": "Tierra, piedras y arcos de caño · niveles 1 a 12",
+      "levels": 12,
+      "halves": [
+        {
+          "name": "1er tiempo",
+          "seq": [
+            0,
+            3,
+            4,
+            7,
+            5,
+            2,
+            1,
+            6,
+            8,
+            9,
+            10
+          ],
+          "shot": false
+        },
+        {
+          "name": "2do tiempo",
+          "seq": [
+            0,
+            2,
+            1,
+            6,
+            5,
+            7,
+            4,
+            10,
+            8,
+            9
+          ],
+          "shot": true
+        }
+      ],
+      "questions": "general",
+      "difficulty": [
+        1,
+        1,
+        2
+      ],
+      "look": "potrero",
+      "background": "img/fondo-potrero.webp",
+      "rivals": [
+        "Los del Fondo",
+        "La Esquina",
+        "El Galpón",
+        "Villa Tranqui",
+        "Los Pibes del 5"
+      ],
+      "videos": true,
+      "prize": "Se desbloqueó la Zona 2: la canchita de barrio."
     },
     {
-     "name": "2do tiempo",
-     "seq": [
-      0,
-      2,
-      1,
-      6,
-      5,
-      7,
-      4,
-      10,
-      8,
-      9
-     ],
-     "shot": true
-    }
-   ],
-   "questions": "general",
-   "difficulty": [
-    1,
-    1,
-    2
-   ],
-   "look": "potrero",
-   "background": "img/fondo-potrero.webp",
-   "rivals": [
-    "Los del Fondo",
-    "La Esquina",
-    "El Galpón",
-    "Villa Tranqui",
-    "Los Pibes del 5"
-   ],
-   "videos": true,
-   "prize": "Se desbloqueó la Zona 2: la canchita de barrio."
-  },
-  {
-   "id": "z2",
-   "name": "Zona 2 · La canchita de barrio",
-   "sub": "Pasto ralo, alambrado y la primera tribunita · niveles 13 a 32",
-   "levels": 20,
-   "halves": [
-    {
-     "name": "1er tiempo",
-     "seq": [
-      0,
-      3,
-      4,
-      7,
-      5,
-      2,
-      1,
-      6,
-      8,
-      9,
-      10
-     ],
-     "shot": false
+      "id": "z2",
+      "name": "Zona 2 · La canchita de barrio",
+      "sub": "Pasto ralo, alambrado y la primera tribunita · niveles 13 a 32",
+      "levels": 20,
+      "halves": [
+        {
+          "name": "1er tiempo",
+          "seq": [
+            0,
+            3,
+            4,
+            7,
+            5,
+            2,
+            1,
+            6,
+            8,
+            9,
+            10
+          ],
+          "shot": false
+        },
+        {
+          "name": "2do tiempo",
+          "seq": [
+            0,
+            2,
+            1,
+            6,
+            5,
+            7,
+            4,
+            10,
+            8,
+            9
+          ],
+          "shot": true
+        }
+      ],
+      "questions": "general",
+      "difficulty": [
+        1,
+        2,
+        2
+      ],
+      "look": "barrio",
+      "background": "img/zonas/barrio.webp",
+      "rivals": [
+        "Social Unidos",
+        "La Placita",
+        "Juventud del Sur",
+        "El Alambrado",
+        "Deportivo Esquina"
+      ],
+      "videos": false,
+      "prize": "Se desbloqueó la Zona 3: el club de ascenso."
     },
     {
-     "name": "2do tiempo",
-     "seq": [
-      0,
-      2,
-      1,
-      6,
-      5,
-      7,
-      4,
-      10,
-      8,
-      9
-     ],
-     "shot": true
-    }
-   ],
-   "questions": "general",
-   "difficulty": [
-    1,
-    2,
-    2
-   ],
-   "look": "barrio",
-   "background": "img/zonas/barrio.webp",
-   "rivals": [
-    "Social Unidos",
-    "La Placita",
-    "Juventud del Sur",
-    "El Alambrado",
-    "Deportivo Esquina"
-   ],
-   "videos": false,
-   "prize": "Se desbloqueó la Zona 3: el club de ascenso."
-  },
-  {
-   "id": "z3",
-   "name": "Zona 3 · El club de ascenso",
-   "sub": "Tribunas de cemento y torres de luz · niveles 33 a 52",
-   "levels": 20,
-   "halves": [
-    {
-     "name": "1er tiempo",
-     "seq": [
-      0,
-      3,
-      4,
-      7,
-      5,
-      2,
-      1,
-      6,
-      8,
-      9,
-      10
-     ],
-     "shot": false
+      "id": "z3",
+      "name": "Zona 3 · El club de ascenso",
+      "sub": "Tribunas de cemento y torres de luz · niveles 33 a 52",
+      "levels": 20,
+      "halves": [
+        {
+          "name": "1er tiempo",
+          "seq": [
+            0,
+            3,
+            4,
+            7,
+            5,
+            2,
+            1,
+            6,
+            8,
+            9,
+            10
+          ],
+          "shot": false
+        },
+        {
+          "name": "2do tiempo",
+          "seq": [
+            0,
+            2,
+            1,
+            6,
+            5,
+            7,
+            4,
+            10,
+            8,
+            9
+          ],
+          "shot": true
+        }
+      ],
+      "questions": "general",
+      "difficulty": [
+        2,
+        2,
+        3
+      ],
+      "look": "ascenso",
+      "background": "img/zonas/ascenso.webp",
+      "rivals": [
+        "Atlético Ferroviario",
+        "Sportivo Puerto",
+        "Defensores del Oeste",
+        "Unión Molinera",
+        "Estrella del Norte"
+      ],
+      "videos": false,
+      "prize": "Se desbloqueó la Zona 4: primera división."
     },
     {
-     "name": "2do tiempo",
-     "seq": [
-      0,
-      2,
-      1,
-      6,
-      5,
-      7,
-      4,
-      10,
-      8,
-      9
-     ],
-     "shot": true
-    }
-   ],
-   "questions": "general",
-   "difficulty": [
-    2,
-    2,
-    3
-   ],
-   "look": "ascenso",
-   "background": "img/zonas/ascenso.webp",
-   "rivals": [
-    "Atlético Ferroviario",
-    "Sportivo Puerto",
-    "Defensores del Oeste",
-    "Unión Molinera",
-    "Estrella del Norte"
-   ],
-   "videos": false,
-   "prize": "Se desbloqueó la Zona 4: primera división."
-  },
-  {
-   "id": "z4",
-   "name": "Zona 4 · Primera división",
-   "sub": "Estadio lleno y papelitos · niveles 53 a 72",
-   "levels": 20,
-   "halves": [
-    {
-     "name": "1er tiempo",
-     "seq": [
-      0,
-      3,
-      4,
-      7,
-      5,
-      2,
-      1,
-      6,
-      8,
-      9,
-      10
-     ],
-     "shot": false
+      "id": "z4",
+      "name": "Zona 4 · Primera división",
+      "sub": "Estadio lleno y papelitos · niveles 53 a 72",
+      "levels": 20,
+      "halves": [
+        {
+          "name": "1er tiempo",
+          "seq": [
+            0,
+            3,
+            4,
+            7,
+            5,
+            2,
+            1,
+            6,
+            8,
+            9,
+            10
+          ],
+          "shot": false
+        },
+        {
+          "name": "2do tiempo",
+          "seq": [
+            0,
+            2,
+            1,
+            6,
+            5,
+            7,
+            4,
+            10,
+            8,
+            9
+          ],
+          "shot": true
+        }
+      ],
+      "questions": "general",
+      "difficulty": [
+        2,
+        3,
+        3
+      ],
+      "look": "primera",
+      "background": "img/zonas/primera.webp",
+      "rivals": [
+        "Racing del Plata",
+        "Real Capital",
+        "Club Ciudad",
+        "Deportivo Central",
+        "Atlético Metropolitano"
+      ],
+      "videos": false,
+      "prize": "Se desbloqueó la Zona 5: la copa continental."
     },
     {
-     "name": "2do tiempo",
-     "seq": [
-      0,
-      2,
-      1,
-      6,
-      5,
-      7,
-      4,
-      10,
-      8,
-      9
-     ],
-     "shot": true
-    }
-   ],
-   "questions": "general",
-   "difficulty": [
-    2,
-    3,
-    3
-   ],
-   "look": "primera",
-   "background": "img/zonas/primera.webp",
-   "rivals": [
-    "Racing del Plata",
-    "Real Capital",
-    "Club Ciudad",
-    "Deportivo Central",
-    "Atlético Metropolitano"
-   ],
-   "videos": false,
-   "prize": "Se desbloqueó la Zona 5: la copa continental."
-  },
-  {
-   "id": "z5",
-   "name": "Zona 5 · La copa continental",
-   "sub": "Noches de copa bajo los reflectores · niveles 73 a 92",
-   "levels": 20,
-   "halves": [
-    {
-     "name": "1er tiempo",
-     "seq": [
-      0,
-      3,
-      4,
-      7,
-      5,
-      2,
-      1,
-      6,
-      8,
-      9,
-      10
-     ],
-     "shot": false
+      "id": "z5",
+      "name": "Zona 5 · La copa continental",
+      "sub": "Noches de copa bajo los reflectores · niveles 73 a 92",
+      "levels": 20,
+      "halves": [
+        {
+          "name": "1er tiempo",
+          "seq": [
+            0,
+            3,
+            4,
+            7,
+            5,
+            2,
+            1,
+            6,
+            8,
+            9,
+            10
+          ],
+          "shot": false
+        },
+        {
+          "name": "2do tiempo",
+          "seq": [
+            0,
+            2,
+            1,
+            6,
+            5,
+            7,
+            4,
+            10,
+            8,
+            9
+          ],
+          "shot": true
+        }
+      ],
+      "questions": "general",
+      "difficulty": [
+        3,
+        3,
+        3
+      ],
+      "look": "copa",
+      "background": "img/zonas/copa.webp",
+      "rivals": [
+        "Los Gigantes de América",
+        "Tigres del Pacífico",
+        "Cóndores Andinos",
+        "Leones del Caribe",
+        "Pumas del Altiplano"
+      ],
+      "videos": false,
+      "prize": "Se desbloqueó la Zona 6: la final del mundo."
     },
     {
-     "name": "2do tiempo",
-     "seq": [
-      0,
-      2,
-      1,
-      6,
-      5,
-      7,
-      4,
-      10,
-      8,
-      9
-     ],
-     "shot": true
+      "id": "z6",
+      "name": "Zona 6 · La final del mundo",
+      "sub": "El partido más grande de todos · niveles 93 a 112",
+      "levels": 20,
+      "halves": [
+        {
+          "name": "1er tiempo",
+          "seq": [
+            0,
+            3,
+            4,
+            7,
+            5,
+            2,
+            1,
+            6,
+            8,
+            9,
+            10
+          ],
+          "shot": false
+        },
+        {
+          "name": "2do tiempo",
+          "seq": [
+            0,
+            2,
+            1,
+            6,
+            5,
+            7,
+            4,
+            10,
+            8,
+            9
+          ],
+          "shot": true
+        }
+      ],
+      "questions": "general",
+      "difficulty": [
+        3,
+        3,
+        3
+      ],
+      "look": "mundial",
+      "background": "img/zonas/mundial.webp",
+      "rivals": [
+        "Selección del Norte",
+        "Selección del Este",
+        "Selección de las Islas",
+        "Selección del Desierto",
+        "Selección del Hielo"
+      ],
+      "videos": false,
+      "prize": "¡Sos campeón del mundo!"
     }
-   ],
-   "questions": "general",
-   "difficulty": [
-    3,
-    3,
-    3
-   ],
-   "look": "copa",
-   "background": "img/zonas/copa.webp",
-   "rivals": [
-    "Los Gigantes de América",
-    "Tigres del Pacífico",
-    "Cóndores Andinos",
-    "Leones del Caribe",
-    "Pumas del Altiplano"
-   ],
-   "videos": false,
-   "prize": "Se desbloqueó la Zona 6: la final del mundo."
-  },
-  {
-   "id": "z6",
-   "name": "Zona 6 · La final del mundo",
-   "sub": "El partido más grande de todos · niveles 93 a 112",
-   "levels": 20,
-   "halves": [
-    {
-     "name": "1er tiempo",
-     "seq": [
-      0,
-      3,
-      4,
-      7,
-      5,
-      2,
-      1,
-      6,
-      8,
-      9,
-      10
-     ],
-     "shot": false
-    },
-    {
-     "name": "2do tiempo",
-     "seq": [
-      0,
-      2,
-      1,
-      6,
-      5,
-      7,
-      4,
-      10,
-      8,
-      9
-     ],
-     "shot": true
-    }
-   ],
-   "questions": "general",
-   "difficulty": [
-    3,
-    3,
-    3
-   ],
-   "look": "mundial",
-   "background": "img/zonas/mundial.webp",
-   "rivals": [
-    "Selección del Norte",
-    "Selección del Este",
-    "Selección de las Islas",
-    "Selección del Desierto",
-    "Selección del Hielo"
-   ],
-   "videos": false,
-   "prize": "¡Sos campeón del mundo!"
-  }
- ],
- "local": {
-  "AR": {
-   "name": "Mi fútbol · Argentina",
-   "sub": "Clubes, apodos e ídolos de acá",
-   "levels": 6,
-   "seq": [
-    0,
-    3,
-    5,
-    7,
-    10,
-    9
-   ],
-   "questions": "local.AR"
-  }
- },
- "perQ": 15,
- "pause": 2000,
- "interstitial": {
-  "every": 3,
-  "fromLevel": 6
- },
- "kits": {
-  "us": [
-   "#3aa0e6",
-   "#f4f4f4",
-   "#1f6fa8"
   ],
-  "usgk": [
-   "#ffc83a",
-   "#1a1020",
-   "#c9921a"
-  ],
-  "them": [
-   "#e2453c",
-   "#1a1020",
-   "#9b2b25"
-  ],
-  "themgk": [
-   "#7bd35a",
-   "#1a1020",
-   "#4a9a30"
-  ]
- },
- "art": {
-  "style": "shonen",
-  "cover": "img/portada.webp",
-  "background": "img/fondo-potrero.webp",
-  "sprites": {
-   "us": [
-    "img/companero.webp",
-    0.679
-   ],
-   "usgk": [
-    "img/arquero-propio.webp",
-    0.783
-   ],
-   "them": [
-    "img/rival.webp",
-    0.679
-   ],
-   "themgk": [
-    "img/arquero.webp",
-    0.783
-   ],
-   "kick": [
-    "img/jugador-pateando.webp",
-    0.612
-   ]
+  "local": {
+    "AR": {
+      "name": "Mi fútbol · Argentina",
+      "sub": "Clubes, apodos e ídolos de acá",
+      "levels": 6,
+      "seq": [
+        0,
+        3,
+        5,
+        7,
+        10,
+        9
+      ],
+      "questions": "local.AR"
+    }
   },
+  "perQ": 15,
+  "pause": 2000,
+  "interstitial": {
+    "every": 3,
+    "fromLevel": 6
+  },
+  "kits": {
+    "us": [
+      "#3aa0e6",
+      "#f4f4f4",
+      "#1f6fa8"
+    ],
+    "usgk": [
+      "#ffc83a",
+      "#1a1020",
+      "#c9921a"
+    ],
+    "them": [
+      "#e2453c",
+      "#1a1020",
+      "#9b2b25"
+    ],
+    "themgk": [
+      "#7bd35a",
+      "#1a1020",
+      "#4a9a30"
+    ]
+  },
+  "art": {
+    "style": "shonen",
+    "cover": "img/portada.webp",
+    "background": "img/fondo-potrero.webp",
+    "sprites": {
+      "us": [
+        "img/companero.webp",
+        0.679
+      ],
+      "usgk": [
+        "img/arquero-propio.webp",
+        0.783
+      ],
+      "them": [
+        "img/rival.webp",
+        0.679
+      ],
+      "themgk": [
+        "img/arquero.webp",
+        0.783
+      ],
+      "kick": [
+        "img/jugador-pateando.webp",
+        0.612
+      ]
+    },
+    "players": [
+      [
+        "img/jugadores/j1.webp",
+        0.492,
+        "Pelo en punta"
+      ],
+      [
+        "img/jugadores/j2.webp",
+        0.45,
+        "Rubio de colita"
+      ],
+      [
+        "img/jugadores/j3.webp",
+        0.572,
+        "Afro"
+      ],
+      [
+        "img/jugadores/j4.webp",
+        0.514,
+        "Rulos"
+      ],
+      [
+        "img/jugadores/j5.webp",
+        0.486,
+        "Colorado"
+      ],
+      [
+        "img/jugadores/j6.webp",
+        0.483,
+        "Vincha"
+      ],
+      [
+        "img/jugadores/j7.webp",
+        0.547,
+        "Trencitas"
+      ],
+      [
+        "img/jugadores/j8.webp",
+        0.525,
+        "Flequillo"
+      ],
+      [
+        "img/jugadores/j9.webp",
+        0.392,
+        "Cola de caballo"
+      ],
+      [
+        "img/jugadores/j10.webp",
+        0.45,
+        "Melenita"
+      ]
+    ],
+    "colors": [
+      [
+        "Celeste",
+        "#3aa0e6"
+      ],
+      [
+        "Azul",
+        "#2547b8"
+      ],
+      [
+        "Rojo",
+        "#e2453c"
+      ],
+      [
+        "Bordó",
+        "#7a1f2b"
+      ],
+      [
+        "Amarillo",
+        "#ffc83a"
+      ],
+      [
+        "Naranja",
+        "#f28a2e"
+      ],
+      [
+        "Verde",
+        "#3fae5a"
+      ],
+      [
+        "Violeta",
+        "#7a4bc9"
+      ],
+      [
+        "Rosa",
+        "#ef6fa8"
+      ],
+      [
+        "Blanco",
+        "#f2f2f2"
+      ],
+      [
+        "Negro",
+        "#2e2e33"
+      ]
+    ],
+    "me": {
+      "base": 0,
+      "color": "#3aa0e6",
+      "num": 10,
+      "name": "Vos"
+    },
+    "rivalAlt": "#f2f2f2",
+    "videos": {
+      "goal": {
+        "src": "video/gol.mp4",
+        "poster": "video/gol-poster.webp"
+      },
+      "save": {
+        "src": "video/atajada.mp4",
+        "poster": "video/atajada-poster.webp"
+      },
+      "passA": {
+        "src": "video/pase-corto.mp4",
+        "poster": "video/pase-corto-poster.webp"
+      },
+      "passB": {
+        "src": "video/pase-largo.mp4",
+        "poster": "video/pase-largo-poster.webp"
+      }
+    },
+    "rigs": {
+      "0": {
+        "size": [
+          177,
+          360
+        ],
+        "parts": {
+          "torso": {
+            "box": [
+              47,
+              56,
+              81,
+              169
+            ],
+            "pivot": [
+              88,
+              215
+            ]
+          },
+          "head": {
+            "box": [
+              61,
+              0,
+              55,
+              63
+            ],
+            "pivot": [
+              88,
+              58
+            ]
+          },
+          "uaL": {
+            "box": [
+              19,
+              61,
+              41,
+              82
+            ],
+            "pivot": [
+              48,
+              82
+            ]
+          },
+          "faL": {
+            "box": [
+              14,
+              133,
+              36,
+              81
+            ],
+            "pivot": [
+              31,
+              132
+            ]
+          },
+          "uaR": {
+            "box": [
+              118,
+              61,
+              38,
+              80
+            ],
+            "pivot": [
+              130,
+              82
+            ]
+          },
+          "faR": {
+            "box": [
+              126,
+              133,
+              33,
+              81
+            ],
+            "pivot": [
+              146,
+              132
+            ]
+          },
+          "thL": {
+            "box": [
+              23,
+              189,
+              48,
+              76
+            ],
+            "pivot": [
+              62,
+              210
+            ]
+          },
+          "shL": {
+            "box": [
+              0,
+              251,
+              55,
+              109
+            ],
+            "pivot": [
+              42,
+              248
+            ]
+          },
+          "thR": {
+            "box": [
+              106,
+              190,
+              47,
+              75
+            ],
+            "pivot": [
+              114,
+              210
+            ]
+          },
+          "shR": {
+            "box": [
+              121,
+              251,
+              56,
+              109
+            ],
+            "pivot": [
+              134,
+              248
+            ]
+          }
+        }
+      },
+      "1": {
+        "size": [
+          162,
+          360
+        ],
+        "parts": {
+          "torso": {
+            "box": [
+              43,
+              47,
+              74,
+              176
+            ],
+            "pivot": [
+              79,
+              210
+            ]
+          },
+          "head": {
+            "box": [
+              42,
+              0,
+              67,
+              66
+            ],
+            "pivot": [
+              85,
+              58
+            ]
+          },
+          "uaL": {
+            "box": [
+              15,
+              45,
+              37,
+              90
+            ],
+            "pivot": [
+              38,
+              78
+            ]
+          },
+          "faL": {
+            "box": [
+              15,
+              126,
+              32,
+              75
+            ],
+            "pivot": [
+              25,
+              125
+            ]
+          },
+          "thL": {
+            "box": [
+              17,
+              188,
+              49,
+              63
+            ],
+            "pivot": [
+              55,
+              208
+            ]
+          },
+          "shL": {
+            "box": [
+              0,
+              238,
+              50,
+              122
+            ],
+            "pivot": [
+              40,
+              236
+            ]
+          },
+          "uaR": {
+            "box": [
+              102,
+              64,
+              24,
+              72
+            ],
+            "pivot": [
+              110,
+              78
+            ]
+          },
+          "faR": {
+            "box": [
+              110,
+              126,
+              31,
+              76
+            ],
+            "pivot": [
+              122,
+              125
+            ]
+          },
+          "thR": {
+            "box": [
+              94,
+              187,
+              39,
+              66
+            ],
+            "pivot": [
+              105,
+              208
+            ]
+          },
+          "shR": {
+            "box": [
+              103,
+              239,
+              59,
+              115
+            ],
+            "pivot": [
+              118,
+              236
+            ]
+          }
+        }
+      },
+      "2": {
+        "size": [
+          206,
+          360
+        ],
+        "parts": {
+          "torso": {
+            "box": [
+              48,
+              33,
+              116,
+              193
+            ],
+            "pivot": [
+              108,
+              200
+            ]
+          },
+          "head": {
+            "box": [
+              78,
+              0,
+              50,
+              50
+            ],
+            "pivot": [
+              108,
+              50
+            ]
+          },
+          "uaL": {
+            "box": [
+              17,
+              50,
+              58,
+              86
+            ],
+            "pivot": [
+              68,
+              70
+            ]
+          },
+          "faL": {
+            "box": [
+              4,
+              127,
+              54,
+              85
+            ],
+            "pivot": [
+              45,
+              130
+            ]
+          },
+          "thL": {
+            "box": [
+              16,
+              187,
+              68,
+              64
+            ],
+            "pivot": [
+              80,
+              198
+            ]
+          },
+          "shL": {
+            "box": [
+              0,
+              242,
+              59,
+              112
+            ],
+            "pivot": [
+              55,
+              240
+            ]
+          },
+          "uaR": {
+            "box": [
+              143,
+              56,
+              50,
+              84
+            ],
+            "pivot": [
+              150,
+              70
+            ]
+          },
+          "faR": {
+            "box": [
+              161,
+              131,
+              36,
+              74
+            ],
+            "pivot": [
+              170,
+              130
+            ]
+          },
+          "thR": {
+            "box": [
+              133,
+              183,
+              56,
+              74
+            ],
+            "pivot": [
+              140,
+              198
+            ]
+          },
+          "shR": {
+            "box": [
+              150,
+              242,
+              56,
+              118
+            ],
+            "pivot": [
+              160,
+              240
+            ]
+          }
+        }
+      },
+      "3": {
+        "size": [
+          185,
+          360
+        ],
+        "parts": {
+          "torso": {
+            "box": [
+              44,
+              50,
+              96,
+              173
+            ],
+            "pivot": [
+              92,
+              210
+            ]
+          },
+          "head": {
+            "box": [
+              50,
+              0,
+              81,
+              65
+            ],
+            "pivot": [
+              92,
+              62
+            ]
+          },
+          "uaL": {
+            "box": [
+              23,
+              64,
+              41,
+              82
+            ],
+            "pivot": [
+              55,
+              80
+            ]
+          },
+          "faL": {
+            "box": [
+              13,
+              136,
+              38,
+              74
+            ],
+            "pivot": [
+              40,
+              135
+            ]
+          },
+          "thL": {
+            "box": [
+              21,
+              194,
+              54,
+              65
+            ],
+            "pivot": [
+              70,
+              208
+            ]
+          },
+          "shL": {
+            "box": [
+              0,
+              243,
+              58,
+              110
+            ],
+            "pivot": [
+              45,
+              240
+            ]
+          },
+          "uaR": {
+            "box": [
+              124,
+              65,
+              47,
+              83
+            ],
+            "pivot": [
+              135,
+              80
+            ]
+          },
+          "faR": {
+            "box": [
+              134,
+              136,
+              38,
+              73
+            ],
+            "pivot": [
+              150,
+              135
+            ]
+          },
+          "thR": {
+            "box": [
+              113,
+              188,
+              51,
+              71
+            ],
+            "pivot": [
+              120,
+              208
+            ]
+          },
+          "shR": {
+            "box": [
+              131,
+              242,
+              54,
+              118
+            ],
+            "pivot": [
+              145,
+              240
+            ]
+          }
+        }
+      },
+      "4": {
+        "size": [
+          175,
+          360
+        ],
+        "parts": {
+          "torso": {
+            "box": [
+              47,
+              61,
+              78,
+              169
+            ],
+            "pivot": [
+              85,
+              215
+            ]
+          },
+          "head": {
+            "box": [
+              46,
+              0,
+              67,
+              67
+            ],
+            "pivot": [
+              85,
+              60
+            ]
+          },
+          "uaL": {
+            "box": [
+              24,
+              61,
+              39,
+              86
+            ],
+            "pivot": [
+              52,
+              78
+            ]
+          },
+          "faL": {
+            "box": [
+              10,
+              136,
+              44,
+              80
+            ],
+            "pivot": [
+              40,
+              135
+            ]
+          },
+          "thL": {
+            "box": [
+              20,
+              196,
+              54,
+              64
+            ],
+            "pivot": [
+              65,
+              213
+            ]
+          },
+          "shL": {
+            "box": [
+              0,
+              247,
+              54,
+              105
+            ],
+            "pivot": [
+              45,
+              245
+            ]
+          },
+          "uaR": {
+            "box": [
+              112,
+              62,
+              43,
+              83
+            ],
+            "pivot": [
+              125,
+              78
+            ]
+          },
+          "faR": {
+            "box": [
+              123,
+              136,
+              33,
+              71
+            ],
+            "pivot": [
+              140,
+              135
+            ]
+          },
+          "thR": {
+            "box": [
+              99,
+              189,
+              50,
+              75
+            ],
+            "pivot": [
+              115,
+              213
+            ]
+          },
+          "shR": {
+            "box": [
+              117,
+              248,
+              58,
+              112
+            ],
+            "pivot": [
+              130,
+              245
+            ]
+          }
+        }
+      },
+      "5": {
+        "size": [
+          174,
+          360
+        ],
+        "parts": {
+          "torso": {
+            "box": [
+              37,
+              45,
+              99,
+              184
+            ],
+            "pivot": [
+              88,
+              210
+            ]
+          },
+          "head": {
+            "box": [
+              58,
+              0,
+              54,
+              59
+            ],
+            "pivot": [
+              85,
+              55
+            ]
+          },
+          "uaL": {
+            "box": [
+              15,
+              55,
+              41,
+              87
+            ],
+            "pivot": [
+              45,
+              80
+            ]
+          },
+          "faL": {
+            "box": [
+              4,
+              134,
+              42,
+              72
+            ],
+            "pivot": [
+              35,
+              135
+            ]
+          },
+          "thL": {
+            "box": [
+              15,
+              189,
+              54,
+              66
+            ],
+            "pivot": [
+              60,
+              208
+            ]
+          },
+          "shL": {
+            "box": [
+              0,
+              238,
+              57,
+              108
+            ],
+            "pivot": [
+              30,
+              235
+            ]
+          },
+          "uaR": {
+            "box": [
+              121,
+              55,
+              45,
+              88
+            ],
+            "pivot": [
+              130,
+              80
+            ]
+          },
+          "faR": {
+            "box": [
+              130,
+              136,
+              36,
+              69
+            ],
+            "pivot": [
+              145,
+              135
+            ]
+          },
+          "thR": {
+            "box": [
+              108,
+              187,
+              49,
+              72
+            ],
+            "pivot": [
+              120,
+              208
+            ]
+          },
+          "shR": {
+            "box": [
+              122,
+              242,
+              52,
+              118
+            ],
+            "pivot": [
+              135,
+              240
+            ]
+          }
+        }
+      },
+      "6": {
+        "size": [
+          197,
+          360
+        ],
+        "parts": {
+          "torso": {
+            "box": [
+              48,
+              44,
+              105,
+              183
+            ],
+            "pivot": [
+              100,
+              210
+            ]
+          },
+          "head": {
+            "box": [
+              78,
+              0,
+              50,
+              55
+            ],
+            "pivot": [
+              100,
+              50
+            ]
+          },
+          "uaL": {
+            "box": [
+              33,
+              56,
+              36,
+              86
+            ],
+            "pivot": [
+              60,
+              75
+            ]
+          },
+          "faL": {
+            "box": [
+              18,
+              131,
+              34,
+              69
+            ],
+            "pivot": [
+              40,
+              130
+            ]
+          },
+          "thL": {
+            "box": [
+              33,
+              185,
+              43,
+              62
+            ],
+            "pivot": [
+              65,
+              208
+            ]
+          },
+          "shL": {
+            "box": [
+              16,
+              231,
+              62,
+              125
+            ],
+            "pivot": [
+              45,
+              228
+            ]
+          },
+          "uaR": {
+            "box": [
+              132,
+              51,
+              52,
+              91
+            ],
+            "pivot": [
+              140,
+              75
+            ]
+          },
+          "faR": {
+            "box": [
+              147,
+              131,
+              44,
+              67
+            ],
+            "pivot": [
+              165,
+              130
+            ]
+          },
+          "thR": {
+            "box": [
+              126,
+              182,
+              46,
+              72
+            ],
+            "pivot": [
+              140,
+              208
+            ]
+          },
+          "shR": {
+            "box": [
+              138,
+              238,
+              59,
+              122
+            ],
+            "pivot": [
+              150,
+              235
+            ]
+          }
+        }
+      },
+      "7": {
+        "size": [
+          189,
+          360
+        ],
+        "parts": {
+          "torso": {
+            "box": [
+              52,
+              54,
+              86,
+              169
+            ],
+            "pivot": [
+              95,
+              220
+            ]
+          },
+          "head": {
+            "box": [
+              64,
+              0,
+              59,
+              62
+            ],
+            "pivot": [
+              93,
+              55
+            ]
+          },
+          "uaL": {
+            "box": [
+              26,
+              59,
+              42,
+              80
+            ],
+            "pivot": [
+              55,
+              78
+            ]
+          },
+          "faL": {
+            "box": [
+              18,
+              131,
+              42,
+              79
+            ],
+            "pivot": [
+              45,
+              130
+            ]
+          },
+          "thL": {
+            "box": [
+              28,
+              194,
+              50,
+              64
+            ],
+            "pivot": [
+              65,
+              218
+            ]
+          },
+          "shL": {
+            "box": [
+              0,
+              247,
+              60,
+              113
+            ],
+            "pivot": [
+              55,
+              245
+            ]
+          },
+          "uaR": {
+            "box": [
+              123,
+              60,
+              39,
+              79
+            ],
+            "pivot": [
+              135,
+              78
+            ]
+          },
+          "faR": {
+            "box": [
+              132,
+              131,
+              38,
+              80
+            ],
+            "pivot": [
+              145,
+              130
+            ]
+          },
+          "thR": {
+            "box": [
+              110,
+              197,
+              51,
+              66
+            ],
+            "pivot": [
+              120,
+              218
+            ]
+          },
+          "shR": {
+            "box": [
+              130,
+              248,
+              59,
+              112
+            ],
+            "pivot": [
+              140,
+              245
+            ]
+          }
+        }
+      },
+      "8": {
+        "size": [
+          141,
+          360
+        ],
+        "parts": {
+          "torso": {
+            "box": [
+              35,
+              62,
+              73,
+              167
+            ],
+            "pivot": [
+              72,
+              205
+            ]
+          },
+          "head": {
+            "box": [
+              39,
+              0,
+              73,
+              70
+            ],
+            "pivot": [
+              72,
+              62
+            ]
+          },
+          "uaL": {
+            "box": [
+              17,
+              71,
+              32,
+              75
+            ],
+            "pivot": [
+              40,
+              85
+            ]
+          },
+          "faL": {
+            "box": [
+              6,
+              136,
+              36,
+              69
+            ],
+            "pivot": [
+              30,
+              135
+            ]
+          },
+          "thL": {
+            "box": [
+              19,
+              187,
+              40,
+              76
+            ],
+            "pivot": [
+              50,
+              203
+            ]
+          },
+          "shL": {
+            "box": [
+              0,
+              248,
+              50,
+              111
+            ],
+            "pivot": [
+              30,
+              245
+            ]
+          },
+          "uaR": {
+            "box": [
+              97,
+              70,
+              19,
+              75
+            ],
+            "pivot": [
+              105,
+              85
+            ]
+          },
+          "faR": {
+            "box": [
+              102,
+              136,
+              18,
+              61
+            ],
+            "pivot": [
+              112,
+              135
+            ]
+          },
+          "thR": {
+            "box": [
+              77,
+              188,
+              40,
+              76
+            ],
+            "pivot": [
+              95,
+              203
+            ]
+          },
+          "shR": {
+            "box": [
+              90,
+              248,
+              51,
+              112
+            ],
+            "pivot": [
+              110,
+              245
+            ]
+          }
+        }
+      },
+      "9": {
+        "size": [
+          162,
+          360
+        ],
+        "parts": {
+          "torso": {
+            "box": [
+              40,
+              66,
+              81,
+              139
+            ],
+            "pivot": [
+              80,
+              200
+            ]
+          },
+          "head": {
+            "box": [
+              43,
+              0,
+              71,
+              71
+            ],
+            "pivot": [
+              80,
+              60
+            ]
+          },
+          "uaL": {
+            "box": [
+              22,
+              64,
+              35,
+              80
+            ],
+            "pivot": [
+              45,
+              85
+            ]
+          },
+          "faL": {
+            "box": [
+              14,
+              131,
+              33,
+              53
+            ],
+            "pivot": [
+              30,
+              130
+            ]
+          },
+          "thL": {
+            "box": [
+              23,
+              174,
+              49,
+              81
+            ],
+            "pivot": [
+              55,
+              198
+            ]
+          },
+          "shL": {
+            "box": [
+              0,
+              243,
+              52,
+              117
+            ],
+            "pivot": [
+              40,
+              240
+            ]
+          },
+          "uaR": {
+            "box": [
+              105,
+              64,
+              35,
+              80
+            ],
+            "pivot": [
+              118,
+              85
+            ]
+          },
+          "faR": {
+            "box": [
+              114,
+              131,
+              33,
+              53
+            ],
+            "pivot": [
+              130,
+              130
+            ]
+          },
+          "thR": {
+            "box": [
+              90,
+              174,
+              47,
+              83
+            ],
+            "pivot": [
+              105,
+              198
+            ]
+          },
+          "shR": {
+            "box": [
+              111,
+              243,
+              51,
+              117
+            ],
+            "pivot": [
+              125,
+              240
+            ]
+          }
+        }
+      }
+    }
+  },
+  "looks": {
+    "potrero": {
+      "dirt": "#c98a4e",
+      "dirt2": "#a86a35",
+      "dirt3": "#d89a5c",
+      "grass": "#7aa04a",
+      "sky1": "#ffb36b",
+      "sky2": "#ffd9a0",
+      "back": "barrio"
+    },
+    "barrio": {
+      "dirt": "#8fb55a",
+      "dirt2": "#6f8f42",
+      "dirt3": "#a3c46a",
+      "grass": "#c9a066",
+      "sky1": "#7cc4f0",
+      "sky2": "#cfeaff",
+      "back": "barrio"
+    },
+    "ascenso": {
+      "dirt": "#6fa44f",
+      "dirt2": "#557f3c",
+      "dirt3": "#7db35b",
+      "grass": "#a8b86a",
+      "sky1": "#9aa9b8",
+      "sky2": "#d4dbe2",
+      "back": "tribuna"
+    },
+    "primera": {
+      "dirt": "#3f9b4a",
+      "dirt2": "#2f7a39",
+      "dirt3": "#4bab56",
+      "grass": "#5cbc66",
+      "sky1": "#ff9a6b",
+      "sky2": "#ffd1a0",
+      "back": "tribuna"
+    },
+    "copa": {
+      "dirt": "#2f8f4a",
+      "dirt2": "#226b36",
+      "dirt3": "#3a9f55",
+      "grass": "#48b062",
+      "sky1": "#141a3a",
+      "sky2": "#2b3a72",
+      "back": "tribuna"
+    },
+    "mundial": {
+      "dirt": "#2b8a45",
+      "dirt2": "#1f6633",
+      "dirt3": "#36994f",
+      "grass": "#45aa5e",
+      "sky1": "#0d1030",
+      "sky2": "#3a2a6a",
+      "back": "tribuna"
+    }
+  },
+  "chat": [
+    "👋 ¡Hola!",
+    "🔥 ¡Vamos!",
+    "😎 Te voy a ganar",
+    "😅 ¡Qué difícil!",
+    "👏 ¡Buena!",
+    "⚽ ¡Golazo!",
+    "🤝 Buen partido",
+    "🔁 ¿Revancha?",
+    "⏰ ¡Dale, te toca!",
+    "😂 Jajaja",
+    "😱 ¡No puede ser!",
+    "🏆 ¡Campeón!"
+  ],
+  "testTools": true,
+  "adCoins": 100,
   "players": [
-   [
-    "img/jugadores/j1.webp",
-    0.492,
-    "Pelo en punta"
-   ],
-   [
-    "img/jugadores/j2.webp",
-    0.45,
-    "Rubio de colita"
-   ],
-   [
-    "img/jugadores/j3.webp",
-    0.572,
-    "Afro"
-   ],
-   [
-    "img/jugadores/j4.webp",
-    0.514,
-    "Rulos"
-   ],
-   [
-    "img/jugadores/j5.webp",
-    0.486,
-    "Colorado"
-   ],
-   [
-    "img/jugadores/j6.webp",
-    0.483,
-    "Vincha"
-   ],
-   [
-    "img/jugadores/j7.webp",
-    0.547,
-    "Trencitas"
-   ],
-   [
-    "img/jugadores/j8.webp",
-    0.525,
-    "Flequillo"
-   ],
-   [
-    "img/jugadores/j9.webp",
-    0.392,
-    "Cola de caballo"
-   ],
-   [
-    "img/jugadores/j10.webp",
-    0.45,
-    "Melenita"
-   ]
+    {
+      "img": "j1",
+      "pos": 3,
+      "pow": "ff",
+      "ovr": [
+        62,
+        72,
+        82
+      ]
+    },
+    {
+      "img": "j2",
+      "pos": 2,
+      "pow": "t10",
+      "ovr": [
+        63,
+        75,
+        84
+      ]
+    },
+    {
+      "img": "j3",
+      "pos": 1,
+      "pow": "sw",
+      "ovr": [
+        64,
+        78,
+        86
+      ]
+    },
+    {
+      "img": "j4",
+      "pos": 2,
+      "pow": "x2",
+      "ovr": [
+        65,
+        74,
+        88
+      ]
+    },
+    {
+      "img": "j5",
+      "pos": 3,
+      "pow": "t10",
+      "ovr": [
+        66,
+        77,
+        90
+      ]
+    },
+    {
+      "img": "j6",
+      "pos": 1,
+      "pow": "ff",
+      "ovr": [
+        62,
+        73,
+        83
+      ]
+    },
+    {
+      "img": "j7",
+      "pos": 2,
+      "pow": "sw",
+      "ovr": [
+        63,
+        76,
+        85
+      ]
+    },
+    {
+      "img": "j8",
+      "pos": 0,
+      "pow": "x2",
+      "ovr": [
+        64,
+        72,
+        87
+      ]
+    },
+    {
+      "img": "j9",
+      "pos": 3,
+      "pow": "sw",
+      "ovr": [
+        65,
+        75,
+        89
+      ]
+    },
+    {
+      "img": "j10",
+      "pos": 2,
+      "pow": "ff",
+      "ovr": [
+        66,
+        78,
+        82
+      ]
+    }
   ],
-  "colors": [
-   [
-    "Celeste",
-    "#3aa0e6"
-   ],
-   [
-    "Azul",
-    "#2547b8"
-   ],
-   [
-    "Rojo",
-    "#e2453c"
-   ],
-   [
-    "Bordó",
-    "#7a1f2b"
-   ],
-   [
-    "Amarillo",
-    "#ffc83a"
-   ],
-   [
-    "Naranja",
-    "#f28a2e"
-   ],
-   [
-    "Verde",
-    "#3fae5a"
-   ],
-   [
-    "Violeta",
-    "#7a4bc9"
-   ],
-   [
-    "Rosa",
-    "#ef6fa8"
-   ],
-   [
-    "Blanco",
-    "#f2f2f2"
-   ],
-   [
-    "Negro",
-    "#2e2e33"
-   ]
-  ],
-  "me": {
-   "base": 0,
-   "color": "#3aa0e6",
-   "num": 10,
-   "name": "Vos"
-  },
-  "rivalAlt": "#f2f2f2",
-  "videos": {
-   "goal": {
-    "src": "video/gol.mp4",
-    "poster": "video/gol-poster.webp"
-   },
-   "save": {
-    "src": "video/atajada.mp4",
-    "poster": "video/atajada-poster.webp"
-   },
-   "passA": {
-    "src": "video/pase-corto.mp4",
-    "poster": "video/pase-corto-poster.webp"
-   },
-   "passB": {
-    "src": "video/pase-largo.mp4",
-    "poster": "video/pase-largo-poster.webp"
-   }
-  },
-  "rigs": {
-   "0": {
-    "size": [
-     177,
-     360
+  "packPrice": 150,
+  "bots": {
+    "es": [
+      [
+        "Martín",
+        "Lucas",
+        "Sofi",
+        "Valen",
+        "Tomi",
+        "Agus",
+        "Juli",
+        "Nico",
+        "Facu",
+        "Cami",
+        "Mati",
+        "Lauti",
+        "Santi",
+        "Fran",
+        "Rocío",
+        "Brenda",
+        "Gonza",
+        "Thiago",
+        "Benja",
+        "Mica",
+        "Lean",
+        "Eze",
+        "Flor",
+        "Joaco",
+        "Maxi",
+        "Pato",
+        "Belu",
+        "Nahue"
+      ],
+      [
+        "gomez",
+        "fernandez",
+        "lopez",
+        "diaz",
+        "perez",
+        "romero",
+        "sosa",
+        "acosta",
+        "benitez",
+        "rios",
+        "medina",
+        "herrera"
+      ],
+      [
+        "ElTaladro",
+        "ZurdoMagico",
+        "PibeDeBarrio",
+        "Muralla",
+        "CañoYGol",
+        "Chilena",
+        "Golazo",
+        "ElRolo",
+        "Bichito",
+        "Patadon",
+        "TodoCorazon",
+        "Picante",
+        "Tanito",
+        "Volante5",
+        "Garra",
+        "Elmago",
+        "SinFrenos",
+        "Gambeta",
+        "PalomitaFC",
+        "Tribunero",
+        "Cabezazo",
+        "Tiki_Taka",
+        "Potrerito",
+        "Cebollita",
+        "Guapo",
+        "Mate_y_gol",
+        "Elloco",
+        "Fideo"
+      ]
     ],
-    "parts": {
-     "torso": {
-      "box": [
-       47,
-       56,
-       81,
-       169
+    "esES": [
+      [
+        "Álvaro",
+        "Pablo",
+        "Lucía",
+        "Javi",
+        "Sergio",
+        "Marta",
+        "Dani",
+        "Iker",
+        "Hugo",
+        "Carla",
+        "Adri",
+        "Raúl",
+        "Paula",
+        "Rubén",
+        "Nerea",
+        "Unai"
       ],
-      "pivot": [
-       88,
-       215
-      ]
-     },
-     "head": {
-      "box": [
-       61,
-       0,
-       55,
-       63
+      [
+        "garcia",
+        "martin",
+        "sanchez",
+        "ruiz",
+        "moreno",
+        "navarro",
+        "torres",
+        "gil"
       ],
-      "pivot": [
-       88,
-       58
+      [
+        "ElTaladro",
+        "Zurdazo",
+        "Muro",
+        "Tiki_Taka",
+        "Golazo",
+        "Chilena",
+        "Pichichi",
+        "Crack",
+        "Sinfreno",
+        "Remontada",
+        "Cabezazo",
+        "Panenka",
+        "Rabona",
+        "Elmago",
+        "Elcapi",
+        "Recreativo",
+        "Mister",
+        "Pachanga",
+        "Fenomeno",
+        "Barriobajo"
       ]
-     },
-     "uaL": {
-      "box": [
-       19,
-       61,
-       41,
-       82
-      ],
-      "pivot": [
-       48,
-       82
-      ]
-     },
-     "faL": {
-      "box": [
-       14,
-       133,
-       36,
-       81
-      ],
-      "pivot": [
-       31,
-       132
-      ]
-     },
-     "uaR": {
-      "box": [
-       118,
-       61,
-       38,
-       80
-      ],
-      "pivot": [
-       130,
-       82
-      ]
-     },
-     "faR": {
-      "box": [
-       126,
-       133,
-       33,
-       81
-      ],
-      "pivot": [
-       146,
-       132
-      ]
-     },
-     "thL": {
-      "box": [
-       23,
-       189,
-       48,
-       76
-      ],
-      "pivot": [
-       62,
-       210
-      ]
-     },
-     "shL": {
-      "box": [
-       0,
-       251,
-       55,
-       109
-      ],
-      "pivot": [
-       42,
-       248
-      ]
-     },
-     "thR": {
-      "box": [
-       106,
-       190,
-       47,
-       75
-      ],
-      "pivot": [
-       114,
-       210
-      ]
-     },
-     "shR": {
-      "box": [
-       121,
-       251,
-       56,
-       109
-      ],
-      "pivot": [
-       134,
-       248
-      ]
-     }
-    }
-   },
-   "1": {
-    "size": [
-     162,
-     360
     ],
-    "parts": {
-     "torso": {
-      "box": [
-       43,
-       47,
-       74,
-       176
+    "en": [
+      [
+        "Jake",
+        "Ollie",
+        "Charlie",
+        "Liam",
+        "Ellie",
+        "Harry",
+        "Mia",
+        "Josh",
+        "Callum",
+        "Ryan",
+        "Amy",
+        "Tyler",
+        "Jack",
+        "Megan",
+        "Kyle",
+        "Ben"
       ],
-      "pivot": [
-       79,
-       210
-      ]
-     },
-     "head": {
-      "box": [
-       42,
-       0,
-       67,
-       66
+      [
+        "smith",
+        "jones",
+        "taylor",
+        "brown",
+        "walker",
+        "wright",
+        "evans",
+        "hughes"
       ],
-      "pivot": [
-       85,
-       58
+      [
+        "Wonderkid",
+        "TopBins",
+        "Nutmeg",
+        "Screamer",
+        "Bicycle",
+        "Rabona",
+        "Sweeper",
+        "TikiTaka",
+        "GoldenBoot",
+        "Hattrick",
+        "Tekkers",
+        "Panenka",
+        "OffTheBar",
+        "FullBack",
+        "LastMinute",
+        "Volley",
+        "ParkLife",
+        "Gaffer",
+        "Worldie",
+        "Shinpad"
       ]
-     },
-     "uaL": {
-      "box": [
-       15,
-       45,
-       37,
-       90
-      ],
-      "pivot": [
-       38,
-       78
-      ]
-     },
-     "faL": {
-      "box": [
-       15,
-       126,
-       32,
-       75
-      ],
-      "pivot": [
-       25,
-       125
-      ]
-     },
-     "thL": {
-      "box": [
-       17,
-       188,
-       49,
-       63
-      ],
-      "pivot": [
-       55,
-       208
-      ]
-     },
-     "shL": {
-      "box": [
-       0,
-       238,
-       50,
-       122
-      ],
-      "pivot": [
-       40,
-       236
-      ]
-     },
-     "uaR": {
-      "box": [
-       102,
-       64,
-       24,
-       72
-      ],
-      "pivot": [
-       110,
-       78
-      ]
-     },
-     "faR": {
-      "box": [
-       110,
-       126,
-       31,
-       76
-      ],
-      "pivot": [
-       122,
-       125
-      ]
-     },
-     "thR": {
-      "box": [
-       94,
-       187,
-       39,
-       66
-      ],
-      "pivot": [
-       105,
-       208
-      ]
-     },
-     "shR": {
-      "box": [
-       103,
-       239,
-       59,
-       115
-      ],
-      "pivot": [
-       118,
-       236
-      ]
-     }
-    }
-   },
-   "2": {
-    "size": [
-     206,
-     360
     ],
-    "parts": {
-     "torso": {
-      "box": [
-       48,
-       33,
-       116,
-       193
+    "de": [
+      [
+        "Lukas",
+        "Jonas",
+        "Leon",
+        "Finn",
+        "Lena",
+        "Paul",
+        "Max",
+        "Mia",
+        "Tim",
+        "Niklas",
+        "Jana",
+        "Felix",
+        "Ben",
+        "Lea",
+        "Elias",
+        "Tom"
       ],
-      "pivot": [
-       108,
-       200
-      ]
-     },
-     "head": {
-      "box": [
-       78,
-       0,
-       50,
-       50
+      [
+        "mueller",
+        "schmidt",
+        "weber",
+        "wagner",
+        "becker",
+        "hoffmann",
+        "koch",
+        "richter"
       ],
-      "pivot": [
-       108,
-       50
+      [
+        "Torjaeger",
+        "Abstauber",
+        "Fallrueckzieher",
+        "Zauberfuss",
+        "Bolzplatz",
+        "Libero",
+        "Kopfball",
+        "Tunnel",
+        "Elfer",
+        "Flanke",
+        "Bomber",
+        "Kaiserchen",
+        "Grätsche",
+        "Vollspann",
+        "Kreisliga",
+        "Ecke",
+        "Pfosten",
+        "Joker",
+        "Sechser",
+        "Knipser"
       ]
-     },
-     "uaL": {
-      "box": [
-       17,
-       50,
-       58,
-       86
-      ],
-      "pivot": [
-       68,
-       70
-      ]
-     },
-     "faL": {
-      "box": [
-       4,
-       127,
-       54,
-       85
-      ],
-      "pivot": [
-       45,
-       130
-      ]
-     },
-     "thL": {
-      "box": [
-       16,
-       187,
-       68,
-       64
-      ],
-      "pivot": [
-       80,
-       198
-      ]
-     },
-     "shL": {
-      "box": [
-       0,
-       242,
-       59,
-       112
-      ],
-      "pivot": [
-       55,
-       240
-      ]
-     },
-     "uaR": {
-      "box": [
-       143,
-       56,
-       50,
-       84
-      ],
-      "pivot": [
-       150,
-       70
-      ]
-     },
-     "faR": {
-      "box": [
-       161,
-       131,
-       36,
-       74
-      ],
-      "pivot": [
-       170,
-       130
-      ]
-     },
-     "thR": {
-      "box": [
-       133,
-       183,
-       56,
-       74
-      ],
-      "pivot": [
-       140,
-       198
-      ]
-     },
-     "shR": {
-      "box": [
-       150,
-       242,
-       56,
-       118
-      ],
-      "pivot": [
-       160,
-       240
-      ]
-     }
-    }
-   },
-   "3": {
-    "size": [
-     185,
-     360
     ],
-    "parts": {
-     "torso": {
-      "box": [
-       44,
-       50,
-       96,
-       173
+    "fr": [
+      [
+        "Lucas",
+        "Hugo",
+        "Léo",
+        "Enzo",
+        "Inès",
+        "Théo",
+        "Nathan",
+        "Manon",
+        "Kylian",
+        "Yanis",
+        "Chloé",
+        "Mathis",
+        "Noah",
+        "Jade",
+        "Rayan",
+        "Lina"
       ],
-      "pivot": [
-       92,
-       210
-      ]
-     },
-     "head": {
-      "box": [
-       50,
-       0,
-       81,
-       65
+      [
+        "martin",
+        "bernard",
+        "petit",
+        "durand",
+        "moreau",
+        "laurent",
+        "garnier",
+        "roux"
       ],
-      "pivot": [
-       92,
-       62
+      [
+        "Lucarne",
+        "PetitPont",
+        "Retourné",
+        "Panenka",
+        "Coupfranc",
+        "Pied2Or",
+        "Tikitaka",
+        "Lebuteur",
+        "Gardien",
+        "Roulette",
+        "Contre",
+        "Ultra",
+        "Rabona",
+        "Volée",
+        "Pressing",
+        "Libero",
+        "Talonnade",
+        "Frappe",
+        "Crochet",
+        "Cityst"
       ]
-     },
-     "uaL": {
-      "box": [
-       23,
-       64,
-       41,
-       82
-      ],
-      "pivot": [
-       55,
-       80
-      ]
-     },
-     "faL": {
-      "box": [
-       13,
-       136,
-       38,
-       74
-      ],
-      "pivot": [
-       40,
-       135
-      ]
-     },
-     "thL": {
-      "box": [
-       21,
-       194,
-       54,
-       65
-      ],
-      "pivot": [
-       70,
-       208
-      ]
-     },
-     "shL": {
-      "box": [
-       0,
-       243,
-       58,
-       110
-      ],
-      "pivot": [
-       45,
-       240
-      ]
-     },
-     "uaR": {
-      "box": [
-       124,
-       65,
-       47,
-       83
-      ],
-      "pivot": [
-       135,
-       80
-      ]
-     },
-     "faR": {
-      "box": [
-       134,
-       136,
-       38,
-       73
-      ],
-      "pivot": [
-       150,
-       135
-      ]
-     },
-     "thR": {
-      "box": [
-       113,
-       188,
-       51,
-       71
-      ],
-      "pivot": [
-       120,
-       208
-      ]
-     },
-     "shR": {
-      "box": [
-       131,
-       242,
-       54,
-       118
-      ],
-      "pivot": [
-       145,
-       240
-      ]
-     }
-    }
-   },
-   "4": {
-    "size": [
-     175,
-     360
     ],
-    "parts": {
-     "torso": {
-      "box": [
-       47,
-       61,
-       78,
-       169
+    "it": [
+      [
+        "Luca",
+        "Matteo",
+        "Ale",
+        "Giulia",
+        "Fede",
+        "Lorenzo",
+        "Marco",
+        "Sofia",
+        "Davide",
+        "Simo",
+        "Chiara",
+        "Gabri",
+        "Andrea",
+        "Marti",
+        "Edo",
+        "Fra"
       ],
-      "pivot": [
-       85,
-       215
-      ]
-     },
-     "head": {
-      "box": [
-       46,
-       0,
-       67,
-       67
+      [
+        "rossi",
+        "russo",
+        "ferrari",
+        "esposito",
+        "bianchi",
+        "romano",
+        "colombo",
+        "ricci"
       ],
-      "pivot": [
-       85,
-       60
+      [
+        "Cucchiaio",
+        "Rovesciata",
+        "Tunnel",
+        "Bomber",
+        "Fantasista",
+        "Trequartista",
+        "Catenaccio",
+        "Libero",
+        "Tiki_taka",
+        "Golazo",
+        "Bandiera",
+        "Rabona",
+        "Veronica",
+        "Mister",
+        "Pallonetto",
+        "Panchina",
+        "Sinistro",
+        "Tifoso",
+        "Campetto",
+        "Oratorio"
       ]
-     },
-     "uaL": {
-      "box": [
-       24,
-       61,
-       39,
-       86
-      ],
-      "pivot": [
-       52,
-       78
-      ]
-     },
-     "faL": {
-      "box": [
-       10,
-       136,
-       44,
-       80
-      ],
-      "pivot": [
-       40,
-       135
-      ]
-     },
-     "thL": {
-      "box": [
-       20,
-       196,
-       54,
-       64
-      ],
-      "pivot": [
-       65,
-       213
-      ]
-     },
-     "shL": {
-      "box": [
-       0,
-       247,
-       54,
-       105
-      ],
-      "pivot": [
-       45,
-       245
-      ]
-     },
-     "uaR": {
-      "box": [
-       112,
-       62,
-       43,
-       83
-      ],
-      "pivot": [
-       125,
-       78
-      ]
-     },
-     "faR": {
-      "box": [
-       123,
-       136,
-       33,
-       71
-      ],
-      "pivot": [
-       140,
-       135
-      ]
-     },
-     "thR": {
-      "box": [
-       99,
-       189,
-       50,
-       75
-      ],
-      "pivot": [
-       115,
-       213
-      ]
-     },
-     "shR": {
-      "box": [
-       117,
-       248,
-       58,
-       112
-      ],
-      "pivot": [
-       130,
-       245
-      ]
-     }
-    }
-   },
-   "5": {
-    "size": [
-     174,
-     360
-    ],
-    "parts": {
-     "torso": {
-      "box": [
-       37,
-       45,
-       99,
-       184
-      ],
-      "pivot": [
-       88,
-       210
-      ]
-     },
-     "head": {
-      "box": [
-       58,
-       0,
-       54,
-       59
-      ],
-      "pivot": [
-       85,
-       55
-      ]
-     },
-     "uaL": {
-      "box": [
-       15,
-       55,
-       41,
-       87
-      ],
-      "pivot": [
-       45,
-       80
-      ]
-     },
-     "faL": {
-      "box": [
-       4,
-       134,
-       42,
-       72
-      ],
-      "pivot": [
-       35,
-       135
-      ]
-     },
-     "thL": {
-      "box": [
-       15,
-       189,
-       54,
-       66
-      ],
-      "pivot": [
-       60,
-       208
-      ]
-     },
-     "shL": {
-      "box": [
-       0,
-       238,
-       57,
-       108
-      ],
-      "pivot": [
-       30,
-       235
-      ]
-     },
-     "uaR": {
-      "box": [
-       121,
-       55,
-       45,
-       88
-      ],
-      "pivot": [
-       130,
-       80
-      ]
-     },
-     "faR": {
-      "box": [
-       130,
-       136,
-       36,
-       69
-      ],
-      "pivot": [
-       145,
-       135
-      ]
-     },
-     "thR": {
-      "box": [
-       108,
-       187,
-       49,
-       72
-      ],
-      "pivot": [
-       120,
-       208
-      ]
-     },
-     "shR": {
-      "box": [
-       122,
-       242,
-       52,
-       118
-      ],
-      "pivot": [
-       135,
-       240
-      ]
-     }
-    }
-   },
-   "6": {
-    "size": [
-     197,
-     360
-    ],
-    "parts": {
-     "torso": {
-      "box": [
-       48,
-       44,
-       105,
-       183
-      ],
-      "pivot": [
-       100,
-       210
-      ]
-     },
-     "head": {
-      "box": [
-       78,
-       0,
-       50,
-       55
-      ],
-      "pivot": [
-       100,
-       50
-      ]
-     },
-     "uaL": {
-      "box": [
-       33,
-       56,
-       36,
-       86
-      ],
-      "pivot": [
-       60,
-       75
-      ]
-     },
-     "faL": {
-      "box": [
-       18,
-       131,
-       34,
-       69
-      ],
-      "pivot": [
-       40,
-       130
-      ]
-     },
-     "thL": {
-      "box": [
-       33,
-       185,
-       43,
-       62
-      ],
-      "pivot": [
-       65,
-       208
-      ]
-     },
-     "shL": {
-      "box": [
-       16,
-       231,
-       62,
-       125
-      ],
-      "pivot": [
-       45,
-       228
-      ]
-     },
-     "uaR": {
-      "box": [
-       132,
-       51,
-       52,
-       91
-      ],
-      "pivot": [
-       140,
-       75
-      ]
-     },
-     "faR": {
-      "box": [
-       147,
-       131,
-       44,
-       67
-      ],
-      "pivot": [
-       165,
-       130
-      ]
-     },
-     "thR": {
-      "box": [
-       126,
-       182,
-       46,
-       72
-      ],
-      "pivot": [
-       140,
-       208
-      ]
-     },
-     "shR": {
-      "box": [
-       138,
-       238,
-       59,
-       122
-      ],
-      "pivot": [
-       150,
-       235
-      ]
-     }
-    }
-   },
-   "7": {
-    "size": [
-     189,
-     360
-    ],
-    "parts": {
-     "torso": {
-      "box": [
-       52,
-       54,
-       86,
-       169
-      ],
-      "pivot": [
-       95,
-       220
-      ]
-     },
-     "head": {
-      "box": [
-       64,
-       0,
-       59,
-       62
-      ],
-      "pivot": [
-       93,
-       55
-      ]
-     },
-     "uaL": {
-      "box": [
-       26,
-       59,
-       42,
-       80
-      ],
-      "pivot": [
-       55,
-       78
-      ]
-     },
-     "faL": {
-      "box": [
-       18,
-       131,
-       42,
-       79
-      ],
-      "pivot": [
-       45,
-       130
-      ]
-     },
-     "thL": {
-      "box": [
-       28,
-       194,
-       50,
-       64
-      ],
-      "pivot": [
-       65,
-       218
-      ]
-     },
-     "shL": {
-      "box": [
-       0,
-       247,
-       60,
-       113
-      ],
-      "pivot": [
-       55,
-       245
-      ]
-     },
-     "uaR": {
-      "box": [
-       123,
-       60,
-       39,
-       79
-      ],
-      "pivot": [
-       135,
-       78
-      ]
-     },
-     "faR": {
-      "box": [
-       132,
-       131,
-       38,
-       80
-      ],
-      "pivot": [
-       145,
-       130
-      ]
-     },
-     "thR": {
-      "box": [
-       110,
-       197,
-       51,
-       66
-      ],
-      "pivot": [
-       120,
-       218
-      ]
-     },
-     "shR": {
-      "box": [
-       130,
-       248,
-       59,
-       112
-      ],
-      "pivot": [
-       140,
-       245
-      ]
-     }
-    }
-   },
-   "8": {
-    "size": [
-     141,
-     360
-    ],
-    "parts": {
-     "torso": {
-      "box": [
-       35,
-       62,
-       73,
-       167
-      ],
-      "pivot": [
-       72,
-       205
-      ]
-     },
-     "head": {
-      "box": [
-       39,
-       0,
-       73,
-       70
-      ],
-      "pivot": [
-       72,
-       62
-      ]
-     },
-     "uaL": {
-      "box": [
-       17,
-       71,
-       32,
-       75
-      ],
-      "pivot": [
-       40,
-       85
-      ]
-     },
-     "faL": {
-      "box": [
-       6,
-       136,
-       36,
-       69
-      ],
-      "pivot": [
-       30,
-       135
-      ]
-     },
-     "thL": {
-      "box": [
-       19,
-       187,
-       40,
-       76
-      ],
-      "pivot": [
-       50,
-       203
-      ]
-     },
-     "shL": {
-      "box": [
-       0,
-       248,
-       50,
-       111
-      ],
-      "pivot": [
-       30,
-       245
-      ]
-     },
-     "uaR": {
-      "box": [
-       97,
-       70,
-       19,
-       75
-      ],
-      "pivot": [
-       105,
-       85
-      ]
-     },
-     "faR": {
-      "box": [
-       102,
-       136,
-       18,
-       61
-      ],
-      "pivot": [
-       112,
-       135
-      ]
-     },
-     "thR": {
-      "box": [
-       77,
-       188,
-       40,
-       76
-      ],
-      "pivot": [
-       95,
-       203
-      ]
-     },
-     "shR": {
-      "box": [
-       90,
-       248,
-       51,
-       112
-      ],
-      "pivot": [
-       110,
-       245
-      ]
-     }
-    }
-   },
-   "9": {
-    "size": [
-     162,
-     360
-    ],
-    "parts": {
-     "torso": {
-      "box": [
-       40,
-       66,
-       81,
-       139
-      ],
-      "pivot": [
-       80,
-       200
-      ]
-     },
-     "head": {
-      "box": [
-       43,
-       0,
-       71,
-       71
-      ],
-      "pivot": [
-       80,
-       60
-      ]
-     },
-     "uaL": {
-      "box": [
-       22,
-       64,
-       35,
-       80
-      ],
-      "pivot": [
-       45,
-       85
-      ]
-     },
-     "faL": {
-      "box": [
-       14,
-       131,
-       33,
-       53
-      ],
-      "pivot": [
-       30,
-       130
-      ]
-     },
-     "thL": {
-      "box": [
-       23,
-       174,
-       49,
-       81
-      ],
-      "pivot": [
-       55,
-       198
-      ]
-     },
-     "shL": {
-      "box": [
-       0,
-       243,
-       52,
-       117
-      ],
-      "pivot": [
-       40,
-       240
-      ]
-     },
-     "uaR": {
-      "box": [
-       105,
-       64,
-       35,
-       80
-      ],
-      "pivot": [
-       118,
-       85
-      ]
-     },
-     "faR": {
-      "box": [
-       114,
-       131,
-       33,
-       53
-      ],
-      "pivot": [
-       130,
-       130
-      ]
-     },
-     "thR": {
-      "box": [
-       90,
-       174,
-       47,
-       83
-      ],
-      "pivot": [
-       105,
-       198
-      ]
-     },
-     "shR": {
-      "box": [
-       111,
-       243,
-       51,
-       117
-      ],
-      "pivot": [
-       125,
-       240
-      ]
-     }
-    }
-   }
+    ]
   }
- },
- "looks": {
-  "potrero": {
-   "dirt": "#c98a4e",
-   "dirt2": "#a86a35",
-   "dirt3": "#d89a5c",
-   "grass": "#7aa04a",
-   "sky1": "#ffb36b",
-   "sky2": "#ffd9a0",
-   "back": "barrio"
-  },
-  "barrio": {
-   "dirt": "#8fb55a",
-   "dirt2": "#6f8f42",
-   "dirt3": "#a3c46a",
-   "grass": "#c9a066",
-   "sky1": "#7cc4f0",
-   "sky2": "#cfeaff",
-   "back": "barrio"
-  },
-  "ascenso": {
-   "dirt": "#6fa44f",
-   "dirt2": "#557f3c",
-   "dirt3": "#7db35b",
-   "grass": "#a8b86a",
-   "sky1": "#9aa9b8",
-   "sky2": "#d4dbe2",
-   "back": "tribuna"
-  },
-  "primera": {
-   "dirt": "#3f9b4a",
-   "dirt2": "#2f7a39",
-   "dirt3": "#4bab56",
-   "grass": "#5cbc66",
-   "sky1": "#ff9a6b",
-   "sky2": "#ffd1a0",
-   "back": "tribuna"
-  },
-  "copa": {
-   "dirt": "#2f8f4a",
-   "dirt2": "#226b36",
-   "dirt3": "#3a9f55",
-   "grass": "#48b062",
-   "sky1": "#141a3a",
-   "sky2": "#2b3a72",
-   "back": "tribuna"
-  },
-  "mundial": {
-   "dirt": "#2b8a45",
-   "dirt2": "#1f6633",
-   "dirt3": "#36994f",
-   "grass": "#45aa5e",
-   "sky1": "#0d1030",
-   "sky2": "#3a2a6a",
-   "back": "tribuna"
-  }
- },
- "chat": [
-  "👋 ¡Hola!",
-  "🔥 ¡Vamos!",
-  "😎 Te voy a ganar",
-  "😅 ¡Qué difícil!",
-  "👏 ¡Buena!",
-  "⚽ ¡Golazo!",
-  "🤝 Buen partido",
-  "🔁 ¿Revancha?",
-  "⏰ ¡Dale, te toca!",
-  "😂 Jajaja",
-  "😱 ¡No puede ser!",
-  "🏆 ¡Campeón!"
- ],
- "testTools": true,
- "adCoins": 100,
- "players": [
-  {
-   "img": "j1",
-   "pos": 3,
-   "pow": "ff",
-   "ovr": [
-    62,
-    72,
-    82
-   ]
-  },
-  {
-   "img": "j2",
-   "pos": 2,
-   "pow": "t10",
-   "ovr": [
-    63,
-    75,
-    84
-   ]
-  },
-  {
-   "img": "j3",
-   "pos": 1,
-   "pow": "sw",
-   "ovr": [
-    64,
-    78,
-    86
-   ]
-  },
-  {
-   "img": "j4",
-   "pos": 2,
-   "pow": "x2",
-   "ovr": [
-    65,
-    74,
-    88
-   ]
-  },
-  {
-   "img": "j5",
-   "pos": 3,
-   "pow": "t10",
-   "ovr": [
-    66,
-    77,
-    90
-   ]
-  },
-  {
-   "img": "j6",
-   "pos": 1,
-   "pow": "ff",
-   "ovr": [
-    62,
-    73,
-    83
-   ]
-  },
-  {
-   "img": "j7",
-   "pos": 2,
-   "pow": "sw",
-   "ovr": [
-    63,
-    76,
-    85
-   ]
-  },
-  {
-   "img": "j8",
-   "pos": 0,
-   "pow": "x2",
-   "ovr": [
-    64,
-    72,
-    87
-   ]
-  },
-  {
-   "img": "j9",
-   "pos": 3,
-   "pow": "sw",
-   "ovr": [
-    65,
-    75,
-    89
-   ]
-  },
-  {
-   "img": "j10",
-   "pos": 2,
-   "pow": "ff",
-   "ovr": [
-    66,
-    78,
-    82
-   ]
-  }
- ],
- "packPrice": 150
 }

@@ -308,7 +308,7 @@ const effD=(base,zi)=>Math.min(3,base+Math.floor(zi/2));
    Si errás, el rival contraataca: pregunta de defensa. Cada pregunta son 10 minutos. */
 function startLevel(lv){regen();if(save.lives<=0)return modal(`<h2>${T("noLivesT")}</h2><p>${T("noLivesP")}</p><button class="bigbtn gold" data-act="adlife">${T("adLife")}</button><button class="bigbtn ghost" data-act="close">${T("back")}</button>`);
   const zi=zOf(lv),z=ZS[zi];
-  G={mode:"level",lv,zi,z,fin:isFin(lv),rival:z.rivals[iZ(lv)%z.rivals.length],us:0,them:0,min:0,sec:2,phase:"act",errors:0,longGoals:0,behind:false,half:false,extra:false};
+  G={mode:"level",lv,zi,z,fin:isFin(lv),rival:botName(lv+1),us:0,them:0,min:0,sec:2,phase:"act",errors:0,longGoals:0,behind:false,half:false,extra:false};
   loader(()=>{if(!save.tut)return tutorial(0);kickoff()})}
 function loader(then){const f=FACTS[Math.floor(Math.random()*FACTS.length)],el=document.createElement("div");el.className="loader";
   el.innerHTML=`<img class="spin" src="img/icons/pelota.webp" alt=""><h3>${T("fact")}</h3><p>${esc(f)}</p><small>${T("tapToPlay")}</small>`;document.body.appendChild(el);
@@ -452,8 +452,13 @@ function cupInfo(i){const c=CUPS[i];
   modal(`<img class="cupbig" src="${cupImg(i)}" alt=""><h2>${esc(cupName(i))}</h2><p>${T("cupP",{n:CUP_N})}</p>
   <div class="prz"><div><span>🥇</span><b>${IC("moneda")}${cupPrize(i,0)}</b></div><div><span>🥈</span><b>${IC("moneda")}${cupPrize(i,1)}</b></div><div><span>🥉</span><b>${IC("moneda")}${cupPrize(i,2)}</b></div></div>
   <button class="bigbtn gold" data-act="cupgo" data-v="${i}">${T("cupPay")} ${IC("moneda")}${c.fee}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`)}
+/* rivales con nombre de usuario creíble (nombre + número, nombre_apellido...), según idioma y país; el mismo nivel siempre tiene el mismo */
+function botName(seed){const B=D.bots||{},k=LG==="es"?((save.country==="ES")?"esES":"es"):LG,[N,A,Wd]=B[k]||B.es||[["Jugador"],["x"],["Crack"]];
+  let h=Math.imul(seed+0x632BE5AB,0x85EBCA6B)>>>0;h^=h>>>13;h=Math.imul(h,0xC2B2AE35)>>>0;const r=m=>{h=(h+0x6D2B79F5)>>>0;let t=Math.imul(h^h>>>15,1|h);t^=t+Math.imul(t^t>>>7,61|t);return ((t^t>>>14)>>>0)%m};r(7);r(11);const n=N[r(N.length)],a=A[r(A.length)],plain=n.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const yy=String(r(2)?80+r(20):r(13)).padStart(2,"0"),num=[5,7,8,9,10,11,14,17,19,22,23,33,77,99][r(14)],w=Wd[r(Wd.length)],wl=w.toLowerCase();
+  return [`${n}${yy}`,`${plain.toLowerCase()}_${a}`,`${n}${a[0].toUpperCase()}`,`${plain.toLowerCase()}.${a}${r(2)?num:""}`,`${plain}${num}`,`${plain.toLowerCase()}${a}${yy}`,w,`${w}${num}`,`${wl}_${yy}`,`${w}${plain}`,`xX${w}Xx`.slice(0,r(4)?0:99)||`${wl}${num}`,`${w}_${a}`][r(12)]}
 function cupStart(i){const c=CUPS[i];if(save.coins<c.fee)return needCoins();save.coins-=c.fee;persist();sfx("coin");closeModal();
-  const names=shuffle([...new Set(D.zones.flatMap((z,k)=>(L.zones&&L.zones[k]&&L.zones[k].rivals)||z.rivals))]);
+  const base=Math.floor(Math.random()*1e6),names=[0,1,2,3].map(k=>botName(base+k*7919));
   CUP={i,round:0,opps:names.slice(0,4),done:[]};cupMatch()}
 function cupMatch(){const c=CUPS[CUP.i],r=CUP.round,opp=CUP.opps[r],qs=[];for(let k=0;k<5;k++)qs.push(pickQ(c.d[Math.min(3,r+(k>2?1:0))],"cup"));
   G={mode:"cup",qs,i:0,ok:0,res:[],us:0,them:0,min:0,rival:opp,phase:"q",acc:c.acc+(r===2?.05:0)};
@@ -680,7 +685,7 @@ function dtView(){const open=dtOpen(),st=save.dt.stars;
 /* ===== clics ===== */
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data-act],[data-lv]");if(!t||t.disabled)return;ac();
   if(t.dataset.tab){tab=t.dataset.tab;if(tab==="dt"){let z=0;while(z<ZS.length-1&&dtZoneOpen(z+1))z++;dtZone=z}if(tab==="cancha")mapZone=zOf(curLevel());return render()}
-  if(t.dataset.lv!==undefined){const lv=+t.dataset.lv,z=ZS[zOf(lv)];return modal(`<div class="tag">${T("zone")} ${zOf(lv)+1}${isFin(lv)?" · "+T("final"):""}</div><h2>${T("levelT",{n:lv+1})}</h2><p>${T("vs")} <b>${esc(z.rivals[iZ(lv)%z.rivals.length])}</b></p><p>${T("levelP")}</p><button class="bigbtn" data-act="startlv" data-v="${lv}">${IC("pelota")}${T("play")}</button><button class="bigbtn ghost" data-act="close">${T("back")}</button>`)}
+  if(t.dataset.lv!==undefined){const lv=+t.dataset.lv,z=ZS[zOf(lv)];return modal(`<div class="tag">${T("zone")} ${zOf(lv)+1}${isFin(lv)?" · "+T("final"):""}</div><h2>${T("levelT",{n:lv+1})}</h2><p>${T("vs")} <b>${esc(botName(lv+1))}</b></p><p>${T("levelP")}</p><button class="bigbtn" data-act="startlv" data-v="${lv}">${IC("pelota")}${T("play")}</button><button class="bigbtn ghost" data-act="close">${T("back")}</button>`)}
   const a=t.dataset.act,v=t.dataset.v;
   if(a==="lang"){if(save.lang===v)return;save.lang=v;save.onbStep=0;persist();return relaunch()}
   if(a==="setlang"){if(save.lang===v)return closeModal();save.lang=v;persist();return relaunch()}
