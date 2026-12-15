@@ -7,7 +7,7 @@ import { initializeApp } from "firebase/app";
 import { getAuth, signInAnonymously, onAuthStateChanged } from "firebase/auth";
 import {
   getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, query, where, orderBy, limit,
-  getDocs, onSnapshot, runTransaction, serverTimestamp
+  getDocs, onSnapshot, runTransaction, serverTimestamp, deleteDoc
 } from "firebase/firestore";
 
 const PLAN = [ // [quién juega (0=A,1=B), desde, hasta) sobre las 9 preguntas
@@ -108,4 +108,103 @@ async function say(id, k) {
     tx.update(ref, { chat: c, updated: serverTimestamp() });
   });
 }
-window.Duel = { say, init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };
+
+/* ===== amigos =====
+   profiles/{uid}: perfil público (apodo, apodo en minúsculas para buscar, ID corto).
+   codes/{ID}: reserva del ID corto (6 letras/números), para buscar por ID.
+   friendships/{uidA_uidB}: solicitud (ok=false) o amistad (ok=true); uids ordenados. */
+const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const BAD = ["puta","puto","mierda","pija","verga","concha","culo","forro","pelotud","boludo","idiota","imbecil","nazi","hitler","fuck","shit","bitch","dick","cunt","nigg","fag","whore","slut","porn","sex","scheiss","hure","fotze","wichser","merde","pute","salope","connard","encul","cazzo","stronz","puttana","vaffan","troia","coño","gilipoll","cabron","maric","joder","pendej","chinga"];
+function cleanNick(n) {
+  n = String(n || "").trim().slice(0, 14) || "Jugador";
+  const flat = n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z]/g, "").replace(/0/g, "o");
+  return BAD.some(w => flat.includes(w.normalize("NFD").replace(/[̀-ͯ]/g, ""))) ? "Jugador" : n;
+}
+const low = n => n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+let myCode = null;
+/* crea o actualiza el perfil público; devuelve el ID corto */
+async function profile(nick, code) {
+  await ready;
+  nick = cleanNick(nick);
+  const ref = doc(db, "profiles", me), cur = await getDoc(ref);
+  myCode = (cur.exists() && cur.data().code) || null;
+  if (!myCode && code) { // ID guardado en el teléfono (por si se reinstaló la base)
+    const c = await getDoc(doc(db, "codes", code)); if (c.exists() && c.data().uid === me) myCode = code;
+  }
+  for (let k = 0; !myCode && k < 8; k++) {
+    let c = ""; for (let i = 0; i < 6; i++) c += ABC[Math.floor(Math.random() * ABC.length)];
+    try { await setDoc(doc(db, "codes", c), { uid: me }); myCode = c } catch (e) { /* ocupado */ }
+  }
+  await setDoc(ref, { nick, nl: low(nick), code: myCode, updated: serverTimestamp() }, { merge: true });
+  return { code: myCode, nick };
+}
+async function search(term) {
+  await ready;
+  term = String(term || "").trim().replace(/^#/, "");
+  if (!term) return [];
+  const out = new Map();
+  if (/^[A-Za-z0-9]{6}$/.test(term)) {
+    const c = await getDoc(doc(db, "codes", term.toUpperCase()));
+    if (c.exists()) { const p = await getDoc(doc(db, "profiles", c.data().uid)); if (p.exists()) out.set(p.id, { uid: p.id, ...p.data() }) }
+  }
+  const t = low(term);
+  if (t.length >= 2) {
+    const snap = await getDocs(query(collection(db, "profiles"), where("nl", ">=", t), where("nl", "<=", t + ""), limit(15)));
+    snap.docs.forEach(d => out.set(d.id, { uid: d.id, ...d.data() }));
+  }
+  out.delete(me);
+  return [...out.values()];
+}
+const fid = (a, b) => [a, b].sort().join("_");
+async function befriend(uid, myNick, theirNick) {
+  await ready;
+  const id = fid(me, uid), ref = doc(db, "friendships", id);
+  return runTransaction(db, async tx => {
+    let s = null; try { s = await tx.get(ref) } catch (e) { s = null }
+    if (s && s.exists()) {
+      const d = s.data();
+      if (!d.ok && d.by !== me) { tx.update(ref, { ok: true }); return "ok" }
+      return d.ok ? "ok" : "sent";
+    }
+    tx.set(ref, { users: [me, uid].sort(), names: { [me]: cleanNick(myNick), [uid]: theirNick }, by: me, ok: false, created: serverTimestamp() });
+    return "sent";
+  });
+}
+async function accept(id) { await ready; await updateDoc(doc(db, "friendships", id), { ok: true }) }
+async function unfriend(id) { await ready; await deleteDoc(doc(db, "friendships", id)) }
+function watchFriends(cb) {
+  return ready.then(() => onSnapshot(query(collection(db, "friendships"), where("users", "array-contains", me)),
+    snap => cb(snap.docs.map(x => { const d = x.data(), o = d.users.find(u => u !== me); return { id: x.id, uid: o, name: (d.names || {})[o] || "…", ok: d.ok, mine: d.by === me } })),
+    () => cb([])));
+}
+
+/* ===== torneos entre amigos =====
+   tourneys/{id}: el creador elige la copa (entrada) e invita hasta 7 amigos. Todos juegan
+   las mismas preguntas una sola vez; gana quien acierta más (desempata el tiempo).
+   Termina cuando jugaron todos o a las 48 h. Las monedas se cobran y pagan en cada teléfono. */
+async function createTourney(t) {
+  await ready;
+  const inv = [me, ...t.friends.map(f => f.uid)].slice(0, 8), names = { [me]: cleanNick(t.nick) };
+  t.friends.forEach(f => { names[f.uid] = f.name });
+  const ref = await addDoc(collection(db, "tourneys"), {
+    host: me, cup: t.cup, fee: t.fee, qids: t.qids, inv, names, res: {},
+    ends: Date.now() + 48 * 3600 * 1000, created: serverTimestamp()
+  });
+  return ref.id;
+}
+function watchTourneys(cb) {
+  return ready.then(() => onSnapshot(query(collection(db, "tourneys"), where("inv", "array-contains", me), limit(30)),
+    snap => cb(snap.docs.map(x => ({ id: x.id, ...x.data() })).sort((a, b) => b.ends - a.ends)), () => cb([])));
+}
+async function tourneyResult(id, ok, ms) {
+  await ready;
+  const ref = doc(db, "tourneys", id);
+  return runTransaction(db, async tx => {
+    const s = await tx.get(ref), d = s.data();
+    if (d.res && d.res[me]) return false;
+    tx.update(ref, { [`res.${me}`]: { ok, ms } });
+    return true;
+  });
+}
+
+window.Duel = { cleanNick, profile, search, befriend, accept, unfriend, watchFriends, createTourney, watchTourneys, tourneyResult, get code() { return myCode }, say, init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };

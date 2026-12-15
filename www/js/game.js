@@ -219,18 +219,63 @@ function challenges(){const done=save.lastDaily===today,c=cname(save.country||"A
   return `${topbar()}<div class="sect">${T("dailyT")}</div><div class="card" style="margin-top:10px"><div class="ct">${IC("llama")}${T("dailyStreak",{n:save.streak,d:T(save.streak===1?"day":"days")})}</div><p class="mut" style="margin-top:8px;font-size:14px">${T("dailyP")}</p>
   <button class="bigbtn gold" data-act="daily" ${done?"disabled":""}>${done?T("dailyDoneB")+" · "+untilMidnight():T("dailyPlay")}</button></div>
   <div class="sect">${T("cupsT")}</div>${cupsBox()}
-  <div class="sect">${T("duels")}</div><div id="duelbox">${duelBox()}</div>
+  <div class="sect">${T("duels")}</div><div id="duelbox">${duelBox()}</div>${ONLINE.enabled?`<div class="sect">${T("tFriendsT")}</div><div id="tbox">${tBox()}</div><div class="sect">${T("frT")}</div><div id="frbox">${frBox()}</div>`:""}
   <div class="sect">${T("rankCountry",{c:c[2]+" "+c[1]})}</div><div class="list"><div class="offer">${IC("trofeo")}<div><b>${esc(save.name)}</b><small>${T("rankWeek")}</small></div><b style="margin-left:auto;font-size:22px">${save.weekStars}</b></div>
   <div class="offer">${IC("estrella")}<div><b>${T("rankTotal")}</b></div><b style="margin-left:auto;font-size:22px">${totalStars()}</b></div></div><p class="note">${T("rankSoon")}</p>`}
 function loadDuel(){if(window.Duel||duelLoading)return;duelLoading=true;const sc=document.createElement("script");sc.src="js/duel.js";
-  sc.onload=()=>{Duel.init(ONLINE.firebase).then(()=>{online=true;Duel.saveProfile({nick:save.name});Duel.watchMine(list=>{duels=list;const b=$("#duelbox");if(b)b.innerHTML=duelBox()});registerPush()}).catch(()=>{})};document.head.appendChild(sc)}
+  sc.onload=()=>{Duel.init(ONLINE.firebase).then(()=>{online=true;Duel.saveProfile({nick:save.name});Duel.watchMine(list=>{duels=list;const b=$("#duelbox");if(b)b.innerHTML=duelBox()});socialInit();registerPush()}).catch(()=>{})};document.head.appendChild(sc)}
 function registerPush(){const PN=CAP.PushNotifications;if(!PN)return;PN.addListener("registration",t=>Duel.saveToken(t.value,"android"));
   PN.addListener("pushNotificationActionPerformed",()=>{tab="desafios";render()});PN.requestPermissions().then(r=>{if(r.receive==="granted")PN.register()})}
 function duelBox(){if(!ONLINE.enabled)return `<div class="card" style="margin-top:10px"><div class="ct" style="color:var(--green)">${sv("swords",18)}${T("duels")}</div><p class="mut" style="margin-top:8px;font-size:14px">${T("duelsSoon")}</p></div>`;
   if(!online)return `<p class="note">${T("loading")}</p>`;
   const row=d=>{const o=d.players.find(u=>u!==Duel.me),on=o?d.names[o]:"…",m=Duel.score(d,Duel.me),os=o?Duel.score(d,o):0,mine=Duel.myTurn(d);
-    return `<div class="offer"><div><b>${esc(on)}</b><small>${d.status==="done"?`${m} - ${os}`:mine?"¡Te toca!":"Esperando"}</small></div>${mine?`<button class="bigbtn gold" data-act="duelplay" data-v="${d.id}">${T("play")}</button>`:""}</div>`};
-  return `<div class="row2"><button class="bigbtn ghost" data-act="duelrandom">Rival al azar</button><button class="bigbtn ghost" data-act="duelinvite">Invitar</button></div><div class="list">${duels.map(row).join("")}</div>`}
+    return `<div class="offer"><div><b>${esc(on)}</b><small>${d.status==="done"?`${m} - ${os}`:mine?T("duelYourTurn"):T("duelWaiting")}</small></div>${mine?`<button class="bigbtn gold" data-act="duelplay" data-v="${d.id}">${T("play")}</button>`:""}</div>`};
+  return `<div class="row2"><button class="bigbtn ghost" data-act="duelrandom">${T("duelRandom")}</button><button class="bigbtn ghost" data-act="duelinvite">${T("duelInvite")}</button></div><div class="list">${duels.map(row).join("")}</div>`}
+
+/* ===== amigos y torneos entre amigos (Firebase, src/duel.js) ===== */
+let friends=[],tourneys=[],frRes=null,TN=null;
+function socialInit(){Duel.profile(save.name,save.fcode).then(r=>{if(r.code){save.fcode=r.code;persist()}socialRefresh()}).catch(()=>{});
+  Duel.watchFriends(l=>{friends=l;socialRefresh()});Duel.watchTourneys(l=>{tourneys=l;socialRefresh()})}
+function socialRefresh(){const f=$("#frbox"),t=$("#tbox");if(f){const q=($("#frq")||{}).value||"",fo=document.activeElement&&document.activeElement.id==="frq";f.innerHTML=frBox();const i=$("#frq");if(i){i.value=q;if(fo)i.focus()}}if(t)t.innerHTML=tBox()}
+function frBox(){if(!online)return `<p class="note">${T("loading")}</p>`;
+  const req=friends.filter(f=>!f.ok&&!f.mine),sent=friends.filter(f=>!f.ok&&f.mine),ok=friends.filter(f=>f.ok).sort((a,b)=>a.name.localeCompare(b.name));
+  const av=n=>`<span class="frav">${esc((n||"?").slice(0,2).toUpperCase())}</span>`;
+  return `<div class="card frid"><div><small>${T("frMyId")}</small><b>${Duel.code||save.fcode||"……"}</b></div><button class="bigbtn ghost sm" data-act="frcopy">${T("frCopy")}</button></div>
+  <div class="frs"><input class="inp" id="frq" maxlength="14" placeholder="${T("frSearchPh")}" autocomplete="off"><button class="bigbtn sm" data-act="frsearch">${T("frSearch")}</button></div>
+  <div id="frres">${frRes===null?"":frRes.length?`<div class="list">${frRes.map(r=>{const f=friends.find(x=>x.uid===r.uid);return `<div class="offer fr">${av(r.nick)}<div><b>${esc(r.nick)}</b><small>ID ${esc(r.code||"")}</small></div>${f?`<span class="pill">${T(f.ok?"frIsFriend":"frPending")}</span>`:`<button class="bigbtn sm" data-act="fradd" data-v="${r.uid}">${T("frAdd")}</button>`}</div>`}).join("")}</div>`:`<p class="note">${T("frNoRes")}</p>`}</div>
+  ${req.length?`<div class="sub">${T("frReq")}</div><div class="list">${req.map(f=>`<div class="offer fr">${av(f.name)}<div><b>${esc(f.name)}</b><small>${T("frWants")}</small></div><button class="bigbtn sm" data-act="fracc" data-v="${f.id}">${T("frAccept")}</button><button class="bigbtn ghost sm x" data-act="frno" data-v="${f.id}" aria-label="${T("frDecline")}">✕</button></div>`).join("")}</div>`:""}
+  <div class="sub">${T("frList")} · ${ok.length}</div><div class="list">${ok.length?ok.map(f=>`<div class="offer fr">${av(f.name)}<div><b>${esc(f.name)}</b></div><button class="bigbtn ghost sm x" data-act="frdel" data-v="${f.id}" aria-label="${T("frRemove")}">✕</button></div>`).join(""):`<p class="note">${T("frNone")}</p>`}
+  ${sent.map(f=>`<div class="offer fr dim">${av(f.name)}<div><b>${esc(f.name)}</b><small>${T("frSentS")}</small></div><button class="bigbtn ghost sm x" data-act="frno" data-v="${f.id}" aria-label="${T("cancel")}">✕</button></div>`).join("")}</div>`}
+/* estado de un torneo de amigos: posiciones, si terminó y el premio de cada uno */
+function tState(t){const res=t.res||{},played=Object.keys(res),done=played.length>=t.inv.length||Date.now()>t.ends;
+  const rank=played.map(u=>({u,...res[u]})).sort((a,b)=>b.ok-a.ok||a.ms-b.ms),my=rank.findIndex(r=>r.u===Duel.me);
+  const n=played.length,prize=!done||my<0?0:n<2?t.fee:my<3?Math.round(t.fee*n*CUP_SPLIT[my]):0;
+  return {done,played:n,rank,my,prize,mine:!!res[Duel.me],claimed:!!(save.tcl||{})[t.id]}}
+function tBox(){if(!online)return `<p class="note">${T("loading")}</p>`;const nf=friends.filter(f=>f.ok).length;
+  return `<button class="bigbtn gold" data-act="tnew" ${nf?"":"disabled"}>${T("tNew")}</button>${nf?"":`<p class="note">${T("tNeedFriends")}</p>`}
+  <div class="list">${tourneys.map(t=>{const s=tState(t),act=!s.done&&!s.mine?`<button class="bigbtn gold sm" data-act="tplay" data-v="${t.id}">${T("play")}</button>`:s.done&&s.prize&&!s.claimed?`<button class="bigbtn gold sm" data-act="tclaim" data-v="${t.id}">${IC("moneda")}+${s.prize}</button>`:"";
+    const st=s.done?(s.my>=0?(s.played<2?T("tRefund"):T("tPlace",{n:s.my+1})):T("tOver")):s.mine?T("tWaiting",{n:t.inv.length-s.played}):T("tLeft",{h:Math.max(1,Math.ceil((t.ends-Date.now())/3600000))});
+    return `<div class="offer cup tr" data-act="tview" data-v="${t.id}"><img class="cupimg" src="${cupImg(t.cup)}" alt=""><div><b>${esc(T("tOf",{n:(t.names||{})[t.host]||"…"}))}</b><small>${T("cupEntry")}: ${IC("moneda")}${t.fee} · ${s.played}/${t.inv.length}</small><small class="${s.done?"won":""}">${st}</small></div>${act}</div>`}).join("")}</div>`}
+function tView(id){const t=tourneys.find(x=>x.id===id);if(!t)return;const s=tState(t),n=t.qids.length;
+  const rows=s.rank.map((r,k)=>`<div class="trow ${r.u===Duel.me?"me":""}"><span>${k<3&&s.played>1?["🥇","🥈","🥉"][k]:k+1}</span><b>${esc((t.names||{})[r.u]||"…")}</b><i>${r.ok}/${n}</i><small>${Math.round(r.ms/1000)} s</small></div>`).join("")
+    +t.inv.filter(u=>!(t.res||{})[u]).map(u=>`<div class="trow dim"><span>·</span><b>${esc((t.names||{})[u]||"…")}</b><i>${T(s.done?"tDidnt":"tNotYet")}</i><small></small></div>`).join("");
+  const pool=t.fee*Math.max(s.played,2);
+  modal(`<img class="cupbig" src="${cupImg(t.cup)}" alt=""><h2>${esc(T("tOf",{n:(t.names||{})[t.host]||"…"}))}</h2><p class="mut">${T("tRules",{n})}</p>
+  <div class="prz"><div><span>🥇</span><b>${IC("moneda")}${Math.round(pool*CUP_SPLIT[0])}</b></div><div><span>🥈</span><b>${IC("moneda")}${Math.round(pool*CUP_SPLIT[1])}</b></div><div><span>🥉</span><b>${IC("moneda")}${Math.round(pool*CUP_SPLIT[2])}</b></div></div>
+  <div class="ttable">${rows}</div>${!s.done&&!s.mine?`<button class="bigbtn gold" data-act="tplay" data-v="${t.id}">${T("cupPay")} ${IC("moneda")}${t.fee}</button>`:""}${s.done&&s.prize&&!s.claimed?`<button class="bigbtn gold" data-act="tclaim" data-v="${t.id}">${T("tClaim")} ${IC("moneda")}${s.prize}</button>`:""}<button class="bigbtn ghost" data-act="close">${T("back")}</button>`)}
+function tNew(){if(!TN)TN={cup:0,sel:new Set()};const ok=friends.filter(f=>f.ok).sort((a,b)=>a.name.localeCompare(b.name));
+  modal(`<h2>${T("tNew")}</h2><p class="mut">${T("tNewP")}</p><div class="sub">${T("tPickCup")}</div><div class="tcups">${CUPS.map((c,i)=>`<button class="tcup" data-act="tncup" data-v="${i}" aria-pressed="${TN.cup===i}"><img src="${cupImg(i)}" alt=""><small>${esc(cupName(i))}</small><b>${IC("moneda")}${c.fee}</b></button>`).join("")}</div>
+  <div class="sub">${T("tPickFr",{n:TN.sel.size})}</div><div class="list tfr">${ok.map(f=>`<button class="opt" data-act="tnf" data-v="${f.uid}" aria-pressed="${TN.sel.has(f.uid)}"><span class="frav">${esc(f.name.slice(0,2).toUpperCase())}</span><div>${esc(f.name)}</div><span class="ck">${TN.sel.has(f.uid)?"✓":""}</span></button>`).join("")}</div>
+  <button class="bigbtn gold" data-act="tncreate" ${TN.sel.size?"":"disabled"}>${T("tCreate")}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`)}
+function tCreate(btn){const c=CUPS[TN.cup],fr=friends.filter(f=>f.ok&&TN.sel.has(f.uid)).map(f=>({uid:f.uid,name:f.name}));if(!fr.length)return;btn.disabled=true;
+  const qids=shuffle(GENERAL.filter(q=>c.d.includes(q.d))).slice(0,10).map(q=>q.id);
+  Duel.createTourney({cup:TN.cup,fee:c.fee,qids,friends:fr,nick:save.name}).then(()=>{TN=null;closeModal();banner(T("tCreated"))}).catch(e=>{btn.disabled=false;banner(e.message,"small bad")})}
+function tPlay(id){const t=tourneys.find(x=>x.id===id);if(!t||tState(t).mine)return;if(save.coins<t.fee)return needCoins();
+  save.coins-=t.fee;save.tpaid=save.tpaid||{};save.tpaid[id]=1;persist();sfx("coin");closeModal();
+  G={mode:"ft",tid:id,qs:t.qids.map(q=>QBYID[q]).filter(Boolean),i:0,ok:0,res:[],us:0,them:0,min:0,rival:T("tOf",{n:(t.names||{})[t.host]||"…"}),phase:"q",t0:Date.now()};G.q=G.qs[0];renderMatch()}
+function tDone(g,quit){G=null;clearInterval(tick);const ms=Date.now()-g.t0+(quit?600000:0);
+  Duel.tourneyResult(g.tid,g.ok,ms).then(()=>{if(quit){tab="desafios";return render()}modal(`<h2>${T("tPlayed")}</h2><div class="fscore">${g.ok}/${g.qs.length}</div><p>${T("tPlayedP")}</p><button class="bigbtn" data-act="tviewc" data-v="${g.tid}">${T("tTable")}</button><button class="bigbtn ghost" data-act="closerender">${T("back")}</button>`)})
+  .catch(e=>modal(`<p>${esc(e.message)}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`))}
 
 /* ===== tienda ===== */
 function shop(){return `${topbar()}<div class="sect">${T("navShop")}</div><div class="list">
@@ -350,7 +395,8 @@ function startDaily(){if(save.lastDaily===today)return;const seed=[...today].red
   const qs=shuffle(GENERAL,r).slice(0,5);G={mode:"daily",qs,i:0,ok:0,res:[],us:0,them:0,min:0,rival:T("daily"),phase:"q"};loader(()=>{G.q=G.qs[0];renderMatch()})}
 function nextQuiz(){const g=G;if(!g)return;if(g.mode==="cup"){const r=cupAfterQ(g,g.res[g.res.length-1]);if(r===undefined)return}g.i++;g.us=g.ok;
   if(g.mode==="cup"&&g.i>=g.qs.length&&!g.pen){if(g.us!==g.them)return cupEnd(g.us>g.them);g.pen=true;banner(T("cupPenT"));g.qs.push(pickQ(CUPS[CUP.i].d[3],"cup"))}if(g.i<g.qs.length){g.q=g.qs[g.i];return renderMatch()}
-  if(g.mode==="duel"){const id=g.duel,ok=g.ok,n=g.qs.length,res=g.res;G=null;Duel.submit(id,res).then(r=>modal(`<h2>${r.done?"¡Terminó el duelo!":"Turno jugado"}</h2><p>${ok} / ${n}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`)).catch(e=>modal(`<p>${esc(e.message)}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`));return}
+  if(g.mode==="ft")return tDone(g,false);
+  if(g.mode==="duel"){const id=g.duel,ok=g.ok,n=g.qs.length,res=g.res;G=null;Duel.submit(id,res).then(r=>modal(`<h2>${r.done?T("duelOver"):T("duelTurnDone")}</h2><p>${ok} / ${n}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`)).catch(e=>modal(`<p>${esc(e.message)}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`));return}
   save.streak=(save.lastDaily?save.streak:0)+1;save.lastDaily=today;save.coins+=50;persist();newAch=[];checkGlobalAch();scheduleStreak();
   modal(`<h2>${T("dailyT")}</h2><div class="fscore">${g.ok}/${g.qs.length}</div><div class="coins">${IC("moneda")}+50</div><p>${T("dailyStreak",{n:save.streak,d:T(save.streak===1?"day":"days")})} ${IC("llama")}</p><button class="bigbtn" data-act="closerender">${T("continue")}</button>`)}
 function duelQids(){return shuffle(GENERAL.filter(q=>q.d>=2)).slice(0,9).map(q=>q.id)}
@@ -652,7 +698,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="play")return choose(v);
   if(a==="ans")return answer(+v);
   if(a==="second"){closeModal();sfx("whistle");return renderMatch()}
-  if(a==="quit"){if(G&&G.mode==="cup")return modal(`<h2>${T("cupQuitT")}</h2><p>${T("cupQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="cupquit">${T("quitYes")}</button>`);if(G&&G.mode==="dt"){clearInterval(tick);G=null;tab="dt";return render()}if(!G||G.mode!=="level"){G=null;return render()}return modal(`<h2>${T("quitT")}</h2><p>${T("quitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="quityes">${T("quitYes")}</button>`)}
+  if(a==="quit"){if(G&&G.mode==="cup")return modal(`<h2>${T("cupQuitT")}</h2><p>${T("cupQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="cupquit">${T("quitYes")}</button>`);if(G&&G.mode==="dt"){clearInterval(tick);G=null;tab="dt";return render()}if(G&&G.mode==="ft")return modal(`<h2>${T("cupQuitT")}</h2><p>${T("tQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="tquit">${T("quitYes")}</button>`);if(!G||G.mode!=="level"){G=null;return render()}return modal(`<h2>${T("quitT")}</h2><p>${T("quitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="quityes">${T("quitYes")}</button>`)}
   if(a==="quityes"){clearInterval(tick);save.lives=Math.max(0,save.lives-1);if(!save.lifeT)save.lifeT=Date.now();save.played++;persist();closeModal();G=null;tab="cancha";return render()}
   if(a==="nextlv"){const lv=G.lv+1;closeModal();return maybeInter(()=>startLevel(lv))}
   if(a==="retry"){const lv=G.lv;closeModal();return startLevel(lv)}
@@ -703,12 +749,30 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="resetyes"){try{localStorage.removeItem(KEY);localStorage.removeItem(OLDKEY)}catch(e){}location.reload();return}
   if(a==="pickcountry")return modal(`<h2>${T("country")}</h2><div class="opts" style="text-align:left">${COUNTRIES.map(([k,n,f])=>`<button class="opt" data-act="country" data-v="${k}" aria-pressed="${save.country===k}"><span class="fl">${f}</span>${n}</button>`).join("")}</div>`);
   if(a==="picklang")return modal(`<h2>${T("language")}</h2><div class="opts" style="text-align:left">${LANGS.map(([k,n,f])=>`<button class="opt" data-act="setlang" data-v="${k}" aria-pressed="${save.lang===k}"><span class="fl">${f}</span>${n}</button>`).join("")}</div>`);
+  if(a==="tquit"){closeModal();if(G&&G.mode==="ft")tDone(G,true);return}
+  if(a==="frcopy"){const c=Duel.code||save.fcode;if(c){try{navigator.clipboard.writeText(c)}catch(e){}banner(T("frCopied",{c}),"small")}return}
+  if(a==="frsearch"){const q=($("#frq")||{}).value||"";if(q.trim().length<2)return banner(T("frShort"),"small");t.disabled=true;Duel.search(q).then(r=>{frRes=r;socialRefresh()}).catch(()=>{frRes=[];socialRefresh()});return}
+  if(a==="fradd"){const r=(frRes||[]).find(x=>x.uid===v);if(!r)return;t.disabled=true;Duel.befriend(v,save.name,r.nick).then(x=>banner(T(x==="ok"?"frNowFriends":"frSent",{n:r.nick}),"small")).catch(()=>{t.disabled=false});return}
+  if(a==="fracc"){t.disabled=true;Duel.accept(v).catch(()=>{});return}
+  if(a==="frno"){Duel.unfriend(v).catch(()=>{});return}
+  if(a==="frdel"){const f=friends.find(x=>x.id===v);return modal(`<h2>${T("frRemoveT",{n:esc(f?f.name:"")})}</h2><button class="bigbtn ghost" data-act="frdelyes" data-v="${v}">${T("frRemove")}</button><button class="bigbtn" data-act="close">${T("cancel")}</button>`)}
+  if(a==="frdelyes"){closeModal();Duel.unfriend(v).catch(()=>{});return}
+  if(a==="tnew"){TN=null;return tNew()}
+  if(a==="tncup"){TN.cup=+v;return tNew()}
+  if(a==="tnf"){if(TN.sel.has(v))TN.sel.delete(v);else if(TN.sel.size<7)TN.sel.add(v);else banner(T("tMax"),"small");return tNew()}
+  if(a==="tncreate")return tCreate(t);
+  if(a==="tview")return tView(v);
+  if(a==="tviewc"){render();return tView(v)}
+  if(a==="tplay"){const tt=tourneys.find(x=>x.id===v);if(!tt)return;closeModal();return modal(`<img class="cupbig" src="${cupImg(tt.cup)}" alt=""><h2>${esc(T("tOf",{n:(tt.names||{})[tt.host]||"…"}))}</h2><p>${T("tRules",{n:tt.qids.length})}</p><button class="bigbtn gold" data-act="tgo" data-v="${v}">${T("cupPay")} ${IC("moneda")}${tt.fee}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`)}
+  if(a==="tgo")return tPlay(v);
+  if(a==="tclaim"){const tt=tourneys.find(x=>x.id===v);if(!tt)return;const s=tState(tt);if(!s.done||!s.prize||s.claimed)return;save.tcl=save.tcl||{};save.tcl[v]=1;save.coins+=s.prize;persist();sfx("coin");closeModal();banner(`+${s.prize}`);return render()}
   if(a==="duelplay"){const d=duels.find(x=>x.id===v);if(d)startDuel(d);return}
   if(a==="duelrandom"){t.disabled=true;Duel.random(save.name,duelQids()).then(id=>Duel.get(id)).then(d=>{if(d&&Duel.myTurn(d))startDuel(d);else render()});return}
   if(a==="duelinvite"){t.disabled=true;Duel.create(save.name,duelQids(),false).then(async id=>{const url=(ONLINE.shareUrl||`https://${ONLINE.firebase.projectId}.web.app/`)+"?duelo="+id,txt=`Te desafío a un duelo en Del potrero a la final ⚽ ${url}`;
     try{if(navigator.share)await navigator.share({text:txt});else location.href="https://wa.me/?text="+encodeURIComponent(txt)}catch(e){}const d=await Duel.get(id);if(d)startDuel(d)});return}
 });
-document.addEventListener("input",e=>{if(e.target.id==="nm"&&save.onb){save.name=e.target.value.trim().slice(0,14)||save.name;persist()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="frq"){const b=document.querySelector('[data-act="frsearch"]');if(b)b.click()}});
+let nickT=null;document.addEventListener("input",e=>{if(e.target.id==="nm"&&save.onb){save.name=e.target.value.trim().slice(0,14)||save.name;persist();clearTimeout(nickT);nickT=setTimeout(()=>{if(online&&window.Duel)Duel.profile(save.name,save.fcode).catch(()=>{})},1500)}});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".nd[data-lv]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 setInterval(()=>{if(!G&&save.lives<5){const b=save.lives;regen();if(save.lives!==b&&document.querySelector(".top"))render()}},60e3);
 if(D.testTools)window.__t={panorama:(i,l)=>panorama(ZS[i],i,l,()=>{})};

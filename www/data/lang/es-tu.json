@@ -147,5 +147,12 @@
  "dtChamp": "¡Eres el mejor DT del mundo!",
  "x2coins": "Duplicar: +{n} con un video",
  "dtSaveConf": "Ver video y no perder confianza",
- "dtSaved": "¡La directiva te perdonó!"
+ "dtSaved": "¡La directiva te perdonó!",
+ "frShort": "Escribe al menos 2 letras",
+ "frNone": "Todavía no tienes amigos. Búscalos por su ID o su nombre.",
+ "frNowFriends": "¡Ahora eres amigo de {n}!",
+ "tNewP": "Elige la copa y a quién invitar. Todos juegan las mismas 10 preguntas una sola vez: gana el que acierta más, y si empatan, el más rápido. Termina cuando jugaron todos o a las 48 horas.",
+ "tNeedFriends": "Agrega amigos para crear un torneo.",
+ "tPlace": "Terminó · quedaste {n}.º",
+ "tQuitP": "Si sales ahora, queda el puntaje que llevas y no puedes volver a jugar."
 }
