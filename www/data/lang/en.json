@@ -186,7 +186,7 @@
  "shopCoins2": "Chest of coins",
  "shopCoins2D": "5000 coins + 3 lives",
  "shopRefill": "Refill lives",
- "shopRefillD": "Back to 5 lives",
+ "shopRefillD": "Add 5 lives (max {n})",
  "bought": "Bought",
  "fakeBuy": "Purchases are simulated in this test version.",
  "needCoins": "Not enough coins",
@@ -732,5 +732,9 @@
  "spZ_du": "Dummy",
  "spZ_reb": "Rebound",
  "spZ_wl": "Wall",
- "spZ_tk": "Take it"
+ "spZ_tk": "Take it",
+ "dtForm": "Build the formation",
+ "dtFormGo": "Tap where number {n} goes ({r})",
+ "livesFullT": "Full squad",
+ "livesFullP": "You already have {n} lives, the maximum. Use some, then refill."
 }

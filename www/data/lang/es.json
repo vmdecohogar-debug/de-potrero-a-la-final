@@ -186,7 +186,7 @@
  "shopCoins2": "Cofre de monedas",
  "shopCoins2D": "5000 monedas + 3 vidas",
  "shopRefill": "Recargar vidas",
- "shopRefillD": "Volvés a tener 5 vidas",
+ "shopRefillD": "Sumás 5 vidas (máximo {n})",
  "bought": "Comprado",
  "fakeBuy": "Compras simuladas en esta versión de prueba.",
  "needCoins": "Te faltan monedas",
@@ -625,5 +625,9 @@
  "spZ_du": "Amague",
  "spZ_reb": "Rebote",
  "spZ_wl": "Barrera",
- "spZ_tk": "Patear"
+ "spZ_tk": "Patear",
+ "dtForm": "Armá la formación",
+ "dtFormGo": "Tocá dónde va el {n} ({r})",
+ "livesFullT": "Plantel completo",
+ "livesFullP": "Ya tenés {n} vidas, el máximo. Usalas y después recargás."
 }

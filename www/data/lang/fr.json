@@ -186,7 +186,7 @@
  "shopCoins2": "Coffre de pièces",
  "shopCoins2D": "5000 pièces + 3 vies",
  "shopRefill": "Recharger les vies",
- "shopRefillD": "De nouveau 5 vies",
+ "shopRefillD": "+5 vies (max {n})",
  "bought": "Acheté",
  "fakeBuy": "Achats simulés dans cette version de test.",
  "needCoins": "Pas assez de pièces",
@@ -732,5 +732,9 @@
  "spZ_du": "Feinte",
  "spZ_reb": "Rebond",
  "spZ_wl": "Mur",
- "spZ_tk": "Tirer"
+ "spZ_tk": "Tirer",
+ "dtForm": "Place la formation",
+ "dtFormGo": "Touche où va le {n} ({r})",
+ "livesFullT": "Effectif complet",
+ "livesFullP": "Tu as déjà {n} vies, le maximum. Utilise-les avant de recharger."
 }

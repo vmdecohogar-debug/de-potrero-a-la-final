@@ -186,7 +186,7 @@
  "shopCoins2": "Münztruhe",
  "shopCoins2D": "5000 Münzen + 3 Leben",
  "shopRefill": "Leben auffüllen",
- "shopRefillD": "Wieder 5 Leben",
+ "shopRefillD": "+5 Leben (max. {n})",
  "bought": "Gekauft",
  "fakeBuy": "Käufe sind in dieser Testversion simuliert.",
  "needCoins": "Nicht genug Münzen",
@@ -732,5 +732,9 @@
  "spZ_du": "Täuschung",
  "spZ_reb": "Abpraller",
  "spZ_wl": "Mauer",
- "spZ_tk": "Schießen"
+ "spZ_tk": "Schießen",
+ "dtForm": "Stell die Formation auf",
+ "dtFormGo": "Tippe, wohin die {n} gehört ({r})",
+ "livesFullT": "Kader komplett",
+ "livesFullP": "Du hast schon {n} Leben, das Maximum. Spiel erst welche weg."
 }
