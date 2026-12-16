@@ -610,5 +610,20 @@
   ]
  },
  "teamName": "Nombre de tu equipo",
- "teamPh": "Ej: Los Pibes del Barrio"
+ "teamPh": "Ej: Los Pibes del Barrio",
+ "dtRead": "Leer la jugada",
+ "dtSetp": "Pelota parada",
+ "dtTheory": "Teoría",
+ "dtReplay": "↻ Ver de nuevo",
+ "dtSetpGo": "Tocá adónde va el {n}",
+ "dtSetpX": "Ubicaste bien {k} de 3.",
+ "spZ_np": "1er palo",
+ "spZ_fp": "2do palo",
+ "spZ_ps": "Punto penal",
+ "spZ_eb": "Puerta del área",
+ "spZ_sh": "En corto",
+ "spZ_du": "Amague",
+ "spZ_reb": "Rebote",
+ "spZ_wl": "Barrera",
+ "spZ_tk": "Patear"
 }

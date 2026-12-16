@@ -430,7 +430,7 @@ body.calm .kidle,body.calm .gl1,body.calm .gl2,body.calm .pack,body.calm .bl img
 .scr.dt .bwrap .board{width:100%;display:block;margin:0 auto}
 .board{width:100%;display:block}.board .pf{fill:#0c5a2e;stroke:#ffffff30}.board .pl{fill:none;stroke:#ffffff70;stroke-width:1.2}
 .chip circle{stroke:#0008;stroke-width:1.5}.chip text{font:900 9px var(--tf);text-anchor:middle;pointer-events:none}
-.chip.us circle{fill:var(--kit1,#00E676)}.chip.us text{fill:#0B132B}.chip.them circle{fill:#fff}.chip.them text{fill:#a3202b}
+.chip.us circle{fill:var(--kit1,#00E676)}.chip.us text{fill:var(--kit2,#0B132B)}.chip.them circle{fill:var(--riv1,#e0313d)}.chip.them text{fill:var(--riv2,#fff)}
 .chip.tap{cursor:pointer}.chip.tap circle{animation:chipp 2s infinite}@keyframes chipp{50%{stroke:#FFD600;stroke-width:2.5}}
 .chip.ok circle{fill:var(--ok);stroke:#fff;stroke-width:2.5}.chip.bad circle{fill:var(--bad)}.chip.dim{opacity:.4}.chip.gone{opacity:.15;pointer-events:none}
 .fms{display:flex;justify-content:space-between;font:800 11px var(--tf);margin-top:4px;text-transform:uppercase}.fms .them{color:#fff}.fms .us{color:var(--green)}
@@ -680,3 +680,17 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .board .sicon{font-size:18px;text-anchor:middle}
 .board .hith .chip.them circle{stroke:#ff4d5a;stroke-width:2.5;animation:chipp 1.6s infinite}
 .strip.img:before{display:none}.strip.img{box-shadow:inset 0 0 0 1px #ffffff30}
+
+/* tipos nuevos del DT */
+.board .mv{transition:transform .85s cubic-bezier(.45,0,.35,1);pointer-events:none}
+.board .mv.hi circle{stroke:#FFD600;stroke-width:3;animation:goldpulse 1s infinite}
+.board .sball.mv circle{fill:#fff;stroke:#111;stroke-width:1.2}
+.bwrap .replay{position:absolute;right:6px;bottom:6px;padding:4px 10px;border-radius:999px;border:1px solid #ffffff50;background:#050814c0;color:#fff;font:800 11px var(--tf)}
+.thico{font-size:54px;text-align:center;margin:6px 0 4px;filter:drop-shadow(0 4px 8px #0008)}
+.spz{cursor:pointer}.spz circle{fill:#FFD60022;stroke:#FFD600;stroke-width:1.4;stroke-dasharray:3 2}
+.spz text{fill:#fff;font:800 6.5px var(--tf);paint-order:stroke;stroke:#050814;stroke-width:2px}
+.spz:active circle,.spz.hint circle{fill:#FFD60055}.spz.hint circle{animation:goldpulse 1s infinite}.spz.gone{opacity:.15;pointer-events:none}.spz.done{pointer-events:none}
+.board .mv.cur circle{stroke:#FFD600;stroke-width:3;animation:chipp 1.2s infinite}
+.board .chip.ghost{opacity:.85}.board .chip.ghost circle{fill:none;stroke:var(--ok);stroke-width:2;stroke-dasharray:3 2}.board .chip.ghost text{fill:var(--ok)}
+.spgo{margin-top:6px;font:800 14px var(--tf);color:var(--gold);text-align:center}
+.spz:focus,.spz:focus-visible{outline:none}

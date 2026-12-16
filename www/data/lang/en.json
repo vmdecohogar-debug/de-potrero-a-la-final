@@ -717,5 +717,20 @@
   ]
  },
  "teamName": "Your team name",
- "teamPh": "E.g. Corner Kings"
+ "teamPh": "E.g. Corner Kings",
+ "dtRead": "Read the play",
+ "dtSetp": "Set piece",
+ "dtTheory": "Theory",
+ "dtReplay": "↻ Watch again",
+ "dtSetpGo": "Tap where number {n} goes",
+ "dtSetpX": "You placed {k} of 3 correctly.",
+ "spZ_np": "Near post",
+ "spZ_fp": "Far post",
+ "spZ_ps": "Penalty spot",
+ "spZ_eb": "Edge of box",
+ "spZ_sh": "Short",
+ "spZ_du": "Dummy",
+ "spZ_reb": "Rebound",
+ "spZ_wl": "Wall",
+ "spZ_tk": "Take it"
 }

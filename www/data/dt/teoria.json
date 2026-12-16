@@ -1,0 +1,662 @@
+[
+ {
+  "id": "t01",
+  "lic": 1,
+  "type": "theory",
+  "r": [
+   2,
+   0,
+   0
+  ],
+  "es": {
+   "q": "Un delantero está en offside en su propio campo cuando recibe el pase. ¿Es offside?",
+   "o": [
+    "No, en tu propio campo nunca hay offside",
+    "Sí, si está detrás del último defensor",
+    "Solo si toca la pelota"
+   ],
+   "x": "No hay offside si el jugador está en su propio campo en el momento del pase."
+  },
+  "en": {
+   "q": "A striker is in his own half when the pass is played. Can he be offside?",
+   "o": [
+    "No, you can't be offside in your own half",
+    "Yes, if he's behind the last defender",
+    "Only if he touches the ball"
+   ],
+   "x": "There is no offside if the player is in his own half when the ball is played."
+  },
+  "de": {
+   "q": "Ein Stürmer steht beim Pass in der eigenen Hälfte. Kann er im Abseits sein?",
+   "o": [
+    "Nein, in der eigenen Hälfte gibt es kein Abseits",
+    "Ja, wenn er hinter dem letzten Verteidiger steht",
+    "Nur wenn er den Ball berührt"
+   ],
+   "x": "Kein Abseits, wenn der Spieler beim Abspiel in der eigenen Hälfte steht."
+  },
+  "fr": {
+   "q": "Un attaquant est dans son propre camp au moment de la passe. Peut-il être hors-jeu ?",
+   "o": [
+    "Non, jamais dans son propre camp",
+    "Oui, s'il est derrière le dernier défenseur",
+    "Seulement s'il touche le ballon"
+   ],
+   "x": "Pas de hors-jeu si le joueur est dans son propre camp au moment de la passe."
+  },
+  "it": {
+   "q": "Un attaccante è nella propria metà campo al momento del passaggio. Può essere in fuorigioco?",
+   "o": [
+    "No, nella propria metà non c'è mai fuorigioco",
+    "Sì, se è dietro l'ultimo difensore",
+    "Solo se tocca il pallone"
+   ],
+   "x": "Non c'è fuorigioco se il giocatore è nella propria metà al momento del passaggio."
+  }
+ },
+ {
+  "id": "t02",
+  "lic": 1,
+  "type": "theory",
+  "r": [
+   2,
+   0,
+   0
+  ],
+  "es": {
+   "q": "¿Hay offside directo de un lateral (saque de banda)?",
+   "o": [
+    "No, del lateral no hay offside",
+    "Sí, como en cualquier pase",
+    "Solo dentro del área"
+   ],
+   "x": "Del saque de banda, del saque de arco y del córner no se cobra offside."
+  },
+  "en": {
+   "q": "Can you be offside directly from a throw-in?",
+   "o": [
+    "No, there's no offside from a throw-in",
+    "Yes, like any pass",
+    "Only inside the box"
+   ],
+   "x": "There is no offside directly from a throw-in, goal kick or corner."
+  },
+  "de": {
+   "q": "Gibt es Abseits direkt nach einem Einwurf?",
+   "o": [
+    "Nein, beim Einwurf gibt es kein Abseits",
+    "Ja, wie bei jedem Pass",
+    "Nur im Strafraum"
+   ],
+   "x": "Nach Einwurf, Abstoß und Eckstoß gibt es kein Abseits."
+  },
+  "fr": {
+   "q": "Peut-on être hors-jeu directement sur une touche ?",
+   "o": [
+    "Non, pas de hors-jeu sur une touche",
+    "Oui, comme sur toute passe",
+    "Seulement dans la surface"
+   ],
+   "x": "Pas de hors-jeu directement sur une touche, un six mètres ou un corner."
+  },
+  "it": {
+   "q": "Si può essere in fuorigioco direttamente da una rimessa laterale?",
+   "o": [
+    "No, sulla rimessa laterale non c'è fuorigioco",
+    "Sì, come per ogni passaggio",
+    "Solo in area"
+   ],
+   "x": "Non c'è fuorigioco direttamente da rimessa laterale, rinvio dal fondo o calcio d'angolo."
+  }
+ },
+ {
+  "id": "t03",
+  "lic": 1,
+  "type": "theory",
+  "r": [
+   2,
+   0,
+   0
+  ],
+  "es": {
+   "q": "Te hacen falta pero tu equipo sigue con la pelota y llega al arco. ¿Qué hace el árbitro?",
+   "o": [
+    "Deja seguir: ley de la ventaja",
+    "Para el juego siempre",
+    "Cobra penal"
+   ],
+   "x": "Con la ventaja el árbitro deja seguir si parar el juego perjudicaría al que recibió la falta."
+  },
+  "en": {
+   "q": "You're fouled but your team keeps the ball and attacks. What does the referee do?",
+   "o": [
+    "Plays on: advantage",
+    "Always stops play",
+    "Gives a penalty"
+   ],
+   "x": "With advantage, the referee lets play continue if stopping it would hurt the fouled team."
+  },
+  "de": {
+   "q": "Du wirst gefoult, dein Team bleibt am Ball und greift an. Was macht der Schiedsrichter?",
+   "o": [
+    "Lässt laufen: Vorteil",
+    "Unterbricht immer",
+    "Gibt Elfmeter"
+   ],
+   "x": "Bei Vorteil lässt der Schiedsrichter weiterspielen, wenn eine Unterbrechung dem gefoulten Team schaden würde."
+  },
+  "fr": {
+   "q": "Tu subis une faute mais ton équipe garde le ballon et attaque. Que fait l'arbitre ?",
+   "o": [
+    "Il laisse jouer : l'avantage",
+    "Il arrête toujours le jeu",
+    "Il siffle penalty"
+   ],
+   "x": "Avec l'avantage, l'arbitre laisse jouer si arrêter le jeu pénaliserait l'équipe fautée."
+  },
+  "it": {
+   "q": "Subisci fallo ma la tua squadra tiene palla e attacca. Cosa fa l'arbitro?",
+   "o": [
+    "Lascia correre: vantaggio",
+    "Ferma sempre il gioco",
+    "Dà rigore"
+   ],
+   "x": "Con il vantaggio l'arbitro lascia proseguire se fermare il gioco danneggerebbe chi ha subito fallo."
+  }
+ },
+ {
+  "id": "t04",
+  "lic": 2,
+  "type": "theory",
+  "r": [
+   2,
+   0,
+   0
+  ],
+  "es": {
+   "q": "¿En cuál de estas jugadas puede intervenir el VAR?",
+   "o": [
+    "Un gol, un penal, una roja directa o confundir de jugador",
+    "Un lateral mal cobrado",
+    "Un córner que era saque de arco"
+   ],
+   "x": "El VAR solo revisa goles, penales, rojas directas y errores de identidad."
+  },
+  "en": {
+   "q": "In which of these can VAR step in?",
+   "o": [
+    "Goals, penalties, straight reds or mistaken identity",
+    "A wrongly awarded throw-in",
+    "A corner that should be a goal kick"
+   ],
+   "x": "VAR only reviews goals, penalties, straight red cards and mistaken identity."
+  },
+  "de": {
+   "q": "Wann darf der VAR eingreifen?",
+   "o": [
+    "Tore, Elfmeter, glatt Rot oder Spielerverwechslung",
+    "Ein falscher Einwurf",
+    "Eine Ecke, die Abstoß war"
+   ],
+   "x": "Der VAR prüft nur Tore, Elfmeter, glatt Rot und Verwechslungen."
+  },
+  "fr": {
+   "q": "Dans quel cas la VAR peut-elle intervenir ?",
+   "o": [
+    "But, penalty, rouge direct ou erreur d'identité",
+    "Une touche mal attribuée",
+    "Un corner qui était un six mètres"
+   ],
+   "x": "La VAR ne revoit que les buts, penalties, cartons rouges directs et erreurs d'identité."
+  },
+  "it": {
+   "q": "In quale caso può intervenire il VAR?",
+   "o": [
+    "Gol, rigori, rossi diretti o scambio di persona",
+    "Una rimessa laterale sbagliata",
+    "Un angolo che era rinvio dal fondo"
+   ],
+   "x": "Il VAR rivede solo gol, rigori, espulsioni dirette e scambi di persona."
+  }
+ },
+ {
+  "id": "t05",
+  "lic": 2,
+  "type": "theory",
+  "r": [
+   2,
+   0,
+   0
+  ],
+  "es": {
+   "q": "Un defensor le pasa la pelota con el pie a su arquero y este la agarra con la mano. ¿Qué se cobra?",
+   "o": [
+    "Tiro libre indirecto",
+    "Penal",
+    "Nada, es legal"
+   ],
+   "x": "El arquero no puede tomar con la mano un pase con el pie de un compañero: es tiro libre indirecto."
+  },
+  "en": {
+   "q": "A defender passes back with his foot and the keeper picks it up. What's given?",
+   "o": [
+    "Indirect free kick",
+    "Penalty",
+    "Nothing, it's legal"
+   ],
+   "x": "The keeper can't handle a deliberate pass kicked by a teammate: indirect free kick."
+  },
+  "de": {
+   "q": "Ein Verteidiger spielt mit dem Fuß zurück, der Torwart nimmt den Ball auf. Was gibt es?",
+   "o": [
+    "Indirekter Freistoß",
+    "Elfmeter",
+    "Nichts, erlaubt"
+   ],
+   "x": "Der Torwart darf einen absichtlichen Rückpass mit dem Fuß nicht aufnehmen: indirekter Freistoß."
+  },
+  "fr": {
+   "q": "Un défenseur fait une passe en retrait du pied et le gardien la prend à la main. Que siffle-t-on ?",
+   "o": [
+    "Coup franc indirect",
+    "Penalty",
+    "Rien, c'est permis"
+   ],
+   "x": "Le gardien ne peut pas prendre à la main une passe du pied d'un coéquipier : coup franc indirect."
+  },
+  "it": {
+   "q": "Un difensore passa indietro col piede e il portiere la prende con le mani. Cosa si fischia?",
+   "o": [
+    "Punizione indiretta",
+    "Rigore",
+    "Niente, è regolare"
+   ],
+   "x": "Il portiere non può prendere con le mani un retropassaggio di piede: punizione indiretta."
+  }
+ },
+ {
+  "id": "t06",
+  "lic": 2,
+  "type": "theory",
+  "r": [
+   2,
+   0,
+   0
+  ],
+  "es": {
+   "q": "¿Cuántos jugadores como mínimo necesita un equipo para seguir jugando?",
+   "o": [
+    "7",
+    "8",
+    "9"
+   ],
+   "x": "Si un equipo queda con menos de 7 jugadores, el partido no puede continuar."
+  },
+  "en": {
+   "q": "What is the minimum number of players a team needs to keep playing?",
+   "o": [
+    "7",
+    "8",
+    "9"
+   ],
+   "x": "If a team drops below 7 players, the match cannot continue."
+  },
+  "de": {
+   "q": "Wie viele Spieler braucht ein Team mindestens, um weiterzuspielen?",
+   "o": [
+    "7",
+    "8",
+    "9"
+   ],
+   "x": "Hat ein Team weniger als 7 Spieler, kann das Spiel nicht fortgesetzt werden."
+  },
+  "fr": {
+   "q": "Combien de joueurs faut-il au minimum pour continuer à jouer ?",
+   "o": [
+    "7",
+    "8",
+    "9"
+   ],
+   "x": "Sous 7 joueurs, le match ne peut pas continuer."
+  },
+  "it": {
+   "q": "Quanti giocatori servono come minimo per continuare a giocare?",
+   "o": [
+    "7",
+    "8",
+    "9"
+   ],
+   "x": "Con meno di 7 giocatori la partita non può proseguire."
+  }
+ },
+ {
+  "id": "t07",
+  "lic": 1,
+  "type": "theory",
+  "r": [
+   2,
+   0,
+   0
+  ],
+  "es": {
+   "q": "¿Qué es el catenaccio?",
+   "o": [
+    "Un sistema muy defensivo con un líbero detrás de la línea",
+    "Un sistema de presión en campo rival",
+    "Un ataque con tres nueves"
+   ],
+   "x": "El catenaccio, famoso en Italia en los años 60, cerraba atrás con un líbero libre de marca."
+  },
+  "en": {
+   "q": "What is catenaccio?",
+   "o": [
+    "A very defensive system with a sweeper behind the line",
+    "A high pressing system",
+    "An attack with three strikers"
+   ],
+   "x": "Catenaccio, famous in 1960s Italy, locked the back with a free sweeper (libero)."
+  },
+  "de": {
+   "q": "Was ist Catenaccio?",
+   "o": [
+    "Ein sehr defensives System mit Libero hinter der Kette",
+    "Ein Pressingsystem",
+    "Ein Angriff mit drei Stürmern"
+   ],
+   "x": "Catenaccio, berühmt im Italien der 60er, verriegelte hinten mit einem freien Libero."
+  },
+  "fr": {
+   "q": "Qu'est-ce que le catenaccio ?",
+   "o": [
+    "Un système très défensif avec un libéro derrière la ligne",
+    "Un système de pressing haut",
+    "Une attaque à trois avant-centres"
+   ],
+   "x": "Le catenaccio, célèbre en Italie dans les années 60, verrouillait l'arrière avec un libéro."
+  },
+  "it": {
+   "q": "Che cos'è il catenaccio?",
+   "o": [
+    "Un sistema molto difensivo con un libero dietro la linea",
+    "Un sistema di pressing alto",
+    "Un attacco con tre punte"
+   ],
+   "x": "Il catenaccio, famoso in Italia negli anni '60, chiudeva dietro con un libero senza marcatura."
+  }
+ },
+ {
+  "id": "t08",
+  "lic": 2,
+  "type": "theory",
+  "r": [
+   2,
+   0,
+   0
+  ],
+  "es": {
+   "q": "¿Qué hace un falso 9?",
+   "o": [
+    "Baja a recibir al medio y deja el espacio para que entren otros",
+    "Se queda siempre entre los centrales",
+    "Defiende como un quinto defensor"
+   ],
+   "x": "El falso 9 sale de la posición de centrodelantero para arrastrar marcas y generar juego."
+  },
+  "en": {
+   "q": "What does a false 9 do?",
+   "o": [
+    "Drops into midfield and leaves space for others to run into",
+    "Always stays between the centre-backs",
+    "Defends as a fifth defender"
+   ],
+   "x": "The false 9 leaves the striker position to drag markers and create play."
+  },
+  "de": {
+   "q": "Was macht eine falsche Neun?",
+   "o": [
+    "Lässt sich ins Mittelfeld fallen und öffnet Räume",
+    "Bleibt immer zwischen den Innenverteidigern",
+    "Verteidigt als fünfter Verteidiger"
+   ],
+   "x": "Die falsche Neun verlässt die Sturmposition, zieht Gegner mit und gestaltet das Spiel."
+  },
+  "fr": {
+   "q": "Que fait un faux 9 ?",
+   "o": [
+    "Il décroche au milieu et libère l'espace pour les autres",
+    "Il reste toujours entre les centraux",
+    "Il défend comme un cinquième défenseur"
+   ],
+   "x": "Le faux 9 quitte la pointe pour attirer les défenseurs et créer le jeu."
+  },
+  "it": {
+   "q": "Cosa fa un falso nueve?",
+   "o": [
+    "Arretra a centrocampo e libera spazio per gli inserimenti",
+    "Resta sempre tra i centrali",
+    "Difende come quinto difensore"
+   ],
+   "x": "Il falso nueve lascia la posizione di punta per portarsi dietro i marcatori e creare gioco."
+  }
+ },
+ {
+  "id": "t09",
+  "lic": 2,
+  "type": "theory",
+  "r": [
+   2,
+   0,
+   0
+  ],
+  "es": {
+   "q": "¿Qué busca la presión alta?",
+   "o": [
+    "Recuperar la pelota cerca del arco rival",
+    "Esperar al rival en tu área",
+    "Hacer tiempo con la pelota"
+   ],
+   "x": "Presionando arriba, si recuperás la pelota quedás a pocos metros del gol."
+  },
+  "en": {
+   "q": "What is high pressing for?",
+   "o": [
+    "Winning the ball back near the rival goal",
+    "Waiting for them in your box",
+    "Wasting time on the ball"
+   ],
+   "x": "Pressing high means that if you win the ball, you are a few metres from goal."
+  },
+  "de": {
+   "q": "Wozu dient hohes Pressing?",
+   "o": [
+    "Den Ball nah am gegnerischen Tor zurückzuerobern",
+    "Im eigenen Strafraum zu warten",
+    "Zeit zu schinden"
+   ],
+   "x": "Wer hoch presst und den Ball gewinnt, steht nur wenige Meter vor dem Tor."
+  },
+  "fr": {
+   "q": "À quoi sert le pressing haut ?",
+   "o": [
+    "Récupérer le ballon près du but adverse",
+    "Attendre l'adversaire dans ta surface",
+    "Gagner du temps"
+   ],
+   "x": "En pressant haut, une récupération te place à quelques mètres du but."
+  },
+  "it": {
+   "q": "A cosa serve il pressing alto?",
+   "o": [
+    "Recuperare palla vicino alla porta avversaria",
+    "Aspettare l'avversario in area",
+    "Perdere tempo"
+   ],
+   "x": "Pressando alto, se recuperi palla sei a pochi metri dalla porta."
+  }
+ },
+ {
+  "id": "t10",
+  "lic": 3,
+  "type": "theory",
+  "r": [
+   2,
+   0,
+   0
+  ],
+  "es": {
+   "q": "¿Qué fue el \"fútbol total\" de los años 70?",
+   "o": [
+    "Jugadores que cambiaban de puesto y todos atacaban y defendían",
+    "Un sistema con cinco defensores fijos",
+    "Jugar solo con pelotazos largos"
+   ],
+   "x": "En el fútbol total los jugadores rotaban posiciones: un defensor podía terminar de delantero."
+  },
+  "en": {
+   "q": "What was 1970s \"total football\"?",
+   "o": [
+    "Players swapping positions, everyone attacking and defending",
+    "A system with five fixed defenders",
+    "Playing only long balls"
+   ],
+   "x": "In total football players rotated positions: a defender could end up as a striker."
+  },
+  "de": {
+   "q": "Was war der \"totale Fußball\" der 70er?",
+   "o": [
+    "Spieler tauschten Positionen, alle griffen an und verteidigten",
+    "Ein System mit fünf festen Verteidigern",
+    "Nur lange Bälle spielen"
+   ],
+   "x": "Beim totalen Fußball rotierten die Spieler: ein Verteidiger konnte zum Stürmer werden."
+  },
+  "fr": {
+   "q": "Qu'était le \"football total\" des années 70 ?",
+   "o": [
+    "Des joueurs qui permutaient, tous attaquaient et défendaient",
+    "Un système à cinq défenseurs fixes",
+    "Jouer seulement en longs ballons"
+   ],
+   "x": "Dans le football total, les joueurs permutaient : un défenseur pouvait finir attaquant."
+  },
+  "it": {
+   "q": "Cos'era il \"calcio totale\" degli anni '70?",
+   "o": [
+    "Giocatori che cambiavano ruolo, tutti attaccavano e difendevano",
+    "Un sistema con cinque difensori fissi",
+    "Giocare solo palloni lunghi"
+   ],
+   "x": "Nel calcio totale i giocatori ruotavano: un difensore poteva finire attaccante."
+  }
+ },
+ {
+  "id": "t11",
+  "lic": 3,
+  "type": "theory",
+  "r": [
+   2,
+   0,
+   0
+  ],
+  "es": {
+   "q": "¿Qué es un \"enganche\" en el fútbol rioplatense?",
+   "o": [
+    "El 10 creativo que une el medio con los delanteros",
+    "Un defensor que marca al 9",
+    "Un arquero que juega con los pies"
+   ],
+   "x": "El enganche juega detrás de los delanteros y es el que piensa los pases."
+  },
+  "en": {
+   "q": "What is an \"enganche\" in River Plate football?",
+   "o": [
+    "The creative 10 linking midfield and strikers",
+    "A defender marking the striker",
+    "A keeper who plays with his feet"
+   ],
+   "x": "The enganche plays behind the strikers and is the team's playmaker."
+  },
+  "de": {
+   "q": "Was ist ein \"Enganche\" im Fußball am Río de la Plata?",
+   "o": [
+    "Die kreative 10 zwischen Mittelfeld und Sturm",
+    "Ein Verteidiger, der die 9 deckt",
+    "Ein mitspielender Torwart"
+   ],
+   "x": "Der Enganche spielt hinter den Stürmern und lenkt das Spiel."
+  },
+  "fr": {
+   "q": "Qu'est-ce qu'un \"enganche\" dans le football du Río de la Plata ?",
+   "o": [
+    "Le 10 créatif qui relie milieu et attaque",
+    "Un défenseur qui marque le 9",
+    "Un gardien qui joue au pied"
+   ],
+   "x": "L'enganche joue derrière les attaquants et organise le jeu."
+  },
+  "it": {
+   "q": "Cos'è un \"enganche\" nel calcio rioplatense?",
+   "o": [
+    "Il 10 creativo che collega centrocampo e attacco",
+    "Un difensore che marca il 9",
+    "Un portiere che gioca coi piedi"
+   ],
+   "x": "L'enganche gioca dietro le punte ed è il regista della squadra."
+  }
+ },
+ {
+  "id": "t12",
+  "lic": 3,
+  "type": "theory",
+  "r": [
+   2,
+   0,
+   0
+  ],
+  "es": {
+   "q": "En un penal, ¿qué puede hacer el arquero antes del remate?",
+   "o": [
+    "Moverse sobre la línea, con al menos un pie en ella",
+    "Adelantarse dos pasos",
+    "Salir hasta el punto penal"
+   ],
+   "x": "El arquero debe tener al menos parte de un pie sobre la línea cuando se patea."
+  },
+  "en": {
+   "q": "At a penalty, what may the keeper do before the kick?",
+   "o": [
+    "Move along the line, with at least one foot on it",
+    "Step two paces forward",
+    "Come out to the spot"
+   ],
+   "x": "The keeper must have at least part of one foot on the line when the kick is taken."
+  },
+  "de": {
+   "q": "Was darf der Torwart beim Elfmeter vor dem Schuss?",
+   "o": [
+    "Sich auf der Linie bewegen, mindestens ein Fuß darauf",
+    "Zwei Schritte vorgehen",
+    "Bis zum Punkt rauskommen"
+   ],
+   "x": "Beim Schuss muss der Torwart mit mindestens einem Fuß teilweise auf der Linie stehen."
+  },
+  "fr": {
+   "q": "Sur un penalty, que peut faire le gardien avant la frappe ?",
+   "o": [
+    "Bouger sur la ligne, au moins un pied dessus",
+    "Avancer de deux pas",
+    "Sortir jusqu'au point"
+   ],
+   "x": "Au moment de la frappe, le gardien doit avoir au moins une partie d'un pied sur la ligne."
+  },
+  "it": {
+   "q": "Su un rigore, cosa può fare il portiere prima del tiro?",
+   "o": [
+    "Muoversi sulla linea con almeno un piede sopra",
+    "Avanzare di due passi",
+    "Uscire fino al dischetto"
+   ],
+   "x": "Al momento del tiro il portiere deve avere almeno parte di un piede sulla linea."
+  }
+ }
+]

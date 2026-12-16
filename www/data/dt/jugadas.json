@@ -1,0 +1,1942 @@
+[
+ {
+  "id": "r01",
+  "lic": 1,
+  "type": "read",
+  "ps": [
+   {
+    "t": "us",
+    "n": "1",
+    "p": [
+     [
+      14,
+      85
+     ],
+     [
+      14,
+      85
+     ],
+     [
+      14,
+      85
+     ],
+     [
+      14,
+      85
+     ],
+     [
+      20,
+      80
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "2",
+    "p": [
+     [
+      70,
+      130
+     ],
+     [
+      88,
+      130
+     ],
+     [
+      88,
+      130
+     ],
+     [
+      88,
+      130
+     ],
+     [
+      88,
+      130
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "6",
+    "p": [
+     [
+      70,
+      100
+     ],
+     [
+      88,
+      100
+     ],
+     [
+      88,
+      100
+     ],
+     [
+      88,
+      100
+     ],
+     [
+      88,
+      100
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "4",
+    "p": [
+     [
+      70,
+      70
+     ],
+     [
+      88,
+      70
+     ],
+     [
+      88,
+      70
+     ],
+     [
+      88,
+      70
+     ],
+     [
+      88,
+      70
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "3",
+    "p": [
+     [
+      70,
+      40
+     ],
+     [
+      62,
+      42
+     ],
+     [
+      60,
+      44
+     ],
+     [
+      60,
+      44
+     ],
+     [
+      60,
+      44
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "9",
+    "p": [
+     [
+      96,
+      60
+     ],
+     [
+      94,
+      58
+     ],
+     [
+      70,
+      55
+     ],
+     [
+      45,
+      62
+     ],
+     [
+      30,
+      75
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "10",
+    "p": [
+     [
+      150,
+      85
+     ],
+     [
+      140,
+      85
+     ],
+     [
+      138,
+      85
+     ],
+     [
+      138,
+      85
+     ],
+     [
+      138,
+      85
+     ]
+    ]
+   }
+  ],
+  "ball": [
+   [
+    150,
+    85
+   ],
+   [
+    140,
+    85
+   ],
+   [
+    70,
+    55
+   ],
+   [
+    45,
+    62
+   ],
+   [
+    10,
+    82
+   ]
+  ],
+  "hi": "3",
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "Mirá la jugada: te hacen el gol. ¿Qué falló?",
+   "o": [
+    "El 3 se quedó atrás y habilitó al 9",
+    "El arquero salió tarde",
+    "Faltó presionar más al 10"
+   ],
+   "x": "Cuando la línea sube, tiene que subir junta. Un defensor que se queda atrás rompe el offside."
+  },
+  "en": {
+   "q": "Watch the play: they score. What went wrong?",
+   "o": [
+    "Number 3 stayed back and played the striker onside",
+    "The keeper came out too late",
+    "Number 10 needed more pressure"
+   ],
+   "x": "When the back line steps up it must move together. One defender staying back breaks the offside trap."
+  },
+  "de": {
+   "q": "Schau dir den Spielzug an: Gegentor. Was lief schief?",
+   "o": [
+    "Die 3 blieb hinten und hob das Abseits auf",
+    "Der Torwart kam zu spät raus",
+    "Die 10 brauchte mehr Druck"
+   ],
+   "x": "Rückt die Kette auf, muss sie gemeinsam aufrücken. Wer hinten bleibt, hebt das Abseits auf."
+  },
+  "fr": {
+   "q": "Regarde l'action : ils marquent. Qu'est-ce qui n'a pas marché ?",
+   "o": [
+    "Le 3 est resté derrière et a couvert le 9",
+    "Le gardien est sorti trop tard",
+    "Il fallait presser davantage le 10"
+   ],
+   "x": "Quand la ligne monte, elle monte ensemble. Un défenseur qui reste derrière casse le hors-jeu."
+  },
+  "it": {
+   "q": "Guarda l'azione: ti segnano. Cosa non ha funzionato?",
+   "o": [
+    "Il 3 è rimasto dietro e ha tenuto in gioco il 9",
+    "Il portiere è uscito tardi",
+    "Serviva più pressione sul 10"
+   ],
+   "x": "Quando la linea sale deve salire tutta insieme. Un difensore che resta dietro rompe il fuorigioco."
+  }
+ },
+ {
+  "id": "r02",
+  "lic": 1,
+  "type": "read",
+  "ps": [
+   {
+    "t": "us",
+    "n": "4",
+    "p": [
+     [
+      70,
+      150
+     ],
+     [
+      110,
+      150
+     ],
+     [
+      150,
+      150
+     ],
+     [
+      150,
+      150
+     ],
+     [
+      150,
+      148
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "2",
+    "p": [
+     [
+      60,
+      115
+     ],
+     [
+      60,
+      115
+     ],
+     [
+      60,
+      112
+     ],
+     [
+      50,
+      110
+     ],
+     [
+      40,
+      105
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "6",
+    "p": [
+     [
+      60,
+      60
+     ],
+     [
+      60,
+      62
+     ],
+     [
+      55,
+      70
+     ],
+     [
+      45,
+      78
+     ],
+     [
+      38,
+      82
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "1",
+    "p": [
+     [
+      14,
+      85
+     ],
+     [
+      14,
+      85
+     ],
+     [
+      14,
+      85
+     ],
+     [
+      14,
+      85
+     ],
+     [
+      14,
+      85
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "11",
+    "p": [
+     [
+      130,
+      155
+     ],
+     [
+      115,
+      155
+     ],
+     [
+      85,
+      152
+     ],
+     [
+      55,
+      148
+     ],
+     [
+      40,
+      140
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "6",
+    "p": [
+     [
+      190,
+      100
+     ],
+     [
+      180,
+      100
+     ],
+     [
+      178,
+      100
+     ],
+     [
+      178,
+      100
+     ],
+     [
+      178,
+      100
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "9",
+    "p": [
+     [
+      110,
+      80
+     ],
+     [
+      95,
+      82
+     ],
+     [
+      70,
+      85
+     ],
+     [
+      45,
+      88
+     ],
+     [
+      28,
+      88
+     ]
+    ]
+   }
+  ],
+  "ball": [
+   [
+    190,
+    100
+   ],
+   [
+    180,
+    100
+   ],
+   [
+    85,
+    152
+   ],
+   [
+    42,
+    140
+   ],
+   [
+    12,
+    86
+   ]
+  ],
+  "hi": "4",
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "Te llegan por la derecha y te hacen el gol. ¿Qué falló?",
+   "o": [
+    "El 4 subió y nadie cubrió su espalda",
+    "El 2 marcó mal al 9",
+    "El 6 tenía que ir a buscar al 11"
+   ],
+   "x": "Si un lateral sube, alguien tiene que cerrar su lugar: un volante o el central que se abre."
+  },
+  "en": {
+   "q": "They attack down the right and score. What went wrong?",
+   "o": [
+    "Number 4 pushed up and nobody covered behind him",
+    "Number 2 marked the striker badly",
+    "Number 6 should have chased the 11"
+   ],
+   "x": "If a full-back goes forward, someone has to cover the space: a midfielder or a centre-back sliding over."
+  },
+  "de": {
+   "q": "Angriff über rechts, Gegentor. Was lief schief?",
+   "o": [
+    "Die 4 rückte auf und niemand sicherte hinter ihr ab",
+    "Die 2 deckte den Stürmer schlecht",
+    "Die 6 hätte der 11 folgen müssen"
+   ],
+   "x": "Rückt ein Außenverteidiger auf, muss jemand den Raum schließen: ein Mittelfeldspieler oder ein Innenverteidiger."
+  },
+  "fr": {
+   "q": "Ils passent par la droite et marquent. Qu'est-ce qui n'a pas marché ?",
+   "o": [
+    "Le 4 est monté et personne n'a couvert son dos",
+    "Le 2 a mal marqué le 9",
+    "Le 6 devait suivre le 11"
+   ],
+   "x": "Si un latéral monte, quelqu'un doit couvrir sa zone : un milieu ou un central qui glisse."
+  },
+  "it": {
+   "q": "Ti attaccano a destra e segnano. Cosa non ha funzionato?",
+   "o": [
+    "Il 4 è salito e nessuno ha coperto alle sue spalle",
+    "Il 2 ha marcato male il 9",
+    "Il 6 doveva seguire l'11"
+   ],
+   "x": "Se un terzino sale, qualcuno deve coprire il suo spazio: un centrocampista o un centrale che scala."
+  }
+ },
+ {
+  "id": "r03",
+  "lic": 2,
+  "type": "read",
+  "ps": [
+   {
+    "t": "us",
+    "n": "2",
+    "p": [
+     [
+      245,
+      95
+     ],
+     [
+      245,
+      95
+     ],
+     [
+      230,
+      90
+     ],
+     [
+      200,
+      90
+     ],
+     [
+      170,
+      90
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "6",
+    "p": [
+     [
+      250,
+      70
+     ],
+     [
+      250,
+      70
+     ],
+     [
+      235,
+      72
+     ],
+     [
+      205,
+      75
+     ],
+     [
+      175,
+      80
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "9",
+    "p": [
+     [
+      255,
+      85
+     ],
+     [
+      255,
+      85
+     ],
+     [
+      245,
+      85
+     ],
+     [
+      220,
+      85
+     ],
+     [
+      190,
+      85
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "1",
+    "p": [
+     [
+      14,
+      85
+     ],
+     [
+      14,
+      85
+     ],
+     [
+      14,
+      85
+     ],
+     [
+      22,
+      85
+     ],
+     [
+      26,
+      85
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "9",
+    "p": [
+     [
+      180,
+      85
+     ],
+     [
+      178,
+      85
+     ],
+     [
+      140,
+      85
+     ],
+     [
+      90,
+      85
+     ],
+     [
+      45,
+      85
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "1",
+    "p": [
+     [
+      266,
+      85
+     ],
+     [
+      266,
+      85
+     ],
+     [
+      266,
+      85
+     ],
+     [
+      266,
+      85
+     ],
+     [
+      266,
+      85
+     ]
+    ]
+   }
+  ],
+  "ball": [
+   [
+    270,
+    10
+   ],
+   [
+    262,
+    80
+   ],
+   [
+    180,
+    85
+   ],
+   [
+    90,
+    85
+   ],
+   [
+    12,
+    84
+   ]
+  ],
+  "hi": "2",
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "Córner a tuyo y te hacen un gol de contra. ¿Qué falló?",
+   "o": [
+    "Nadie quedó atrás para cubrir la contra",
+    "El centro fue malo",
+    "El arquero tenía que salir a cortar"
+   ],
+   "x": "En cada córner a favor tienen que quedar dos jugadores atrás para frenar el contraataque."
+  },
+  "en": {
+   "q": "Your corner, and they score on the break. What went wrong?",
+   "o": [
+    "Nobody stayed back to cover the counter",
+    "The cross was poor",
+    "The keeper should have rushed out"
+   ],
+   "x": "On every attacking corner, leave two players back to stop the counterattack."
+  },
+  "de": {
+   "q": "Eigener Eckball und ein Konter-Gegentor. Was lief schief?",
+   "o": [
+    "Niemand blieb hinten, um den Konter abzusichern",
+    "Die Flanke war schlecht",
+    "Der Torwart hätte rauskommen müssen"
+   ],
+   "x": "Bei jedem eigenen Eckball müssen zwei Spieler hinten bleiben, um Konter zu stoppen."
+  },
+  "fr": {
+   "q": "Corner pour toi et but sur contre. Qu'est-ce qui n'a pas marché ?",
+   "o": [
+    "Personne n'est resté derrière pour couvrir",
+    "Le centre était mauvais",
+    "Le gardien devait sortir"
+   ],
+   "x": "Sur chaque corner offensif, deux joueurs doivent rester derrière pour stopper la contre."
+  },
+  "it": {
+   "q": "Calcio d'angolo tuo e gol in contropiede. Cosa non ha funzionato?",
+   "o": [
+    "Nessuno è rimasto dietro a coprire",
+    "Il cross era brutto",
+    "Il portiere doveva uscire"
+   ],
+   "x": "Su ogni angolo a favore devono restare due giocatori dietro per fermare il contropiede."
+  }
+ },
+ {
+  "id": "r04",
+  "lic": 2,
+  "type": "read",
+  "ps": [
+   {
+    "t": "us",
+    "n": "2",
+    "p": [
+     [
+      28,
+      72
+     ],
+     [
+      28,
+      72
+     ],
+     [
+      26,
+      74
+     ],
+     [
+      26,
+      76
+     ],
+     [
+      26,
+      76
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "6",
+    "p": [
+     [
+      30,
+      92
+     ],
+     [
+      30,
+      90
+     ],
+     [
+      28,
+      88
+     ],
+     [
+      28,
+      88
+     ],
+     [
+      28,
+      88
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "3",
+    "p": [
+     [
+      40,
+      40
+     ],
+     [
+      40,
+      40
+     ],
+     [
+      38,
+      45
+     ],
+     [
+      38,
+      45
+     ],
+     [
+      38,
+      45
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "1",
+    "p": [
+     [
+      14,
+      85
+     ],
+     [
+      14,
+      82
+     ],
+     [
+      14,
+      80
+     ],
+     [
+      16,
+      82
+     ],
+     [
+      16,
+      86
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "7",
+    "p": [
+     [
+      80,
+      30
+     ],
+     [
+      70,
+      22
+     ],
+     [
+      66,
+      20
+     ],
+     [
+      66,
+      20
+     ],
+     [
+      66,
+      20
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "9",
+    "p": [
+     [
+      45,
+      80
+     ],
+     [
+      40,
+      78
+     ],
+     [
+      36,
+      76
+     ],
+     [
+      36,
+      76
+     ],
+     [
+      36,
+      76
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "11",
+    "p": [
+     [
+      70,
+      140
+     ],
+     [
+      55,
+      130
+     ],
+     [
+      38,
+      118
+     ],
+     [
+      28,
+      108
+     ],
+     [
+      22,
+      100
+     ]
+    ]
+   }
+  ],
+  "ball": [
+   [
+    80,
+    30
+   ],
+   [
+    66,
+    20
+   ],
+   [
+    45,
+    70
+   ],
+   [
+    24,
+    104
+   ],
+   [
+    10,
+    96
+   ]
+  ],
+  "hi": "6",
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "Centro desde la izquierda del rival y gol. ¿Qué falló?",
+   "o": [
+    "Nadie marcó el segundo palo",
+    "El arquero se quedó en la línea",
+    "El 3 tenía que tapar el centro"
+   ],
+   "x": "En un centro, alguien tiene que cuidar el segundo palo. Mirar solo la pelota deja libre al que llega de atrás."
+  },
+  "en": {
+   "q": "A cross from their left and a goal. What went wrong?",
+   "o": [
+    "Nobody marked the far post",
+    "The keeper stayed on his line",
+    "Number 3 should have blocked the cross"
+   ],
+   "x": "On a cross someone must guard the far post. Watching only the ball leaves the late runner free."
+  },
+  "de": {
+   "q": "Flanke von links und Tor. Was lief schief?",
+   "o": [
+    "Niemand deckte den langen Pfosten",
+    "Der Torwart blieb auf der Linie",
+    "Die 3 hätte die Flanke blocken müssen"
+   ],
+   "x": "Bei einer Flanke muss jemand den langen Pfosten sichern. Wer nur den Ball anschaut, lässt den Nachrückenden frei."
+  },
+  "fr": {
+   "q": "Centre venu de leur gauche et but. Qu'est-ce qui n'a pas marché ?",
+   "o": [
+    "Personne n'a marqué le second poteau",
+    "Le gardien est resté sur sa ligne",
+    "Le 3 devait contrer le centre"
+   ],
+   "x": "Sur un centre, quelqu'un doit garder le second poteau. Regarder seulement le ballon laisse libre celui qui arrive."
+  },
+  "it": {
+   "q": "Cross dalla loro sinistra e gol. Cosa non ha funzionato?",
+   "o": [
+    "Nessuno ha marcato il secondo palo",
+    "Il portiere è rimasto sulla linea",
+    "Il 3 doveva chiudere il cross"
+   ],
+   "x": "Su un cross qualcuno deve coprire il secondo palo. Guardare solo la palla lascia libero chi arriva da dietro."
+  }
+ },
+ {
+  "id": "r05",
+  "lic": 3,
+  "type": "read",
+  "ps": [
+   {
+    "t": "us",
+    "n": "5",
+    "p": [
+     [
+      118,
+      85
+     ],
+     [
+      135,
+      85
+     ],
+     [
+      148,
+      88
+     ],
+     [
+      150,
+      88
+     ],
+     [
+      150,
+      88
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "4",
+    "p": [
+     [
+      75,
+      60
+     ],
+     [
+      75,
+      60
+     ],
+     [
+      78,
+      62
+     ],
+     [
+      78,
+      65
+     ],
+     [
+      75,
+      70
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "6",
+    "p": [
+     [
+      75,
+      110
+     ],
+     [
+      75,
+      110
+     ],
+     [
+      78,
+      105
+     ],
+     [
+      80,
+      100
+     ],
+     [
+      78,
+      95
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "1",
+    "p": [
+     [
+      14,
+      85
+     ],
+     [
+      14,
+      85
+     ],
+     [
+      14,
+      85
+     ],
+     [
+      14,
+      85
+     ],
+     [
+      14,
+      85
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "6",
+    "p": [
+     [
+      160,
+      88
+     ],
+     [
+      158,
+      88
+     ],
+     [
+      156,
+      88
+     ],
+     [
+      156,
+      88
+     ],
+     [
+      156,
+      88
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "10",
+    "p": [
+     [
+      125,
+      70
+     ],
+     [
+      118,
+      78
+     ],
+     [
+      112,
+      85
+     ],
+     [
+      100,
+      85
+     ],
+     [
+      95,
+      85
+     ]
+    ]
+   }
+  ],
+  "ball": [
+   [
+    158,
+    88
+   ],
+   [
+    158,
+    88
+   ],
+   [
+    112,
+    85
+   ],
+   [
+    98,
+    85
+   ],
+   [
+    10,
+    82
+   ]
+  ],
+  "hi": "5",
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "El rival sale jugando y te patea al arco. ¿Qué falló?",
+   "o": [
+    "El 5 fue a presionar solo y dejó un hueco a su espalda",
+    "Los centrales no salieron a cortar",
+    "El 10 rival es muy bueno"
+   ],
+   "x": "Presionar sirve si van varios juntos. Si va uno solo, deja un espacio libre entre líneas."
+  },
+  "en": {
+   "q": "They play out from the back and shoot. What went wrong?",
+   "o": [
+    "Number 5 pressed alone and left a gap behind",
+    "The centre-backs didn't step out",
+    "Their 10 is just very good"
+   ],
+   "x": "Pressing works when players go together. One player alone leaves space between the lines."
+  },
+  "de": {
+   "q": "Der Gegner spielt sich heraus und schießt. Was lief schief?",
+   "o": [
+    "Die 5 presste allein und ließ eine Lücke hinter sich",
+    "Die Innenverteidiger rückten nicht heraus",
+    "Die gegnerische 10 ist einfach sehr gut"
+   ],
+   "x": "Pressing klappt nur gemeinsam. Wer allein presst, öffnet Raum zwischen den Linien."
+  },
+  "fr": {
+   "q": "Ils relancent proprement et frappent. Qu'est-ce qui n'a pas marché ?",
+   "o": [
+    "Le 5 a pressé seul et laissé un trou dans son dos",
+    "Les centraux ne sont pas sortis",
+    "Leur 10 est juste très fort"
+   ],
+   "x": "Le pressing marche quand on y va ensemble. Seul, on laisse de l'espace entre les lignes."
+  },
+  "it": {
+   "q": "Escono palla al piede e tirano. Cosa non ha funzionato?",
+   "o": [
+    "Il 5 ha pressato da solo e ha lasciato un buco alle spalle",
+    "I centrali non sono usciti",
+    "Il loro 10 è semplicemente bravo"
+   ],
+   "x": "Il pressing funziona se si va in gruppo. Da soli si lascia spazio tra le linee."
+  }
+ },
+ {
+  "id": "r06",
+  "lic": 1,
+  "type": "read",
+  "ps": [
+   {
+    "t": "us",
+    "n": "1",
+    "p": [
+     [
+      14,
+      85
+     ],
+     [
+      14,
+      85
+     ],
+     [
+      16,
+      82
+     ],
+     [
+      18,
+      80
+     ],
+     [
+      16,
+      82
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "2",
+    "p": [
+     [
+      30,
+      40
+     ],
+     [
+      32,
+      40
+     ],
+     [
+      34,
+      40
+     ],
+     [
+      34,
+      42
+     ],
+     [
+      34,
+      42
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "6",
+    "p": [
+     [
+      30,
+      130
+     ],
+     [
+      30,
+      130
+     ],
+     [
+      30,
+      130
+     ],
+     [
+      30,
+      130
+     ],
+     [
+      30,
+      130
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "9",
+    "p": [
+     [
+      70,
+      55
+     ],
+     [
+      55,
+      48
+     ],
+     [
+      40,
+      42
+     ],
+     [
+      34,
+      52
+     ],
+     [
+      25,
+      70
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "11",
+    "p": [
+     [
+      75,
+      120
+     ],
+     [
+      70,
+      120
+     ],
+     [
+      60,
+      118
+     ],
+     [
+      55,
+      110
+     ],
+     [
+      50,
+      100
+     ]
+    ]
+   }
+  ],
+  "ball": [
+   [
+    14,
+    85
+   ],
+   [
+    32,
+    42
+   ],
+   [
+    36,
+    44
+   ],
+   [
+    30,
+    60
+   ],
+   [
+    10,
+    84
+   ]
+  ],
+  "hi": "1",
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "Saque del arquero y gol en contra. ¿Qué falló?",
+   "o": [
+    "Salió corto con el delantero rival encima",
+    "El 2 tenía que pararse más lejos",
+    "El 6 no pidió la pelota"
+   ],
+   "x": "Salir jugando está bien, pero si el rival presiona encima conviene jugar largo o al otro lado."
+  },
+  "en": {
+   "q": "Goal kick, and they score. What went wrong?",
+   "o": [
+    "He played it short with their striker right there",
+    "Number 2 should have stood further away",
+    "Number 6 didn't ask for the ball"
+   ],
+   "x": "Playing out is fine, but if the rival presses right on top, go long or switch sides."
+  },
+  "de": {
+   "q": "Abstoß und Gegentor. Was lief schief?",
+   "o": [
+    "Kurz gespielt, obwohl der Stürmer direkt dran war",
+    "Die 2 hätte weiter weg stehen müssen",
+    "Die 6 forderte den Ball nicht"
+   ],
+   "x": "Herausspielen ist gut, aber bei Druck direkt dran lieber lang oder auf die andere Seite."
+  },
+  "fr": {
+   "q": "Six mètres et but encaissé. Qu'est-ce qui n'a pas marché ?",
+   "o": [
+    "Relance courte avec l'attaquant juste dessus",
+    "Le 2 devait se placer plus loin",
+    "Le 6 n'a pas demandé le ballon"
+   ],
+   "x": "Relancer court, c'est bien, mais avec un attaquant dessus mieux vaut jouer long ou changer de côté."
+  },
+  "it": {
+   "q": "Rinvio dal fondo e gol subito. Cosa non ha funzionato?",
+   "o": [
+    "Ha giocato corto con l'attaccante addosso",
+    "Il 2 doveva mettersi più lontano",
+    "Il 6 non ha chiesto palla"
+   ],
+   "x": "Uscire palla al piede va bene, ma con l'attaccante addosso conviene lanciare lungo o cambiare lato."
+  }
+ },
+ {
+  "id": "r07",
+  "lic": 3,
+  "type": "read",
+  "ps": [
+   {
+    "t": "us",
+    "n": "2",
+    "p": [
+     [
+      120,
+      120
+     ],
+     [
+      120,
+      120
+     ],
+     [
+      112,
+      118
+     ],
+     [
+      95,
+      112
+     ],
+     [
+      80,
+      105
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "6",
+    "p": [
+     [
+      120,
+      85
+     ],
+     [
+      120,
+      85
+     ],
+     [
+      110,
+      85
+     ],
+     [
+      92,
+      86
+     ],
+     [
+      75,
+      86
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "4",
+    "p": [
+     [
+      120,
+      50
+     ],
+     [
+      120,
+      50
+     ],
+     [
+      112,
+      52
+     ],
+     [
+      95,
+      58
+     ],
+     [
+      80,
+      62
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "8",
+    "p": [
+     [
+      160,
+      70
+     ],
+     [
+      160,
+      70
+     ],
+     [
+      160,
+      72
+     ],
+     [
+      160,
+      72
+     ],
+     [
+      160,
+      72
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "1",
+    "p": [
+     [
+      14,
+      85
+     ],
+     [
+      16,
+      85
+     ],
+     [
+      22,
+      85
+     ],
+     [
+      30,
+      85
+     ],
+     [
+      36,
+      85
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "6",
+    "p": [
+     [
+      195,
+      85
+     ],
+     [
+      195,
+      85
+     ],
+     [
+      195,
+      85
+     ],
+     [
+      195,
+      85
+     ],
+     [
+      195,
+      85
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "9",
+    "p": [
+     [
+      128,
+      82
+     ],
+     [
+      118,
+      82
+     ],
+     [
+      90,
+      84
+     ],
+     [
+      60,
+      86
+     ],
+     [
+      42,
+      86
+     ]
+    ]
+   }
+  ],
+  "ball": [
+   [
+    195,
+    85
+   ],
+   [
+    195,
+    85
+   ],
+   [
+    120,
+    84
+   ],
+   [
+    60,
+    86
+   ],
+   [
+    12,
+    84
+   ]
+  ],
+  "hi": "8",
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "Pelotazo a la espalda de tu defensa y gol. ¿Qué falló?",
+   "o": [
+    "Con la línea tan alta, nadie presionó al que tiró el pase",
+    "El arquero tenía que salir antes",
+    "Los defensores son lentos"
+   ],
+   "x": "Una línea alta solo funciona si hay presión sobre la pelota. Si el rival tiene tiempo, te tira la pelota a la espalda."
+  },
+  "en": {
+   "q": "Long ball behind your defence and a goal. What went wrong?",
+   "o": [
+    "With such a high line, nobody pressed the passer",
+    "The keeper should have come out earlier",
+    "The defenders are slow"
+   ],
+   "x": "A high line only works with pressure on the ball. Give the rival time and they play it in behind."
+  },
+  "de": {
+   "q": "Langer Ball hinter die Abwehr und Tor. Was lief schief?",
+   "o": [
+    "Bei so hoher Linie störte niemand den Passgeber",
+    "Der Torwart hätte früher rauskommen müssen",
+    "Die Verteidiger sind langsam"
+   ],
+   "x": "Eine hohe Linie funktioniert nur mit Druck auf den Ball. Hat der Gegner Zeit, spielt er in die Tiefe."
+  },
+  "fr": {
+   "q": "Ballon long dans le dos de ta défense et but. Qu'est-ce qui n'a pas marché ?",
+   "o": [
+    "Avec une ligne si haute, personne n'a pressé le passeur",
+    "Le gardien devait sortir plus tôt",
+    "Les défenseurs sont lents"
+   ],
+   "x": "Une ligne haute ne marche qu'avec de la pression sur le ballon. Sinon, ils jouent dans ton dos."
+  },
+  "it": {
+   "q": "Lancio alle spalle della difesa e gol. Cosa non ha funzionato?",
+   "o": [
+    "Con la linea così alta nessuno ha pressato chi lanciava",
+    "Il portiere doveva uscire prima",
+    "I difensori sono lenti"
+   ],
+   "x": "La linea alta funziona solo con pressione sulla palla. Se l'avversario ha tempo, ti lancia alle spalle."
+  }
+ },
+ {
+  "id": "r08",
+  "lic": 2,
+  "type": "read",
+  "ps": [
+   {
+    "t": "us",
+    "n": "7",
+    "p": [
+     [
+      215,
+      30
+     ],
+     [
+      235,
+      22
+     ],
+     [
+      248,
+      18
+     ],
+     [
+      248,
+      18
+     ],
+     [
+      248,
+      18
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "9",
+    "p": [
+     [
+      215,
+      85
+     ],
+     [
+      232,
+      78
+     ],
+     [
+      246,
+      70
+     ],
+     [
+      252,
+      66
+     ],
+     [
+      252,
+      66
+     ]
+    ]
+   },
+   {
+    "t": "us",
+    "n": "11",
+    "p": [
+     [
+      205,
+      110
+     ],
+     [
+      222,
+      96
+     ],
+     [
+      238,
+      80
+     ],
+     [
+      244,
+      74
+     ],
+     [
+      244,
+      74
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "2",
+    "p": [
+     [
+      244,
+      100
+     ],
+     [
+      242,
+      98
+     ],
+     [
+      240,
+      96
+     ],
+     [
+      240,
+      96
+     ],
+     [
+      240,
+      96
+     ]
+    ]
+   },
+   {
+    "t": "them",
+    "n": "1",
+    "p": [
+     [
+      266,
+      85
+     ],
+     [
+      266,
+      85
+     ],
+     [
+      266,
+      85
+     ],
+     [
+      266,
+      92
+     ],
+     [
+      266,
+      100
+     ]
+    ]
+   }
+  ],
+  "ball": [
+   [
+    215,
+    30
+   ],
+   [
+    240,
+    20
+   ],
+   [
+    248,
+    18
+   ],
+   [
+    262,
+    112
+   ],
+   [
+    275,
+    130
+   ]
+  ],
+  "hi": "11",
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "Tu centro termina en la nada. ¿Qué falló?",
+   "o": [
+    "El 9 y el 11 atacaron el mismo palo y nadie fue al segundo",
+    "El centro fue muy pasado",
+    "El arquero rival atajó bien"
+   ],
+   "x": "En un centro, los delanteros se reparten: uno al primer palo, otro al segundo y otro al punto penal."
+  },
+  "en": {
+   "q": "Your cross goes nowhere. What went wrong?",
+   "o": [
+    "Numbers 9 and 11 both attacked the near post and nobody went far",
+    "The cross was overhit",
+    "Their keeper made a good save"
+   ],
+   "x": "On a cross, attackers split up: one near post, one far post, one to the penalty spot."
+  },
+  "de": {
+   "q": "Deine Flanke verpufft. Was lief schief?",
+   "o": [
+    "Die 9 und die 11 liefen beide zum kurzen Pfosten, niemand zum langen",
+    "Die Flanke war zu lang",
+    "Der Torwart hielt gut"
+   ],
+   "x": "Bei Flanken verteilen sich die Stürmer: kurzer Pfosten, langer Pfosten und Elfmeterpunkt."
+  },
+  "fr": {
+   "q": "Ton centre ne donne rien. Qu'est-ce qui n'a pas marché ?",
+   "o": [
+    "Le 9 et le 11 ont attaqué le même poteau, personne au second",
+    "Le centre était trop long",
+    "Leur gardien a bien arrêté"
+   ],
+   "x": "Sur un centre, les attaquants se répartissent : premier poteau, second poteau et point de penalty."
+  },
+  "it": {
+   "q": "Il tuo cross finisce nel nulla. Cosa non ha funzionato?",
+   "o": [
+    "Il 9 e l'11 hanno attaccato lo stesso palo e nessuno il secondo",
+    "Il cross era troppo lungo",
+    "Il loro portiere ha parato bene"
+   ],
+   "x": "Su un cross gli attaccanti si dividono: primo palo, secondo palo e dischetto."
+  }
+ }
+]

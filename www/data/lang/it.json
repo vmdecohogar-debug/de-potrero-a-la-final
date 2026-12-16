@@ -717,5 +717,20 @@
   ]
  },
  "teamName": "Nome della tua squadra",
- "teamPh": "Es. I Ragazzi del Quartiere"
+ "teamPh": "Es. I Ragazzi del Quartiere",
+ "dtRead": "Leggi l'azione",
+ "dtSetp": "Palla inattiva",
+ "dtTheory": "Teoria",
+ "dtReplay": "↻ Rivedi",
+ "dtSetpGo": "Tocca dove va il {n}",
+ "dtSetpX": "{k} su 3 posizionati bene.",
+ "spZ_np": "Primo palo",
+ "spZ_fp": "Secondo palo",
+ "spZ_ps": "Dischetto",
+ "spZ_eb": "Limite dell'area",
+ "spZ_sh": "Corto",
+ "spZ_du": "Finta",
+ "spZ_reb": "Respinta",
+ "spZ_wl": "Barriera",
+ "spZ_tk": "Calciare"
 }

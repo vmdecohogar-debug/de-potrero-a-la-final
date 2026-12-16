@@ -717,5 +717,20 @@
   ]
  },
  "teamName": "Name deines Teams",
- "teamPh": "Z. B. Kiezkicker"
+ "teamPh": "Z. B. Kiezkicker",
+ "dtRead": "Spielzug lesen",
+ "dtSetp": "Standard",
+ "dtTheory": "Theorie",
+ "dtReplay": "↻ Nochmal ansehen",
+ "dtSetpGo": "Tippe, wohin die {n} geht",
+ "dtSetpX": "{k} von 3 richtig platziert.",
+ "spZ_np": "Kurzer Pfosten",
+ "spZ_fp": "Langer Pfosten",
+ "spZ_ps": "Elfmeterpunkt",
+ "spZ_eb": "Strafraumrand",
+ "spZ_sh": "Kurz",
+ "spZ_du": "Täuschung",
+ "spZ_reb": "Abpraller",
+ "spZ_wl": "Mauer",
+ "spZ_tk": "Schießen"
 }

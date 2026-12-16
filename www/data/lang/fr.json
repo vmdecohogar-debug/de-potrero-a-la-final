@@ -717,5 +717,20 @@
   ]
  },
  "teamName": "Nom de ton équipe",
- "teamPh": "Ex. : Les Rois du Quartier"
+ "teamPh": "Ex. : Les Rois du Quartier",
+ "dtRead": "Lire l'action",
+ "dtSetp": "Coup de pied arrêté",
+ "dtTheory": "Théorie",
+ "dtReplay": "↻ Revoir",
+ "dtSetpGo": "Touche où va le {n}",
+ "dtSetpX": "{k} sur 3 bien placés.",
+ "spZ_np": "1er poteau",
+ "spZ_fp": "2e poteau",
+ "spZ_ps": "Point de penalty",
+ "spZ_eb": "Entrée de surface",
+ "spZ_sh": "À deux",
+ "spZ_du": "Feinte",
+ "spZ_reb": "Rebond",
+ "spZ_wl": "Mur",
+ "spZ_tk": "Tirer"
 }

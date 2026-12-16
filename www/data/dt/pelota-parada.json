@@ -1,0 +1,366 @@
+{
+ "zones": {
+  "np": [
+   256,
+   66
+  ],
+  "fp": [
+   256,
+   106
+  ],
+  "ps": [
+   236,
+   86
+  ],
+  "eb": [
+   204,
+   86
+  ],
+  "sh": [
+   246,
+   24
+  ],
+  "du": [
+   190,
+   70
+  ],
+  "reb": [
+   240,
+   108
+  ],
+  "wl": [
+   222,
+   86
+  ],
+  "tk": [
+   186,
+   98
+  ]
+ },
+ "list": [
+  {
+   "id": "p01",
+   "lic": 1,
+   "type": "setp",
+   "ball": [
+    270,
+    10
+   ],
+   "zones": [
+    "np",
+    "fp",
+    "ps",
+    "eb"
+   ],
+   "steps": [
+    [
+     "2",
+     "ps"
+    ],
+    [
+     "9",
+     "np"
+    ],
+    [
+     "10",
+     "eb"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Córner a favor. Tu 2 es el más alto del equipo y el rival defiende en zona. Mandá a cada uno a su lugar.",
+    "x": "Contra una defensa en zona, el más alto ataca el centro del área; otro gana el primer palo y alguien queda en la puerta del área para el rebote."
+   },
+   "en": {
+    "q": "Attacking corner. Your number 2 is the tallest and they defend zonally. Send each player to his spot.",
+    "x": "Against zonal marking, the tallest attacks the middle of the box; another takes the near post and someone waits at the edge for the rebound."
+   },
+   "de": {
+    "q": "Eckball für dich. Deine 2 ist die Größte, der Gegner verteidigt im Raum. Schick jeden auf seine Position.",
+    "x": "Gegen Raumdeckung greift der Größte die Mitte an; einer besetzt den kurzen Pfosten und einer lauert am Strafraumrand auf den Abpraller."
+   },
+   "fr": {
+    "q": "Corner pour toi. Ton 2 est le plus grand et ils défendent en zone. Envoie chacun à sa place.",
+    "x": "Contre une zone, le plus grand attaque le centre ; un autre prend le premier poteau et quelqu'un attend le rebond à l'entrée de la surface."
+   },
+   "it": {
+    "q": "Calcio d'angolo a favore. Il tuo 2 è il più alto e difendono a zona. Manda ognuno al suo posto.",
+    "x": "Contro la zona il più alto attacca il centro dell'area; un altro prende il primo palo e qualcuno aspetta la respinta al limite."
+   }
+  },
+  {
+   "id": "p02",
+   "lic": 2,
+   "type": "setp",
+   "ball": [
+    270,
+    10
+   ],
+   "zones": [
+    "sh",
+    "np",
+    "fp",
+    "ps"
+   ],
+   "steps": [
+    [
+     "10",
+     "sh"
+    ],
+    [
+     "6",
+     "np"
+    ],
+    [
+     "9",
+     "fp"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Córner a favor. El rival es muy alto y gana todo por arriba; tu 10 tiene muy buen pie. Armá la jugada.",
+    "x": "Si te ganan arriba, sorprendé con el córner en corto: el 10 recibe, el 6 arrastra marcas al primer palo y el 9 espera atrás."
+   },
+   "en": {
+    "q": "Attacking corner. They are very tall and win everything in the air; your 10 has a great touch. Set up the play.",
+    "x": "If they win everything in the air, surprise them short: the 10 receives, the 6 drags markers to the near post and the 9 waits at the far post."
+   },
+   "de": {
+    "q": "Eckball für dich. Der Gegner ist sehr groß und gewinnt alles in der Luft; deine 10 ist technisch stark. Bau den Spielzug.",
+    "x": "Gewinnt der Gegner alles in der Luft, überrasche kurz: die 10 nimmt an, die 6 zieht Gegner zum kurzen Pfosten, die 9 wartet am langen."
+   },
+   "fr": {
+    "q": "Corner pour toi. Ils sont très grands et gagnent tout de la tête ; ton 10 a une super technique. Monte l'action.",
+    "x": "S'ils gagnent tout de la tête, surprends en jouant court : le 10 reçoit, le 6 attire au premier poteau et le 9 attend au second."
+   },
+   "it": {
+    "q": "Angolo a favore. Sono altissimi e vincono tutto di testa; il tuo 10 ha un gran piede. Prepara lo schema.",
+    "x": "Se vincono tutto di testa, sorprendili corto: il 10 riceve, il 6 porta via la marcatura sul primo palo e il 9 aspetta sul secondo."
+   }
+  },
+  {
+   "id": "p03",
+   "lic": 2,
+   "type": "setp",
+   "ball": [
+    270,
+    10
+   ],
+   "zones": [
+    "np",
+    "fp",
+    "ps",
+    "eb"
+   ],
+   "steps": [
+    [
+     "9",
+     "fp"
+    ],
+    [
+     "2",
+     "ps"
+    ],
+    [
+     "8",
+     "eb"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Córner a favor. El rival marca hombre a hombre y su mejor cabeceador cuida el primer palo. Ubicá a tus jugadores.",
+    "x": "Si el primer palo está tapado, el centro va al segundo: el 9 ataca ahí, el 2 pelea el centro y el 8 cubre el rebote."
+   },
+   "en": {
+    "q": "Attacking corner. They man-mark and their best header guards the near post. Place your players.",
+    "x": "If the near post is covered, aim for the far one: the 9 attacks it, the 2 fights in the middle and the 8 covers the rebound."
+   },
+   "de": {
+    "q": "Eckball für dich. Manndeckung, ihr bester Kopfballspieler sichert den kurzen Pfosten. Stell deine Spieler auf.",
+    "x": "Ist der kurze Pfosten zu, geht die Flanke an den langen: die 9 greift dort an, die 2 kämpft in der Mitte, die 8 sichert den Abpraller."
+   },
+   "fr": {
+    "q": "Corner pour toi. Marquage individuel et leur meilleur joueur de tête garde le premier poteau. Place tes joueurs.",
+    "x": "Si le premier poteau est bouché, vise le second : le 9 y attaque, le 2 se bat au centre et le 8 couvre le rebond."
+   },
+   "it": {
+    "q": "Angolo a favore. Marcano a uomo e il loro miglior colpitore di testa copre il primo palo. Posiziona i giocatori.",
+    "x": "Se il primo palo è chiuso, si va sul secondo: il 9 attacca lì, il 2 lotta al centro e l'8 copre la respinta."
+   }
+  },
+  {
+   "id": "p04",
+   "lic": 1,
+   "type": "setp",
+   "ball": [
+    196,
+    86
+   ],
+   "zones": [
+    "tk",
+    "du",
+    "wl",
+    "reb"
+   ],
+   "steps": [
+    [
+     "10",
+     "tk"
+    ],
+    [
+     "7",
+     "du"
+    ],
+    [
+     "9",
+     "reb"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Tiro libre a favor en la puerta del área. Tu 10 le pega muy bien. Armá la jugada.",
+    "x": "El que mejor le pega patea; otro amaga para que la barrera y el arquero duden, y el 9 espera el rebote."
+   },
+   "en": {
+    "q": "Free kick right outside the box. Your 10 strikes it beautifully. Set up the play.",
+    "x": "Your best striker takes it; another fakes a run to unsettle the wall and keeper, and the 9 waits for the rebound."
+   },
+   "de": {
+    "q": "Freistoß direkt vor dem Strafraum. Deine 10 schießt hervorragend. Bau den Spielzug.",
+    "x": "Der beste Schütze schießt; einer täuscht an, damit Mauer und Torwart zögern, und die 9 wartet auf den Abpraller."
+   },
+   "fr": {
+    "q": "Coup franc juste à l'entrée de la surface. Ton 10 frappe très bien. Monte l'action.",
+    "x": "Le meilleur tireur frappe ; un autre feinte pour faire douter le mur et le gardien, et le 9 attend le rebond."
+   },
+   "it": {
+    "q": "Punizione appena fuori area. Il tuo 10 calcia benissimo. Prepara lo schema.",
+    "x": "Calcia chi tira meglio; un altro finta per far esitare barriera e portiere, e il 9 aspetta la respinta."
+   }
+  },
+  {
+   "id": "p05",
+   "lic": 3,
+   "type": "setp",
+   "ball": [
+    232,
+    20
+   ],
+   "zones": [
+    "np",
+    "fp",
+    "ps",
+    "eb"
+   ],
+   "steps": [
+    [
+     "2",
+     "ps"
+    ],
+    [
+     "6",
+     "fp"
+    ],
+    [
+     "5",
+     "eb"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Tiro libre cerca del córner. El rival tiene centrales bajitos. Ubicá a tus jugadores.",
+    "x": "Con centrales bajos, el centro va al medio del área para tu 2 y al segundo palo para el 6; el 5 queda afuera por si la rechazan."
+   },
+   "en": {
+    "q": "Free kick near the corner flag. Their centre-backs are short. Place your players.",
+    "x": "With short centre-backs, cross into the middle for your 2 and the far post for the 6; the 5 stays outside for clearances."
+   },
+   "de": {
+    "q": "Freistoß nahe der Eckfahne. Ihre Innenverteidiger sind klein. Stell deine Spieler auf.",
+    "x": "Gegen kleine Innenverteidiger kommt die Flanke in die Mitte für die 2 und an den langen Pfosten für die 6; die 5 bleibt für Abpraller draußen."
+   },
+   "fr": {
+    "q": "Coup franc près du corner. Leurs centraux sont petits. Place tes joueurs.",
+    "x": "Avec des centraux petits, centre au milieu pour ton 2 et au second poteau pour le 6 ; le 5 reste dehors pour les dégagements."
+   },
+   "it": {
+    "q": "Punizione vicino alla bandierina. I loro centrali sono bassi. Posiziona i giocatori.",
+    "x": "Con centrali bassi il cross va al centro per il 2 e sul secondo palo per il 6; il 5 resta fuori per le respinte."
+   }
+  },
+  {
+   "id": "p06",
+   "lic": 3,
+   "type": "setp",
+   "ball": [
+    270,
+    10
+   ],
+   "zones": [
+    "np",
+    "fp",
+    "ps",
+    "eb"
+   ],
+   "steps": [
+    [
+     "9",
+     "np"
+    ],
+    [
+     "4",
+     "fp"
+    ],
+    [
+     "2",
+     "ps"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Córner a favor en el último minuto, perdés 0-1. Tus tres más altos son el 9, el 4 y el 2 (el más alto). Mandá a cada uno.",
+    "x": "Para cubrir todo el arco, uno a cada palo y el más alto al punto penal, donde caen la mayoría de los centros."
+   },
+   "en": {
+    "q": "Corner in the last minute, you are 0-1 down. Your tallest are 9, 4 and 2 (the tallest). Send each one.",
+    "x": "To cover the whole goal, one at each post and the tallest at the penalty spot, where most crosses land."
+   },
+   "de": {
+    "q": "Eckball in der letzten Minute, du liegst 0:1 hinten. Deine Größten sind 9, 4 und 2 (der Größte). Schick jeden los.",
+    "x": "Um das ganze Tor abzudecken: je einer an jeden Pfosten und der Größte zum Elfmeterpunkt, wo die meisten Flanken landen."
+   },
+   "fr": {
+    "q": "Corner à la dernière minute, tu perds 0-1. Tes plus grands sont le 9, le 4 et le 2 (le plus grand). Envoie chacun.",
+    "x": "Pour couvrir tout le but : un à chaque poteau et le plus grand au point de penalty, où tombent la plupart des centres."
+   },
+   "it": {
+    "q": "Angolo all'ultimo minuto, perdi 0-1. I più alti sono il 9, il 4 e il 2 (il più alto). Manda ognuno.",
+    "x": "Per coprire tutta la porta: uno per palo e il più alto sul dischetto, dove cadono quasi tutti i cross."
+   }
+  }
+ ]
+}
