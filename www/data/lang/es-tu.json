@@ -83,7 +83,7 @@
   ]
  },
  "saveGoogleD": "Para no perder nada si cambias de celular. Se activa con la versión online.",
- "shopRefillD": "Vuelves a tener 5 vidas",
+ "shopRefillD": "Sumas 5 vidas (máximo {n})",
  "rankSoon": "El ranking con otros jugadores de tu país se activa con la versión online. También podrás armar tu propio equipo con amigos y ponerle el nombre que quieras.",
  "notifB": "Juega el desafío de hoy y no pierdas tu racha.",
  "quitP": "Si sales ahora, el partido cuenta como perdido.",
@@ -143,5 +143,7 @@
  "tNeedFriends": "Agrega amigos para crear un torneo.",
  "tPlace": "Terminó · quedaste {n}.º",
  "tQuitP": "Si sales ahora, queda el puntaje que llevas y no puedes volver a jugar.",
- "noCards": "Todavía no tienes cartas. Consíguelas en sobres."
+ "noCards": "Todavía no tienes cartas. Consíguelas en sobres.",
+ "dtFormGo": "Toca dónde va el {n} ({r})",
+ "livesFullP": "Ya tienes {n} vidas, el máximo. Úsalas y luego recargas."
 }

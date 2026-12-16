@@ -76,6 +76,7 @@ function applyA11y(){const b=document.body.classList;b.toggle("cb",save.a11y.cb)
 applyA11y();
 /* vidas: se recarga 1 cada 20 minutos hasta 5 */
 const LIFE_MS=20*60e3;
+const LMAX=D.maxLives||23,addLives=n=>{save.lives=Math.min(LMAX,save.lives+n)};
 function regen(){if(save.lives>=5){save.lifeT=0;return}if(!save.lifeT)save.lifeT=Date.now();const n=Math.floor((Date.now()-save.lifeT)/LIFE_MS);if(n>0){save.lives=Math.min(5,save.lives+n);save.lifeT=save.lives>=5?0:save.lifeT+n*LIFE_MS;persist()}}
 regen();
 
@@ -287,7 +288,7 @@ function shop(){return `${topbar()}<div class="sect">${T("navShop")}</div><div c
   <div class="offer prem">${IC("trofeo")}<div><b>${T("shopPremium")}</b><small>${T("shopPremiumD")}</small></div><button class="bigbtn gold" data-act="buy" data-v="prem" ${save.noAds?"disabled":""}>${save.noAds?T("bought"):"2,99 USD"}</button></div>
   <div class="offer">${IC("moneda")}<div><b>${T("shopCoins1")}</b><small>${T("shopCoins1D")}</small></div><button class="bigbtn" data-act="buy" data-v="c1">0,99 USD</button></div>
   <div class="offer">${IC("moneda")}<div><b>${T("shopCoins2")}</b><small>${T("shopCoins2D")}</small></div><button class="bigbtn" data-act="buy" data-v="c2">3,99 USD</button></div>
-  <div class="offer">${IC("corazon")}<div><b>${T("shopRefill")}</b><small>${T("shopRefillD")}</small></div><button class="bigbtn" data-act="buy" data-v="refill">${IC("moneda")} 300</button></div></div>
+  <div class="offer">${IC("corazon")}<div><b>${T("shopRefill")}</b><small>${T("shopRefillD",{n:LMAX})}</small></div><button class="bigbtn" data-act="buy" data-v="refill">${IC("moneda")} 300</button></div></div>
   <div class="sect">${T("cardsShort")}</div><div class="list"><div class="offer"><span class="pk-ic big"></span><div><b>${T("packT")}</b><small>${T("packD")}</small></div><button class="bigbtn" data-act="packbuy">${IC("moneda")} ${D.packPrice||300}</button></div><div class="offer"><span class="pk-ic big dtb"></span><div><b>${T("dtPackT")}</b><small>${T("onlyDt")}</small></div><button class="bigbtn" data-act="packbuy" data-v="dt">${IC("moneda")} ${D.packPrice||300}</button></div>
   <button class="offer" data-act="${(save.packs||0)>0?"pack":"album"}">${IC("estrella")}<div><b>${T("albumT")}</b><small>${T("packs",{n:save.packs||0})}</small></div></button></div>${cosSection("grass","shopGrass")}${cosSection("kit","shopKits")}${cosSection("board","shopBoards")}<p class="note">${T("fakeBuy")}</p>`}
 
@@ -372,7 +373,7 @@ function finish(){const g=G;clearInterval(tick);const d=g.us-g.them,stars=starsF
   newAch=[];
   if(win){save.stars[g.lv]=Math.max(prev,stars);save.weekStars+=Math.max(0,stars-prev);if(g.them===0)unlock("muro");if(g.errors===0){save.st.perfect++;unlock("perf")}if(g.us>=3)unlock("hat");if(g.behind)unlock("remo")}
   const coins=Math.max(0,stars*20+g.us*10+(g.fin&&win?200:0)-(g.paid||0));g.paid=(g.paid||0)+coins;save.coins+=coins;
-  if(d<0&&!g.lifeTaken){save.lives=Math.max(0,save.lives-1);g.lifeTaken=true}else if(d>=0&&g.lifeTaken){save.lives=Math.min(5,save.lives+1);g.lifeTaken=false}
+  if(d<0&&!g.lifeTaken){save.lives=Math.max(0,save.lives-1);g.lifeTaken=true}else if(d>=0&&g.lifeTaken){addLives(1);g.lifeTaken=false}
   if(save.lives<5&&!save.lifeT)save.lifeT=Date.now();
   if(!g.counted){save.played++;g.counted=true;if(win&&g.mode==="level")evAdd("lv")}persist();checkGlobalAch();
   const last=g.lv===NLV-1,title=win?(g.fin?(last?T("champion"):T("wonFinal")):T("won")):d===0?T("drew"):T("lostM");
@@ -513,7 +514,7 @@ function przIcon(c){const t=c[0],v=c.slice(1);
   if(t==="e"||t==="x")return [null,T("evExcl")];return ["img/icons/estrella.webp",c]}
 function przGive(c){for(const part of c.split("+")){const t=part[0],v=part.slice(1);
   if(part==="cup"){const e=curEv();save.evCups=save.evCups||{};save.evCups[e.id]=(save.evCups[e.id]||0)+1}
-  else if(t==="c")save.coins+=+v;else if(t==="l")save.lives=Math.min(9,save.lives+ +v);else if(t==="p")save.packs=(save.packs||0)+ +v;else if(t==="d")save.dtPacks=(save.dtPacks||0)+ +v;
+  else if(t==="c")save.coins+=+v;else if(t==="l")addLives(+v);else if(t==="p")save.packs=(save.packs||0)+ +v;else if(t==="d")save.dtPacks=(save.dtPacks||0)+ +v;
   else if(t==="k")addCard(v);else if(t==="e"){if(!save.inv.includes(part))save.inv.push(part)}}}
 function przCell(c,cls,act){const kind=c[0]==="e"?(COS.grass.some(x=>x[0]===c)?"grass":"kit"):null,[img,lab]=przIcon(c);
   const pv=kind?`<div class="evpv">${cosPreview(kind,cosItem(kind,c))}</div>`:`<img src="${img}" alt="">`;
@@ -666,12 +667,12 @@ function buyPack(dt=false){const pr=D.packPrice||300;if(save.coins<pr)return nee
 
 /* ===== pelotas de la suerte: una vez por día, 9 pelotas, una se elige ===== */
 function ballPrizes(){return [...Array(9)].map(()=>{const x=Math.random();return x<.3?["card",drawCard()]:x<.75?["coins",[30,50,80,120][Math.floor(Math.random()*4)]]:["life",Math.random()<.75?1:2]})}
-function prizeHTML([t,v],mine){return `<div class="prz ${mine?"mine":""}">${t==="card"?`<span class="pc-mini r${cpar(v)[1]}"><img src="img/cartas/${(PL[cpar(v)[0]]||PL[0]).img}.webp" alt=""></span>`:t==="coins"?IC("moneda")+"<b>"+v+"</b>":IC("corazon")+"<b>+"+v+"</b>"}</div>`}
+function prizeHTML([t,v],mine){return `<div class="prz ${mine?"przw":""}">${t==="card"?`<span class="pc-mini r${cpar(v)[1]}"><img src="img/cartas/${(PL[cpar(v)[0]]||PL[0]).img}.webp" alt=""></span>`:t==="coins"?IC("moneda")+"<b>"+v+"</b>":IC("corazon")+"<b>+"+v+"</b>"}</div>`}
 function dailyBalls(){if(save.ballDay===today)return;BALLS=ballPrizes();
   modal(`<h2>${T("ballsT")}</h2><p>${T("ballsP")}</p><div class="balls">${BALLS.map((_,i)=>`<button class="bl" data-act="ball" data-v="${i}" style="animation-delay:${i*.07}s"><img src="img/icons/pelota-suerte.webp" alt=""></button>`).join("")}</div>`)}
 let BALLS=null;
 function pickBall(i){if(save.ballDay===today||!BALLS)return;save.ballDay=today;const[t,v]=BALLS[i];let msg="";
-  if(t==="card"){addCard(v);msg=T("ballCard")}if(t==="coins"){save.coins+=v;msg=T("ballCoins",{n:v})}if(t==="life"){save.lives+=v;msg=T("ballLife",{n:v})}
+  if(t==="card"){addCard(v);msg=T("ballCard")}if(t==="coins"){save.coins+=v;msg=T("ballCoins",{n:v})}if(t==="life"){addLives(v);msg=T("ballLife",{n:v})}
   persist();sfx("coin");haptic("ok");
   document.querySelectorAll(".bl").forEach((b,k)=>{b.disabled=true;b.innerHTML=prizeHTML(BALLS[k],k===i);b.classList.add(k===i?"won":"dim")});
   const box=document.querySelector(".balls");if(box)box.insertAdjacentHTML("afterend",`<div class="ballwin">${t==="card"?cardHTML(v,"",RUSE[cpar(v)[1]]):""}<b>${esc(msg)}</b></div><button class="bigbtn" data-act="closerender">${T("continue")}</button>`);
@@ -717,9 +718,9 @@ function penShoot(dx,len){if(PEN.busy||penLeft()<=0)return;PEN.busy=true;save.pe
    Confianza de la directiva arranca en 100: bien +5, arriesgado -15, mal -35, error mal tocado -25. En 0, despedido. */
 const DTS=(await getJSON("data/dt/situaciones.json").catch(()=>[])).map(x=>{const tr=x[LG]||x.es;return {...x,q:sl(tr.q),o:tr.o.map(sl),x:sl(tr.x)}});
 /* tipos nuevos del DT (modelos para revisar): leer la jugada, pelota parada, teoría */
-const DTL=x=>{const tr=x[LG]||x.es;return {...x,q:sl(tr.q),o:(tr.o||[]).map(sl),x:sl(tr.x)}},SP=await getJSON("data/dt/pelota-parada.json").catch(()=>({zones:{},list:[]}));
-DTS.push(...(await getJSON("data/dt/jugadas.json").catch(()=>[])).map(DTL),...(await getJSON("data/dt/teoria.json").catch(()=>[])).map(DTL),...SP.list.map(DTL));
-const DTM=new URLSearchParams(location.search).get("dtm"),dtModel=()=>["read","setp","theory"].includes(DTM)?dtPick(DTM,3,3):["read","setp","theory"].map(t=>dtPick(t,2,1)[0]).filter(Boolean);
+const DTL=x=>{const tr=x[LG]||x.es;return {...x,q:sl(tr.q),o:(tr.o||[]).map(sl),x:sl(tr.x),ro:(tr.ro||[]).map(sl)}},SP=await getJSON("data/dt/pelota-parada.json").catch(()=>({zones:{},list:[]}));
+DTS.push(...(await getJSON("data/dt/jugadas.json").catch(()=>[])).map(DTL),...(await getJSON("data/dt/teoria.json").catch(()=>[])).map(DTL),...SP.list.map(DTL),...(await getJSON("data/dt/formaciones.json").catch(()=>[])).map(DTL));
+const DTM=new URLSearchParams(location.search).get("dtm"),dtModel=()=>DT_TYPES.includes(DTM)&&DTM!=="err"?dtPick(DTM,3,3):dtMix(2);
 save.dt=save.dt||{stars:{}};
 const DT_ZL=20,DT_N=ZS.length*DT_ZL,dtZ=lv=>Math.floor(lv/DT_ZL),dtI=lv=>lv%DT_ZL,dtOpen=()=>save.noAds||save.stars[ZLEN[0]-1]>0;
 const FMS=["4-4-2","4-3-3","4-2-3-1","3-5-2","5-3-2","4-1-4-1"];
@@ -766,7 +767,7 @@ function dtErrQ(){const f=FMS[Math.floor(Math.random()*FMS.length)],ps=fmPos(f,4
   return {type:"err",f,ps,ok,v}}
 /* niveles del DT: cada nivel es de un solo tipo y van rotando (situación, contra-táctica, encontrá el error).
    La dificultad sube cada 5 niveles. El último nivel es la final: mezcla los tres tipos. */
-const DT_TYPES=["sit","counter","err"],dtType=lv=>dtI(lv)===DT_ZL-1?"mix":DT_TYPES[dtI(lv)%3],dtTier=lv=>Math.min(6,dtZ(lv)+1);
+const DT_TYPES=["sit","counter","err","read","setp","theory","form"],dtType=lv=>dtI(lv)===DT_ZL-1?"mix":DT_TYPES[dtI(lv)%DT_TYPES.length],dtTier=lv=>Math.min(6,dtZ(lv)+1);
 /* DT por canchas: 20 niveles en cada una, del potrero a la final del mundo; la dificultad sube con la cancha */
 let dtZone=0;const dtZoneOpen=z=>z===0||(save.dt.stars[z*DT_ZL-1]||0)>0;
 function dtPick(type,tier,n){const seen=new Set(save.dtSeen||[]),all=DTS.filter(s=>s.type===type);
@@ -774,8 +775,10 @@ function dtPick(type,tier,n){const seen=new Set(save.dtSeen||[]),all=DTS.filter(
   const out=all.slice().sort((x,y)=>rank(x)-rank(y)).slice(0,n);save.dtSeen=[...seen,...out.map(s=>s.id)];if(save.dtSeen.length>=DTS.length-2)save.dtSeen=[];return out}
 function dtPlan(lv){const t=dtType(lv),tier=dtTier(lv);
   if(t==="err")return [dtErrQ(),dtErrQ(),dtErrQ()];
-  if(t==="mix"){const sits=dtPick("sit",tier,2),cs=dtPick("counter",tier,2);return [sits[0],cs[0],dtErrQ(),sits[1],cs[1],dtErrQ()].filter(Boolean)}
+  if(t==="mix")return dtMix(tier);
   return dtPick(t,tier,3)}
+/* final de cada cancha (y partido de prueba): una de cada tipo */
+function dtMix(tier){return DT_TYPES.map(t=>t==="err"?dtErrQ():dtPick(t,tier,1)[0]).filter(Boolean)}
 const mvChip=(x,y,n,cls)=>`<g class="chip ${cls} mv" data-n="${n}" style="transform:translate(${x}px,${y}px)"><circle r="8.5"/><text y="3.4">${n}</text></g>`;
 /* acerca la cámara a donde pasa la jugada (misma proporción que la cancha) */
 function zoomVB(pts,pad=16){const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);let x0=Math.min(...xs)-pad,x1=Math.max(...xs)+pad,y0=Math.min(...ys)-pad,y1=Math.max(...ys)+pad;
@@ -784,17 +787,23 @@ function readBoard(q){return pitchSVG(q.ps.map(p=>mvChip(p.p[0][0],p.p[0][1],p.n
 function playRead(){const g=G;if(!g)return;const q=g.qs[g.i];clearInterval(g.rt);const els=[...document.querySelectorAll(".board .mv")];
   const put=(f,anim)=>els.forEach((e,i)=>{const p=e.dataset.b?q.ball[f]:q.ps[i].p[f];e.style.transition=anim?"":"none";e.style.transform=`translate(${p[0]}px,${p[1]}px)`});
   put(0,false);els.forEach(e=>e.classList.remove("hi"));void document.body.offsetWidth;let f=0;g.rt=setInterval(()=>{f++;if(f>=q.ball.length)return clearInterval(g.rt);put(f,true)},900)}
+const spZ=q=>q.Z||SP.zones;
+/* armá la formación: 8 fichas ya puestas, 3 en el banco; se tocan los lugares en la cancha */
+function formBoard(q){const Z=q.Z,bench=[[110,184],[140,184],[170,184]];
+  return pitchSVG(`<rect class="bench" x="70" y="173" width="140" height="22" rx="11"/>`+q.fixed.map(([n,x,y])=>`<g class="chip us fixd" style="transform:translate(${x}px,${y}px)"><circle r="8.5"/><text y="3.4">${n}</text></g>`).join("")
+    +q.zones.map(z=>{const [x,y]=Z[z];return `<g class="spz fz" data-act="spz" data-v="${z}" role="button" tabindex="0"><circle cx="${x}" cy="${y}" r="10"/></g>`}).join("")
+    +q.steps.map((st,i)=>mvChip(bench[i][0],bench[i][1],st[0],"us")).join(""),dtBg(),"0 0 280 198")}
 function setpBoard(q){const Z=SP.zones,start=[[124,46],[124,68],[124,90]],LP={np:[0,-13.5,"middle"],fp:[-13,2.5,"end"],ps:[4,-13.5,"end"],eb:[-13,2.5,"end"],sh:[-13,2.5,"end"],tk:[-13,2.5,"end"],du:[-13,2.5,"end"],wl:[0,-13.5,"middle"],reb:[-13,2.5,"end"]};
   return pitchSVG(q.zones.map(z=>{const [x,y]=Z[z];return `<g class="spz" data-act="spz" data-v="${z}" role="button" tabindex="0"><circle cx="${x}" cy="${y}" r="11"/><text x="${x+(LP[z]||LP.np)[0]}" y="${y+(LP[z]||LP.np)[1]}" text-anchor="${(LP[z]||LP.np)[2]}">${esc(T("spZ_"+z))}</text></g>`}).join("")
     +q.steps.map((st,i)=>mvChip(start[i][0],start[i][1],st[0],"us")).join("")+`<g class="sball"><circle cx="${q.ball[0]}" cy="${q.ball[1]}" r="4"/></g>`,dtBg(),"82.4 0 197.6 120")}
-function spStep(){const g=G,q=g.qs[g.i],k=g.sp.length,el=$("#spgo");document.querySelectorAll(".board .mv").forEach((e,i)=>e.classList.toggle("cur",i===k));if(el&&k<3)el.textContent=T("dtSetpGo",{n:q.steps[k][0]})}
-function spTap(z){const g=G;if(busy||!g)return;const q=g.qs[g.i];if(q.type!=="setp"||g.sp.length>=3)return;const k=g.sp.length,[x,y]=SP.zones[z],dup=g.sp.filter(v=>v===z).length;g.sp.push(z);sfx("tap");
+function spStep(){const g=G,q=g.qs[g.i],k=g.sp.length,el=$("#spgo");document.querySelectorAll(".board .mv").forEach((e,i)=>e.classList.toggle("cur",i===k));if(el&&k<3)el.textContent=q.type==="form"?T("dtFormGo",{n:q.steps[k][0],r:q.ro[k]||""}):T("dtSetpGo",{n:q.steps[k][0]})}
+function spTap(z){const g=G;if(busy||!g)return;const q=g.qs[g.i];if((q.type!=="setp"&&q.type!=="form")||g.sp.length>=3)return;const k=g.sp.length,[x,y]=spZ(q)[z],dup=g.sp.filter(v=>v===z).length;g.sp.push(z);sfx("tap");
   const e=document.querySelectorAll(".board .mv")[k];if(e){e.style.transform=`translate(${x+dup*9}px,${y+dup*5}px)`}
   if(g.sp.length<3)return spStep();const sg=$("#spgo");if(sg)sg.textContent="";g.spk=g.sp.filter((v,i)=>v===q.steps[i][1]).length;const r=g.spk===3?2:g.spk===2?1:0;g.second=false;setTimeout(()=>dtAnswer(2-r),500)}
 function spReveal(){const g=G,q=g.qs[g.i],els=document.querySelectorAll(".board .mv");document.querySelectorAll(".spz").forEach(e=>e.classList.add("done"));
-  q.steps.forEach((st,i)=>{const e=els[i];if(!e)return;e.classList.remove("cur");const ok=g.sp[i]===st[1];e.classList.add(ok?"ok":"bad");if(!ok){const [x,y]=SP.zones[st[1]];e.insertAdjacentHTML("afterend",`<g class="chip us ghost" style="transform:translate(${x}px,${y}px)"><circle r="8.5"/><text y="3.4">${st[0]}</text></g>`)}})}
+  q.steps.forEach((st,i)=>{const e=els[i];if(!e)return;e.classList.remove("cur");const ok=g.sp[i]===st[1];e.classList.add(ok?"ok":"bad");if(!ok){const [x,y]=spZ(q)[st[1]];e.insertAdjacentHTML("afterend",`<g class="chip us ghost" style="transform:translate(${x}px,${y}px)"><circle r="8.5"/><text y="3.4">${st[0]}</text></g>`)}})}
 function dtStart(lv,demo){if(demo===true){save.dtDemo=true;persist()}
-  G={mode:"dt",lv,demo,qs:demo==="m"?dtModel():demo?[dtPick("sit",1,1)[0],dtPick("counter",1,1)[0],dtErrQ()].filter(Boolean):dtPlan(lv),i:0,conf:100,good:0,zi:Math.min(3,zOf(curLevel())),phase:"q",rival:""};
+  G={mode:"dt",lv,demo,qs:demo==="m"?dtModel():demo?dtMix(1):dtPlan(lv),i:0,conf:100,good:0,zi:Math.min(3,zOf(curLevel())),phase:"q",rival:""};
   loader(()=>handPick(()=>{sfx("whistle");dtRender()}))}
 function dtRender(){const g=G;if(!g)return;busy=false;clearInterval(tick);clearInterval(g.rt);g.sp=[];const q=g.qs[g.i],n=g.qs.length,lic=dtTier(g.lv)-1;g.second=false;
   const head=`<div class="qtop"><button class="back" data-act="quit" aria-label="${T("quit")}">‹</button><div class="dthd"><small>${T("dtT")} · ${T("zone")} ${dtZ(g.lv)+1}${g.demo?" · "+T("dtDemoTag"):""}</small><b>${esc(zShort(ZS[dtZ(g.lv)]))} · ${T("dtLv",{n:dtI(g.lv)+1})}${dtI(g.lv)===DT_ZL-1?" · "+T("dtFinal"):""}</b></div><span class="clock">${g.i+1}/${n}</span></div>
@@ -803,33 +812,33 @@ function dtRender(){const g=G;if(!g)return;busy=false;clearInterval(tick);clearI
   if(q.type==="err"){body=`<div class="qcard slidein dtc"><div class="qcat"><span>${T("dtErr")}</span><span>${esc(q.f)}</span></div><div class="qq">${T("dtErrQ",{f:q.f})}</div><div class="tbar"><i id="tb"></i></div></div>
     <div class="bwrap">${pitchSVG(q.ps.map((p,i)=>chip(p,"us tap",`data-act="dtchip" data-v="${i}" role="button" tabindex="0"`)).join(""),dtBg())}</div>`}
   else{const ord=shuffle(q.o.map((_,i)=>i));g.ord=ord;
-    const cat=T({counter:"dtCounter",read:"dtRead",theory:"dtTheory",setp:"dtSetp"}[q.type]||"dtSit");
-    if(q.type==="setp")body=`<div class="bwrap">${setpBoard(q)}</div><div class="qcard slidein dtc"><div class="qcat"><span>${cat}</span></div><div class="qq">${esc(q.q)}</div><div class="spgo" id="spgo"></div><div class="tbar"><i id="tb"></i></div></div>`;
+    const cat=T({counter:"dtCounter",read:"dtRead",theory:"dtTheory",setp:"dtSetp",form:"dtForm"}[q.type]||"dtSit");
+    if(q.type==="setp"||q.type==="form")body=`<div class="bwrap">${q.type==="form"?formBoard(q):setpBoard(q)}</div><div class="qcard slidein dtc"><div class="qcat"><span>${cat}</span></div><div class="qq">${esc(q.q)}</div><div class="spgo" id="spgo"></div><div class="tbar"><i id="tb"></i></div></div>`;
     else body=`${q.type==="theory"?`<div class="thico slidein">📖</div>`:`<div class="bwrap">${q.type==="read"?readBoard(q)+`<button class="replay" data-act="dtreplay">${T("dtReplay")}</button>`:dtBoard(q)}</div>`}<div class="qcard slidein dtc"><div class="qcat"><span>${cat}</span></div><div class="qq">${esc(q.q)}</div><div class="tbar"><i id="tb"></i></div></div>
     <div class="answers">${ord.map((k,i)=>`<button class="ans slidein" data-act="dtans" data-v="${k}"><span class="lt">${"ABCD"[i]}</span><span class="tx">${esc(q.o[k])}</span><span class="mk"></span></button>`).join("")}</div>`}
   $("#app").innerHTML=`<main class="scr match dt"><div class="mbg" style="background-image:url(${ZS[dtZ(g.lv)].background})"></div>${head}${body}<div id="fb"></div>${handBar()}</main>`;
-  if(q.type==="read")playRead();if(q.type==="setp")spStep();
-  const per=q.type==="err"?Math.max(7,12-dtZ(g.lv)):q.type==="setp"?30:q.type==="read"?Math.max(20,26-dtZ(g.lv)):Math.max(14,20-dtZ(g.lv));let t=per;g.tl=0;const tb=$("#tb");tick=setInterval(()=>{if(G&&G.paused)return;if(G&&G.tl){t+=G.tl;G.tl=0}t-=.1;if(tb)tb.style.width=Math.max(0,Math.min(1,t/per)*100)+"%";if(t<=0){clearInterval(tick);dtAnswer(-1)}},100)}
+  if(q.type==="read")playRead();if(q.type==="setp"||q.type==="form")spStep();
+  const per=q.type==="err"?Math.max(7,12-dtZ(g.lv)):q.type==="setp"||q.type==="form"?30:q.type==="read"?Math.max(20,26-dtZ(g.lv)):Math.max(14,20-dtZ(g.lv));let t=per;g.tl=0;const tb=$("#tb");tick=setInterval(()=>{if(G&&G.paused)return;if(G&&G.tl){t+=G.tl;G.tl=0}t-=.1;if(tb)tb.style.width=Math.max(0,Math.min(1,t/per)*100)+"%";if(t<=0){clearInterval(tick);dtAnswer(-1)}},100)}
 function dtCard(c,r){const g=G,q=g.qs[g.i];
   if(c==="t10")g.tl=(g.tl||0)+TSEC[r||"b"];
   if(c==="sh")g.shieldQ=g.i;
-  if(c==="ht"){if(q.type==="setp"){const st=q.steps[g.sp.length];if(st)document.querySelector(`.spz[data-v="${st[1]}"]`)?.classList.add("hint");return}if(q.type==="err"){const t=q.ok[0],e=document.querySelector(`.chip[data-v="${t}"]`);if(e)e.classList.add("hint");return}return poll(q.r.map(v=>v===2?1:0),r)}
+  if(c==="ht"){if(q.type==="setp"||q.type==="form"){const st=q.steps[g.sp.length];if(st)document.querySelector(`.spz[data-v="${st[1]}"]`)?.classList.add("hint");return}if(q.type==="err"){const t=q.ok[0],e=document.querySelector(`.chip[data-v="${t}"]`);if(e)e.classList.add("hint");return}return poll(q.r.map(v=>v===2?1:0),r)}
   if(c==="x2")g.second=true;
   if(c==="sw"){clearInterval(tick);g.qs[g.i]=q.type==="err"?dtErrQ():(dtPick(q.type,dtTier(g.lv),4).find(s=>!g.qs.includes(s))||dtErrQ());return dtRender()}
   if(c==="ff"){if(q.type==="err"){shuffle(q.ps.map((_,i)=>i).filter(i=>!q.ok.includes(i))).slice(0,6).forEach(i=>document.querySelector(`.chip[data-v="${i}"]`)?.classList.add("gone"))}
-    else if(q.type==="setp"){const used=q.steps.map(x=>x[1]),z=q.zones.find(z=>!used.includes(z));document.querySelector(`.spz[data-v="${z}"]`)?.classList.add("gone")}
+    else if(q.type==="setp"||q.type==="form"){const used=q.steps.map(x=>x[1]),z=q.zones.find(z=>!used.includes(z));document.querySelector(`.spz[data-v="${z}"]`)?.classList.add("gone")}
     else{const k=q.r.indexOf(0),e=document.querySelector(`.ans[data-v="${k}"]`);if(e){e.disabled=true;e.classList.add("gone")}}}}
 function dtAnswer(k,isChip){if(busy||!G||G.mode!=="dt")return;const g=G,q=g.qs[g.i];
   let r;if(q.type==="err")r=k>=0&&q.ok.includes(k)?2:0;else r=k<0?0:q.r[k];
   if(r<2&&k>=0&&g.second){g.second=false;const e=document.querySelector(isChip?`.chip[data-v="${k}"]`:`.ans[data-v="${k}"]`);if(e){e.classList.add("gone");if(e.disabled!==undefined)e.disabled=true}sfx("bad");haptic("bad");banner(T("tryAgain"),"small");return}
   busy=true;clearInterval(tick);
   if(q.type==="read"){const h=document.querySelector(`.board .mv.us[data-n="${q.hi}"]`)||document.querySelector(`.board .mv[data-n="${q.hi}"]`);if(h)h.classList.add("hi")}
-  if(q.type==="setp")spReveal();
+  if(q.type==="setp"||q.type==="form")spReveal();
   let d=q.type==="err"?(r===2?5:-25):[-35,-15,5][r];if(d<0&&g.shieldQ===g.i){d=0;banner(T("shieldDt"),"small good")}g.conf=Math.max(0,Math.min(100,g.conf+d));if(r===2)g.good++;
   if(q.type==="err"){document.querySelectorAll(".chip.tap").forEach(c=>{const i=+c.dataset.v;c.classList.remove("tap");if(q.ok.includes(i))c.classList.add("ok");else if(i===k)c.classList.add("bad");else c.classList.add("dim")})}
   else document.querySelectorAll(".ans").forEach(b=>{b.disabled=true;const bk=+b.dataset.v,mk=b.querySelector(".mk"),rr=q.r[bk];if(rr===2){b.classList.add("ok");mk.textContent="✓"}else if(bk===k){b.classList.add(rr===1?"risk":"bad");mk.textContent=rr===1?"⚠":"✗"}else b.classList.add("dim")});
   if(r===2){sfx("ok");haptic("ok")}else{sfx("bad");haptic("bad")}
-  const ttl=k<0?T("dtTime"):r===2?T("dtGood"):r===1?T("dtRisk"):T("dtBad"),why=q.type==="err"?T("dtErrX"):q.type==="setp"?T("dtSetpX",{k:g.spk||0})+" "+q.x:q.x;
+  const ttl=k<0?T("dtTime"):r===2?T("dtGood"):r===1?T("dtRisk"):T("dtBad"),why=q.type==="err"?T("dtErrX"):q.type==="setp"||q.type==="form"?T("dtSetpX",{k:g.spk||0})+" "+q.x:q.x;
   const bar=document.querySelector(".cbar i");if(bar){bar.style.width=g.conf+"%";bar.className=g.conf<35?"lo":g.conf<65?"mid":""}const cb=document.querySelector(".conf b");if(cb)cb.textContent=g.conf+"%";
   $("#fb").innerHTML=`<div class="dtfb r${r} slidein"><b>${r===2?"✓":r===1?"⚠":"✗"} ${esc(ttl)} <span>${d>0?"+":""}${d}%</span></b><p>${esc(why)}</p>${d<0&&!g.saved?`<button class="bigbtn gold" data-act="dtsave" data-v="${-d}">${save.noAds?"":"▶ "}${T("dtSaveConf")}</button>`:""}<button class="bigbtn" data-act="dtnext">${T("dtNext")}</button></div>`;
   $("#fb").scrollIntoView({block:"nearest",behavior:save.a11y.calm?"auto":"smooth"})}
@@ -848,13 +857,13 @@ function dtView(){const open=dtOpen(),st=save.dt.stars;
   let top=`<div class="card dtintro"><div class="ct">${sv("clip",20)}${T("dtT")}</div><p class="mut">${T("dtP")}</p>`;
   if(!open&&!save.dtDemo)top+=`<button class="bigbtn gold" data-act="dtdemo">${T("dtDemoB")}</button><p class="note">${T("dtDemoP")}</p>`;
   else if(!open)top+=`<div class="dtlock">🔒 <div><b>${T("dtLockT")}</b><small>${T("dtLockP")}</small></div></div><div class="row2"><button class="bigbtn" data-act="playnext">${T("dtGoPotrero")}</button>${save.noAds?"":`<button class="bigbtn gold" data-act="shopgo">${T("shopPremium")}</button>`}</div>`;
-  if(D.testTools)top+=`<button class="bigbtn ghost" data-act="dtmodel">🧪 ${T("dtRead")} · ${T("dtSetp")} · ${T("dtTheory")}</button>`;
+  if(D.testTools)top+=`<button class="bigbtn ghost" data-act="dtmodel">🧪 ♟ ⇄ 🔍 ▶ ⚑ 📖 🧩</button>`;
   top+=`</div>`;
-  const TI={sit:"♟",counter:"⇄",err:"🔍",mix:"🏆"};
+  const TI={sit:"♟",counter:"⇄",err:"🔍",read:"▶",setp:"⚑",theory:"📖",form:"🧩",mix:"🏆"},TN={sit:"dtSit",counter:"dtCounter",err:"dtErr",read:"dtRead",setp:"dtSetp",theory:"dtTheory",form:"dtForm"};
   const zi=dtZone,base=zi*DT_ZL;
   const lic=`<div class="sect">${T("dtCareer")}</div><div class="zones">${ZS.map((q,k)=>`<button data-act="dtzone" data-v="${k}" aria-pressed="${k===zi}" ${dtZoneOpen(k)?"":"disabled"}>${dtZoneOpen(k)?k+1:"🔒"}</button>`).join("")}</div>
   <div class="dtzt"><b>${esc(zShort(ZS[zi]))}</b><span>${IC("estrella")}${[...Array(DT_ZL)].reduce((a,_,i)=>a+(st[base+i]||0),0)}/${DT_ZL*3}</span></div>
-  <div class="dtleg">${["sit","counter","err"].map(k=>`<span>${TI[k]} ${T({sit:"dtSit",counter:"dtCounter",err:"dtErr"}[k])}</span>`).join("")}</div><div class="dtrow">${[...Array(DT_ZL)].map((_,i)=>{const lv=base+i,s=st[lv]||0,av=open&&(lv===0||st[lv-1]>0),t=dtType(lv);
+  <div class="dtleg">${DT_TYPES.map(k=>`<span>${TI[k]} ${T(TN[k])}</span>`).join("")}</div><div class="dtrow">${[...Array(DT_ZL)].map((_,i)=>{const lv=base+i,s=st[lv]||0,av=open&&(lv===0||st[lv-1]>0),t=dtType(lv);
     return `<button class="dtn ${s?"done":av?"cur":""} ${t==="mix"?"fin":""}" ${av?`data-act="dtlv" data-v="${lv}"`:"disabled"} aria-label="${T("dtLv",{n:i+1})}"><i>${TI[t]}</i><b>${av||s?i+1:"🔒"}</b><span>${"★".repeat(s)}${"☆".repeat(s?3-s:0)}</span></button>`}).join("")}</div>`;
   return `${topbar()}${top}${lic}`}
 
@@ -864,8 +873,8 @@ const TRFX=(()=>{const q=new URLSearchParams(location.search).get("tr");return q
 function tabFx(go){const v=TRFX;if(!v||v==="0"||save.a11y.calm||trBusy||matchMedia("(prefers-reduced-motion: reduce)").matches)return go();
   trBusy=true;const o=document.createElement("div");o.className="tfx tfx-"+v;o.setAttribute("aria-hidden","true");
   o.innerHTML=v==="c"?Array.from({length:6},(_,i)=>`<i style="--i:${i}"></i>`).join(""):`<i class="p1"></i><i class="p2"></i><b class="seam"></b>${v==="a"?`<img class="tfx-logo" src="img/icons/pelota.webp" alt="">`:""}`;
-  document.body.appendChild(o);sfx("whoosh");const close={a:300,b:260,c:330}[v]||300,hold=v==="a"?140:60;
-  setTimeout(()=>{go();o.classList.add("open");setTimeout(()=>{o.remove();trBusy=false},420)},close+hold)}
+  document.body.appendChild(o);sfx("whoosh");const close={a:520,b:460,c:560}[v]||520,hold=v==="a"?260:120;
+  setTimeout(()=>{go();o.classList.add("open");setTimeout(()=>{o.remove();trBusy=false},720)},close+hold)}
 /* sin menú contextual ni arrastre de imágenes (salvo en los campos de texto) */
 const isField=el=>el&&el.closest&&el.closest("input,textarea,[contenteditable]");
 document.addEventListener("contextmenu",e=>{if(!isField(e.target))e.preventDefault()});
@@ -951,9 +960,9 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="room"){closeModal();tab="perfil";return render()}
   if(a==="closerender"){closeModal();return render()}
   if(a==="close")return closeModal();
-  if(a==="adlife")return fakeAd("rewarded",()=>{save.lives++;persist();render()});
-  if(a==="buy"){if(v==="prem"){if(save.noAds)return;save.noAds=true;save.coins+=3000;save.packs=(save.packs||0)+1;save.dtPacks=(save.dtPacks||0)+1}if(v==="c1")save.coins+=1000;if(v==="c2"){save.coins+=5000;save.lives+=3}
-    if(v==="refill"){if(save.coins<300)return needCoins();save.coins-=300;save.lives=Math.max(5,save.lives)}
+  if(a==="adlife")return fakeAd("rewarded",()=>{addLives(1);persist();render()});
+  if(a==="buy"){if(v==="prem"){if(save.noAds)return;save.noAds=true;save.coins+=3000;save.packs=(save.packs||0)+1;save.dtPacks=(save.dtPacks||0)+1}if(v==="c1")save.coins+=1000;if(v==="c2"){save.coins+=5000;addLives(3)}
+    if(v==="refill"){if(save.lives>=LMAX)return modal(`<h2>${T("livesFullT")}</h2><p>${T("livesFullP",{n:LMAX})}</p><button class="bigbtn" data-act="close">${T("close")}</button>`);if(save.coins<300)return needCoins();save.coins-=300;addLives(5)}
     persist();sfx("coin");return render()}
   if(a==="reset")return modal(`<h2>${T("resetT")}</h2><p>${T("resetP")}</p><button class="bigbtn ghost" data-act="close">${T("cancel")}</button><button class="bigbtn" style="background:var(--bad);box-shadow:0 5px 0 #8a1d26" data-act="resetyes">${T("resetYes")}</button>`);
   if(a==="resetyes"){try{localStorage.removeItem(KEY);localStorage.removeItem(OLDKEY)}catch(e){}location.reload();return}

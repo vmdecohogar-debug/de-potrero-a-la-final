@@ -186,7 +186,7 @@
  "shopCoins2": "Forziere di monete",
  "shopCoins2D": "5000 monete + 3 vite",
  "shopRefill": "Ricarica vite",
- "shopRefillD": "Torni a 5 vite",
+ "shopRefillD": "+5 vite (max {n})",
  "bought": "Acquistato",
  "fakeBuy": "Acquisti simulati in questa versione di prova.",
  "needCoins": "Monete insufficienti",
@@ -732,5 +732,9 @@
  "spZ_du": "Finta",
  "spZ_reb": "Respinta",
  "spZ_wl": "Barriera",
- "spZ_tk": "Calciare"
+ "spZ_tk": "Calciare",
+ "dtForm": "Schiera la formazione",
+ "dtFormGo": "Tocca dove va il {n} ({r})",
+ "livesFullT": "Rosa completa",
+ "livesFullP": "Hai già {n} vite, il massimo. Usale e poi ricarica."
 }

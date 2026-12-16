@@ -1,0 +1,2942 @@
+[
+ {
+  "id": "f01",
+  "lic": 1,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "3",
+    58,
+    28
+   ],
+   [
+    "6",
+    58,
+    66
+   ],
+   [
+    "2",
+    58,
+    104
+   ],
+   [
+    "4",
+    58,
+    142
+   ],
+   [
+    "5",
+    122,
+    66
+   ],
+   [
+    "8",
+    122,
+    104
+   ],
+   [
+    "7",
+    122,
+    142
+   ]
+  ],
+  "Z": {
+   "a": [
+    195,
+    62
+   ],
+   "b": [
+    195,
+    108
+   ],
+   "c": [
+    122,
+    28
+   ],
+   "d": [
+    158,
+    85
+   ],
+   "e": [
+    212,
+    24
+   ]
+  },
+  "zones": [
+   "c",
+   "d",
+   "a",
+   "b",
+   "e"
+  ],
+  "steps": [
+   [
+    "9",
+    "a"
+   ],
+   [
+    "10",
+    "b"
+   ],
+   [
+    "11",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "4-4-2 clásico: dos líneas de cuatro y dos delanteros. Ubicá las 3 fichas del banco.",
+   "x": "En el 4-4-2 los dos delanteros juegan a la par arriba y los volantes de afuera cubren toda la banda.",
+   "ro": [
+    "centrodelantero",
+    "segundo delantero",
+    "volante izquierdo"
+   ]
+  },
+  "en": {
+   "q": "Classic 4-4-2: two banks of four and two strikers. Place the 3 players from the bench.",
+   "x": "In a 4-4-2 the two strikers play side by side up front and the wide midfielders cover the whole flank.",
+   "ro": [
+    "striker",
+    "second striker",
+    "left midfielder"
+   ]
+  },
+  "de": {
+   "q": "Klassisches 4-4-2: zwei Viererketten und zwei Stürmer. Stell die 3 Spieler von der Bank auf.",
+   "x": "Im 4-4-2 spielen die zwei Stürmer nebeneinander vorne, die äußeren Mittelfeldspieler decken die ganze Seite ab.",
+   "ro": [
+    "Mittelstürmer",
+    "hängende Spitze",
+    "linker Mittelfeldspieler"
+   ]
+  },
+  "fr": {
+   "q": "4-4-2 classique : deux lignes de quatre et deux attaquants. Place les 3 joueurs du banc.",
+   "x": "En 4-4-2, les deux attaquants jouent côte à côte devant et les milieux excentrés couvrent tout le couloir.",
+   "ro": [
+    "avant-centre",
+    "second attaquant",
+    "milieu gauche"
+   ]
+  },
+  "it": {
+   "q": "4-4-2 classico: due linee da quattro e due punte. Sistema i 3 giocatori della panchina.",
+   "x": "Nel 4-4-2 le due punte giocano affiancate e gli esterni di centrocampo coprono tutta la fascia.",
+   "ro": [
+    "centravanti",
+    "seconda punta",
+    "esterno sinistro"
+   ]
+  }
+ },
+ {
+  "id": "f02",
+  "lic": 1,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "3",
+    58,
+    28
+   ],
+   [
+    "6",
+    58,
+    66
+   ],
+   [
+    "2",
+    58,
+    104
+   ],
+   [
+    "4",
+    58,
+    142
+   ],
+   [
+    "8",
+    118,
+    42
+   ],
+   [
+    "5",
+    118,
+    85
+   ],
+   [
+    "10",
+    118,
+    128
+   ]
+  ],
+  "Z": {
+   "a": [
+    200,
+    26
+   ],
+   "b": [
+    205,
+    85
+   ],
+   "c": [
+    200,
+    144
+   ],
+   "d": [
+    160,
+    58
+   ],
+   "e": [
+    160,
+    112
+   ]
+  },
+  "zones": [
+   "d",
+   "e",
+   "a",
+   "c",
+   "b"
+  ],
+  "steps": [
+   [
+    "11",
+    "a"
+   ],
+   [
+    "9",
+    "b"
+   ],
+   [
+    "7",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "4-3-3 con extremos abiertos. Ubicá las 3 fichas del banco.",
+   "x": "Los extremos se abren pegados a la raya para estirar la defensa rival, y el 9 fija a los centrales.",
+   "ro": [
+    "extremo izquierdo",
+    "centrodelantero",
+    "extremo derecho"
+   ]
+  },
+  "en": {
+   "q": "4-3-3 with wide wingers. Place the 3 players from the bench.",
+   "x": "The wingers hug the touchline to stretch the defence, while the 9 pins the centre-backs.",
+   "ro": [
+    "left winger",
+    "striker",
+    "right winger"
+   ]
+  },
+  "de": {
+   "q": "4-3-3 mit breiten Flügelspielern. Stell die 3 Spieler von der Bank auf.",
+   "x": "Die Flügelspieler kleben an der Linie und ziehen die Abwehr auseinander, die 9 bindet die Innenverteidiger.",
+   "ro": [
+    "Linksaußen",
+    "Mittelstürmer",
+    "Rechtsaußen"
+   ]
+  },
+  "fr": {
+   "q": "4-3-3 avec ailiers écartés. Place les 3 joueurs du banc.",
+   "x": "Les ailiers collent à la ligne pour étirer la défense, le 9 fixe les centraux.",
+   "ro": [
+    "ailier gauche",
+    "avant-centre",
+    "ailier droit"
+   ]
+  },
+  "it": {
+   "q": "4-3-3 con ali larghe. Sistema i 3 giocatori della panchina.",
+   "x": "Le ali restano attaccate alla linea per allargare la difesa e il 9 tiene impegnati i centrali.",
+   "ro": [
+    "ala sinistra",
+    "centravanti",
+    "ala destra"
+   ]
+  }
+ },
+ {
+  "id": "f03",
+  "lic": 1,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "3",
+    58,
+    28
+   ],
+   [
+    "6",
+    58,
+    66
+   ],
+   [
+    "2",
+    58,
+    104
+   ],
+   [
+    "4",
+    58,
+    142
+   ],
+   [
+    "8",
+    100,
+    108
+   ],
+   [
+    "11",
+    155,
+    42
+   ],
+   [
+    "7",
+    155,
+    140
+   ]
+  ],
+  "Z": {
+   "a": [
+    155,
+    85
+   ],
+   "b": [
+    205,
+    85
+   ],
+   "c": [
+    100,
+    62
+   ],
+   "d": [
+    128,
+    85
+   ],
+   "e": [
+    240,
+    58
+   ]
+  },
+  "zones": [
+   "c",
+   "d",
+   "a",
+   "b",
+   "e"
+  ],
+  "steps": [
+   [
+    "10",
+    "a"
+   ],
+   [
+    "9",
+    "b"
+   ],
+   [
+    "5",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "4-2-3-1 con enganche. Ubicá las 3 fichas del banco.",
+   "x": "Dos volantes cuidan atrás, el 10 juega detrás del 9 y entre líneas, y el 9 queda solo arriba.",
+   "ro": [
+    "enganche",
+    "centrodelantero",
+    "volante central"
+   ]
+  },
+  "en": {
+   "q": "4-2-3-1 with a playmaker. Place the 3 players from the bench.",
+   "x": "Two holding mids protect the back line, the 10 plays behind the 9 between the lines, and the 9 leads the line alone.",
+   "ro": [
+    "playmaker",
+    "striker",
+    "holding mid"
+   ]
+  },
+  "de": {
+   "q": "4-2-3-1 mit Zehner. Stell die 3 Spieler von der Bank auf.",
+   "x": "Zwei Sechser sichern ab, die Zehn spielt hinter der Neun zwischen den Linien, die Neun ist allein vorne.",
+   "ro": [
+    "Zehner",
+    "Mittelstürmer",
+    "Sechser"
+   ]
+  },
+  "fr": {
+   "q": "4-2-3-1 avec meneur de jeu. Place les 3 joueurs du banc.",
+   "x": "Deux milieux défensifs protègent, le 10 joue derrière le 9 entre les lignes, et le 9 est seul devant.",
+   "ro": [
+    "meneur de jeu",
+    "avant-centre",
+    "milieu défensif"
+   ]
+  },
+  "it": {
+   "q": "4-2-3-1 con trequartista. Sistema i 3 giocatori della panchina.",
+   "x": "Due mediani proteggono la difesa, il 10 gioca dietro il 9 tra le linee e il 9 è l'unica punta.",
+   "ro": [
+    "trequartista",
+    "centravanti",
+    "mediano"
+   ]
+  }
+ },
+ {
+  "id": "f04",
+  "lic": 1,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "6",
+    54,
+    42
+   ],
+   [
+    "2",
+    54,
+    85
+   ],
+   [
+    "5",
+    54,
+    128
+   ],
+   [
+    "8",
+    125,
+    42
+   ],
+   [
+    "10",
+    125,
+    85
+   ],
+   [
+    "11",
+    125,
+    128
+   ],
+   [
+    "7",
+    195,
+    105
+   ]
+  ],
+  "Z": {
+   "a": [
+    88,
+    22
+   ],
+   "b": [
+    88,
+    148
+   ],
+   "c": [
+    195,
+    65
+   ],
+   "d": [
+    50,
+    22
+   ],
+   "e": [
+    165,
+    148
+   ]
+  },
+  "zones": [
+   "d",
+   "a",
+   "b",
+   "e",
+   "c"
+  ],
+  "steps": [
+   [
+    "3",
+    "a"
+   ],
+   [
+    "4",
+    "b"
+   ],
+   [
+    "9",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "5-3-2 con carrileros. Ubicá las 3 fichas del banco.",
+   "x": "Los carrileros juegan un poco más adelante que los centrales: defienden en línea de cinco y suben por toda la banda.",
+   "ro": [
+    "carrilero izquierdo",
+    "carrilero derecho",
+    "centrodelantero"
+   ]
+  },
+  "en": {
+   "q": "5-3-2 with wing-backs. Place the 3 players from the bench.",
+   "x": "Wing-backs sit a bit higher than the centre-backs: they drop into a back five and bomb forward down the flank.",
+   "ro": [
+    "left wing-back",
+    "right wing-back",
+    "striker"
+   ]
+  },
+  "de": {
+   "q": "5-3-2 mit Schienenspielern. Stell die 3 Spieler von der Bank auf.",
+   "x": "Die Schienenspieler stehen etwas höher als die Innenverteidiger: hinten Fünferkette, vorne die ganze Seite.",
+   "ro": [
+    "linker Schienenspieler",
+    "rechter Schienenspieler",
+    "Mittelstürmer"
+   ]
+  },
+  "fr": {
+   "q": "5-3-2 avec pistons. Place les 3 joueurs du banc.",
+   "x": "Les pistons jouent un peu plus haut que les centraux : ils forment une ligne de cinq et montent sur tout le couloir.",
+   "ro": [
+    "piston gauche",
+    "piston droit",
+    "avant-centre"
+   ]
+  },
+  "it": {
+   "q": "5-3-2 con quinti di centrocampo. Sistema i 3 giocatori della panchina.",
+   "x": "I quinti stanno un po' più alti dei centrali: difendono a cinque e spingono su tutta la fascia.",
+   "ro": [
+    "quinto sinistro",
+    "quinto destro",
+    "centravanti"
+   ]
+  }
+ },
+ {
+  "id": "f05",
+  "lic": 2,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "3",
+    58,
+    28
+   ],
+   [
+    "6",
+    58,
+    66
+   ],
+   [
+    "2",
+    58,
+    104
+   ],
+   [
+    "4",
+    58,
+    142
+   ],
+   [
+    "8",
+    115,
+    42
+   ],
+   [
+    "5",
+    115,
+    85
+   ],
+   [
+    "10",
+    115,
+    128
+   ]
+  ],
+  "Z": {
+   "a": [
+    160,
+    85
+   ],
+   "b": [
+    205,
+    26
+   ],
+   "c": [
+    205,
+    144
+   ],
+   "d": [
+    218,
+    85
+   ],
+   "e": [
+    160,
+    40
+   ]
+  },
+  "zones": [
+   "e",
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "steps": [
+   [
+    "9",
+    "a"
+   ],
+   [
+    "11",
+    "b"
+   ],
+   [
+    "7",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "4-3-3 con falso 9. Ubicá las 3 fichas del banco.",
+   "x": "El falso 9 baja a recibir a la altura del medio y deja libre el centro del ataque para que entren los extremos.",
+   "ro": [
+    "falso 9",
+    "extremo izquierdo",
+    "extremo derecho"
+   ]
+  },
+  "en": {
+   "q": "4-3-3 with a false 9. Place the 3 players from the bench.",
+   "x": "The false 9 drops into midfield to receive, leaving the centre free for the wingers to cut in.",
+   "ro": [
+    "false 9",
+    "left winger",
+    "right winger"
+   ]
+  },
+  "de": {
+   "q": "4-3-3 mit falscher Neun. Stell die 3 Spieler von der Bank auf.",
+   "x": "Die falsche Neun lässt sich ins Mittelfeld fallen und macht das Zentrum frei für die einrückenden Flügel.",
+   "ro": [
+    "falsche Neun",
+    "Linksaußen",
+    "Rechtsaußen"
+   ]
+  },
+  "fr": {
+   "q": "4-3-3 avec un faux 9. Place les 3 joueurs du banc.",
+   "x": "Le faux 9 décroche au milieu pour recevoir et libère l'axe pour les ailiers qui rentrent.",
+   "ro": [
+    "faux 9",
+    "ailier gauche",
+    "ailier droit"
+   ]
+  },
+  "it": {
+   "q": "4-3-3 con falso nove. Sistema i 3 giocatori della panchina.",
+   "x": "Il falso nove arretra a centrocampo e libera il centro dell'attacco per gli inserimenti delle ali.",
+   "ro": [
+    "falso nove",
+    "ala sinistra",
+    "ala destra"
+   ]
+  }
+ },
+ {
+  "id": "f06",
+  "lic": 2,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "6",
+    55,
+    42
+   ],
+   [
+    "2",
+    55,
+    85
+   ],
+   [
+    "4",
+    55,
+    128
+   ],
+   [
+    "8",
+    138,
+    55
+   ],
+   [
+    "10",
+    138,
+    115
+   ],
+   [
+    "9",
+    200,
+    65
+   ],
+   [
+    "11",
+    200,
+    105
+   ]
+  ],
+  "Z": {
+   "a": [
+    118,
+    22
+   ],
+   "b": [
+    118,
+    148
+   ],
+   "c": [
+    100,
+    85
+   ],
+   "d": [
+    60,
+    22
+   ],
+   "e": [
+    165,
+    85
+   ]
+  },
+  "zones": [
+   "d",
+   "c",
+   "a",
+   "b",
+   "e"
+  ],
+  "steps": [
+   [
+    "3",
+    "a"
+   ],
+   [
+    "7",
+    "b"
+   ],
+   [
+    "5",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "3-5-2 con carrileros y volante central. Ubicá las 3 fichas del banco.",
+   "x": "Con tres centrales, los carrileros dan toda la amplitud en el medio y el 5 se para delante de la defensa.",
+   "ro": [
+    "carrilero izquierdo",
+    "carrilero derecho",
+    "volante central"
+   ]
+  },
+  "en": {
+   "q": "3-5-2 with wing-backs and a holding mid. Place the 3 players from the bench.",
+   "x": "With three centre-backs, the wing-backs provide all the width in midfield and the 5 screens the defence.",
+   "ro": [
+    "left wing-back",
+    "right wing-back",
+    "holding mid"
+   ]
+  },
+  "de": {
+   "q": "3-5-2 mit Schienenspielern und Sechser. Stell die 3 Spieler von der Bank auf.",
+   "x": "Mit drei Innenverteidigern geben die Schienenspieler die Breite, die Sechs schirmt die Abwehr ab.",
+   "ro": [
+    "linker Schienenspieler",
+    "rechter Schienenspieler",
+    "Sechser"
+   ]
+  },
+  "fr": {
+   "q": "3-5-2 avec pistons et sentinelle. Place les 3 joueurs du banc.",
+   "x": "Avec trois centraux, les pistons donnent la largeur au milieu et le 6 protège la défense.",
+   "ro": [
+    "piston gauche",
+    "piston droit",
+    "milieu défensif"
+   ]
+  },
+  "it": {
+   "q": "3-5-2 con quinti e mediano. Sistema i 3 giocatori della panchina.",
+   "x": "Con tre centrali i quinti danno ampiezza e il mediano si piazza davanti alla difesa.",
+   "ro": [
+    "quinto sinistro",
+    "quinto destro",
+    "mediano"
+   ]
+  }
+ },
+ {
+  "id": "f07",
+  "lic": 2,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "3",
+    58,
+    28
+   ],
+   [
+    "6",
+    58,
+    66
+   ],
+   [
+    "2",
+    58,
+    104
+   ],
+   [
+    "4",
+    58,
+    142
+   ],
+   [
+    "11",
+    148,
+    28
+   ],
+   [
+    "7",
+    148,
+    142
+   ],
+   [
+    "9",
+    208,
+    85
+   ]
+  ],
+  "Z": {
+   "a": [
+    98,
+    85
+   ],
+   "b": [
+    148,
+    66
+   ],
+   "c": [
+    148,
+    104
+   ],
+   "d": [
+    178,
+    85
+   ],
+   "e": [
+    98,
+    128
+   ]
+  },
+  "zones": [
+   "a",
+   "e",
+   "b",
+   "c",
+   "d"
+  ],
+  "steps": [
+   [
+    "5",
+    "a"
+   ],
+   [
+    "8",
+    "b"
+   ],
+   [
+    "10",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "4-1-4-1 con un solo volante de marca. Ubicá las 3 fichas del banco.",
+   "x": "Un 5 solo delante de la defensa y una línea de cuatro adelante: los interiores llegan al área desde atrás.",
+   "ro": [
+    "volante central",
+    "interior",
+    "interior"
+   ]
+  },
+  "en": {
+   "q": "4-1-4-1 with a single holding mid. Place the 3 players from the bench.",
+   "x": "One holding mid in front of the back four and a line of four ahead: the central mids arrive late in the box.",
+   "ro": [
+    "holding mid",
+    "central mid",
+    "central mid"
+   ]
+  },
+  "de": {
+   "q": "4-1-4-1 mit einem Sechser. Stell die 3 Spieler von der Bank auf.",
+   "x": "Eine Sechs vor der Abwehr, davor eine Viererreihe: die Achter kommen aus der Tiefe in den Strafraum.",
+   "ro": [
+    "Sechser",
+    "Achter",
+    "Achter"
+   ]
+  },
+  "fr": {
+   "q": "4-1-4-1 avec une seule sentinelle. Place les 3 joueurs du banc.",
+   "x": "Une sentinelle devant la défense et une ligne de quatre devant : les relayeurs arrivent lancés dans la surface.",
+   "ro": [
+    "milieu défensif",
+    "relayeur",
+    "relayeur"
+   ]
+  },
+  "it": {
+   "q": "4-1-4-1 con un solo mediano. Sistema i 3 giocatori della panchina.",
+   "x": "Un mediano davanti alla difesa e una linea a quattro: le mezzali si inseriscono in area da dietro.",
+   "ro": [
+    "mediano",
+    "mezzala",
+    "mezzala"
+   ]
+  }
+ },
+ {
+  "id": "f08",
+  "lic": 2,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "3",
+    58,
+    28
+   ],
+   [
+    "6",
+    58,
+    66
+   ],
+   [
+    "2",
+    58,
+    104
+   ],
+   [
+    "4",
+    58,
+    142
+   ],
+   [
+    "11",
+    128,
+    128
+   ],
+   [
+    "9",
+    205,
+    62
+   ],
+   [
+    "7",
+    205,
+    108
+   ]
+  ],
+  "Z": {
+   "a": [
+    98,
+    85
+   ],
+   "b": [
+    162,
+    85
+   ],
+   "c": [
+    128,
+    42
+   ],
+   "d": [
+    128,
+    85
+   ],
+   "e": [
+    218,
+    85
+   ]
+  },
+  "zones": [
+   "a",
+   "c",
+   "d",
+   "b",
+   "e"
+  ],
+  "steps": [
+   [
+    "5",
+    "a"
+   ],
+   [
+    "10",
+    "b"
+   ],
+   [
+    "8",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "4-4-2 en rombo. Ubicá las 3 fichas del banco.",
+   "x": "En el rombo el 5 es el vértice de abajo, el 10 el de arriba, y los volantes de los costados juegan más cerrados.",
+   "ro": [
+    "volante central",
+    "enganche",
+    "interior"
+   ]
+  },
+  "en": {
+   "q": "4-4-2 diamond. Place the 3 players from the bench.",
+   "x": "In the diamond the 5 is the bottom point, the 10 the top, and the side midfielders play narrow.",
+   "ro": [
+    "holding mid",
+    "playmaker",
+    "central mid"
+   ]
+  },
+  "de": {
+   "q": "4-4-2 mit Raute. Stell die 3 Spieler von der Bank auf.",
+   "x": "In der Raute ist die Sechs die untere Spitze, die Zehn die obere, die Halbspieler stehen eng.",
+   "ro": [
+    "Sechser",
+    "Zehner",
+    "Achter"
+   ]
+  },
+  "fr": {
+   "q": "4-4-2 en losange. Place les 3 joueurs du banc.",
+   "x": "Dans le losange, le 6 est la pointe basse, le 10 la pointe haute, les milieux de côté jouent resserrés.",
+   "ro": [
+    "milieu défensif",
+    "meneur de jeu",
+    "relayeur"
+   ]
+  },
+  "it": {
+   "q": "4-4-2 a rombo. Sistema i 3 giocatori della panchina.",
+   "x": "Nel rombo il mediano è il vertice basso, il trequartista quello alto e le mezzali stanno strette.",
+   "ro": [
+    "mediano",
+    "trequartista",
+    "mezzala"
+   ]
+  }
+ },
+ {
+  "id": "f09",
+  "lic": 3,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "6",
+    64,
+    55
+   ],
+   [
+    "4",
+    64,
+    115
+   ],
+   [
+    "5",
+    118,
+    85
+   ],
+   [
+    "8",
+    145,
+    50
+   ],
+   [
+    "10",
+    150,
+    118
+   ],
+   [
+    "9",
+    205,
+    68
+   ],
+   [
+    "11",
+    200,
+    110
+   ]
+  ],
+  "Z": {
+   "a": [
+    38,
+    85
+   ],
+   "b": [
+    96,
+    22
+   ],
+   "c": [
+    96,
+    148
+   ],
+   "d": [
+    66,
+    85
+   ],
+   "e": [
+    52,
+    22
+   ]
+  },
+  "zones": [
+   "a",
+   "e",
+   "d",
+   "b",
+   "c"
+  ],
+  "steps": [
+   [
+    "2",
+    "a"
+   ],
+   [
+    "3",
+    "b"
+   ],
+   [
+    "7",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "5-3-2 con líbero. Ubicá las 3 fichas del banco.",
+   "x": "El líbero juega detrás de los dos marcadores, sin marca fija, para cerrar lo que se escapa. Los carrileros van por fuera.",
+   "ro": [
+    "líbero",
+    "carrilero izquierdo",
+    "carrilero derecho"
+   ]
+  },
+  "en": {
+   "q": "5-3-2 with a sweeper. Place the 3 players from the bench.",
+   "x": "The sweeper plays behind the two markers with no fixed man, mopping up whatever gets through. Wing-backs go wide.",
+   "ro": [
+    "sweeper",
+    "left wing-back",
+    "right wing-back"
+   ]
+  },
+  "de": {
+   "q": "5-3-2 mit Libero. Stell die 3 Spieler von der Bank auf.",
+   "x": "Der Libero spielt hinter den zwei Manndeckern ohne festen Gegenspieler und räumt ab. Die Schienenspieler gehen außen.",
+   "ro": [
+    "Libero",
+    "linker Schienenspieler",
+    "rechter Schienenspieler"
+   ]
+  },
+  "fr": {
+   "q": "5-3-2 avec libéro. Place les 3 joueurs du banc.",
+   "x": "Le libéro joue derrière les deux stoppeurs, sans marquage fixe, pour couvrir. Les pistons jouent sur les côtés.",
+   "ro": [
+    "libéro",
+    "piston gauche",
+    "piston droit"
+   ]
+  },
+  "it": {
+   "q": "5-3-2 con libero. Sistema i 3 giocatori della panchina.",
+   "x": "Il libero gioca dietro i due marcatori, senza uomo fisso, e chiude tutto. I quinti vanno sulle fasce.",
+   "ro": [
+    "libero",
+    "quinto sinistro",
+    "quinto destro"
+   ]
+  }
+ },
+ {
+  "id": "f10",
+  "lic": 3,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "6",
+    55,
+    42
+   ],
+   [
+    "2",
+    55,
+    85
+   ],
+   [
+    "5",
+    55,
+    128
+   ],
+   [
+    "8",
+    110,
+    65
+   ],
+   [
+    "10",
+    110,
+    105
+   ],
+   [
+    "4",
+    120,
+    148
+   ],
+   [
+    "11",
+    195,
+    30
+   ]
+  ],
+  "Z": {
+   "a": [
+    120,
+    22
+   ],
+   "b": [
+    212,
+    85
+   ],
+   "c": [
+    195,
+    140
+   ],
+   "d": [
+    60,
+    22
+   ],
+   "e": [
+    160,
+    140
+   ]
+  },
+  "zones": [
+   "d",
+   "a",
+   "e",
+   "c",
+   "b"
+  ],
+  "steps": [
+   [
+    "3",
+    "a"
+   ],
+   [
+    "9",
+    "b"
+   ],
+   [
+    "7",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "3-4-3 con tres puntas. Ubicá las 3 fichas del banco.",
+   "x": "Tres atrás, cuatro en el medio con los carrileros abiertos y tres arriba: el 9 por el centro y los extremos bien anchos.",
+   "ro": [
+    "carrilero izquierdo",
+    "centrodelantero",
+    "extremo derecho"
+   ]
+  },
+  "en": {
+   "q": "3-4-3 with a front three. Place the 3 players from the bench.",
+   "x": "Three at the back, four in midfield with the wing-backs wide, and three up top: the 9 central, wingers wide.",
+   "ro": [
+    "left wing-back",
+    "striker",
+    "right winger"
+   ]
+  },
+  "de": {
+   "q": "3-4-3 mit drei Spitzen. Stell die 3 Spieler von der Bank auf.",
+   "x": "Drei hinten, vier im Mittelfeld mit breiten Schienenspielern, drei vorne: die Neun zentral, die Flügel breit.",
+   "ro": [
+    "linker Schienenspieler",
+    "Mittelstürmer",
+    "Rechtsaußen"
+   ]
+  },
+  "fr": {
+   "q": "3-4-3 avec trois attaquants. Place les 3 joueurs du banc.",
+   "x": "Trois derrière, quatre au milieu avec les pistons écartés, trois devant : le 9 dans l'axe, les ailiers larges.",
+   "ro": [
+    "piston gauche",
+    "avant-centre",
+    "ailier droit"
+   ]
+  },
+  "it": {
+   "q": "3-4-3 con tridente. Sistema i 3 giocatori della panchina.",
+   "x": "Tre dietro, quattro a centrocampo con i quinti larghi e tre davanti: il 9 al centro, le ali larghe.",
+   "ro": [
+    "quinto sinistro",
+    "centravanti",
+    "ala destra"
+   ]
+  }
+ },
+ {
+  "id": "f11",
+  "lic": 3,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "3",
+    58,
+    28
+   ],
+   [
+    "6",
+    58,
+    66
+   ],
+   [
+    "2",
+    58,
+    104
+   ],
+   [
+    "4",
+    58,
+    142
+   ],
+   [
+    "8",
+    112,
+    42
+   ],
+   [
+    "5",
+    112,
+    85
+   ],
+   [
+    "11",
+    112,
+    128
+   ]
+  ],
+  "Z": {
+   "a": [
+    160,
+    85
+   ],
+   "b": [
+    208,
+    62
+   ],
+   "c": [
+    208,
+    108
+   ],
+   "d": [
+    132,
+    85
+   ],
+   "e": [
+    222,
+    85
+   ]
+  },
+  "zones": [
+   "d",
+   "a",
+   "b",
+   "c",
+   "e"
+  ],
+  "steps": [
+   [
+    "10",
+    "a"
+   ],
+   [
+    "9",
+    "b"
+   ],
+   [
+    "7",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "4-3-1-2 con enganche (clásico rioplatense). Ubicá las 3 fichas del banco.",
+   "x": "El enganche juega suelto detrás de los dos puntas, y los tres volantes le dan el equilibrio.",
+   "ro": [
+    "enganche",
+    "centrodelantero",
+    "segundo delantero"
+   ]
+  },
+  "en": {
+   "q": "4-3-1-2 with a playmaker. Place the 3 players from the bench.",
+   "x": "The playmaker roams behind the two strikers while the three midfielders give balance.",
+   "ro": [
+    "playmaker",
+    "striker",
+    "second striker"
+   ]
+  },
+  "de": {
+   "q": "4-3-1-2 mit Zehner. Stell die 3 Spieler von der Bank auf.",
+   "x": "Der Zehner spielt frei hinter den zwei Spitzen, die drei Mittelfeldspieler sorgen für Balance.",
+   "ro": [
+    "Zehner",
+    "Mittelstürmer",
+    "hängende Spitze"
+   ]
+  },
+  "fr": {
+   "q": "4-3-1-2 avec meneur de jeu. Place les 3 joueurs du banc.",
+   "x": "Le meneur joue libre derrière les deux attaquants, les trois milieux assurent l'équilibre.",
+   "ro": [
+    "meneur de jeu",
+    "avant-centre",
+    "second attaquant"
+   ]
+  },
+  "it": {
+   "q": "4-3-1-2 con trequartista. Sistema i 3 giocatori della panchina.",
+   "x": "Il trequartista gioca libero dietro le due punte e i tre centrocampisti danno equilibrio.",
+   "ro": [
+    "trequartista",
+    "centravanti",
+    "seconda punta"
+   ]
+  }
+ },
+ {
+  "id": "f12",
+  "lic": 3,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "3",
+    58,
+    28
+   ],
+   [
+    "6",
+    58,
+    66
+   ],
+   [
+    "2",
+    58,
+    104
+   ],
+   [
+    "4",
+    58,
+    142
+   ],
+   [
+    "8",
+    118,
+    108
+   ],
+   [
+    "11",
+    205,
+    28
+   ],
+   [
+    "10",
+    205,
+    104
+   ]
+  ],
+  "Z": {
+   "a": [
+    118,
+    62
+   ],
+   "b": [
+    205,
+    66
+   ],
+   "c": [
+    205,
+    142
+   ],
+   "d": [
+    118,
+    85
+   ],
+   "e": [
+    165,
+    142
+   ]
+  },
+  "zones": [
+   "a",
+   "d",
+   "e",
+   "b",
+   "c"
+  ],
+  "steps": [
+   [
+    "5",
+    "a"
+   ],
+   [
+    "9",
+    "b"
+   ],
+   [
+    "7",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "4-2-4 (como el Brasil campeón de 1958). Ubicá las 3 fichas del banco.",
+   "x": "Solo dos en el medio y cuatro arriba: dos extremos bien abiertos y dos delanteros por el centro.",
+   "ro": [
+    "interior",
+    "centrodelantero",
+    "extremo derecho"
+   ]
+  },
+  "en": {
+   "q": "4-2-4 (like Brazil, 1958 champions). Place the 3 players from the bench.",
+   "x": "Only two in midfield and four up front: two wide wingers and two central strikers.",
+   "ro": [
+    "central mid",
+    "striker",
+    "right winger"
+   ]
+  },
+  "de": {
+   "q": "4-2-4 (wie Brasilien, Weltmeister 1958). Stell die 3 Spieler von der Bank auf.",
+   "x": "Nur zwei im Mittelfeld und vier vorne: zwei breite Flügel und zwei zentrale Stürmer.",
+   "ro": [
+    "Achter",
+    "Mittelstürmer",
+    "Rechtsaußen"
+   ]
+  },
+  "fr": {
+   "q": "4-2-4 (comme le Brésil champion en 1958). Place les 3 joueurs du banc.",
+   "x": "Seulement deux au milieu et quatre devant : deux ailiers larges et deux attaquants axiaux.",
+   "ro": [
+    "relayeur",
+    "avant-centre",
+    "ailier droit"
+   ]
+  },
+  "it": {
+   "q": "4-2-4 (come il Brasile campione nel 1958). Sistema i 3 giocatori della panchina.",
+   "x": "Solo due a centrocampo e quattro davanti: due ali larghe e due punte centrali.",
+   "ro": [
+    "mezzala",
+    "centravanti",
+    "ala destra"
+   ]
+  }
+ },
+ {
+  "id": "f13",
+  "lic": 4,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "6",
+    55,
+    42
+   ],
+   [
+    "2",
+    55,
+    85
+   ],
+   [
+    "5",
+    55,
+    128
+   ],
+   [
+    "3",
+    120,
+    22
+   ],
+   [
+    "8",
+    108,
+    65
+   ],
+   [
+    "16",
+    108,
+    105
+   ],
+   [
+    "4",
+    120,
+    148
+   ]
+  ],
+  "Z": {
+   "a": [
+    165,
+    55
+   ],
+   "b": [
+    165,
+    115
+   ],
+   "c": [
+    212,
+    85
+   ],
+   "d": [
+    136,
+    85
+   ],
+   "e": [
+    212,
+    36
+   ]
+  },
+  "zones": [
+   "d",
+   "a",
+   "b",
+   "e",
+   "c"
+  ],
+  "steps": [
+   [
+    "10",
+    "a"
+   ],
+   [
+    "11",
+    "b"
+   ],
+   [
+    "9",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "3-4-2-1 con dos mediapuntas. Ubicá las 3 fichas del banco.",
+   "x": "Los dos mediapuntas juegan en los carriles interiores, detrás del 9, entre los laterales y los centrales rivales.",
+   "ro": [
+    "mediapunta",
+    "mediapunta",
+    "centrodelantero"
+   ]
+  },
+  "en": {
+   "q": "3-4-2-1 with two attacking mids. Place the 3 players from the bench.",
+   "x": "The two attacking mids play in the half-spaces behind the 9, between the opposing full-backs and centre-backs.",
+   "ro": [
+    "attacking mid",
+    "attacking mid",
+    "striker"
+   ]
+  },
+  "de": {
+   "q": "3-4-2-1 mit zwei Offensiven. Stell die 3 Spieler von der Bank auf.",
+   "x": "Die zwei Offensiven spielen in den Halbräumen hinter der Neun, zwischen Außen- und Innenverteidigern.",
+   "ro": [
+    "offensiver Mittelfeldspieler",
+    "offensiver Mittelfeldspieler",
+    "Mittelstürmer"
+   ]
+  },
+  "fr": {
+   "q": "3-4-2-1 avec deux milieux offensifs. Place les 3 joueurs du banc.",
+   "x": "Les deux milieux offensifs jouent dans les demi-espaces derrière le 9, entre latéraux et centraux adverses.",
+   "ro": [
+    "milieu offensif",
+    "milieu offensif",
+    "avant-centre"
+   ]
+  },
+  "it": {
+   "q": "3-4-2-1 con due trequartisti. Sistema i 3 giocatori della panchina.",
+   "x": "I due trequartisti giocano nei mezzi spazi dietro il 9, tra terzini e centrali avversari.",
+   "ro": [
+    "trequartista",
+    "trequartista",
+    "centravanti"
+   ]
+  }
+ },
+ {
+  "id": "f14",
+  "lic": 4,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "2",
+    55,
+    42
+   ],
+   [
+    "3",
+    55,
+    128
+   ],
+   [
+    "4",
+    100,
+    60
+   ],
+   [
+    "6",
+    100,
+    110
+   ],
+   [
+    "7",
+    205,
+    24
+   ],
+   [
+    "9",
+    212,
+    85
+   ],
+   [
+    "11",
+    205,
+    146
+   ]
+  ],
+  "Z": {
+   "a": [
+    150,
+    60
+   ],
+   "b": [
+    150,
+    110
+   ],
+   "c": [
+    55,
+    85
+   ],
+   "d": [
+    100,
+    85
+   ],
+   "e": [
+    198,
+    62
+   ]
+  },
+  "zones": [
+   "c",
+   "d",
+   "a",
+   "b",
+   "e"
+  ],
+  "steps": [
+   [
+    "8",
+    "a"
+   ],
+   [
+    "10",
+    "b"
+   ],
+   [
+    "5",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "WM (3-2-2-3), el sistema de los años 30. Ubicá las 3 fichas del banco.",
+   "x": "En la WM el centro-medio bajó a jugar de tercer defensor, y los dos interiores quedaron por detrás de los tres puntas.",
+   "ro": [
+    "interior",
+    "interior",
+    "centro-medio"
+   ]
+  },
+  "en": {
+   "q": "WM (3-2-2-3), the 1930s system. Place the 3 players from the bench.",
+   "x": "In the WM the centre-half dropped back as a third defender, and the two inside forwards sat behind the front three.",
+   "ro": [
+    "central mid",
+    "central mid",
+    "centre-half"
+   ]
+  },
+  "de": {
+   "q": "WM (3-2-2-3), das System der 1930er. Stell die 3 Spieler von der Bank auf.",
+   "x": "Im WM rückte der Mittelläufer als dritter Verteidiger zurück, die zwei Halbstürmer standen hinter den drei Spitzen.",
+   "ro": [
+    "Achter",
+    "Achter",
+    "Mittelläufer"
+   ]
+  },
+  "fr": {
+   "q": "WM (3-2-2-3), le système des années 30. Place les 3 joueurs du banc.",
+   "x": "Dans le WM, le demi-centre recule en troisième défenseur, et les deux inters jouent derrière les trois attaquants.",
+   "ro": [
+    "relayeur",
+    "relayeur",
+    "demi-centre"
+   ]
+  },
+  "it": {
+   "q": "WM (3-2-2-3), il sistema degli anni '30. Sistema i 3 giocatori della panchina.",
+   "x": "Nel WM il centromediano arretra come terzo difensore e le due mezzali stanno dietro ai tre attaccanti.",
+   "ro": [
+    "mezzala",
+    "mezzala",
+    "centromediano"
+   ]
+  }
+ },
+ {
+  "id": "f15",
+  "lic": 4,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "3",
+    60,
+    42
+   ],
+   [
+    "4",
+    60,
+    85
+   ],
+   [
+    "2",
+    60,
+    128
+   ],
+   [
+    "5",
+    100,
+    85
+   ],
+   [
+    "6",
+    130,
+    50
+   ],
+   [
+    "8",
+    130,
+    120
+   ],
+   [
+    "9",
+    212,
+    85
+   ]
+  ],
+  "Z": {
+   "a": [
+    165,
+    85
+   ],
+   "b": [
+    205,
+    25
+   ],
+   "c": [
+    205,
+    145
+   ],
+   "d": [
+    168,
+    40
+   ],
+   "e": [
+    242,
+    85
+   ]
+  },
+  "zones": [
+   "a",
+   "d",
+   "b",
+   "c",
+   "e"
+  ],
+  "steps": [
+   [
+    "10",
+    "a"
+   ],
+   [
+    "11",
+    "b"
+   ],
+   [
+    "7",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "3-3-1-3 (el Ajax de los 70 y 90). Ubicá las 3 fichas del banco.",
+   "x": "Rombo en el medio con el 10 de vértice y dos extremos pegados a la raya: todo pensado para atacar con amplitud.",
+   "ro": [
+    "enganche",
+    "extremo izquierdo",
+    "extremo derecho"
+   ]
+  },
+  "en": {
+   "q": "3-3-1-3 (Ajax in the 70s and 90s). Place the 3 players from the bench.",
+   "x": "A midfield diamond with the 10 at the top and two touchline-hugging wingers: built to attack with width.",
+   "ro": [
+    "playmaker",
+    "left winger",
+    "right winger"
+   ]
+  },
+  "de": {
+   "q": "3-3-1-3 (Ajax der 70er und 90er). Stell die 3 Spieler von der Bank auf.",
+   "x": "Raute im Mittelfeld mit der Zehn an der Spitze und zwei Flügeln an der Linie: alles für breites Angriffsspiel.",
+   "ro": [
+    "Zehner",
+    "Linksaußen",
+    "Rechtsaußen"
+   ]
+  },
+  "fr": {
+   "q": "3-3-1-3 (l'Ajax des années 70 et 90). Place les 3 joueurs du banc.",
+   "x": "Losange au milieu avec le 10 en pointe et deux ailiers collés à la ligne : tout pour attaquer large.",
+   "ro": [
+    "meneur de jeu",
+    "ailier gauche",
+    "ailier droit"
+   ]
+  },
+  "it": {
+   "q": "3-3-1-3 (l'Ajax degli anni '70 e '90). Sistema i 3 giocatori della panchina.",
+   "x": "Rombo a centrocampo con il 10 al vertice e due ali sulla linea: tutto per attaccare in ampiezza.",
+   "ro": [
+    "trequartista",
+    "ala sinistra",
+    "ala destra"
+   ]
+  }
+ },
+ {
+  "id": "f16",
+  "lic": 5,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "2",
+    66,
+    105
+   ],
+   [
+    "4",
+    70,
+    145
+   ],
+   [
+    "8",
+    125,
+    45
+   ],
+   [
+    "10",
+    125,
+    85
+   ],
+   [
+    "7",
+    125,
+    125
+   ],
+   [
+    "9",
+    200,
+    65
+   ],
+   [
+    "11",
+    200,
+    105
+   ]
+  ],
+  "Z": {
+   "a": [
+    38,
+    85
+   ],
+   "b": [
+    66,
+    65
+   ],
+   "c": [
+    66,
+    30
+   ],
+   "d": [
+    100,
+    85
+   ],
+   "e": [
+    150,
+    25
+   ]
+  },
+  "zones": [
+   "a",
+   "c",
+   "b",
+   "d",
+   "e"
+  ],
+  "steps": [
+   [
+    "6",
+    "a"
+   ],
+   [
+    "5",
+    "b"
+   ],
+   [
+    "3",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "Catenaccio: líbero, stopper y marca personal. Ubicá las 3 fichas del banco.",
+   "x": "El stopper sale a marcar al 9 rival y el líbero queda detrás de todos para barrer. El lateral se queda atrás.",
+   "ro": [
+    "líbero",
+    "stopper",
+    "lateral izquierdo"
+   ]
+  },
+  "en": {
+   "q": "Catenaccio: sweeper, stopper and man-marking. Place the 3 players from the bench.",
+   "x": "The stopper man-marks their striker and the sweeper stays behind everyone to clean up. The full-back stays home.",
+   "ro": [
+    "sweeper",
+    "stopper",
+    "left-back"
+   ]
+  },
+  "de": {
+   "q": "Catenaccio: Libero, Vorstopper und Manndeckung. Stell die 3 Spieler von der Bank auf.",
+   "x": "Der Vorstopper deckt den Mittelstürmer, der Libero bleibt hinter allen und räumt ab. Der Außenverteidiger bleibt hinten.",
+   "ro": [
+    "Libero",
+    "Vorstopper",
+    "Linksverteidiger"
+   ]
+  },
+  "fr": {
+   "q": "Catenaccio : libéro, stoppeur et marquage individuel. Place les 3 joueurs du banc.",
+   "x": "Le stoppeur marque l'avant-centre et le libéro reste derrière tout le monde. Le latéral reste en retrait.",
+   "ro": [
+    "libéro",
+    "stoppeur",
+    "latéral gauche"
+   ]
+  },
+  "it": {
+   "q": "Catenaccio: libero, stopper e marcatura a uomo. Sistema i 3 giocatori della panchina.",
+   "x": "Lo stopper marca il centravanti e il libero resta dietro a tutti. Il terzino resta basso.",
+   "ro": [
+    "libero",
+    "stopper",
+    "terzino sinistro"
+   ]
+  }
+ },
+ {
+  "id": "f17",
+  "lic": 5,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "3",
+    55,
+    110
+   ],
+   [
+    "4",
+    110,
+    30
+   ],
+   [
+    "6",
+    110,
+    140
+   ],
+   [
+    "7",
+    200,
+    20
+   ],
+   [
+    "8",
+    195,
+    55
+   ],
+   [
+    "10",
+    195,
+    115
+   ],
+   [
+    "11",
+    200,
+    150
+   ]
+  ],
+  "Z": {
+   "a": [
+    110,
+    85
+   ],
+   "b": [
+    55,
+    60
+   ],
+   "c": [
+    212,
+    85
+   ],
+   "d": [
+    55,
+    85
+   ],
+   "e": [
+    150,
+    85
+   ]
+  },
+  "zones": [
+   "b",
+   "d",
+   "a",
+   "e",
+   "c"
+  ],
+  "steps": [
+   [
+    "5",
+    "a"
+   ],
+   [
+    "2",
+    "b"
+   ],
+   [
+    "9",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "2-3-5, la pirámide (fútbol de principios del siglo XX). Ubicá las 3 fichas del banco.",
+   "x": "En la pirámide había solo dos defensores, el centro-medio jugaba en el medio de los tres y cinco delanteros atacaban.",
+   "ro": [
+    "centro-medio",
+    "central",
+    "centrodelantero"
+   ]
+  },
+  "en": {
+   "q": "2-3-5, the pyramid (early 1900s football). Place the 3 players from the bench.",
+   "x": "The pyramid had only two defenders, the centre-half played in the middle of three, and five forwards attacked.",
+   "ro": [
+    "centre-half",
+    "centre-back",
+    "striker"
+   ]
+  },
+  "de": {
+   "q": "2-3-5, die Pyramide (Fußball um 1900). Stell die 3 Spieler von der Bank auf.",
+   "x": "In der Pyramide gab es nur zwei Verteidiger, der Mittelläufer spielte in der Mitte der drei, fünf Stürmer griffen an.",
+   "ro": [
+    "Mittelläufer",
+    "Innenverteidiger",
+    "Mittelstürmer"
+   ]
+  },
+  "fr": {
+   "q": "2-3-5, la pyramide (football du début du XXe siècle). Place les 3 joueurs du banc.",
+   "x": "La pyramide n'avait que deux défenseurs, le demi-centre jouait au milieu des trois et cinq attaquants attaquaient.",
+   "ro": [
+    "demi-centre",
+    "défenseur central",
+    "avant-centre"
+   ]
+  },
+  "it": {
+   "q": "2-3-5, la piramide (calcio di inizio Novecento). Sistema i 3 giocatori della panchina.",
+   "x": "Nella piramide c'erano solo due difensori, il centromediano stava in mezzo ai tre e cinque attaccanti.",
+   "ro": [
+    "centromediano",
+    "difensore centrale",
+    "centravanti"
+   ]
+  }
+ },
+ {
+  "id": "f18",
+  "lic": 5,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "3",
+    58,
+    28
+   ],
+   [
+    "6",
+    58,
+    66
+   ],
+   [
+    "2",
+    58,
+    104
+   ],
+   [
+    "4",
+    58,
+    142
+   ],
+   [
+    "5",
+    100,
+    62
+   ],
+   [
+    "8",
+    100,
+    108
+   ],
+   [
+    "7",
+    168,
+    145
+   ]
+  ],
+  "Z": {
+   "a": [
+    158,
+    66
+   ],
+   "b": [
+    158,
+    106
+   ],
+   "c": [
+    168,
+    25
+   ],
+   "d": [
+    218,
+    85
+   ],
+   "e": [
+    214,
+    25
+   ]
+  },
+  "zones": [
+   "a",
+   "b",
+   "c",
+   "e",
+   "d"
+  ],
+  "steps": [
+   [
+    "10",
+    "a"
+   ],
+   [
+    "9",
+    "b"
+   ],
+   [
+    "11",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "4-6-0, sin delantero fijo. Ubicá las 3 fichas del banco.",
+   "x": "Nadie se queda de 9: los cuatro de arriba juegan a la misma altura y llegan desde atrás para sorprender.",
+   "ro": [
+    "enganche",
+    "falso 9",
+    "extremo izquierdo"
+   ]
+  },
+  "en": {
+   "q": "4-6-0 with no fixed striker. Place the 3 players from the bench.",
+   "x": "Nobody stays as the 9: the front four play at the same height and arrive from deep to surprise.",
+   "ro": [
+    "playmaker",
+    "false 9",
+    "left winger"
+   ]
+  },
+  "de": {
+   "q": "4-6-0 ohne echten Stürmer. Stell die 3 Spieler von der Bank auf.",
+   "x": "Niemand bleibt als Neun vorne: die vorderen vier stehen auf einer Höhe und kommen überraschend aus der Tiefe.",
+   "ro": [
+    "Zehner",
+    "falsche Neun",
+    "Linksaußen"
+   ]
+  },
+  "fr": {
+   "q": "4-6-0, sans avant-centre fixe. Place les 3 joueurs du banc.",
+   "x": "Personne ne reste en pointe : les quatre de devant jouent à la même hauteur et arrivent de loin.",
+   "ro": [
+    "meneur de jeu",
+    "faux 9",
+    "ailier gauche"
+   ]
+  },
+  "it": {
+   "q": "4-6-0 senza punta fissa. Sistema i 3 giocatori della panchina.",
+   "x": "Nessuno fa il 9 fisso: i quattro davanti giocano alla stessa altezza e si inseriscono a sorpresa.",
+   "ro": [
+    "trequartista",
+    "falso nove",
+    "ala sinistra"
+   ]
+  }
+ },
+ {
+  "id": "f19",
+  "lic": 6,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "6",
+    52,
+    48
+   ],
+   [
+    "2",
+    52,
+    122
+   ],
+   [
+    "8",
+    118,
+    62
+   ],
+   [
+    "10",
+    118,
+    108
+   ],
+   [
+    "11",
+    205,
+    28
+   ],
+   [
+    "9",
+    212,
+    85
+   ],
+   [
+    "7",
+    205,
+    142
+   ]
+  ],
+  "Z": {
+   "a": [
+    42,
+    85
+   ],
+   "b": [
+    112,
+    22
+   ],
+   "c": [
+    112,
+    148
+   ],
+   "d": [
+    96,
+    85
+   ],
+   "e": [
+    58,
+    22
+   ]
+  },
+  "zones": [
+   "a",
+   "e",
+   "d",
+   "b",
+   "c"
+  ],
+  "steps": [
+   [
+    "5",
+    "a"
+   ],
+   [
+    "3",
+    "b"
+   ],
+   [
+    "4",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "Salida lavolpiana: el 5 baja entre los centrales. Ubicá las 3 fichas del banco.",
+   "x": "Para salir jugando, el 5 baja entre los dos centrales y forma una línea de tres; así los laterales pueden subir bien alto.",
+   "ro": [
+    "volante central",
+    "lateral izquierdo",
+    "lateral derecho"
+   ]
+  },
+  "en": {
+   "q": "Build-up with the 5 dropping between the centre-backs. Place the 3 players from the bench.",
+   "x": "To build from the back, the 5 drops between the centre-backs to form a three, letting the full-backs push high.",
+   "ro": [
+    "holding mid",
+    "left-back",
+    "right-back"
+   ]
+  },
+  "de": {
+   "q": "Spielaufbau: die Sechs kippt zwischen die Innenverteidiger. Stell die 3 Spieler von der Bank auf.",
+   "x": "Für den Aufbau kippt die Sechs zwischen die Innenverteidiger und bildet eine Dreierkette, die Außen schieben hoch.",
+   "ro": [
+    "Sechser",
+    "Linksverteidiger",
+    "Rechtsverteidiger"
+   ]
+  },
+  "fr": {
+   "q": "Relance avec le 6 qui descend entre les centraux. Place les 3 joueurs du banc.",
+   "x": "Pour relancer, le 6 descend entre les centraux et forme une ligne de trois ; les latéraux peuvent monter haut.",
+   "ro": [
+    "milieu défensif",
+    "latéral gauche",
+    "latéral droit"
+   ]
+  },
+  "it": {
+   "q": "Uscita con il mediano tra i centrali. Sistema i 3 giocatori della panchina.",
+   "x": "Per uscire palla al piede il mediano scende tra i centrali formando una linea a tre e i terzini salgono.",
+   "ro": [
+    "mediano",
+    "terzino sinistro",
+    "terzino destro"
+   ]
+  }
+ },
+ {
+  "id": "f20",
+  "lic": 6,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "6",
+    62,
+    58
+   ],
+   [
+    "2",
+    62,
+    112
+   ],
+   [
+    "5",
+    105,
+    85
+   ],
+   [
+    "10",
+    165,
+    108
+   ],
+   [
+    "11",
+    210,
+    22
+   ],
+   [
+    "9",
+    216,
+    85
+   ],
+   [
+    "7",
+    210,
+    148
+   ]
+  ],
+  "Z": {
+   "a": [
+    108,
+    50
+   ],
+   "b": [
+    108,
+    120
+   ],
+   "c": [
+    165,
+    62
+   ],
+   "d": [
+    108,
+    22
+   ],
+   "e": [
+    108,
+    148
+   ]
+  },
+  "zones": [
+   "d",
+   "a",
+   "b",
+   "e",
+   "c"
+  ],
+  "steps": [
+   [
+    "3",
+    "a"
+   ],
+   [
+    "4",
+    "b"
+   ],
+   [
+    "8",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "2-3-5 en ataque con laterales invertidos. Ubicá las 3 fichas del banco.",
+   "x": "Los laterales se meten al medio junto al 5 y los interiores pisan los carriles interiores, entre líneas.",
+   "ro": [
+    "lateral invertido",
+    "lateral invertido",
+    "interior"
+   ]
+  },
+  "en": {
+   "q": "2-3-5 attacking shape with inverted full-backs. Place the 3 players from the bench.",
+   "x": "The full-backs tuck inside next to the 5 and the central mids push into the half-spaces between the lines.",
+   "ro": [
+    "inverted full-back",
+    "inverted full-back",
+    "central mid"
+   ]
+  },
+  "de": {
+   "q": "2-3-5 im Angriff mit inversen Außenverteidigern. Stell die 3 Spieler von der Bank auf.",
+   "x": "Die Außenverteidiger rücken neben die Sechs ein, die Achter besetzen die Halbräume zwischen den Linien.",
+   "ro": [
+    "inverser Außenverteidiger",
+    "inverser Außenverteidiger",
+    "Achter"
+   ]
+  },
+  "fr": {
+   "q": "2-3-5 en attaque avec latéraux inversés. Place les 3 joueurs du banc.",
+   "x": "Les latéraux rentrent à côté du 6 et les relayeurs occupent les demi-espaces entre les lignes.",
+   "ro": [
+    "latéral inversé",
+    "latéral inversé",
+    "relayeur"
+   ]
+  },
+  "it": {
+   "q": "2-3-5 in attacco con terzini invertiti. Sistema i 3 giocatori della panchina.",
+   "x": "I terzini entrano accanto al mediano e le mezzali occupano i mezzi spazi tra le linee.",
+   "ro": [
+    "terzino invertito",
+    "terzino invertito",
+    "mezzala"
+   ]
+  }
+ },
+ {
+  "id": "f21",
+  "lic": 6,
+  "type": "form",
+  "fixed": [
+   [
+    "1",
+    16,
+    85
+   ],
+   [
+    "6",
+    60,
+    42
+   ],
+   [
+    "2",
+    60,
+    85
+   ],
+   [
+    "4",
+    60,
+    128
+   ],
+   [
+    "5",
+    110,
+    65
+   ],
+   [
+    "8",
+    110,
+    105
+   ],
+   [
+    "11",
+    188,
+    52
+   ],
+   [
+    "10",
+    188,
+    118
+   ]
+  ],
+  "Z": {
+   "a": [
+    205,
+    18
+   ],
+   "b": [
+    205,
+    152
+   ],
+   "c": [
+    218,
+    85
+   ],
+   "d": [
+    120,
+    22
+   ],
+   "e": [
+    150,
+    85
+   ]
+  },
+  "zones": [
+   "d",
+   "e",
+   "a",
+   "b",
+   "c"
+  ],
+  "steps": [
+   [
+    "3",
+    "a"
+   ],
+   [
+    "7",
+    "b"
+   ],
+   [
+    "9",
+    "c"
+   ]
+  ],
+  "r": [
+   2,
+   1,
+   0
+  ],
+  "es": {
+   "q": "3-2-5 en ataque con carrileros altos. Ubicá las 3 fichas del banco.",
+   "x": "Al atacar, los carrileros suben hasta la línea de los delanteros y se forman cinco arriba; atrás quedan 3+2 para la contra.",
+   "ro": [
+    "carrilero izquierdo",
+    "carrilero derecho",
+    "centrodelantero"
+   ]
+  },
+  "en": {
+   "q": "3-2-5 attacking shape with high wing-backs. Place the 3 players from the bench.",
+   "x": "In attack the wing-backs push up level with the forwards to make five; 3+2 stay back against the counter.",
+   "ro": [
+    "left wing-back",
+    "right wing-back",
+    "striker"
+   ]
+  },
+  "de": {
+   "q": "3-2-5 im Angriff mit hohen Schienenspielern. Stell die 3 Spieler von der Bank auf.",
+   "x": "Im Angriff rücken die Schienenspieler bis in die Sturmreihe, fünf vorne; hinten sichern 3+2 gegen Konter.",
+   "ro": [
+    "linker Schienenspieler",
+    "rechter Schienenspieler",
+    "Mittelstürmer"
+   ]
+  },
+  "fr": {
+   "q": "3-2-5 en attaque avec pistons hauts. Place les 3 joueurs du banc.",
+   "x": "En attaque, les pistons montent à hauteur des attaquants pour faire cinq ; derrière, 3+2 contre la contre-attaque.",
+   "ro": [
+    "piston gauche",
+    "piston droit",
+    "avant-centre"
+   ]
+  },
+  "it": {
+   "q": "3-2-5 in attacco con quinti alti. Sistema i 3 giocatori della panchina.",
+   "x": "In attacco i quinti salgono all'altezza delle punte e si attacca in cinque; dietro restano 3+2.",
+   "ro": [
+    "quinto sinistro",
+    "quinto destro",
+    "centravanti"
+   ]
+  }
+ }
+]

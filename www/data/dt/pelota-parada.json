@@ -361,6 +361,654 @@
     "q": "Angolo all'ultimo minuto, perdi 0-1. I più alti sono il 9, il 4 e il 2 (il più alto). Manda ognuno.",
     "x": "Per coprire tutta la porta: uno per palo e il più alto sul dischetto, dove cadono quasi tutti i cross."
    }
+  },
+  {
+   "id": "p07",
+   "lic": 1,
+   "type": "setp",
+   "ball": [
+    270,
+    10
+   ],
+   "zones": [
+    "np",
+    "fp",
+    "ps",
+    "eb"
+   ],
+   "steps": [
+    [
+     "6",
+     "ps"
+    ],
+    [
+     "7",
+     "np"
+    ],
+    [
+     "8",
+     "eb"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Córner a favor. Tu 6 es el mejor cabeceador, tu 7 es rapidísimo para anticipar y tu 8 le pega bien de afuera.",
+    "x": "El mejor de cabeza ataca el punto penal, el rápido gana el primer palo y el que tiene pegada espera en la puerta del área."
+   },
+   "en": {
+    "q": "Attacking corner. Your 6 is the best header, your 7 is lightning-quick to get in front and your 8 strikes well from distance.",
+    "x": "The best header attacks the spot, the quick one wins the near post and the long-range shooter waits at the edge of the box."
+   },
+   "de": {
+    "q": "Eckball für dich. Deine 6 ist der beste Kopfballspieler, deine 7 blitzschnell im Antizipieren und deine 8 hat einen guten Distanzschuss.",
+    "x": "Der Kopfballstärkste greift den Elfmeterpunkt an, der Schnelle den kurzen Pfosten, der Distanzschütze wartet am Strafraumrand."
+   },
+   "fr": {
+    "q": "Corner pour toi. Ton 6 est le meilleur de la tête, ton 7 est très rapide pour couper et ton 8 frappe bien de loin.",
+    "x": "Le meilleur de la tête attaque le point de penalty, le rapide prend le premier poteau et le frappeur attend à l'entrée de la surface."
+   },
+   "it": {
+    "q": "Corner a favore. Il tuo 6 è il migliore di testa, il 7 è rapidissimo ad anticipare e l'8 calcia bene da fuori.",
+    "x": "Il migliore di testa attacca il dischetto, il più rapido prende il primo palo e chi calcia bene aspetta al limite."
+   }
+  },
+  {
+   "id": "p08",
+   "lic": 1,
+   "type": "setp",
+   "ball": [
+    196,
+    86
+   ],
+   "zones": [
+    "tk",
+    "du",
+    "wl",
+    "reb"
+   ],
+   "steps": [
+    [
+     "11",
+     "tk"
+    ],
+    [
+     "7",
+     "du"
+    ],
+    [
+     "9",
+     "reb"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Tiro libre en la puerta del área. Tu 11 le pega muy bien, tu 7 es rápido para amagar y tu 9 siempre llega al rebote.",
+    "x": "Uno amaga para mover a la barrera y al arquero, el mejor pateador remata y el 9 queda atento al rebote."
+   },
+   "en": {
+    "q": "Free kick on the edge of the box. Your 11 strikes it beautifully, your 7 is quick to dummy and your 9 always follows in.",
+    "x": "One player dummies to move the wall and keeper, the best striker shoots and the 9 follows in for the rebound."
+   },
+   "de": {
+    "q": "Freistoß an der Strafraumgrenze. Deine 11 schießt sehr gut, deine 7 ist schnell zum Antäuschen und deine 9 geht immer nach.",
+    "x": "Einer täuscht an, um Mauer und Torwart zu bewegen, der beste Schütze schießt und die 9 lauert auf den Abpraller."
+   },
+   "fr": {
+    "q": "Coup franc à l'entrée de la surface. Ton 11 frappe très bien, ton 7 est rapide pour la feinte et ton 9 suit toujours.",
+    "x": "Un joueur feinte pour bouger le mur et le gardien, le meilleur frappeur tire et le 9 suit pour le rebond."
+   },
+   "it": {
+    "q": "Punizione dal limite. L'11 calcia benissimo, il 7 è rapido per la finta e il 9 segue sempre l'azione.",
+    "x": "Uno finta per spostare barriera e portiere, il miglior tiratore calcia e il 9 segue per la respinta."
+   }
+  },
+  {
+   "id": "p09",
+   "lic": 2,
+   "type": "setp",
+   "ball": [
+    270,
+    10
+   ],
+   "zones": [
+    "sh",
+    "np",
+    "ps",
+    "fp"
+   ],
+   "steps": [
+    [
+     "8",
+     "sh"
+    ],
+    [
+     "5",
+     "ps"
+    ],
+    [
+     "9",
+     "fp"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Córner a favor. El rival mete a todos sus altos en el área. Tu 8 tiene gran técnica, tu 5 es el mejor de cabeza y tu 9 llega bien por el segundo palo.",
+    "x": "Contra un área llena de altos, conviene jugarla en corto con el técnico para cambiar el ángulo del centro."
+   },
+   "en": {
+    "q": "Attacking corner. They pack the box with all their tall players. Your 8 is very technical, your 5 is your best header and your 9 arrives well at the far post.",
+    "x": "Against a box full of tall defenders, play it short with your technical player to change the angle of the cross."
+   },
+   "de": {
+    "q": "Eckball für dich. Der Gegner stellt alle Großen in den Strafraum. Deine 8 ist technisch stark, deine 5 der beste Kopfballspieler und deine 9 kommt gut am zweiten Pfosten.",
+    "x": "Gegen einen Strafraum voller Großer spielt man kurz mit dem Techniker, um den Flankenwinkel zu ändern."
+   },
+   "fr": {
+    "q": "Corner pour toi. L'adversaire met tous ses grands dans la surface. Ton 8 est très technique, ton 5 est le meilleur de la tête et ton 9 arrive bien au second poteau.",
+    "x": "Contre une surface remplie de grands, on joue court avec le technicien pour changer l'angle du centre."
+   },
+   "it": {
+    "q": "Corner a favore. Gli avversari mettono tutti i lunghi in area. L'8 è molto tecnico, il 5 è il migliore di testa e il 9 arriva bene sul secondo palo.",
+    "x": "Contro un'area piena di lunghi conviene giocarlo corto col tecnico per cambiare l'angolo del cross."
+   }
+  },
+  {
+   "id": "p10",
+   "lic": 2,
+   "type": "setp",
+   "ball": [
+    196,
+    86
+   ],
+   "zones": [
+    "tk",
+    "du",
+    "wl",
+    "reb"
+   ],
+   "steps": [
+    [
+     "10",
+     "tk"
+    ],
+    [
+     "4",
+     "wl"
+    ],
+    [
+     "9",
+     "reb"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Tiro libre frontal. Tu 10 es el pateador, tu 4 es grandote y lo querés metido en la barrera rival para tapar al arquero, y tu 9 queda para el rebote.",
+    "x": "Un jugador propio dentro de la barrera le tapa la visión al arquero; el pateador remata y el 9 sigue la jugada."
+   },
+   "en": {
+    "q": "Central free kick. Your 10 takes it, your 4 is big and you want him inside their wall to block the keeper's view, and your 9 waits for the rebound.",
+    "x": "One of your players inside their wall blocks the keeper's view; the taker shoots and the 9 follows in."
+   },
+   "de": {
+    "q": "Zentraler Freistoß. Deine 10 schießt, deine 4 ist ein Brocken und soll in die gegnerische Mauer, um dem Torwart die Sicht zu nehmen, deine 9 wartet auf den Abpraller.",
+    "x": "Ein eigener Spieler in der Mauer nimmt dem Torwart die Sicht; der Schütze schießt, die 9 geht nach."
+   },
+   "fr": {
+    "q": "Coup franc axial. Ton 10 le tire, ton 4 est costaud et tu le veux dans le mur adverse pour masquer le gardien, et ton 9 attend le rebond.",
+    "x": "Un de tes joueurs dans le mur masque la vue du gardien ; le tireur frappe et le 9 suit."
+   },
+   "it": {
+    "q": "Punizione centrale. Il 10 batte, il 4 è grosso e lo vuoi dentro la barriera avversaria per coprire la visuale al portiere, e il 9 aspetta la respinta.",
+    "x": "Un tuo giocatore nella barriera copre la visuale al portiere; il tiratore calcia e il 9 segue."
+   }
+  },
+  {
+   "id": "p11",
+   "lic": 2,
+   "type": "setp",
+   "ball": [
+    232,
+    20
+   ],
+   "zones": [
+    "np",
+    "fp",
+    "ps",
+    "eb"
+   ],
+   "steps": [
+    [
+     "2",
+     "ps"
+    ],
+    [
+     "11",
+     "np"
+    ],
+    [
+     "5",
+     "eb"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Tiro libre cerca de la banda. Tu 2 es el más alto, tu 11 es rápido para ir al primer palo y tu 5 se queda afuera por si sale rechazada.",
+    "x": "En un centro desde un costado, el más alto va al punto penal, el rápido al primer palo y uno espera el rechazo en la puerta del área."
+   },
+   "en": {
+    "q": "Free kick near the touchline. Your 2 is the tallest, your 11 is quick to attack the near post and your 5 stays out for a clearance.",
+    "x": "On a wide delivery, the tallest goes to the spot, the quick one to the near post and someone waits at the edge for the clearance."
+   },
+   "de": {
+    "q": "Freistoß nahe der Seitenlinie. Deine 2 ist der Größte, deine 11 schnell für den kurzen Pfosten und deine 5 bleibt draußen für den Abpraller.",
+    "x": "Bei einer Flanke von der Seite geht der Größte zum Elfmeterpunkt, der Schnelle zum kurzen Pfosten, einer wartet am Strafraumrand."
+   },
+   "fr": {
+    "q": "Coup franc près de la ligne de touche. Ton 2 est le plus grand, ton 11 est rapide au premier poteau et ton 5 reste dehors pour le renvoi.",
+    "x": "Sur un centre excentré, le plus grand va au point de penalty, le rapide au premier poteau et un joueur attend le renvoi à l'entrée."
+   },
+   "it": {
+    "q": "Punizione vicino alla fascia. Il 2 è il più alto, l'11 è rapido sul primo palo e il 5 resta fuori per la respinta.",
+    "x": "Sul cross laterale il più alto va sul dischetto, il rapido sul primo palo e uno aspetta la respinta al limite."
+   }
+  },
+  {
+   "id": "p12",
+   "lic": 3,
+   "type": "setp",
+   "ball": [
+    270,
+    10
+   ],
+   "zones": [
+    "np",
+    "fp",
+    "ps",
+    "eb"
+   ],
+   "steps": [
+    [
+     "4",
+     "fp"
+    ],
+    [
+     "9",
+     "np"
+    ],
+    [
+     "10",
+     "eb"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Córner a favor. El arquero rival sale mal a cortar al segundo palo. Tu 4 es el más alto, tu 9 es rápido y tu 10 le pega bien de afuera.",
+    "x": "Si el arquero sufre los centros largos, mandá a tu más alto al segundo palo; el rápido arrastra marcas al primero."
+   },
+   "en": {
+    "q": "Attacking corner. Their keeper is weak coming for balls at the far post. Your 4 is the tallest, your 9 is quick and your 10 shoots well from outside.",
+    "x": "If the keeper struggles with long crosses, send your tallest to the far post; the quick one drags markers to the near post."
+   },
+   "de": {
+    "q": "Eckball für dich. Der gegnerische Torwart kommt schlecht raus am zweiten Pfosten. Deine 4 ist der Größte, deine 9 schnell und deine 10 schießt gut von außen.",
+    "x": "Hat der Torwart Probleme mit langen Flanken, schick den Größten an den zweiten Pfosten; der Schnelle zieht Gegner zum ersten."
+   },
+   "fr": {
+    "q": "Corner pour toi. Le gardien adverse sort mal au second poteau. Ton 4 est le plus grand, ton 9 est rapide et ton 10 frappe bien de loin.",
+    "x": "Si le gardien souffre sur les centres longs, envoie ton plus grand au second poteau ; le rapide attire les marqueurs au premier."
+   },
+   "it": {
+    "q": "Corner a favore. Il portiere avversario esce male sul secondo palo. Il 4 è il più alto, il 9 è rapido e il 10 calcia bene da fuori.",
+    "x": "Se il portiere soffre i cross lunghi, manda il più alto sul secondo palo; il rapido porta via le marcature sul primo."
+   }
+  },
+  {
+   "id": "p13",
+   "lic": 3,
+   "type": "setp",
+   "ball": [
+    196,
+    86
+   ],
+   "zones": [
+    "tk",
+    "du",
+    "wl",
+    "reb"
+   ],
+   "steps": [
+    [
+     "10",
+     "du"
+    ],
+    [
+     "7",
+     "tk"
+    ],
+    [
+     "8",
+     "wl"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Tiro libre en la medialuna. Tu 10 es zurdo y tu 7 diestro: el 10 pasa amagando y patea el 7. Tu 8 se mete en la barrera rival.",
+    "x": "Con dos pateadores de distinto perfil, uno amaga y el otro remata: el arquero no sabe para dónde va a salir el tiro."
+   },
+   "en": {
+    "q": "Free kick on the D. Your 10 is left-footed and your 7 right-footed: the 10 runs over it and the 7 shoots. Your 8 joins their wall.",
+    "x": "With two takers of different feet, one dummies and the other shoots: the keeper can't read which way it's going."
+   },
+   "de": {
+    "q": "Freistoß am Strafraumbogen. Deine 10 ist Linksfuß, deine 7 Rechtsfuß: die 10 läuft drüber, die 7 schießt. Deine 8 stellt sich in die gegnerische Mauer.",
+    "x": "Mit zwei Schützen verschiedener Füße täuscht einer an, der andere schießt: der Torwart kann nichts lesen."
+   },
+   "fr": {
+    "q": "Coup franc dans l'arc de cercle. Ton 10 est gaucher et ton 7 droitier : le 10 passe au-dessus en feintant et le 7 frappe. Ton 8 se glisse dans le mur.",
+    "x": "Avec deux tireurs de pieds différents, l'un feinte et l'autre frappe : le gardien ne sait pas de quel côté ça part."
+   },
+   "it": {
+    "q": "Punizione dalla lunetta. Il 10 è mancino e il 7 destro: il 10 finta e calcia il 7. L'8 si infila nella barriera.",
+    "x": "Con due tiratori di piede diverso uno finta e l'altro calcia: il portiere non capisce da che parte andrà."
+   }
+  },
+  {
+   "id": "p14",
+   "lic": 3,
+   "type": "setp",
+   "ball": [
+    270,
+    10
+   ],
+   "zones": [
+    "sh",
+    "np",
+    "fp",
+    "ps"
+   ],
+   "steps": [
+    [
+     "7",
+     "sh"
+    ],
+    [
+     "2",
+     "ps"
+    ],
+    [
+     "9",
+     "np"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Córner a favor. El rival defiende en zona y no deja a nadie cerca del banderín. Tu 7 es muy técnico, tu 2 es el más alto y tu 9 anticipa bien.",
+    "x": "Si nadie sale al córner, la jugada en corto te da ventaja: centrás desde mejor ángulo y con el rival desordenado."
+   },
+   "en": {
+    "q": "Attacking corner. They defend zonally and leave nobody near the flag. Your 7 is very technical, your 2 is the tallest and your 9 anticipates well.",
+    "x": "If nobody covers the corner, going short gives you the edge: you cross from a better angle with the defence out of shape."
+   },
+   "de": {
+    "q": "Eckball für dich. Der Gegner verteidigt im Raum und lässt niemanden an der Fahne. Deine 7 ist sehr technisch, deine 2 der Größte, deine 9 antizipiert gut.",
+    "x": "Steht niemand an der Ecke, bringt die kurze Variante Vorteile: besserer Flankenwinkel und ungeordnete Abwehr."
+   },
+   "fr": {
+    "q": "Corner pour toi. L'adversaire défend en zone et ne laisse personne près du drapeau. Ton 7 est très technique, ton 2 est le plus grand et ton 9 anticipe bien.",
+    "x": "Si personne ne sort sur le corner, le jouer court donne l'avantage : meilleur angle et défense désorganisée."
+   },
+   "it": {
+    "q": "Corner a favore. Gli avversari difendono a zona e non lasciano nessuno vicino alla bandierina. Il 7 è molto tecnico, il 2 il più alto e il 9 anticipa bene.",
+    "x": "Se nessuno esce sul corner, giocarlo corto ti dà vantaggio: crossi da un angolo migliore con la difesa disordinata."
+   }
+  },
+  {
+   "id": "p15",
+   "lic": 4,
+   "type": "setp",
+   "ball": [
+    270,
+    10
+   ],
+   "zones": [
+    "np",
+    "fp",
+    "ps",
+    "eb"
+   ],
+   "steps": [
+    [
+     "1",
+     "ps"
+    ],
+    [
+     "4",
+     "fp"
+    ],
+    [
+     "9",
+     "np"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Último minuto, perdés 0-1 y córner a favor: sube tu arquero 1, que es enorme. Tu 4 llega bien al segundo palo y tu 9 anticipa en el primero.",
+    "x": "Con el arquero arriba, lo ponés en el punto penal: es donde más pelotas caen y donde su altura pesa más."
+   },
+   "en": {
+    "q": "Last minute, 0-1 down, attacking corner: your huge keeper 1 comes up. Your 4 arrives well at the far post and your 9 anticipates at the near post.",
+    "x": "With the keeper up, put him on the penalty spot: most balls land there and his height counts most."
+   },
+   "de": {
+    "q": "Letzte Minute, 0:1 hinten, Eckball: dein riesiger Torwart 1 geht mit nach vorne. Deine 4 kommt gut am zweiten Pfosten, deine 9 antizipiert am ersten.",
+    "x": "Mit dem Torwart vorne stellst du ihn auf den Elfmeterpunkt: da landen die meisten Bälle und seine Größe zählt am meisten."
+   },
+   "fr": {
+    "q": "Dernière minute, mené 0-1, corner pour toi : ton immense gardien 1 monte. Ton 4 arrive bien au second poteau et ton 9 anticipe au premier.",
+    "x": "Avec le gardien monté, place-le au point de penalty : c'est là que tombent le plus de ballons et que sa taille compte le plus."
+   },
+   "it": {
+    "q": "Ultimo minuto, sotto 0-1, corner a favore: sale il tuo portiere 1, altissimo. Il 4 arriva bene sul secondo palo e il 9 anticipa sul primo.",
+    "x": "Con il portiere su, mettilo sul dischetto: è lì che cadono più palloni e dove la sua altezza pesa di più."
+   }
+  },
+  {
+   "id": "p16",
+   "lic": 4,
+   "type": "setp",
+   "ball": [
+    196,
+    86
+   ],
+   "zones": [
+    "tk",
+    "du",
+    "wl",
+    "reb"
+   ],
+   "steps": [
+    [
+     "11",
+     "du"
+    ],
+    [
+     "5",
+     "wl"
+    ],
+    [
+     "10",
+     "tk"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Tiro libre frontal en el último minuto. Tu 11 es rápido para pasar amagando, tu 5 es fuerte para meterse en la barrera y tu 10 es el pateador.",
+    "x": "El amague mueve al arquero, el jugador en la barrera le tapa la vista y el mejor pateador define."
+   },
+   "en": {
+    "q": "Central free kick in the last minute. Your 11 is quick to run over it, your 5 is strong enough to get into the wall and your 10 is the taker.",
+    "x": "The dummy moves the keeper, the man in the wall blocks his view and your best taker finishes."
+   },
+   "de": {
+    "q": "Zentraler Freistoß in der letzten Minute. Deine 11 läuft schnell drüber, deine 5 ist stark genug für die Mauer und deine 10 ist der Schütze.",
+    "x": "Die Täuschung bewegt den Torwart, der Mann in der Mauer nimmt ihm die Sicht, der beste Schütze vollendet."
+   },
+   "fr": {
+    "q": "Coup franc axial à la dernière minute. Ton 11 est rapide pour la feinte, ton 5 est costaud pour entrer dans le mur et ton 10 est le tireur.",
+    "x": "La feinte fait bouger le gardien, le joueur dans le mur lui masque la vue et le meilleur tireur conclut."
+   },
+   "it": {
+    "q": "Punizione centrale all'ultimo minuto. L'11 è rapido per la finta, il 5 è forte per entrare in barriera e il 10 è il tiratore.",
+    "x": "La finta sposta il portiere, l'uomo in barriera gli copre la visuale e il miglior tiratore conclude."
+   }
+  },
+  {
+   "id": "p17",
+   "lic": 5,
+   "type": "setp",
+   "ball": [
+    232,
+    20
+   ],
+   "zones": [
+    "np",
+    "fp",
+    "ps",
+    "eb"
+   ],
+   "steps": [
+    [
+     "6",
+     "ps"
+    ],
+    [
+     "3",
+     "fp"
+    ],
+    [
+     "8",
+     "eb"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Tiro libre desde la banda: el rival arma la línea alta en el borde del área. Tu 6 es el más alto, tu 3 ataca el segundo palo y tu 8 llega de atrás.",
+    "x": "Contra una línea alta, los que corren de atrás llegan lanzados: el 8 arranca desde la puerta del área, el alto al centro y el 3 cierra lejos."
+   },
+   "en": {
+    "q": "Free kick from the flank: they hold a high line at the edge of the box. Your 6 is the tallest, your 3 attacks the far post and your 8 arrives from deep.",
+    "x": "Against a high line, late runners arrive at full speed: the 8 starts at the edge, the tallest goes central and the 3 attacks far."
+   },
+   "de": {
+    "q": "Freistoß von der Seite: der Gegner steht mit hoher Linie an der Strafraumgrenze. Deine 6 ist der Größte, deine 3 greift den zweiten Pfosten an, deine 8 kommt aus der Tiefe.",
+    "x": "Gegen eine hohe Linie kommen Nachrücker mit Tempo: die 8 startet am Strafraumrand, der Größte zentral, die 3 am langen Pfosten."
+   },
+   "fr": {
+    "q": "Coup franc excentré : l'adversaire tient une ligne haute à l'entrée de la surface. Ton 6 est le plus grand, ton 3 attaque le second poteau et ton 8 arrive de loin.",
+    "x": "Contre une ligne haute, ceux qui arrivent lancés font la différence : le 8 part de l'entrée, le grand au centre, le 3 au second poteau."
+   },
+   "it": {
+    "q": "Punizione laterale: gli avversari tengono la linea alta al limite. Il 6 è il più alto, il 3 attacca il secondo palo e l'8 arriva da dietro.",
+    "x": "Contro una linea alta chi arriva da dietro è lanciato: l'8 parte dal limite, il più alto al centro e il 3 sul secondo palo."
+   }
+  },
+  {
+   "id": "p18",
+   "lic": 6,
+   "type": "setp",
+   "ball": [
+    270,
+    10
+   ],
+   "zones": [
+    "np",
+    "fp",
+    "ps",
+    "eb"
+   ],
+   "steps": [
+    [
+     "9",
+     "np"
+    ],
+    [
+     "4",
+     "fp"
+    ],
+    [
+     "6",
+     "eb"
+    ]
+   ],
+   "r": [
+    2,
+    1,
+    0
+   ],
+   "es": {
+    "q": "Córner a favor. El rival marca al hombre y su arquero es muy alto y sale bien al centro. Vas con centro cerrado al primer palo: tu 9 es el más rápido para peinarla, tu 4 la empuja en el segundo palo y tu 6 queda afuera.",
+    "x": "Si el arquero domina el punto penal, mejor un centro rápido al primer palo para peinarla hacia atrás: el del segundo palo la empuja."
+   },
+   "en": {
+    "q": "Attacking corner. They man-mark and their keeper is very tall and dominates the middle. You go in-swinging to the near post: your 9 is quickest to flick it on, your 4 tucks it in at the far post and your 6 stays out.",
+    "x": "If the keeper owns the spot, a quick near-post ball flicked on is better: the far-post runner finishes it."
+   },
+   "de": {
+    "q": "Eckball für dich. Manndeckung, und der Torwart ist riesig und beherrscht die Mitte. Du spielst scharf auf den kurzen Pfosten: deine 9 verlängert am schnellsten, deine 4 drückt ihn am zweiten Pfosten rein, deine 6 bleibt draußen.",
+    "x": "Beherrscht der Torwart die Mitte, ist ein scharfer Ball auf den kurzen Pfosten zum Verlängern besser: am zweiten Pfosten wird vollendet."
+   },
+   "fr": {
+    "q": "Corner pour toi. Marquage individuel et un gardien immense qui domine l'axe. Tu joues rentrant au premier poteau : ton 9 dévie le plus vite, ton 4 pousse au second poteau et ton 6 reste dehors.",
+    "x": "Si le gardien domine le point de penalty, mieux vaut un ballon rapide au premier poteau prolongé : celui du second poteau conclut."
+   },
+   "it": {
+    "q": "Corner a favore. Marcature a uomo e un portiere altissimo che domina il centro. Vai a rientrare sul primo palo: il 9 è il più rapido a spizzare, il 4 la spinge dentro sul secondo e il 6 resta fuori.",
+    "x": "Se il portiere domina il dischetto meglio una palla veloce sul primo palo da spizzare: chi è sul secondo la mette dentro."
+   }
   }
  ]
 }
