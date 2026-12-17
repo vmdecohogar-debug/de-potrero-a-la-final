@@ -1,17 +1,44 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    // administradores: se agregan a mano en la consola (colección admins, documento con su ID)
+    function isAdmin() { return signed() && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+    function duel(id) { return get(/databases/$(db)/documents/duels/$(id)).data; }
+    function friendsOk(a, b) {
+      return (exists(/databases/$(db)/documents/friendships/$(a + '_' + b))
+              && get(/databases/$(db)/documents/friendships/$(a + '_' + b)).data.ok == true)
+          || (exists(/databases/$(db)/documents/friendships/$(b + '_' + a))
+              && get(/databases/$(db)/documents/friendships/$(b + '_' + a)).data.ok == true);
+    }
+    // el chat de un duelo solo entre sus dos jugadores, y solo si son amigos
+    function chatAllowed(id) {
+      let p = duel(id).players;
+      return signed() && p.size() == 2 && request.auth.uid in p && friendsOk(p[0], p[1]);
+    }
+    match /admins/{uid} {
+      allow read: if signed() && request.auth.uid == uid;
+      allow write: if false;
+    }
     // cada jugador solo escribe su propio perfil (apodo, cara, token de notificaciones)
     match /players/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['nick','base','color','num','token','platform','updated']);
+        && request.resource.data.keys().hasOnly(['nick','base','color','num','cm','token','platform','updated']);
+    }
+    // progreso guardado con Google: solo el dueño lo lee y lo escribe
+    match /saves/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['d','t','updated'])
+        && request.resource.data.d is string && request.resource.data.d.size() < 500000
+        && request.resource.data.t is number;
     }
     // perfil público para buscar amigos por nombre o ID
     match /profiles/{uid} {
       allow read: if request.auth != null;
       allow write: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['nick','nl','code','updated'])
+        && request.resource.data.keys().hasOnly(['nick','nl','code','updated','wk','ws','tm'])
         && request.resource.data.nick is string && request.resource.data.nick.size() <= 14;
     }
     match /codes/{code} {
@@ -86,6 +113,143 @@ service cloud.firestore {
         request.auth.uid in resource.data.players ||
         (resource.data.players.size() == 1 && request.resource.data.players.size() == 2
           && request.resource.data.players[1] == request.auth.uid));
+      // mensajes: u = autor, t = hora del servidor, k = frase predeterminada o x = texto (máx. 120). No se editan ni se borran.
+      match /chat/{m} {
+        allow read: if signed() && request.auth.uid in duel(id).players;
+        allow create: if chatAllowed(id)
+          && request.resource.data.u == request.auth.uid
+          && request.resource.data.t == request.time
+          && request.resource.data.keys().hasOnly(['u','t','k','x'])
+          && ((request.resource.data.keys().hasAll(['k']) && !request.resource.data.keys().hasAny(['x'])
+               && request.resource.data.k is int && request.resource.data.k >= 0 && request.resource.data.k < 40)
+            || (request.resource.data.keys().hasAll(['x']) && !request.resource.data.keys().hasAny(['k'])
+               && request.resource.data.x is string && request.resource.data.x.size() > 0 && request.resource.data.x.size() <= 120));
+        allow update, delete: if false;
+      }
+    }
+    // mensaje de chat válido (mismo formato que el de los duelos)
+    function chatMsg() {
+      return request.resource.data.u == request.auth.uid
+        && request.resource.data.t == request.time
+        && request.resource.data.keys().hasOnly(['u','t','k','x'])
+        && ((request.resource.data.keys().hasAll(['k']) && !request.resource.data.keys().hasAny(['x'])
+             && request.resource.data.k is int && request.resource.data.k >= 0 && request.resource.data.k < 40)
+          || (request.resource.data.keys().hasAll(['x']) && !request.resource.data.keys().hasAny(['k'])
+             && request.resource.data.x is string && request.resource.data.x.size() > 0 && request.resource.data.x.size() <= 120));
+    }
+    function grp(id) { return get(/databases/$(db)/documents/groups/$(id)).data; }
+    function team(id) { return get(/databases/$(db)/documents/teams/$(id)).data; }
+    // grupos de amigos: hasta 20. Los integrantes suman gente o se van; el creador además saca, renombra o borra.
+    match /groups/{id} {
+      allow read: if signed() && request.auth.uid in resource.data.members;
+      allow create: if signed() && request.resource.data.owner == request.auth.uid
+        && request.resource.data.members[0] == request.auth.uid
+        && request.resource.data.members.size() <= 20
+        && request.resource.data.keys().hasOnly(['name','owner','members','names','created'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 24;
+      allow update: if signed() && request.auth.uid in resource.data.members
+        && request.resource.data.members.size() <= 20
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 24
+        && (
+          resource.data.owner == request.auth.uid
+          // suma amigos (o pone su último mensaje) sin tocar nada más
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members','names','lc'])
+              && request.resource.data.members.hasAll(resource.data.members))
+          // se va del grupo
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+              && request.resource.data.members == resource.data.members.removeAll([request.auth.uid]))
+        )
+        && (resource.data.owner == request.auth.uid || request.resource.data.owner == resource.data.owner);
+      allow delete: if signed() && resource.data.owner == request.auth.uid;
+      match /chat/{m} {
+        allow read: if signed() && request.auth.uid in grp(id).members;
+        allow create: if signed() && request.auth.uid in grp(id).members && chatMsg();
+        allow update, delete: if false;
+      }
+    }
+    // equipos: hasta 20, con capitán. El capitán edita todo; cada uno pone sus estrellas, se suma, pide entrar o se va.
+    match /teams/{id} {
+      function okTeam() {
+        let d = request.resource.data;
+        return d.members.size() <= 20 && d.n == d.members.size() && d.cap in d.members
+          && d.name is string && d.name.size() > 0 && d.name.size() <= 20
+          && d.ws is int && d.ws >= 0 && d.ws <= d.members.size() * 500 && d.crest.size() <= 8;
+      }
+      allow read: if signed();
+      allow create: if signed() && request.resource.data.cap == request.auth.uid
+        && request.resource.data.members == [request.auth.uid]
+        && request.resource.data.keys().hasOnly(['name','nl','cap','members','names','crest','open','req','sc','wk','ws','n','created'])
+        && request.resource.data.ws == 0 && okTeam();
+      allow update: if signed() && okTeam() && (
+        // capitán
+        (resource.data.cap == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','nl','cap','members','names','crest','open','req','sc','wk','ws','n','lc'])
+          && resource.data.members.hasAll(request.resource.data.members.removeAll(resource.data.req.keys())))
+        // integrante: sus estrellas de la semana, su último mensaje, o se va
+        || (request.auth.uid in resource.data.members
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sc','wk','ws','lc'])
+          && request.resource.data.sc.diff(resource.data.sc).affectedKeys().hasOnly([request.auth.uid]))
+        || (request.auth.uid in resource.data.members
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members','n','sc','ws','cap'])
+          && request.resource.data.members == resource.data.members.removeAll([request.auth.uid])
+          && (request.resource.data.cap == resource.data.cap || resource.data.cap == request.auth.uid))
+        // de afuera: entra a uno abierto o pide entrar a uno cerrado
+        || (!(request.auth.uid in resource.data.members) && resource.data.open == true
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members','names','n'])
+          && request.resource.data.members == resource.data.members.concat([request.auth.uid]))
+        || (!(request.auth.uid in resource.data.members) && resource.data.open == false
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['req'])
+          && request.resource.data.req.diff(resource.data.req).affectedKeys().hasOnly([request.auth.uid]))
+      );
+      allow delete: if signed() && resource.data.members == [request.auth.uid];
+      match /chat/{m} {
+        allow read: if signed() && request.auth.uid in team(id).members;
+        allow create: if signed() && request.auth.uid in team(id).members && chatMsg();
+        allow update, delete: if false;
+      }
+    }
+    // denuncias: una por persona y por cosa (id = uid_ref). Las crea cualquiera con sesión; solo los admins las leen y marcan.
+    match /reports/{id} {
+      allow create: if signed()
+        && id == request.auth.uid + '_' + request.resource.data.ref
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.st == 'new'
+        && request.resource.data.t == request.time
+        && request.resource.data.ref is string && request.resource.data.ref.size() <= 40
+        && (
+          (request.resource.data.ty == 'q'
+            && request.resource.data.keys().hasOnly(['ty','ref','by','st','t','qt','ok','opts','why','nt','lg','md'])
+            && request.resource.data.qt is string && request.resource.data.qt.size() <= 400
+            && request.resource.data.ok is string && request.resource.data.ok.size() <= 150
+            && request.resource.data.opts is list && request.resource.data.opts.size() <= 4
+            && request.resource.data.why is int && request.resource.data.why >= 0 && request.resource.data.why <= 3
+            && request.resource.data.nt is string && request.resource.data.nt.size() <= 200
+            && request.resource.data.lg is string && request.resource.data.lg.size() <= 5
+            && request.resource.data.md is string && request.resource.data.md.size() <= 10)
+          ||
+          // el mensaje denunciado tiene que existir, ser de ese duelo, del otro jugador y decir lo mismo
+          (request.resource.data.ty == 'chat'
+            && request.resource.data.keys().hasOnly(['ty','ref','by','st','t','d','who','x','k','nm'])
+            && request.auth.uid in duel(request.resource.data.d).players
+            && get(/databases/$(db)/documents/duels/$(request.resource.data.d)/chat/$(request.resource.data.ref)).data.u == request.resource.data.who
+            && request.resource.data.who != request.auth.uid
+            && get(/databases/$(db)/documents/duels/$(request.resource.data.d)/chat/$(request.resource.data.ref)).data.get('x', '') == request.resource.data.x
+            && request.resource.data.k is int
+            && request.resource.data.nm is string && request.resource.data.nm.size() <= 30)
+          ||
+          // mensaje del chat de un grupo (gchat) o de un equipo (tchat): mismo control, sobre esa colección
+          (request.resource.data.ty in ['gchat','tchat']
+            && request.resource.data.keys().hasOnly(['ty','ref','by','st','t','d','who','x','k','nm'])
+            && request.auth.uid in get(/databases/$(db)/documents/$(request.resource.data.ty == 'gchat' ? 'groups' : 'teams')/$(request.resource.data.d)).data.members
+            && get(/databases/$(db)/documents/$(request.resource.data.ty == 'gchat' ? 'groups' : 'teams')/$(request.resource.data.d)/chat/$(request.resource.data.ref)).data.u == request.resource.data.who
+            && request.resource.data.who != request.auth.uid
+            && get(/databases/$(db)/documents/$(request.resource.data.ty == 'gchat' ? 'groups' : 'teams')/$(request.resource.data.d)/chat/$(request.resource.data.ref)).data.get('x', '') == request.resource.data.x
+            && request.resource.data.k is int
+            && request.resource.data.nm is string && request.resource.data.nm.size() <= 30));
+      allow read: if isAdmin();
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st'])
+        && request.resource.data.st in ['new','ok','no'];
+      allow delete: if isAdmin();
     }
   }
 }

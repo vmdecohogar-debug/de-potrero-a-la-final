@@ -4,10 +4,13 @@
    Turnos: A juega ronda 1 -> B juega rondas 1 y 2 -> A juega rondas 2 y 3 -> B juega ronda 3 -> fin.
    Cada cambio de turno dispara una notificación "Te toca" (functions/index.js). */
 import { initializeApp } from "firebase/app";
-import { getAuth, signInAnonymously, onAuthStateChanged } from "firebase/auth";
+import {
+  getAuth, signInAnonymously, onAuthStateChanged, GoogleAuthProvider,
+  linkWithCredential, linkWithPopup, signInWithCredential, signInWithPopup
+} from "firebase/auth";
 import {
   getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, query, where, orderBy, limit,
-  getDocs, onSnapshot, runTransaction, serverTimestamp, deleteDoc
+  getDocs, onSnapshot, runTransaction, serverTimestamp, deleteDoc, limitToLast
 } from "firebase/firestore";
 
 const PLAN = [ // [quién juega (0=A,1=B), desde, hasta) sobre las 9 preguntas
@@ -29,7 +32,7 @@ function init(cfg) {
 async function saveProfile(p) {
   await ready;
   const d = { updated: serverTimestamp() };
-  for (const k of ["nick", "base", "color", "num"]) if (p[k] !== undefined) d[k] = p[k];
+  for (const k of ["nick", "base", "color", "num", "cm"]) if (p[k] !== undefined) d[k] = p[k];
   await setDoc(doc(db, "players", me), d, { merge: true });
 }
 async function saveToken(token, platform) {
@@ -102,24 +105,71 @@ function watchMine(cb) {
 }
 async function get(id) { await ready; const s = await getDoc(doc(db, "duels", id)); return s.exists() ? { id, ...s.data() } : null }
 
-async function say(id, k) {
-  const ref = doc(db, "duels", id);
-  await runTransaction(db, async tx => {
-    const s = await tx.get(ref); const c = (s.data().chat || []).concat([{ u: me, k, t: Date.now() }]).slice(-30);
-    tx.update(ref, { chat: c, updated: serverTimestamp() });
-  });
+/* ===== chat de duelos con amigos =====
+   duels/{id}/chat/{msg}: u (quién), t (hora del servidor) y k (frase predeterminada) o x (texto libre, ya filtrado).
+   Solo lo leen los dos jugadores y solo escriben si son amigos (firestore.rules). En el duelo queda lc = {u, t}
+   del último mensaje, para marcar los no leídos sin escuchar cada chat. */
+async function sendChat(id, m, col = "duels") {
+  await ready;
+  const d = { u: me, t: serverTimestamp() };
+  if (m.k != null) d.k = m.k; else d.x = cleanText(m.x).slice(0, 120);
+  if (d.x != null && !d.x.trim()) return;
+  await addDoc(collection(db, col, id, "chat"), d);
+  updateDoc(doc(db, col, id), { lc: { u: me, t: Date.now() } }).catch(() => {});
 }
+function watchChat(id, cb, col = "duels") {
+  return ready.then(() => onSnapshot(query(collection(db, col, id, "chat"), orderBy("t", "asc"), limitToLast(60)),
+    snap => cb(snap.docs.map(x => { const d = x.data({ serverTimestamps: "estimate" }); return { id: x.id, ...d, t: d.t && d.t.toMillis ? d.t.toMillis() : Date.now() } })),
+    () => cb(null)));
+}
+
+/* ===== denuncias =====
+   reports/{uid_ref}: una por persona y por cosa denunciada (pregunta o mensaje), así no se repiten.
+   ty "q": pregunta con respuesta dudosa (ref = id de la pregunta). ty "chat": mensaje del chat (ref = id del mensaje).
+   Solo los administradores (colección admins, se agregan a mano en la consola de Firebase) las leen y las marcan. */
+async function report(r) {
+  await ready;
+  const ref = String(r.ref).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
+  await setDoc(doc(db, "reports", me + "_" + ref), { ...r, ref, by: me, st: "new", t: serverTimestamp() });
+}
+async function isAdmin() { await ready; try { return (await getDoc(doc(db, "admins", me))).exists() } catch (e) { return false } }
+async function reports() {
+  await ready;
+  const snap = await getDocs(query(collection(db, "reports"), orderBy("t", "desc"), limit(300)));
+  return snap.docs.map(x => { const d = x.data(); return { id: x.id, ...d, t: d.t && d.t.toMillis ? d.t.toMillis() : 0 } });
+}
+async function reportSet(ids, st) { await ready; await Promise.all(ids.map(id => updateDoc(doc(db, "reports", id), { st }))) }
 
 /* ===== amigos =====
    profiles/{uid}: perfil público (apodo, apodo en minúsculas para buscar, ID corto).
    codes/{ID}: reserva del ID corto (6 letras/números), para buscar por ID.
    friendships/{uidA_uidB}: solicitud (ok=false) o amistad (ok=true); uids ordenados. */
 const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+/* ===== filtro de malas palabras (es, en, de, fr, it, pt) =====
+   Se compara cada palabra sin tildes, en minúsculas, sin letras repetidas y con los números que imitan letras
+   (p0rr0, put4). PRE: palabras que empiezan así. ANY: raíces que no aparecen dentro de palabras comunes. */
+const PRE = ["puta","puto","putit","putaz","pute","mierd","pijud","verga","vergud","concha","conchud","culiad","culia","culear","forro","pelotud","boludo","boluda","idiot","imbecil","estupid","tarad","mogolic","subnormal","retrasad","maric","trolo","cabron","joder","jodete","gilipo","pendej","chinga","mamon","mamaguev","huevon","weon","ojete","pajer","sorete","malparid","hijuep","hdp","ctm","ptm","nazi","hitler","fuck","fuk","fck","shit","bitch","btch","cunt","nigg","faggot","whore","slut","porn","pussy","bastard","asshole","wank","twat","motherf","scheis","hure","fotze","wichser","arschloch","arsch","fick","schwuchtel","missgeburt","spast","merde","putain","salop","connard","connass","encul","batard","cazz","stronz","puttan","vaffanc","coglion","minchia","froc","caralh","buceta","viado","arrombad","cuzao"];
+const ANY = ["hijodeput","hijaputa","hijueput","conchatum","conchesumad","mierda","pelotud","motherfuck","fuck","bitch","cunt","nigg","whore","asshole","scheiss","arschloch","wichser","fotze","connard","encule","salope","putain","vaffancul","stronzo","puttana","caralho","filhodaput","gilipoll","malparid"];
+const EXACT = ["culo","culos","pija","pijas","orto","ass","sex","sexo","cul","conne","pene","teta","tetas","tits","boob","boobs","dick","dicks","dickhead","cock","cocks","fag","fags","retard","retarded","nique","pede","troia","porra","fdp","mrd","nsfw"];
+const LEET = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "@": "a", "$": "s", "!": "i", "€": "e" };
+const norm = w => w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss")
+  .replace(/[0134578@$!€]/g, c => LEET[c]).replace(/[^a-z]/g, "").replace(/(.)\1+/g, "$1");
+const NPRE = PRE.map(norm), NANY = ANY.map(norm), NEX = new Set(EXACT.map(norm));
+const bad = w => { const n = norm(w); return !!n && (NEX.has(n) || NPRE.some(p => n.startsWith(p)) || NANY.some(p => n.includes(p))) };
+/* tapa las palabras feas, los enlaces, los correos, los @usuarios y los números largos (teléfonos) */
+function cleanText(t) {
+  t = String(t || "").replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+  t = t.replace(/(https?:\/\/|www\.)\S+|\S+\.(com|net|org|ar|es|io|me|ly|gg|app|link|xyz)(\/\S*)?|\S+@\S+|@\w{2,}|(\+?\d[\d\s.-]{6,}\d)/gi, m => "*".repeat(Math.min(8, m.length)));
+  // letras separadas ("p u t a", "p.u.t.a") se miran juntas
+  t = t.replace(/\b(\S[\s._-]){2,}\S\b/g, m => bad(m.replace(/[\s._-]/g, "")) ? "*".repeat(m.length) : m);
+  return t.replace(/[\p{L}\p{N}@$!€]+/gu, w => bad(w) ? w[0] + "*".repeat(Math.max(2, w.length - 1)) : w);
+}
+/* en los apodos se busca además cualquier raíz escondida dentro del nombre */
 const BAD = ["puta","puto","mierda","pija","verga","concha","culo","forro","pelotud","boludo","idiota","imbecil","nazi","hitler","fuck","shit","bitch","dick","cunt","nigg","fag","whore","slut","porn","sex","scheiss","hure","fotze","wichser","merde","pute","salope","connard","encul","cazzo","stronz","puttana","vaffan","troia","coño","gilipoll","cabron","maric","joder","pendej","chinga"];
 function cleanNick(n) {
   n = String(n || "").trim().slice(0, 14) || "Jugador";
-  const flat = n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z]/g, "").replace(/0/g, "o");
-  return BAD.some(w => flat.includes(w.normalize("NFD").replace(/[̀-ͯ]/g, ""))) ? "Jugador" : n;
+  const flat = n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "").replace(/0/g, "o");
+  return BAD.some(w => flat.includes(w.normalize("NFD").replace(/[\u0300-\u036f]/g, ""))) || n.split(/[\s._-]+/).some(bad) ? "Jugador" : n;
 }
 const low = n => n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 let myCode = null;
@@ -347,6 +397,161 @@ async function samples(list) {
   await ready;
   await addDoc(collection(db, "samples"), { u: me, s: list.slice(0, 200).flat(), t: serverTimestamp() });
 }
+/* ===== estrellas de la semana en el perfil público (tabla de grupos y puntos del equipo) ===== */
+async function pubWeek(wk, ws) {
+  await ready;
+  await setDoc(doc(db, "profiles", me), { wk: String(wk), ws: Math.max(0, Math.min(5000, ws | 0)) }, { merge: true });
+}
+async function profiles(uids) {
+  await ready;
+  const l = await Promise.all(uids.slice(0, 25).map(u => getDoc(doc(db, "profiles", u)).catch(() => null)));
+  return l.filter(x => x && x.exists()).map(x => ({ uid: x.id, ...x.data() }));
+}
+
+/* ===== grupos de amigos =====
+   groups/{id}: name, owner, members (hasta 20), names {uid: apodo}, lc (último mensaje del chat).
+   Cualquiera del grupo suma amigos o se va; el creador además saca gente, cambia el nombre o lo borra.
+   El chat vive en groups/{id}/chat, igual que el de los duelos. */
+const GMAX = 20, TMAX = 20;
+const cleanName = (n, max) => { n = cleanText(String(n || "").replace(/\s+/g, " ").trim()).slice(0, max); return /\*\*/.test(n) ? "" : n };
+async function groupCreate(name, nick, friends) {
+  await ready;
+  name = cleanName(name, 24); if (!name) throw new Error("name");
+  const members = [me, ...friends.map(f => f.uid).filter(u => u !== me)].slice(0, GMAX), names = { [me]: cleanNick(nick) };
+  friends.forEach(f => { if (members.includes(f.uid)) names[f.uid] = f.name });
+  const ref = await addDoc(collection(db, "groups"), { name, owner: me, members, names, created: serverTimestamp() });
+  return ref.id;
+}
+function watchGroups(cb) {
+  return ready.then(() => onSnapshot(query(collection(db, "groups"), where("members", "array-contains", me)),
+    snap => cb(snap.docs.map(x => ({ id: x.id, ...x.data() }))), () => cb([])));
+}
+async function groupAdd(id, friends) {
+  await ready;
+  const ref = doc(db, "groups", id);
+  return runTransaction(db, async tx => {
+    const d = (await tx.get(ref)).data(), members = d.members.slice(), names = { ...d.names };
+    friends.forEach(f => { if (!members.includes(f.uid) && members.length < GMAX) { members.push(f.uid); names[f.uid] = f.name } });
+    tx.update(ref, { members, names });
+  });
+}
+async function groupKick(id, uid) {
+  await ready;
+  const ref = doc(db, "groups", id);
+  return runTransaction(db, async tx => {
+    const d = (await tx.get(ref)).data();
+    if (uid === me && d.owner === me) { // el creador se va: pasa el grupo al siguiente, o se borra si queda vacío
+      const rest = d.members.filter(u => u !== me);
+      if (!rest.length) { tx.delete(ref); return }
+      tx.update(ref, { members: rest, owner: rest[0] }); return;
+    }
+    tx.update(ref, { members: d.members.filter(u => u !== uid) });
+  });
+}
+async function groupRename(id, name) { await ready; name = cleanName(name, 24); if (!name) throw new Error("name"); await updateDoc(doc(db, "groups", id), { name }) }
+
+/* ===== equipos =====
+   teams/{id}: name, nl (para buscar), cap (capitán), members (hasta 20), names, crest (escudo armado por el capitán),
+   open (cualquiera entra) o cerrado (piden entrar en req {uid: apodo} y el capitán acepta),
+   sc {uid: {w: semana, s: estrellas}} que pone cada integrante, y wk + ws = semana y puntos del equipo para el ranking.
+   Un jugador está en un solo equipo (se guarda en profiles.tm). Chat en teams/{id}/chat. */
+const okCrest = c => {
+  const n = (v, max) => Math.max(0, Math.min(max, v | 0));
+  c = c || {}; return { s: n(c.s, 8), b: n(c.b, 3), y: n(c.y, 16), r: n(c.r, 6), p: n(c.p, 6), c1: n(c.c1, 15), c2: n(c.c2, 15), c3: n(c.c3, 15) };
+};
+async function teamCreate(name, nick, crest, open) {
+  await ready;
+  name = cleanName(name, 20); if (!name) throw new Error("name");
+  const ref = await addDoc(collection(db, "teams"), {
+    name, nl: low(name), cap: me, members: [me], names: { [me]: cleanNick(nick) }, crest: okCrest(crest), open: !!open,
+    req: {}, sc: {}, wk: "", ws: 0, n: 1, created: serverTimestamp()
+  });
+  await setDoc(doc(db, "profiles", me), { tm: ref.id }, { merge: true });
+  return ref.id;
+}
+function watchTeam(id, cb) {
+  return ready.then(() => onSnapshot(doc(db, "teams", id), s => cb(s.exists() ? { id, ...s.data() } : null), () => cb(null)));
+}
+async function myTeam() {
+  await ready;
+  const snap = await getDocs(query(collection(db, "teams"), where("members", "array-contains", me), limit(1)));
+  return snap.empty ? null : snap.docs[0].id;
+}
+async function teamGet(id) { await ready; const s = await getDoc(doc(db, "teams", id)); return s.exists() ? { id, ...s.data() } : null }
+async function teamEdit(id, ch) {
+  await ready;
+  const d = {};
+  if (ch.crest) d.crest = okCrest(ch.crest);
+  if (ch.open != null) d.open = !!ch.open;
+  if (ch.name != null) { d.name = cleanName(ch.name, 20); if (!d.name) throw new Error("name"); d.nl = low(d.name) }
+  await updateDoc(doc(db, "teams", id), d);
+}
+async function teamJoin(id, nick) {
+  await ready;
+  const ref = doc(db, "teams", id);
+  const r = await runTransaction(db, async tx => {
+    const d = (await tx.get(ref)).data();
+    if (!d) throw new Error("gone");
+    if (d.members.includes(me)) return "in";
+    if (d.members.length >= TMAX) throw new Error("full");
+    if (!d.open) { tx.update(ref, { [`req.${me}`]: cleanNick(nick) }); return "req" }
+    tx.update(ref, { members: [...d.members, me], [`names.${me}`]: cleanNick(nick), n: d.members.length + 1 });
+    return "in";
+  });
+  if (r === "in") await setDoc(doc(db, "profiles", me), { tm: id }, { merge: true });
+  return r;
+}
+async function teamAccept(id, uid, yes) {
+  await ready;
+  const ref = doc(db, "teams", id);
+  return runTransaction(db, async tx => {
+    const d = (await tx.get(ref)).data(), req = { ...(d.req || {}) }, nick = req[uid]; delete req[uid];
+    if (!yes || !nick || d.members.includes(uid) || d.members.length >= TMAX) { tx.update(ref, { req }); return false }
+    tx.update(ref, { req, members: [...d.members, uid], [`names.${uid}`]: nick, n: d.members.length + 1 });
+    return true;
+  });
+}
+/* saca a alguien (capitán) o se va uno mismo; si se va el capitán, la cinta pasa al que sigue; si no queda nadie, se borra */
+async function teamLeave(id, uid) {
+  await ready;
+  uid = uid || me;
+  const ref = doc(db, "teams", id);
+  await runTransaction(db, async tx => {
+    const d = (await tx.get(ref)).data(); if (!d) return;
+    const rest = d.members.filter(u => u !== uid), sc = { ...(d.sc || {}) }; delete sc[uid];
+    if (!rest.length) { tx.delete(ref); return }
+    const ws = Object.entries(sc).filter(([u, v]) => rest.includes(u) && v.w === d.wk).reduce((a, [, v]) => a + (v.s | 0), 0);
+    tx.update(ref, { members: rest, n: rest.length, sc, ws, cap: d.cap === uid ? rest[0] : d.cap });
+  });
+  if (uid === me) await setDoc(doc(db, "profiles", me), { tm: null }, { merge: true });
+}
+async function teamCaptain(id, uid) { await ready; await updateDoc(doc(db, "teams", id), { cap: uid }) }
+/* cada integrante pone sus estrellas de la semana y se recalcula el total del equipo */
+async function teamScore(id, wk, s) {
+  await ready;
+  const ref = doc(db, "teams", id);
+  return runTransaction(db, async tx => {
+    const d = (await tx.get(ref)).data(); if (!d || !d.members.includes(me)) return;
+    s = Math.max(0, Math.min(500, s | 0)); wk = String(wk);
+    const cur = (d.sc || {})[me];
+    if (cur && cur.w === wk && cur.s === s && d.wk === wk) return;
+    const sc = { ...(d.sc || {}), [me]: { w: wk, s } };
+    const ws = Object.entries(sc).filter(([u, v]) => d.members.includes(u) && v.w === wk).reduce((a, [, v]) => a + (v.s | 0), 0);
+    tx.update(ref, { [`sc.${me}`]: { w: wk, s }, wk, ws });
+  });
+}
+async function teamRank(wk) {
+  await ready;
+  const snap = await getDocs(query(collection(db, "teams"), where("wk", "==", String(wk)), orderBy("ws", "desc"), limit(30)));
+  return snap.docs.map(x => ({ id: x.id, ...x.data() }));
+}
+async function teamSearch(term) {
+  await ready;
+  const t = low(String(term || "").trim()); if (t.length < 2) return [];
+  const snap = await getDocs(query(collection(db, "teams"), where("nl", ">=", t), where("nl", "<=", t + "\uf8ff"), limit(15)));
+  return snap.docs.map(x => ({ id: x.id, ...x.data() }));
+}
+
 async function loadSamples() {
   await ready;
   const snap = await getDocs(query(collection(db, "samples"), orderBy("t", "desc"), limit(25)));
@@ -355,4 +560,55 @@ async function loadSamples() {
   return out.filter(r => r[0] >= 1 && r[0] <= 3 && r[2] > 300 && r[2] < 60000);
 }
 
-window.Duel = { recentRivals, byCode, turnCreate, turnSubmit, liveFind, liveInvite, liveAbort, watchInvites, liveAccept, liveDecline, livePut, liveWait, liveEnd, samples, loadSamples,  cleanNick, profile, search, befriend, accept, unfriend, watchFriends, createTourney, watchTourneys, tourneyResult, get code() { return myCode }, say, init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };
+/* ===== cuenta de Google y progreso en la nube =====
+   La sesión arranca anónima. Con Google se vincula esa misma cuenta (mismo uid: amigos, duelos y
+   torneos siguen igual). Si esa cuenta de Google ya estaba usada en otro celular, se entra a ella.
+   En Android el plugin nativo (@capacitor-firebase/authentication, skipNativeAuth) solo trae el
+   token de Google; la sesión la maneja este SDK web. En el navegador se usa la ventana de Google.
+   saves/{uid}: d (el guardado del juego en JSON), t (cuándo se guardó, ms). */
+const isGoogle = () => !!(auth && auth.currentUser && auth.currentUser.providerData.some(p => p.providerId === "google.com"));
+function account() {
+  const u = auth && auth.currentUser;
+  if (!isGoogle()) return null;
+  const g = u.providerData.find(p => p.providerId === "google.com") || {};
+  return { uid: u.uid, email: g.email || u.email || "", name: g.displayName || u.displayName || "" };
+}
+async function google() {
+  await ready;
+  if (isGoogle()) return { ...account(), switched: false };
+  const FA = window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() && Capacitor.Plugins.FirebaseAuthentication;
+  const before = auth.currentUser.uid;
+  let cred = null;
+  try {
+    if (FA) {
+      const r = await FA.signInWithGoogle();
+      cred = GoogleAuthProvider.credential(r.credential && r.credential.idToken);
+      await linkWithCredential(auth.currentUser, cred);
+    } else {
+      await linkWithPopup(auth.currentUser, new GoogleAuthProvider());
+    }
+  } catch (e) {
+    // esa cuenta de Google ya tiene su propio progreso (por ejemplo, de otro celular): se entra a ella
+    if (e && e.code === "auth/credential-already-in-use") {
+      const c = GoogleAuthProvider.credentialFromError(e) || cred;
+      if (c) await signInWithCredential(auth, c);
+      else await signInWithPopup(auth, new GoogleAuthProvider());
+    } else throw e;
+  }
+  me = auth.currentUser.uid;
+  return { ...account(), switched: me !== before };
+}
+async function cloudLoad() {
+  await ready;
+  if (!isGoogle()) return null;
+  const s = await getDoc(doc(db, "saves", me));
+  return s.exists() ? s.data() : null;
+}
+async function cloudSave(d, t) {
+  await ready;
+  if (!isGoogle()) return false;
+  await setDoc(doc(db, "saves", me), { d, t, updated: serverTimestamp() });
+  return true;
+}
+
+window.Duel = { account, google, cloudLoad, cloudSave, recentRivals, byCode, turnCreate, turnSubmit, liveFind, liveInvite, liveAbort, watchInvites, liveAccept, liveDecline, livePut, liveWait, liveEnd, samples, loadSamples,  cleanNick, profile, search, befriend, accept, unfriend, watchFriends, createTourney, watchTourneys, tourneyResult, get code() { return myCode }, sendChat, watchChat, cleanText, pubWeek, profiles, groupCreate, watchGroups, groupAdd, groupKick, groupRename, teamCreate, watchTeam, myTeam, teamGet, teamEdit, teamJoin, teamAccept, teamLeave, teamCaptain, teamScore, teamRank, teamSearch, report, isAdmin, reports, reportSet, init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };

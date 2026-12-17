@@ -82,7 +82,9 @@
    "Junta 60 estrellas"
   ]
  },
- "saveGoogleD": "Para no perder nada si cambias de celular. Se activa con la versión online.",
+ "saveGoogleD": "Para no perder nada si cambias de celular.",
+ "gPickP": "En tu cuenta de Google: {a}. En este celular: {b}. ¿Con cuál sigues?",
+ "gErr": "No se pudo conectar con Google. Prueba de nuevo.",
  "shopRefillD": "Sumas 5 vidas (máximo {n})",
  "rankSoon": "El ranking con otros jugadores de tu país se activa con la versión online. También podrás armar tu propio equipo con amigos y ponerle el nombre que quieras.",
  "notifB": "Juega el desafío de hoy y no pierdas tu racha.",
@@ -166,5 +168,17 @@
  "sedeLostP": "Perdiste la entrada. Puedes volver a intentarlo cuando quieras.",
  "sedeQuitP": "Si abandonas, pierdes la entrada que pagaste.",
  "sedeYou": "Tú",
-  "chestTap":"Toca el cofre para abrirlo"
+  "chestTap":"Toca el cofre para abrirlo",
+ "chatPhrases":["👋 ¡Hola!", "🔥 ¡Vamos!", "😎 Te voy a ganar", "😅 ¡Qué difícil!", "👏 ¡Buena!", "⚽ ¡Golazo!", "🤝 Buen partido", "🔁 ¿Revancha?", "⏰ ¡Venga, te toca!", "😂 Jajaja", "😱 ¡No puede ser!", "🏆 ¡Campeón!"],
+ "chatHint":"Escribe un mensaje…",
+ "chatEmpty":"Todavía no hay mensajes. Mándale uno a {n}.",
+ "chatPhrOnly":"Tienes el chat en “solo frases”. Puedes cambiarlo en Perfil.",
+ "repQP":"Elige la pregunta que tiene algo mal. La vamos a revisar.",
+ "repNote":"Cuéntanos más (opcional)",
+ "grNewP": "Ponle nombre y elige a tus amigos. Tienen su tabla de la semana y su chat.",
+ "grNeedFr": "Agrega amigos para crear un grupo.",
+ "grBadName": "Elige otro nombre",
+ "tmNewP": "Elige un nombre y arma el escudo. Vas a ser el capitán.",
+ "tmNone": "No estás en un equipo. Crea uno o súmate a otro.",
+ "tmJoined": "¡Ya eres parte del equipo!"
 }
