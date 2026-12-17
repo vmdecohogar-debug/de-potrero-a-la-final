@@ -158,5 +158,10 @@
  "hSearchP": "Si no aparece nadie en unos segundos, juegas contra un rival de la compu.",
  "hTurnD": "Juegas ahora y tu amigo juega cuando pueda, contra tus respuestas grabadas.",
  "hNoAnsP": "Puedes desafiarlo por turnos: juegas ahora y él cuando pueda.",
- "hTutP2": "Avanza lo que eligió. Si eligió remate y acertó, es gol. Cuanto más lejos quieres llegar, más difícil es la pregunta."
+ "hTutP2": "Avanza lo que eligió. Si eligió remate y acertó, es gol. Cuanto más lejos quieres llegar, más difícil es la pregunta.",
+ "sedesP": "Desliza para cambiar de sede. Cada sede pide más monedas y paga más.",
+ "sedeLock": "Gana un partido en {s} para abrirla",
+ "sedeLostP": "Perdiste la entrada. Puedes volver a intentarlo cuando quieras.",
+ "sedeQuitP": "Si abandonas, pierdes la entrada que pagaste.",
+ "sedeYou": "Tú"
 }

@@ -1,4 +1,6 @@
-# De potrero a la final
+# Tactix11
+
+(Antes "Del potrero a la final".)
 
 Juego de trivia de fútbol. Sos un pibe que arranca en el potrero y, respondiendo preguntas, llega a la final del mundo.
 Primera versión: Zona 1 (el potrero), modo Local de Argentina y desafío diario. Android y web; iPhone más adelante.
