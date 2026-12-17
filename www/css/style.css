@@ -722,7 +722,8 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .title.tx .tbg:after{content:"";position:absolute;inset:0;background:radial-gradient(70% 45% at 50% 42%,#05081488,#05081400 75%),linear-gradient(180deg,#05081455 0,#05081400 25%,#05081400 60%,#050814dd 100%)}
 .title.tx .tlogo{position:relative;width:min(76vw,330px);height:auto;filter:drop-shadow(0 10px 24px #000c);animation:logoin .9s cubic-bezier(.2,.9,.3,1.2) both}
 .title.tx .tsub{position:relative;margin-top:10px;font:700 15px var(--tf);letter-spacing:1px;color:#fff;text-shadow:0 2px 6px #000,0 0 12px #000}
-.title.tx .tap{position:relative;margin-top:30px;padding:8px 18px;border-radius:999px;background:#050814b8;text-shadow:none}
+.title.tx .tap{position:relative;margin-top:30px;padding:0;background:none;font-size:17px;text-shadow:0 2px 0 #000,0 0 10px #000,0 0 22px #000c;animation:tapfloat 2.4s ease-in-out infinite}
+@keyframes tapfloat{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(-6px);opacity:.7}}
 /* franja del partido y vista de la tienda con las canchas en 3D */
 .strip.img{background-size:cover;background-position:center;background-color:#1d5a2e}
 .strip.img:after,.strip.img .gl,.strip.img .gr{display:none}
