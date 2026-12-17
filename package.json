@@ -6,6 +6,7 @@
   "scripts": {
     "serve": "npx --yes http-server www -p 8080 -c-1",
     "sync": "npx cap sync android",
+    "sync:ios": "npx cap sync ios",
     "build:duel": "esbuild src/duel.js --bundle --format=iife --minify --target=es2020 --outfile=www/js/duel.js"
   },
   "dependencies": {
@@ -14,6 +15,7 @@
     "@capacitor/app": "^9.0.2",
     "@capacitor/core": "^9.1.1",
     "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.1.1",
     "@capacitor/local-notifications": "^9.0.0",
     "@capacitor/push-notifications": "^9.0.2",
     "@fontsource/inter": "^5.3.2",
