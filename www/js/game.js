@@ -241,7 +241,7 @@ function challenges(){const done=save.lastDaily===today,c=cname(save.country||"A
   <div class="sect">${T("rankCountry",{c:c[2]+" "+c[1]})}</div><div class="list"><div class="offer">${IC("trofeo")}<div><b>${esc(save.name)}</b><small>${T("rankWeek")}</small></div><b style="margin-left:auto;font-size:22px">${save.weekStars}</b></div>
   <div class="offer">${IC("estrella")}<div><b>${T("rankTotal")}</b></div><b style="margin-left:auto;font-size:22px">${totalStars()}</b></div></div><p class="note">${T("rankSoon")}</p>`}
 function loadDuel(){if(window.Duel||duelLoading)return;duelLoading=true;const sc=document.createElement("script");sc.src="js/duel.js";
-  sc.onload=()=>{Duel.init(ONLINE.firebase).then(()=>{online=true;Duel.saveProfile({nick:save.name});Duel.watchMine(list=>{duels=list;const b=$("#duelbox");if(b)b.innerHTML=duelBox()});socialInit();registerPush();smpLoad();Duel.watchInvites(liveInvited);
+  sc.onload=()=>{Duel.init(ONLINE.firebase).then(()=>{online=true;Duel.saveProfile({nick:save.name});Duel.watchMine(list=>{duels=list;const b=$("#duelbox");if(b)b.innerHTML=duelBox();socialRefresh()});socialInit();registerPush();smpLoad();Duel.watchInvites(liveInvited);
     const dl=new URLSearchParams(location.search).get("duelo");if(dl)Duel.join(dl,save.name).then(()=>Duel.get(dl)).then(d=>{if(d&&Duel.myTurn(d))turnPlay(d,false)}).catch(()=>{})}).catch(()=>{})};document.head.appendChild(sc)}
 function registerPush(){const PN=CAP.PushNotifications;if(!PN)return;PN.addListener("registration",t=>Duel.saveToken(t.value,"android"));
   PN.addListener("pushNotificationActionPerformed",()=>{tab="desafios";render()});PN.requestPermissions().then(r=>{if(r.receive==="granted")PN.register()})}
@@ -252,19 +252,38 @@ function duelBox(){if(!ONLINE.enabled)return `<div class="card" style="margin-to
   return `<div class="row2"><button class="bigbtn gold" data-act="honline">⚡ ${T("hOnline")}</button><button class="bigbtn ghost" data-act="duelinvite">${T("duelInvite")}</button></div><p class="note">${T("hOnlineP")} <button class="lnk" data-act="hhow">${T("hHow")}</button></p><div class="list">${duels.map(row).join("")}</div>`}
 
 /* ===== amigos y torneos entre amigos (Firebase, src/duel.js) ===== */
-let friends=[],tourneys=[],frRes=null,TN=null;
+let friends=[],tourneys=[],frRes=null,TN=null,rivals=[];
 function socialInit(){Duel.profile(save.name,save.fcode).then(r=>{if(r.code){save.fcode=r.code;persist()}socialRefresh()}).catch(()=>{});
+  Duel.recentRivals().then(l=>{rivals=l;socialRefresh()}).catch(()=>{});frLink();
   Duel.watchFriends(l=>{friends=l;socialRefresh()});Duel.watchTourneys(l=>{tourneys=l;socialRefresh()})}
 function socialRefresh(){const f=$("#frbox"),t=$("#tbox");if(f){const q=($("#frq")||{}).value||"",fo=document.activeElement&&document.activeElement.id==="frq";f.innerHTML=frBox();const i=$("#frq");if(i){i.value=q;if(fo)i.focus()}}if(t)t.innerHTML=tBox()}
 function frBox(){if(!online)return `<p class="note">${T("loading")}</p>`;
   const req=friends.filter(f=>!f.ok&&!f.mine),sent=friends.filter(f=>!f.ok&&f.mine),ok=friends.filter(f=>f.ok).sort((a,b)=>a.name.localeCompare(b.name));
   const av=n=>`<span class="frav">${esc((n||"?").slice(0,2).toUpperCase())}</span>`;
   return `<div class="card frid"><div><small>${T("frMyId")}</small><b>${Duel.code||save.fcode||"……"}</b></div><button class="bigbtn ghost sm" data-act="frcopy">${T("frCopy")}</button></div>
+  <button class="bigbtn wa" data-act="frwa">${T("frWa")}</button>
   <div class="frs"><input class="inp" id="frq" maxlength="14" placeholder="${T("frSearchPh")}" autocomplete="off"><button class="bigbtn sm" data-act="frsearch">${T("frSearch")}</button></div>
   <div id="frres">${frRes===null?"":frRes.length?`<div class="list">${frRes.map(r=>{const f=friends.find(x=>x.uid===r.uid);return `<div class="offer fr">${av(r.nick)}<div><b>${esc(r.nick)}</b><small>ID ${esc(r.code||"")}</small></div>${f?`<span class="pill">${T(f.ok?"frIsFriend":"frPending")}</span>`:`<button class="bigbtn sm" data-act="fradd" data-v="${r.uid}">${T("frAdd")}</button>`}</div>`}).join("")}</div>`:`<p class="note">${T("frNoRes")}</p>`}</div>
+  ${frSugBox(av)}
   ${req.length?`<div class="sub">${T("frReq")}</div><div class="list">${req.map(f=>`<div class="offer fr">${av(f.name)}<div><b>${esc(f.name)}</b><small>${T("frWants")}</small></div><button class="bigbtn sm" data-act="fracc" data-v="${f.id}">${T("frAccept")}</button><button class="bigbtn ghost sm x" data-act="frno" data-v="${f.id}" aria-label="${T("frDecline")}">✕</button></div>`).join("")}</div>`:""}
   <div class="sub">${T("frList")} · ${ok.length}</div><div class="list">${ok.length?ok.map(f=>`<div class="offer fr">${av(f.name)}<div><b>${esc(f.name)}</b></div><button class="bigbtn sm" data-act="hchal" data-v="${f.uid}">⚔ ${T("hChalB")}</button><button class="bigbtn ghost sm x" data-act="frdel" data-v="${f.id}" aria-label="${T("frRemove")}">✕</button></div>`).join(""):`<p class="note">${T("frNone")}</p>`}
   ${sent.map(f=>`<div class="offer fr dim">${av(f.name)}<div><b>${esc(f.name)}</b><small>${T("frSentS")}</small></div><button class="bigbtn ghost sm x" data-act="frno" data-v="${f.id}" aria-label="${T("cancel")}">✕</button></div>`).join("")}</div>`}
+/* sugerencias de a quién agregar: rivales de partidos en vivo y duelos, y los que jugaron torneos con tus amigos.
+   No se leen los contactos del teléfono: solo gente con la que ya cruzaste en el juego. */
+function frSug(){const me=Duel.me,known=new Set(friends.map(f=>f.uid).concat(me,save.frHide||[])),out=new Map();
+  const add=(uid,name,why,w)=>{if(!uid||known.has(uid)||!name||name==="…")return;const c=out.get(uid);if(c){c.w+=w;return}out.set(uid,{uid,name,why,w})};
+  rivals.forEach(r=>add(r.uid,r.name,T("frWhyLive"),3));
+  duels.forEach(d=>{const o=(d.players||[]).find(u=>u!==me);if(o)add(o,(d.names||{})[o],T("frWhyDuel"),3)});
+  tourneys.forEach(t=>{const h=(t.names||{})[t.host]||"…",fr=friends.some(f=>f.ok&&f.uid===t.host);(t.inv||[]).forEach(u=>add(u,(t.names||{})[u],u===t.host?T("frWhyTourney"):fr?T("frWhyFof",{n:h}):T("frWhyTourney"),2))});
+  return [...out.values()].sort((a,b)=>b.w-a.w).slice(0,5)}
+function frSugBox(av){const l=frSug();if(!l.length)return "";
+  return `<div class="sub">${T("frSug")}</div><div class="list">${l.map(r=>`<div class="offer fr">${av(r.name)}<div><b>${esc(r.name)}</b><small>${esc(r.why)}</small></div><button class="bigbtn sm" data-act="frsugadd" data-v="${r.uid}">${T("frAdd")}</button><button class="bigbtn ghost sm x" data-act="frsughide" data-v="${r.uid}" aria-label="${T("frHide")}">✕</button></div>`).join("")}</div>`}
+/* invitación por WhatsApp con tu ID; el link ?amigo=ID abre la app y ofrece agregarte */
+function frWa(){const c=Duel.code||save.fcode;if(!c)return;const url=(ONLINE.shareUrl||`https://${ONLINE.firebase.projectId}.web.app/`)+"?amigo="+c;
+  window.open("https://wa.me/?text="+encodeURIComponent(T("frWaText",{c,u:url})),"_blank")}
+function frLink(){const c=new URLSearchParams(location.search).get("amigo");if(!c||save.frLinked===c)return;save.frLinked=c;persist();
+  Duel.byCode(c).then(p=>{if(!p||friends.some(f=>f.uid===p.uid))return;frRes=[p];
+    modal(`<span class="frav big">${esc(p.nick.slice(0,2).toUpperCase())}</span><h2>${T("frLinkT",{n:esc(p.nick)})}</h2><p class="mut">ID ${esc(p.code||"")}</p><button class="bigbtn gold" data-act="fraddm" data-v="${p.uid}">${T("frAdd")}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`)}).catch(()=>{})}
 /* estado de un torneo de amigos: posiciones, si terminó y el premio de cada uno */
 function tState(t){const res=t.res||{},played=Object.keys(res),done=played.length>=t.inv.length||Date.now()>t.ends;
   const pts=r=>r.us!=null?(r.us-r.them)*100+r.us:r.ok,rank=played.map(u=>({u,...res[u]})).sort((a,b)=>pts(b)-pts(a)||a.ms-b.ms),my=rank.findIndex(r=>r.u===Duel.me);
@@ -1286,6 +1305,10 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="frsearch"){const q=($("#frq")||{}).value||"";if(q.trim().length<2)return banner(T("frShort"),"small");t.disabled=true;Duel.search(q).then(r=>{frRes=r;socialRefresh()}).catch(()=>{frRes=[];socialRefresh()});return}
   if(a==="fradd"){const r=(frRes||[]).find(x=>x.uid===v);if(!r)return;t.disabled=true;Duel.befriend(v,save.name,r.nick).then(x=>banner(T(x==="ok"?"frNowFriends":"frSent",{n:r.nick}),"small")).catch(()=>{t.disabled=false});return}
   if(a==="fracc"){t.disabled=true;Duel.accept(v).catch(()=>{});return}
+  if(a==="frwa"){frWa();return}
+  if(a==="frsugadd"){const r=frSug().find(x=>x.uid===v);if(!r)return;t.disabled=true;Duel.befriend(v,save.name,r.name).then(x=>banner(T(x==="ok"?"frNowFriends":"frSent",{n:r.name}),"small")).catch(()=>{t.disabled=false});return}
+  if(a==="frsughide"){save.frHide=(save.frHide||[]).concat(v).slice(-60);persist();socialRefresh();return}
+  if(a==="fraddm"){const r=(frRes||[]).find(x=>x.uid===v);closeModal();if(r)Duel.befriend(v,save.name,r.nick).then(x=>banner(T(x==="ok"?"frNowFriends":"frSent",{n:r.nick}),"small")).catch(()=>{});return}
   if(a==="frno"){Duel.unfriend(v).catch(()=>{});return}
   if(a==="frdel"){const f=friends.find(x=>x.id===v);return modal(`<h2>${T("frRemoveT",{n:esc(f?f.name:"")})}</h2><button class="bigbtn ghost" data-act="frdelyes" data-v="${v}">${T("frRemove")}</button><button class="bigbtn" data-act="close">${T("cancel")}</button>`)}
   if(a==="frdelyes"){closeModal();Duel.unfriend(v).catch(()=>{});return}

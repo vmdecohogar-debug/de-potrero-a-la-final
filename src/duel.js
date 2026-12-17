@@ -307,6 +307,21 @@ function watchInvites(cb) {
   return ready.then(() => onSnapshot(query(collection(db, "matches"), where("inv", "==", me), where("status", "==", "waiting")),
     snap => cb(snap.docs.map(x => { const d = x.data(); return { id: x.id, from: (d.names || {})[d.host] || "…", at: d.at } })), () => cb([])));
 }
+/* rivales de los últimos partidos en vivo, para sugerir a quién agregar como amigo */
+async function recentRivals() {
+  await ready;
+  const snap = await getDocs(query(collection(db, "matches"), where("players", "array-contains", me), orderBy("at", "desc"), limit(25)));
+  return snap.docs.map(x => { const d = x.data(), o = d.players.find(u => u !== me); return o ? { uid: o, name: (d.names || {})[o] || "", at: d.at || 0 } : null }).filter(Boolean);
+}
+/* busca un perfil por su ID corto (link de invitación ?amigo=ID) */
+async function byCode(code) {
+  await ready;
+  code = String(code || "").trim().toUpperCase();
+  if (!/^[A-Z0-9]{6}$/.test(code)) return null;
+  const c = await getDoc(doc(db, "codes", code)); if (!c.exists() || c.data().uid === me) return null;
+  const p = await getDoc(doc(db, "profiles", c.data().uid));
+  return p.exists() ? { uid: p.id, ...p.data() } : null;
+}
 async function liveAccept(id, nick) { await ready; const m = await joinLive(id, nick); return m ? found(id, m) : null }
 async function liveDecline(id) { await ready; await updateDoc(doc(db, "matches", id), { status: "declined" }) }
 async function livePut(id, key, entry) { await updateDoc(doc(db, "matches", id), { [`e.${key}.${me}`]: entry, upd: serverTimestamp() }) }
@@ -340,4 +355,4 @@ async function loadSamples() {
   return out.filter(r => r[0] >= 1 && r[0] <= 3 && r[2] > 300 && r[2] < 60000);
 }
 
-window.Duel = { turnCreate, turnSubmit, liveFind, liveInvite, liveAbort, watchInvites, liveAccept, liveDecline, livePut, liveWait, liveEnd, samples, loadSamples,  cleanNick, profile, search, befriend, accept, unfriend, watchFriends, createTourney, watchTourneys, tourneyResult, get code() { return myCode }, say, init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };
+window.Duel = { recentRivals, byCode, turnCreate, turnSubmit, liveFind, liveInvite, liveAbort, watchInvites, liveAccept, liveDecline, livePut, liveWait, liveEnd, samples, loadSamples,  cleanNick, profile, search, befriend, accept, unfriend, watchFriends, createTourney, watchTourneys, tourneyResult, get code() { return myCode }, say, init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };

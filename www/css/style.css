@@ -464,6 +464,8 @@ body.calm .pimg{animation:none}
 .frid b{font:800 28px var(--tf);letter-spacing:4px;color:var(--gold)}
 .frid .bigbtn{width:auto;margin:0 0 0 auto;min-height:44px;padding:0 16px;font-size:14px}
 .frs{display:flex;gap:10px;margin-top:12px}
+.bigbtn.wa{margin-top:10px;background:linear-gradient(#2fe07a,#1aa952);color:#04140b}
+.frav.big{width:72px;height:72px;font-size:26px;margin:4px auto 0}
 .frs .inp{margin:0;padding:12px 14px;font-size:17px;flex:1;min-width:0}
 .frs .bigbtn{width:auto;margin:0;min-height:50px;padding:0 16px;font-size:14px}
 .frav{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#00e676,#00a854);color:#04140b;font:800 14px var(--tf)}
