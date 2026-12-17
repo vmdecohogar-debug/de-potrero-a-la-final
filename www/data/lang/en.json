@@ -834,5 +834,6 @@
   "frame_gema":"Gem",
   "frame_escudo":"Crest",
   "trSedes":"Venues won",
-  "trZonas":"Zones conquered"
+  "trZonas":"Zones conquered",
+ "duelShare": "I challenge you to a duel on Tactix11 ⚽ {url}"
 }
