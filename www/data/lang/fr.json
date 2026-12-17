@@ -322,6 +322,9 @@
   "FR": "France",
   "IT": "Italie",
   "GB": "Royaume-Uni",
+  "QA": "Qatar",
+  "SA": "Arabie saoudite",
+  "AE": "Émirats arabes unis",
   "XX": "Autre pays"
  },
  "shopGrass": "Pelouses",
