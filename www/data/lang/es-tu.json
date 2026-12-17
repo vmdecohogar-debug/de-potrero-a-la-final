@@ -168,5 +168,11 @@
  "sedeLostP": "Perdiste la entrada. Puedes volver a intentarlo cuando quieras.",
  "sedeQuitP": "Si abandonas, pierdes la entrada que pagaste.",
  "sedeYou": "Tú",
-  "chestTap":"Toca el cofre para abrirlo"
+  "chestTap":"Toca el cofre para abrirlo",
+ "chatPhrases":["👋 ¡Hola!", "🔥 ¡Vamos!", "😎 Te voy a ganar", "😅 ¡Qué difícil!", "👏 ¡Buena!", "⚽ ¡Golazo!", "🤝 Buen partido", "🔁 ¿Revancha?", "⏰ ¡Venga, te toca!", "😂 Jajaja", "😱 ¡No puede ser!", "🏆 ¡Campeón!"],
+ "chatHint":"Escribe un mensaje…",
+ "chatEmpty":"Todavía no hay mensajes. Mándale uno a {n}.",
+ "chatPhrOnly":"Tienes el chat en “solo frases”. Puedes cambiarlo en Perfil.",
+ "repQP":"Elige la pregunta que tiene algo mal. La vamos a revisar.",
+ "repNote":"Cuéntanos más (opcional)"
 }

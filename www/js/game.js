@@ -256,7 +256,7 @@ function challenges(){const done=save.lastDaily===today,c=cname(save.country||"A
   <div class="offer">${IC("estrella")}<div><b>${T("rankTotal")}</b></div><b style="margin-inline-start:auto;font-size:22px">${totalStars()}</b></div></div><p class="note">${T("rankSoon")}</p>`}
 let duelP=null;
 function loadDuel(){if(duelP)return duelP;duelLoading=true;return duelP=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="js/duel.js";sc.onerror=rej;
-  sc.onload=()=>{Duel.init(ONLINE.firebase).then(()=>{online=true;res();cloudStart();Duel.saveProfile({nick:save.name});Duel.watchMine(list=>{duels=list;const b=$("#duelbox");if(b)b.innerHTML=duelBox();socialRefresh()});socialInit();registerPush();smpLoad();Duel.watchInvites(liveInvited);
+  sc.onload=()=>{Duel.init(ONLINE.firebase).then(()=>{online=true;res();cloudStart();Duel.saveProfile({nick:save.name,cm:chatMode()});Duel.watchMine(list=>{duels=list;if(CHAT)chatSeenUpd();socialRefresh()});repFlush();if(new URLSearchParams(location.search).has("denuncias"))setTimeout(admOpen,800);socialInit();registerPush();smpLoad();Duel.watchInvites(liveInvited);
     const dl=new URLSearchParams(location.search).get("duelo");if(dl)Duel.join(dl,save.name).then(()=>Duel.get(dl)).then(d=>{if(d&&Duel.myTurn(d))turnPlay(d,false)}).catch(()=>{})}).catch(rej)};document.head.appendChild(sc)})}
 
 /* ===== progreso guardado con Google (src/duel.js: google, cloudLoad, cloudSave) =====
@@ -288,19 +288,106 @@ function registerPush(){const PN=CAP.PushNotifications;if(!PN)return;PN.addListe
 function duelBox(){if(!ONLINE.enabled)return `<div class="card" style="margin-top:10px"><div class="ct" style="color:var(--green)">${sv("swords",18)}${T("duels")}</div><p class="mut" style="margin-top:8px;font-size:14px">${T("duelsSoon")}</p></div>`;
   if(!online)return `<p class="note">${T("loading")}</p>`;
   const row=d=>{const o=d.players.find(u=>u!==Duel.me),on=o?(d.names||{})[o]||d.oname||"…":d.oname||"…",m=Duel.score(d,Duel.me),os=o?Duel.score(d,o):0,mine=Duel.myTurn(d);
-    return `<div class="offer"><div><b>${esc(on)}</b><small>${d.status==="done"?`${m} - ${os}`:mine?T("duelYourTurn"):T("duelWaiting")}</small></div>${mine?`<button class="bigbtn gold" data-act="duelplay" data-v="${d.id}">${T("play")}</button>`:""}</div>`};
+    return `<div class="offer"><div><b>${esc(on)}</b><small>${d.status==="done"?`${m} - ${os}`:mine?T("duelYourTurn"):T("duelWaiting")}</small></div>${chatOk(d)?`<button class="bigbtn ghost sm chatb" data-act="chat" data-v="${d.id}" aria-label="${T("chatOpen")}">💬${chatNew(d)?`<i class="dot"></i>`:""}</button>`:""}${mine?`<button class="bigbtn gold" data-act="duelplay" data-v="${d.id}">${T("play")}</button>`:""}</div>`};
   return `<div class="row2"><button class="bigbtn gold" data-act="honline">⚡ ${T("hOnline")}</button><button class="bigbtn ghost" data-act="duelinvite">${T("duelInvite")}</button></div><p class="note">${T("hOnlineP")} <button class="lnk" data-act="hhow">${T("hHow")}</button></p><div class="list">${duels.map(row).join("")}</div>`}
+
+/* ===== chat de los duelos con amigos (src/duel.js: duels/{id}/chat) =====
+   Respeta el ajuste de chat: libre (frases + texto filtrado), solo frases (menores) o apagado.
+   El texto se filtra al mandar y otra vez al mostrar. Cada mensaje del otro se puede denunciar. */
+let CHAT=null;
+const chatPh=()=>L.chatPhrases||D.chat||[];
+const chatOk=d=>online&&window.Duel&&chatMode()!=="off"&&d&&d.players&&d.players.length===2&&friends.some(f=>f.ok&&d.players.includes(f.uid));
+const chatNew=d=>!!(d.lc&&d.lc.u!==Duel.me&&d.lc.t>((save.chatSeen||{})[d.id]||0));
+function chatSeenUpd(){if(!CHAT)return;const d=duels.find(x=>x.id===CHAT.id);if(d&&d.lc){save.chatSeen=save.chatSeen||{};if((save.chatSeen[d.id]||0)<d.lc.t){save.chatSeen[d.id]=d.lc.t;persist()}}}
+function chatOpen(id){const d=duels.find(x=>x.id===id);if(!chatOk(d))return;chatClose();
+  const o=d.players.find(u=>u!==Duel.me),name=(d.names||{})[o]||d.oname||"Rival",free=chatMode()==="free";CHAT={id,msgs:null,un:null,o,name,last:0};
+  modal(`<div class="chat"><h2>💬 ${esc(name)}</h2><div class="chatlog" id="chatlog"><p class="note">${T("loading")}</p></div>
+  <div class="chatph">${chatPh().map((p,k)=>`<button class="chip" data-act="chatph" data-v="${k}">${esc(p)}</button>`).join("")}</div>
+  ${free?`<div class="chatin"><input class="inp" id="chatx" maxlength="120" placeholder="${T("chatHint")}" autocomplete="off"><button class="bigbtn sm" data-act="chatsend" aria-label="${T("chatSend")}">➤</button></div>`:`<p class="note">${T(isMinor()?"chatMinor":"chatPhrOnly")}</p>`}
+  <button class="bigbtn ghost" data-act="chatx">${T("close")}</button></div>`);
+  Duel.watchChat(id,l=>{if(!CHAT||CHAT.id!==id)return;if(!$("#chatlog"))return chatClose();CHAT.msgs=l;chatDraw()}).then(un=>{if(CHAT&&CHAT.id===id)CHAT.un=un;else un()});
+  chatSeenUpd();const b=$("#duelbox");if(b)b.innerHTML=duelBox()}
+function chatClose(){if(CHAT&&CHAT.un)CHAT.un();CHAT=null}
+function chatDraw(){const box=$("#chatlog");if(!box||!CHAT)return;const l=CHAT.msgs,hid=save.chatHid||{};
+  if(l===null){box.innerHTML=`<p class="note">${T("chatErr")}</p>`;return}
+  const rows=l.filter(m=>!hid[m.id]).map(m=>{const mine=m.u===Duel.me;let tx;
+    if(m.k!=null)tx=chatPh()[m.k];else if(m.x&&(mine||chatMode()==="free"))tx=Duel.cleanText(m.x);
+    if(!tx)return "";
+    return `<div class="cmsg ${mine?"me":""}"><span>${esc(tx)}</span>${mine?"":`<button class="crep" data-act="chatrep" data-v="${m.id}" aria-label="${T("repMsg")}" title="${T("repMsg")}">⚑</button>`}</div>`}).join("");
+  box.innerHTML=rows||`<p class="note">${T("chatEmpty",{n:esc(CHAT.name)})}</p>`;box.scrollTop=box.scrollHeight;chatSeenUpd()}
+function chatSend(m){if(!CHAT)return;const now=Date.now();if(now-CHAT.last<1200)return;
+  if(m.x!=null){const i=$("#chatx");m.x=Duel.cleanText(m.x);if(!m.x)return;if(i)i.value=""}
+  CHAT.last=now;sfx("kick");Duel.sendChat(CHAT.id,m).catch(()=>banner(T("chatErr"),"small bad"))}
+function chatRep(mid){if(!CHAT||!CHAT.msgs)return;const m=CHAT.msgs.find(x=>x.id===mid);if(!m)return;
+  const tx=m.k!=null?chatPh()[m.k]:Duel.cleanText(m.x||"");
+  sheet(`<h2>⚑ ${T("repMsg")}</h2><p class="mut">${T("repMsgP",{n:esc(CHAT.name)})}</p><blockquote class="repq">${esc(tx||"")}</blockquote>
+  <button class="bigbtn" data-act="chatrepok" data-v="${mid}">${T("repSend")}</button><button class="bigbtn ghost" data-act="sheetx">${T("cancel")}</button>`)}
+function chatRepOk(mid){if(!CHAT||!CHAT.msgs)return;const m=CHAT.msgs.find(x=>x.id===mid);if(!m)return;
+  save.chatHid=save.chatHid||{};save.chatHid[mid]=1;persist();sheetX();chatDraw();
+  repSend({ty:"chat",ref:mid,d:CHAT.id,who:m.u,x:m.x||"",k:m.k!=null?m.k:-1,nm:CHAT.name})}
+
+/* ventana encima de otra (sin cerrar la de abajo), para denunciar desde la pantalla final o el chat */
+function sheet(html){sheetX();const v=document.createElement("div");v.className="veil top";v.innerHTML=`<div class="modal" role="dialog">${html}</div>`;document.body.appendChild(v);const b=v.querySelector("button:not(:disabled)");if(b)b.focus()}
+function sheetX(){document.querySelectorAll(".veil.top").forEach(v=>v.remove())}
+
+/* ===== denuncias de preguntas: al final de cada partida se puede marcar una respuesta que está mal =====
+   RQ junta las preguntas que se vieron en la partida actual (cambia sola cuando empieza otra partida). */
+let RQ={g:null,l:[]},RQSEL=null;
+function rqAdd(q,dt){if(!q||!G)return;if(RQ.g!==G)RQ={g:G,l:[]};if(RQ.l.some(x=>x.q===q))return;RQ.l.push({q,dt:!!dt});if(RQ.l.length>40)RQ.l.shift()}
+const rqText=x=>x.dt&&x.q.type==="err"?T("dtErrQ",{f:x.q.f}):x.q.q||"";
+const rqAns=x=>{const q=x.q;if(!x.dt)return (q.o||[])[q.c]||"";if(q.r&&q.o)return q.o[q.r.indexOf(2)]||"";return ""};
+const rqId=x=>{const q=x.q;if(q.id)return (x.dt?"dt-":"")+q.id;let h=0;for(const c of rqText(x))h=(h*31+c.charCodeAt(0))>>>0;return "h"+h.toString(36)};
+function repBtn(){return RQ.l.length?`<button class="lnk qrepb" data-act="qrep">⚑ ${T("repQB")}</button>`:""}
+function qRep(){const l=RQ.l;if(!l.length)return;RQSEL=null;const done=save.repDone||{};
+  sheet(`<h2>⚑ ${T("repQT")}</h2><p class="mut">${T("repQP")}</p><div class="list repl">${l.map((x,i)=>{const id=rqId(x);return `<button class="opt repo" data-act="qrepq" data-v="${i}" ${done[id]?"disabled":""}><div><b>${i+1}. ${esc(rqText(x))}</b>${rqAns(x)?`<small>✓ ${esc(rqAns(x))}</small>`:""}${done[id]?`<small>${T("repDone")}</small>`:""}</div></button>`}).join("")}</div>
+  <button class="bigbtn ghost" data-act="sheetx">${T("cancel")}</button>`)}
+const REP_WHY=["repW1","repW2","repW3","repW4"];
+function qRepQ(i){const x=RQ.l[+i];if(!x)return;RQSEL={x,why:null};
+  sheet(`<h2>⚑ ${T("repQT")}</h2><blockquote class="repq">${esc(rqText(x))}${rqAns(x)?`<small>✓ ${esc(rqAns(x))}</small>`:""}</blockquote>
+  <div class="sub">${T("repWhy")}</div><div class="opts">${REP_WHY.map((k,j)=>`<button class="opt" data-act="qrepw" data-v="${j}" aria-pressed="false"><div>${T(k)}</div></button>`).join("")}</div>
+  <textarea class="inp repnt" id="repnt" maxlength="200" rows="2" placeholder="${T("repNote")}"></textarea>
+  <button class="bigbtn" data-act="qrepok" id="repok" disabled>${T("repSend")}</button><button class="bigbtn ghost" data-act="qrep">${T("back")}</button>`)}
+function qRepOk(){const s=RQSEL;if(!s||s.why==null)return;const x=s.x,id=rqId(x),nt=String(($("#repnt")||{}).value||"").replace(/\s+/g," ").trim().slice(0,200);
+  save.repDone=save.repDone||{};save.repDone[id]=1;persist();sheetX();RQSEL=null;
+  repSend({ty:"q",ref:id,qt:rqText(x).slice(0,400),ok:rqAns(x).slice(0,150),opts:(x.q.o||[]).slice(0,4).map(o=>String(o).slice(0,150)),why:s.why,nt,lg:LG,md:(RQ.g&&RQ.g.mode)||""})}
+/* las denuncias quedan en el teléfono hasta que se pueden subir (sin internet se mandan después) */
+function repSend(r){save.repQ=(save.repQ||[]).concat([r]).slice(-30);persist();banner(T("repThanks"),"small good");
+  if(online)repFlush();else if(ONLINE.enabled)loadDuel().catch(()=>{})}
+function repFlush(){if(!online||!window.Duel||!Duel.report||repFlush.busy)return;const q=(save.repQ||[]).slice();if(!q.length)return;repFlush.busy=true;
+  (async()=>{for(const r of q){try{await Duel.report(r)}catch(e){if(!String(e.code||e.message).includes("permission"))break}save.repQ=(save.repQ||[]).filter(x=>x!==r&&JSON.stringify(x)!==JSON.stringify(r));persist()}})().finally(()=>{repFlush.busy=false})}
+
+/* ===== revisión de denuncias (solo administradores: su ID va en la colección admins de Firestore) =====
+   Se abre tocando 5 veces la tarjeta "Tu ID" en Desafíos, o con ?denuncias en la web. */
+let ADM={taps:0,t:0,l:null,tab:"q",all:false};
+function admTap(){const n=Date.now();ADM.taps=n-ADM.t<1500?ADM.taps+1:1;ADM.t=n;if(ADM.taps>=5){ADM.taps=0;admOpen()}}
+function admOpen(){if(!online||!window.Duel)return banner(T("hOffline"),"small bad");
+  modal(`<h2>Denuncias</h2><p class="note">${T("loading")}</p>`);
+  Duel.isAdmin().then(ok=>{if(!ok)return modal(`<h2>Denuncias</h2><p>Esta pantalla es solo para quien administra el juego.</p><p class="mut">Para habilitar este teléfono, en la consola de Firebase andá a Firestore, creá la colección <b>admins</b> y agregá un documento con este ID:</p><p class="admid">${esc(Duel.me)}</p><button class="bigbtn" data-act="admcopy">Copiar ID</button><button class="bigbtn ghost" data-act="close">${T("close")}</button>`);
+    return Duel.reports().then(l=>{ADM.l=l;admDraw()})}).catch(e=>modal(`<h2>Denuncias</h2><p>${esc(e.message)}</p><button class="bigbtn ghost" data-act="close">${T("close")}</button>`))}
+function admDraw(){const l=(ADM.l||[]).filter(r=>r.ty===ADM.tab&&(ADM.all||r.st==="new")),WHY=["Respuesta incorrecta","Más de una correcta","Desactualizada","Error de texto o traducción"];
+  const fecha=t=>t?new Date(t).toLocaleString():"";let body="";
+  if(ADM.tab==="q"){const g={};l.forEach(r=>{(g[r.ref]=g[r.ref]||[]).push(r)});
+    body=Object.values(g).sort((a,b)=>b.length-a.length||b[0].t-a[0].t).map(rs=>{const r=rs[0];
+      return `<div class="admit"><div class="admh"><b>${esc(r.ref)}</b><span class="pill">${rs.length} ${rs.length===1?"denuncia":"denuncias"}</span><small>${esc(r.lg||"")} · ${esc(r.md||"")}</small></div><p>${esc(r.qt||"")}</p>${r.ok?`<p class="admok">✓ ${esc(r.ok)}</p>`:""}${(r.opts||[]).length?`<small class="mut">${r.opts.map(esc).join(" · ")}</small>`:""}
+      <ul>${rs.map(x=>`<li><b>${WHY[x.why]||"Otro"}</b>${x.nt?`: ${esc(x.nt)}`:""} <small>${fecha(x.t)}${x.st!=="new"?" · "+(x.st==="ok"?"resuelta":"descartada"):""}</small></li>`).join("")}</ul>
+      ${rs.some(x=>x.st==="new")?`<div class="row2"><button class="bigbtn sm" data-act="admset" data-v="ok|${rs.map(x=>x.id).join(",")}">Resuelta</button><button class="bigbtn ghost sm" data-act="admset" data-v="no|${rs.map(x=>x.id).join(",")}">Descartar</button></div>`:""}</div>`}).join("")}
+  else body=l.map(r=>`<div class="admit"><div class="admh"><b>${esc(r.nm||"…")}</b><small>${fecha(r.t)}</small></div><p>“${esc(r.k>=0?(D.chat||[])[r.k]||"":r.x||"")}”</p><small class="mut">Jugador ${esc(r.who||"")} · duelo ${esc(r.d||"")}</small>
+    ${r.st==="new"?`<div class="row2"><button class="bigbtn sm" data-act="admset" data-v="ok|${r.id}">Resuelta</button><button class="bigbtn ghost sm" data-act="admset" data-v="no|${r.id}">Descartar</button></div>`:`<small> · ${r.st==="ok"?"resuelta":"descartada"}</small>`}</div>`).join("");
+  const n=t=>(ADM.l||[]).filter(r=>r.ty===t&&r.st==="new").length;
+  modal(`<h2>Denuncias</h2><div class="evtabs"><button class="chip" data-act="admtab" data-v="q" aria-pressed="${ADM.tab==="q"}">Preguntas (${n("q")})</button><button class="chip" data-act="admtab" data-v="chat" aria-pressed="${ADM.tab==="chat"}">Chat (${n("chat")})</button></div>
+  <label class="admall"><input type="checkbox" data-act="admall" ${ADM.all?"checked":""}> Ver también las ya revisadas</label><div class="adml">${body||`<p class="note">No hay denuncias pendientes.</p>`}</div><button class="bigbtn ghost" data-act="close">${T("close")}</button>`)}
+function admSet(v){const[st,ids]=v.split("|"),l=ids.split(",");Duel.reportSet(l,st).then(()=>{(ADM.l||[]).forEach(r=>{if(l.includes(r.id))r.st=st});admDraw()}).catch(e=>banner(e.message,"small bad"))}
 
 /* ===== amigos y torneos entre amigos (Firebase, src/duel.js) ===== */
 let friends=[],tourneys=[],frRes=null,TN=null,rivals=[];
 function socialInit(){Duel.profile(save.name,save.fcode).then(r=>{if(r.code){save.fcode=r.code;persist()}socialRefresh()}).catch(()=>{});
   Duel.recentRivals().then(l=>{rivals=l;socialRefresh()}).catch(()=>{});frLink();
   Duel.watchFriends(l=>{friends=l;socialRefresh()});Duel.watchTourneys(l=>{tourneys=l;socialRefresh()})}
-function socialRefresh(){const f=$("#frbox"),t=$("#tbox");if(f){const q=($("#frq")||{}).value||"",fo=document.activeElement&&document.activeElement.id==="frq";f.innerHTML=frBox();const i=$("#frq");if(i){i.value=q;if(fo)i.focus()}}if(t)t.innerHTML=tBox()}
+function socialRefresh(){const f=$("#frbox"),t=$("#tbox"),db=$("#duelbox");if(db)db.innerHTML=duelBox();if(f){const q=($("#frq")||{}).value||"",fo=document.activeElement&&document.activeElement.id==="frq";f.innerHTML=frBox();const i=$("#frq");if(i){i.value=q;if(fo)i.focus()}}if(t)t.innerHTML=tBox()}
 function frBox(){if(!online)return `<p class="note">${T("loading")}</p>`;
   const req=friends.filter(f=>!f.ok&&!f.mine),sent=friends.filter(f=>!f.ok&&f.mine),ok=friends.filter(f=>f.ok).sort((a,b)=>a.name.localeCompare(b.name));
   const av=n=>`<span class="frav">${esc((n||"?").slice(0,2).toUpperCase())}</span>`;
-  return `<div class="card frid"><div><small>${T("frMyId")}</small><b>${Duel.code||save.fcode||"……"}</b></div><button class="bigbtn ghost sm" data-act="frcopy">${T("frCopy")}</button></div>
+  return `<div class="card frid" data-act="adm"><div><small>${T("frMyId")}</small><b>${Duel.code||save.fcode||"……"}</b></div><button class="bigbtn ghost sm" data-act="frcopy">${T("frCopy")}</button></div>
   <button class="bigbtn wa" data-act="frwa">${T("frWa")}</button>
   <div class="frs"><input class="inp" id="frq" maxlength="14" placeholder="${T("frSearchPh")}" autocomplete="off"><button class="bigbtn sm" data-act="frsearch">${T("frSearch")}</button></div>
   <div id="frres">${frRes===null?"":frRes.length?`<div class="list">${frRes.map(r=>{const f=friends.find(x=>x.uid===r.uid);return `<div class="offer fr">${av(r.nick)}<div><b>${esc(r.nick)}</b><small>ID ${esc(r.code||"")}</small></div>${f?`<span class="pill">${T(f.ok?"frIsFriend":"frPending")}</span>`:`<button class="bigbtn sm" data-act="fradd" data-v="${r.uid}">${T("frAdd")}</button>`}</div>`}).join("")}</div>`:`<p class="note">${T("frNoRes")}</p>`}</div>
@@ -352,7 +439,7 @@ function tPlay(id){const t=tourneys.find(x=>x.id===id);if(!t||tState(t).mine)ret
   save.coins-=t.fee;save.tpaid=save.tpaid||{};save.tpaid[id]=1;persist();sfx("coin");closeModal();
   const t0=Date.now(),c=CUPS[t.cup]||CUPS[0];h2hStart({opp:botOpp(botName(hHash(id)),c.acc,id),seed:id,tag:T("tOf",{n:(t.names||{})[t.host]||"…"}),boost:c.d[3]>=3?1:0,onEnd:r=>tDone({tid:id,t0,us:r.us,them:r.them},r.quit)});G.tid=id;G.ft=true}
 function tDone(g,quit){G=null;clearInterval(tick);const ms=Date.now()-g.t0+(quit?600000:0);
-  Duel.tourneyResult(g.tid,{us:g.us,them:quit?g.us+3:g.them,ms}).then(()=>{if(quit){tab="desafios";return render()}modal(`<h2>${T("tPlayed")}</h2><div class="fscore">${g.us} – ${g.them}</div><p>${T("tPlayedP")}</p><button class="bigbtn" data-act="tviewc" data-v="${g.tid}">${T("tTable")}</button><button class="bigbtn ghost" data-act="closerender">${T("back")}</button>`)})
+  Duel.tourneyResult(g.tid,{us:g.us,them:quit?g.us+3:g.them,ms}).then(()=>{if(quit){tab="desafios";return render()}modal(`<h2>${T("tPlayed")}</h2><div class="fscore">${g.us} – ${g.them}</div><p>${T("tPlayedP")}</p><button class="bigbtn" data-act="tviewc" data-v="${g.tid}">${T("tTable")}</button><button class="bigbtn ghost" data-act="closerender">${T("back")}</button>${repBtn()}`)})
   .catch(e=>modal(`<p>${esc(e.message)}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`))}
 
 /* ===== sedes (estilo Pool): 12 sedes con entrada y premio. Alternan trivia y Modo DT, y se juegan 1 vs 1 o de a 4 (semifinal y final).
@@ -401,14 +488,14 @@ function sedeDtEnd(g){const s=g.sede,us=g.good,them=sedeBot(g,g.qs.length);
   clearInterval(tick);G=null;sedeEnd(us===them?Math.random()<.5:us>them,{us,them})}
 function sedeEnd(win,r={}){const S=SEDE;G=null;clearInterval(tick);if(!S)return render();
   const score=r.us!=null&&!r.quit?`<div class="fscore">${r.us} – ${r.them}${r.pen?` <small>(${T("hPens")})</small>`:""}</div>`:"";
-  if(S.n===4&&S.round===0&&win&&!r.quit){S.round=1;sfx("crowd",2);return modal(`<h2>${T("cupWinT")}</h2>${score}<p>${T("sedeToFinal")}</p><button class="bigbtn" data-act="sedenext">${T("cupNext")}</button>`)}
+  if(S.n===4&&S.round===0&&win&&!r.quit){S.round=1;sfx("crowd",2);return modal(`<h2>${T("cupWinT")}</h2>${score}<p>${T("sedeToFinal")}</p><button class="bigbtn" data-act="sedenext">${T("cupNext")}</button>${repBtn()}`)}
   SEDE=null;
   if(win&&!r.quit){const p=sedePrize(S.i,S.n),first=!save.sede.won[S.i];save.coins+=p;save.sede.won[S.i]=(save.sede.won[S.i]||0)+1;const unl=first&&S.i+1<SEDES.length;if(unl)save.sede.at=S.i+1;
     persist();sfx("crowd",2);haptic("goal");
-    modal(`<div class="sdmini" style="background-image:url(${sedeImg(S.i)})"></div><h2>${S.n===4?T("sedeChamp"):T("won")}</h2>${score}<div class="coins">${IC("moneda")} +${fmtN(p)}</div>${unl?`<p>${T("sedeUnlock",{s:esc(sedeTitle(S.i+1))})}</p>`:""}<button class="bigbtn" data-act="closerender">${T("continue")}</button>`);
+    modal(`<div class="sdmini" style="background-image:url(${sedeImg(S.i)})"></div><h2>${S.n===4?T("sedeChamp"):T("won")}</h2>${score}<div class="coins">${IC("moneda")} +${fmtN(p)}</div>${unl?`<p>${T("sedeUnlock",{s:esc(sedeTitle(S.i+1))})}</p>`:""}<button class="bigbtn" data-act="closerender">${T("continue")}</button>${repBtn()}`);
     return prizeFly(save.coins-p,S.n===4?"campeon":null)}
   persist();sfx("bad");
-  return modal(`<h2>${r.quit?T("hQuitT"):T("lostM")}</h2>${score}<p>${T("sedeLostP")}</p><button class="bigbtn" data-act="sedeagain" data-v="${S.i}:${S.n}">${T("sedeAgain",{n:fmtN(SEDES[S.i][2])})}</button><button class="bigbtn ghost" data-act="closerender">${T("continue")}</button>`)}
+  return modal(`<h2>${r.quit?T("hQuitT"):T("lostM")}</h2>${score}<p>${T("sedeLostP")}</p><button class="bigbtn" data-act="sedeagain" data-v="${S.i}:${S.n}">${T("sedeAgain",{n:fmtN(SEDES[S.i][2])})}</button><button class="bigbtn ghost" data-act="closerender">${T("continue")}</button>${repBtn()}`)}
 
 /* ===== tienda ===== */
 function shop(){return `${topbar()}<div class="sect">${T("navShop")}</div><div class="list">
@@ -463,7 +550,7 @@ function renderMatch(){busy=false;clearInterval(tick);const g=G;let body="";
   else body=qCard();
   $("#app").innerHTML=`<main class="scr match">${matchHead()}${body}</main>`;
   if(g.phase!=="act")startTimer()}
-function qCard(){const g=G,q=g.q,order=shuffle([0,1,2,3]);g.order=order;
+function qCard(){const g=G,q=g.q,order=shuffle([0,1,2,3]);g.order=order;rqAdd(q);
   const lbl=g.mode==="level"?(g.phase==="def"?T("defendT"):T({short:"aShort",long:"aLong",shot:"aShot"}[g.action])):T("question",{i:g.i+1,n:g.qs.length});
   return `<div class="qcard slidein"><div class="qcat"><span>${esc(lbl)}</span><span>${esc(q.t)}</span></div><div class="qq">${esc(q.q)}</div><div class="tbar"><i id="tb"></i></div></div>
   <div class="answers">${order.map((k,i)=>`<button class="ans slidein" data-act="ans" data-v="${k}"><span class="lt">${"ABCD"[i]}</span><span class="tx">${esc(q.o[k])}</span><span class="mk"></span></button>`).join("")}</div>${handBar()}`}
@@ -512,7 +599,7 @@ function finish(){const g=G;clearInterval(tick);const d=g.us-g.them,stars=starsF
   ${win&&!last?`<button class="bigbtn" data-act="nextlv">${T("nextLevel")}</button>`:""}
   ${!win&&!g.extra?`<button class="bigbtn gold" data-act="extra"><span>${T("extraTime")}</span></button><p style="margin-top:4px;font-size:13px">${T("extraTimeD")}</p>`:""}
   ${!win?`<button class="bigbtn ghost" data-act="retry">${T("retry")}</button>`:""}
-  <button class="bigbtn ghost" data-act="share">${T("share")}</button><button class="bigbtn ghost" data-act="tomap">${T("toMap")}</button><p class="note" id="cp"></p>`);prizeFly(coins0,zoneChest?(last?"campeon":"zona"):null)};
+  <button class="bigbtn ghost" data-act="share">${T("share")}</button><button class="bigbtn ghost" data-act="tomap">${T("toMap")}</button>${repBtn()}<p class="note" id="cp"></p>`);prizeFly(coins0,zoneChest?(last?"campeon":"zona"):null)};
   if(win){sfx("crowd",2);haptic("goal")}
   if(win&&g.fin&&!g.pano){g.pano=true;return panorama(g.z,g.zi,last,show)}show()}
 
@@ -532,9 +619,9 @@ function nextQuiz(){const g=G;if(!g)return;if(g.mode==="cup"){const r=cupAfterQ(
   if(g.mode==="cup"&&g.i>=g.qs.length&&!g.pen){if(g.us!==g.them)return cupEnd(g.us>g.them);g.pen=true;banner(T("cupPenT"));g.qs.push(pickQ(CUPS[CUP.i].d[3],"cup"))}if(g.mode==="evq"&&g.rule==="sd"&&g.res.length&&!g.res[g.res.length-1])g.i=g.qs.length;if(g.i<g.qs.length){g.q=g.qs[g.i];return renderMatch()}
   if(g.mode==="ft")return tDone(g,false);
   if(g.mode==="evq"){G=null;clearInterval(tick);return evQEnd(g)}
-  if(g.mode==="duel"){const id=g.duel,ok=g.ok,n=g.qs.length,res=g.res;G=null;evAdd("duel");persist();Duel.submit(id,res).then(r=>modal(`<h2>${r.done?T("duelOver"):T("duelTurnDone")}</h2><p>${ok} / ${n}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`)).catch(e=>modal(`<p>${esc(e.message)}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`));return}
+  if(g.mode==="duel"){const id=g.duel,ok=g.ok,n=g.qs.length,res=g.res;G=null;evAdd("duel");persist();Duel.submit(id,res).then(r=>modal(`<h2>${r.done?T("duelOver"):T("duelTurnDone")}</h2><p>${ok} / ${n}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>${repBtn()}`)).catch(e=>modal(`<p>${esc(e.message)}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`));return}
   save.streak=(save.lastDaily?save.streak:0)+1;save.lastDaily=today;save.coins+=50;evAdd("daily");persist();newAch=[];checkGlobalAch();scheduleStreak();
-  modal(`<h2>${T("dailyT")}</h2><div class="fscore">${g.ok}/${g.qs.length}</div><div class="coins">${IC("moneda")}+50</div><p>${T("dailyStreak",{n:save.streak,d:T(save.streak===1?"day":"days")})} ${IC("llama")}</p><button class="bigbtn" data-act="closerender">${T("continue")}</button>`)}
+  modal(`<h2>${T("dailyT")}</h2><div class="fscore">${g.ok}/${g.qs.length}</div><div class="coins">${IC("moneda")}+50</div><p>${T("dailyStreak",{n:save.streak,d:T(save.streak===1?"day":"days")})} ${IC("llama")}</p><button class="bigbtn" data-act="closerender">${T("continue")}</button>${repBtn()}`)}
 function duelQids(){return shuffle(GENERAL.filter(q=>q.d>=2)).slice(0,9).map(q=>q.id)}
 function startDuel(d){const t=Duel.myTurn(d);if(!t)return;const o=d.players.find(u=>u!==Duel.me);G={mode:"duel",duel:d.id,qs:t.qids.map(id=>QBYID[id]).filter(Boolean),i:0,ok:0,res:[],us:0,them:0,min:0,rival:o?d.names[o]:"Rival",phase:"q"};G.q=G.qs[0];renderMatch()}
 
@@ -587,7 +674,7 @@ function h2hRender(){const g=G;if(!g||g.mode!=="h2h")return;busy=false;clearInte
     const lvl=d=>`<span class="lvl l${d}">${T(["","easy","medium","hard"][d])}</span>`;
     const act=(k,desc,why)=>{const off=!hLegal(s,k);return `<button class="act slidein" data-act="hact" data-v="${k}" ${off?"disabled":""}><span class="ai">${sv(k,30)}</span><div><b>${T({short:"aShort",long:"aLong",shot:"aShot"}[k])}</b><small>${T(off?why:desc)}</small></div>${off?`<span class="lock">🔒 ${T("notNow")}</span>`:lvl(hDiff(s,k,g.boost))}</button>`};
     body=`${tag}<div class="phase">${T("hChoose")}</div><p class="hsub">${g.pos==="me"?"⚽ "+T("hPosMe"):"🛡 "+T("hPosThem",{n:esc(g.rival)})}</p><div class="acts">${act("short","aShortD","noShort")}${act("long","aLongD","noLong")}${act("shot",shotL,"aShotNo")}</div>`}
-  else{const q=g.q,order=shuffle([0,1,2,3]);g.order=order;
+  else{const q=g.q,order=shuffle([0,1,2,3]);g.order=order;rqAdd(q);
     const lbl=g.pen?T("hPen",{n:g.pen}):g.dv?T("hLoose"):T({short:"aShort",long:"aLong",shot:"aShot"}[g.action]);
     body=`${tag}<div class="qcard slidein ${g.dv||g.pen?"hdv":""}"><div class="qcat"><span>${esc(lbl)}</span><span>${esc(q.t)}</span></div>${g.dv||g.pen?`<p class="hsub">${T("hLooseP")}</p>`:""}<div class="qq">${esc(q.q)}</div><div class="tbar"><i id="tb"></i></div></div>
     <div class="answers">${order.map((k,i)=>`<button class="ans slidein" data-act="hans" data-v="${k}"><span class="lt">${"ABCD"[i]}</span><span class="tx">${esc(q.o[k])}</span><span class="mk"></span></button>`).join("")}</div><div id="hwait"></div>`}
@@ -634,7 +721,7 @@ function h2hEnd(win){const g=G;clearInterval(tick);G=null;evAdd("duel");persist(
 function h2hQuit(){const g=G;if(!g)return;clearInterval(tick);G=null;if(g.opp.quit)g.opp.quit();g.onEnd&&g.onEnd({win:false,us:g.us,them:Math.max(g.them,g.us+3),rec:g.rec,quit:true,g})}
 /* pantalla final común */
 function h2hResult(r,extra=""){const t=r.quit?T("hQuitT"):r.us>r.them||r.win?T("won"):r.us===r.them?T("drew"):T("lostM");if(r.win)sfx("crowd",2);
-  modal(`<h2>${t}</h2><div class="fscore">${r.us} – ${r.them}${r.pen?` <small>(${T("hPens")})</small>`:""}</div>${extra}<button class="bigbtn" data-act="closerender">${T("continue")}</button>`)}
+  modal(`<h2>${t}</h2><div class="fscore">${r.us} – ${r.them}${r.pen?` <small>(${T("hPens")})</small>`:""}</div>${extra}<button class="bigbtn" data-act="closerender">${T("continue")}</button>${repBtn()}`)}
 
 /* online global: en vivo. Busca rival unos segundos; si no aparece nadie, juega contra un bot */
 let HSEARCH=null;
@@ -668,7 +755,7 @@ function turnCreate(uid,name){closeModal();Duel.turnCreate(save.name,uid||null,n
 function turnPlay(d,first){const o=d.players&&d.players.find(u=>u!==Duel.me),name=first?(d.oname||T("hGhost")):(d.names||{})[o]||"Rival";
   const opp=first?botOpp(T("hGhostOf",{n:name}),null):ghostOpp(name,(d.rec||{})[o],null);
   h2hStart({opp,seed:d.seed||d.id,kick:first?"me":"them",tag:first?T("hFirstTag"):T("hVsRec",{n:name}),onEnd:r=>{
-    Duel.turnSubmit(d.id,r.rec,first?null:{us:r.us,them:r.them}).then(x=>{if(first)return modal(`<h2>${T("duelTurnDone")}</h2><p>${T("hFirstDone")}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`);h2hResult(r)})
+    Duel.turnSubmit(d.id,r.rec,first?null:{us:r.us,them:r.them}).then(x=>{if(first)return modal(`<h2>${T("duelTurnDone")}</h2><p>${T("hFirstDone")}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>${repBtn()}`);h2hResult(r)})
     .catch(e=>modal(`<p>${esc(e.message)}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`))}})}
 
 /* ===== anuncios ===== */
@@ -753,9 +840,9 @@ function cupEnd(win){const r=CUP.round;G=null;let place=0,next=null;
   if(next!==null){CUP.round=next;sfx(win?"crowd":"bad",win?2:0);const t=win?T("cupWinT"):T("cupSemiLoss");
     return modal(`<h2>${t}</h2>${cupBracket()}<button class="bigbtn" data-act="cupnext">${T("cupNext")}</button>`)}
   const i=CUP.i;CUP=null;if(place>=1&&place<=3){const prize=cupPrize(i,place-1);save.coins+=prize;save.cups=save.cups||{};const t=save.cups[i]||[0,0,0];t[place-1]++;save.cups[i]=t;persist();sfx("crowd",2);haptic("goal");
-    modal(`<img class="cupbig ${place===1?"":"p"+place}" src="${cupImg(i)}" alt=""><h2>${T("cupPlace")[place]}</h2><p>${esc(cupName(i))}</p><div class="coins">${IC("moneda")}+${prize}</div><p class="note">${T("cupToRoom")}</p><button class="bigbtn" data-act="closerender">${T("continue")}</button><button class="bigbtn ghost" data-act="room">${T("trophyRoom")}</button>`);
+    modal(`<img class="cupbig ${place===1?"":"p"+place}" src="${cupImg(i)}" alt=""><h2>${T("cupPlace")[place]}</h2><p>${esc(cupName(i))}</p><div class="coins">${IC("moneda")}+${prize}</div><p class="note">${T("cupToRoom")}</p><button class="bigbtn" data-act="closerender">${T("continue")}</button><button class="bigbtn ghost" data-act="room">${T("trophyRoom")}</button>${repBtn()}`);
     return prizeFly(save.coins-prize,place===1?"campeon":null)}
-  persist();modal(`<h2>${T("cupOut")}</h2><p>${place===4?T("cupFourth"):T("cupOutP")}</p><button class="bigbtn" data-act="closerender">${T("continue")}</button>`)}
+  persist();modal(`<h2>${T("cupOut")}</h2><p>${place===4?T("cupFourth"):T("cupOutP")}</p><button class="bigbtn" data-act="closerender">${T("continue")}</button>${repBtn()}`)}
 
 /* ===== sala de trofeos ===== */
 /* sala de trofeos: además de las copas, las sedes ganadas y las zonas conquistadas (final de la zona ganada) */
@@ -882,7 +969,7 @@ function startEvQ(){const s=evState(),e=curEv();if(!evOn()||s.qd===today)return;
   let pool=GENERAL;if(rule==="hard")pool=GENERAL.filter(q=>q.d===3);if(rule==="topic")pool=GENERAL.filter(q=>q.t===topic||(topic==="Mundiales"&&q.t==="Historia"));if(pool.length<12)pool=GENERAL;
   const qs=shuffle(pool).slice(0,rule==="sd"?15:10);G={mode:"evq",rule,qs,i:0,ok:0,res:[],us:0,them:0,min:0,rival:evName(e),phase:"q",per:rule==="fast"?8:0};loader(()=>{G.q=G.qs[0];renderMatch()})}
 function evQEnd(g){const pts=g.ok*4+(g.rule==="sd"&&g.ok===g.qs.length?20:0),s=evState();s.pts+=pts;persist();sfx("crowd",1.4);
-  modal(`<h2>${T("evQEnd")}</h2><div class="fscore">${g.ok}/${g.rule==="sd"?g.res.length:g.qs.length}</div><div class="evpts">${IC("medalla1")}<b>+${pts}</b></div><button class="bigbtn" data-act="event">${T("evPrizes")}</button><button class="bigbtn ghost" data-act="closerender">${T("back")}</button>`)}
+  modal(`<h2>${T("evQEnd")}</h2><div class="fscore">${g.ok}/${g.rule==="sd"?g.res.length:g.qs.length}</div><div class="evpts">${IC("medalla1")}<b>+${pts}</b></div><button class="bigbtn" data-act="event">${T("evPrizes")}</button><button class="bigbtn ghost" data-act="closerender">${T("back")}</button>${repBtn()}`)}
 function evModal(tab){if(!evOn())return evOff();const s=evState(),e=curEv(),ms=evEnds(),dd=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24,max=EVD.tiers[EVD.tiers.length-1];
   const hd=`<div class="evhd"><img src="img/trofeos/${e.cup}.webp" alt=""><div><h2>${esc(evName(e))}</h2><span class="evtime">⏱ ${T("evLeft",{d:dd,h:hh})}</span></div></div><p class="evd">${esc(evDesc(e))}</p>
   <div class="evtabs"><button class="chip" data-act="event" data-v="prz" aria-pressed="${tab==="prz"}">${T("evPrizes")}</button><button class="chip" data-act="event" data-v="how" aria-pressed="${tab==="how"}">${T("evHow")}</button></div>
@@ -1169,7 +1256,7 @@ function spReveal(){const g=G,q=g.qs[g.i],els=document.querySelectorAll(".board 
 function dtStart(lv,demo){if(demo===true){save.dtDemo=true;persist()}
   G={mode:"dt",lv,demo,qs:demo==="m"?dtModel():demo?dtMix(1):dtPlan(lv),i:0,conf:100,good:0,zi:Math.min(3,zOf(curLevel())),phase:"q",rival:""};
   loader(()=>handPick(()=>{sfx("whistle");dtRender()}))}
-function dtRender(){const g=G;if(!g)return;busy=false;clearInterval(tick);clearInterval(g.rt);g.sp=[];const q=g.qs[g.i],n=g.qs.length,lic=dtTier(g.lv)-1;g.second=false;
+function dtRender(){const g=G;if(!g)return;busy=false;clearInterval(tick);clearInterval(g.rt);g.sp=[];const q=g.qs[g.i],n=g.qs.length,lic=dtTier(g.lv)-1;g.second=false;rqAdd(q,1);
   const head=`<div class="qtop"><button class="back" data-act="quit" aria-label="${T("quit")}">‹</button><div class="dthd">${g.sede?`<small>${T("navDT")} · ${esc(sedeTitle(g.sede.i))}${g.i>=g.qs.length-g.sede.extra&&g.sede.extra?" · "+T("cupPenT"):""}</small><b>${esc(save.name||T("sedeYou"))} ${g.good} – ${sedeBot(g,g.i)} ${esc(g.sede.opp)}</b>`:`<small>${T("dtT")} · ${T("zone")} ${dtZ(g.lv)+1}${g.demo?" · "+T("dtDemoTag"):""}</small><b>${esc(zShort(ZS[dtZ(g.lv)]))} · ${T("dtLv",{n:dtI(g.lv)+1})}${dtI(g.lv)===DT_ZL-1?" · "+T("dtFinal"):""}</b>`}</div><span class="clock">${g.i+1}/${n}</span></div>
   <div class="conf"><span>${T("dtConf")}</span><div class="cbar"><i style="width:${g.conf}%" class="${g.conf<35?"lo":g.conf<65?"mid":""}"></i></div><b>${g.conf}%</b></div>`;
   let body;
@@ -1217,7 +1304,7 @@ function dtEnd(ok){const g=G;if(g&&g.sede)return sedeDtEnd(g);clearInterval(tick
   const show=()=>{modal(`<h2>${ok?T("dtStay"):T("dtFiredT")}</h2><div class="fscore">${g.conf}%</div><p>${T("dtConf")}</p>${ok?`<div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>`:""}
   ${g.dtPack?`<button class="dtgot" data-act="pack" data-v="dt"><img src="img/cartas/sobre-dt.webp" alt=""><b>${T("dtPackGot")}</b></button>`:""}${x2Box(coins)}
   ${g.demo?`<p>${T("dtDemoEnd")}</p>${save.noAds?"":`<button class="bigbtn gold" data-act="shopgo">${T("shopPremium")}</button>`}`:ok&&g.lv<DT_N-1?`<button class="bigbtn" data-act="dtlv" data-v="${g.lv+1}">${T("nextLevel")}</button>`:""}
-  ${!ok&&!g.demo?`<button class="bigbtn" data-act="dtlv" data-v="${g.lv}">${T("retry")}</button>`:""}<button class="bigbtn ghost" data-act="dttab">${T("back")}</button>`)};
+  ${!ok&&!g.demo?`<button class="bigbtn" data-act="dtlv" data-v="${g.lv}">${T("retry")}</button>`:""}<button class="bigbtn ghost" data-act="dttab">${T("back")}</button>${repBtn()}`)};
   const fin=ok&&!g.demo&&dtI(g.lv)===DT_ZL-1&&!prev,z=dtZ(g.lv);G=null;if(fin){dtZone=Math.min(ZS.length-1,z+1);return panorama(ZS[z],z,z===ZS.length-1,show,z<ZS.length-1?T("dtZoneNext",{n:z+2}):T("dtChamp"))}show()}
 function dtView(){const open=dtOpen(),st=save.dt.stars;
   let top=`<div class="card dtintro"><div class="ct">${sv("clip",20)}${T("dtT")}</div><p class="mut">${T("dtP")}</p>`;
@@ -1257,7 +1344,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="onb"){if(+v===2){const ch=save.country!==onbCountry;save.country=onbCountry;save.onbStep=2;persist();if(ch&&(save.lang==="es"||save.lang==="ar"))return relaunch()}return onboarding(+v)}
   if(a==="onbage"){if(!readYear())return;save.onbStep=4;persist();return onboarding(4)}
   if(a==="ageset"){if(!readYear())return;closeModal();return render()}
-  if(a==="chatset"){if(v==="free"&&isMinor())return;save.chat=v;persist();return render()}
+  if(a==="chatset"){if(v==="free"&&isMinor())return;save.chat=v;persist();if(online&&window.Duel)Duel.saveProfile({cm:chatMode()}).catch(()=>{});return render()}
   if(a==="onbend"){const n=($("#nm").value||"").trim().slice(0,14);save.name=n||"Crack";save.country=save.country||onbCountry;save.onb=true;persist();tab="inicio";scheduleStreak();return render()}
   if(a==="playnext")return startLevel(curLevel());
   if(a==="startlv"){closeModal();return startLevel(+v)}
@@ -1364,6 +1451,22 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="tplay"){const tt=tourneys.find(x=>x.id===v);if(!tt)return;closeModal();return modal(`<img class="cupbig" src="${cupImg(tt.cup)}" alt=""><h2>${esc(T("tOf",{n:(tt.names||{})[tt.host]||"…"}))}</h2><p>${T("tRules",{n:tt.qids.length})}</p><button class="bigbtn gold" data-act="tgo" data-v="${v}">${T("cupPay")} ${IC("moneda")}${tt.fee}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`)}
   if(a==="tgo")return tPlay(v);
   if(a==="tclaim"){const tt=tourneys.find(x=>x.id===v);if(!tt)return;const s=tState(tt);if(!s.done||!s.prize||s.claimed)return;save.tcl=save.tcl||{};save.tcl[v]=1;save.coins+=s.prize;persist();sfx("coin");closeModal();banner(`+${s.prize}`);return render()}
+  if(a==="chat")return chatOpen(v);
+  if(a==="chatx"){chatClose();closeModal();const b=$("#duelbox");if(b)b.innerHTML=duelBox();return}
+  if(a==="chatph")return chatSend({k:+v});
+  if(a==="chatsend")return chatSend({x:($("#chatx")||{}).value||""});
+  if(a==="chatrep")return chatRep(v);
+  if(a==="chatrepok")return chatRepOk(v);
+  if(a==="sheetx")return sheetX();
+  if(a==="qrep")return qRep();
+  if(a==="qrepq")return qRepQ(v);
+  if(a==="qrepw"){if(!RQSEL)return;RQSEL.why=+v;document.querySelectorAll('[data-act="qrepw"]').forEach(b=>b.setAttribute("aria-pressed",b===t));const ok=$("#repok");if(ok)ok.disabled=false;return}
+  if(a==="qrepok")return qRepOk();
+  if(a==="adm")return admTap();
+  if(a==="admcopy"){try{navigator.clipboard.writeText(Duel.me)}catch(e){}return banner("ID copiado","small")}
+  if(a==="admtab"){ADM.tab=v;return admDraw()}
+  if(a==="admall"){ADM.all=!ADM.all;return admDraw()}
+  if(a==="admset")return admSet(v);
   if(a==="hact")return h2hAct(v);
   if(a==="hans")return h2hAnswer(+v);
   if(a==="hhalf"){closeModal();return h2hRender()}
@@ -1382,7 +1485,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="duelinvite"){t.disabled=true;Duel.turnCreate(save.name,null,null).then(async id=>{const url=(ONLINE.shareUrl||`https://${ONLINE.firebase.projectId}.web.app/`)+"?duelo="+id,txt=T("duelShare",{url});
     try{if(navigator.share)await navigator.share({text:txt});else location.href="https://wa.me/?text="+encodeURIComponent(txt)}catch(e){}const d=await Duel.get(id);if(d)turnPlay(d,true)});return}
 });
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="frq"){const b=document.querySelector('[data-act="frsearch"]');if(b)b.click()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="frq"){const b=document.querySelector('[data-act="frsearch"]');if(b)b.click()}if(e.key==="Enter"&&e.target.id==="chatx"){e.preventDefault();chatSend({x:e.target.value})}});
 let nickT=null;document.addEventListener("input",e=>{if(e.target.id==="tm"){save.team=e.target.value.replace(/\s+/g," ").trimStart().slice(0,20);persist();return}if(e.target.id==="nm"&&save.onb){save.name=e.target.value.trim().slice(0,14)||save.name;persist();clearTimeout(nickT);nickT=setTimeout(()=>{if(online&&window.Duel)Duel.profile(save.name,save.fcode).catch(()=>{})},1500)}});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".nd[data-lv]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 setInterval(()=>{if(!G&&save.lives<5){const b=save.lives;regen();if(save.lives!==b&&document.querySelector(".top"))render()}},60e3);

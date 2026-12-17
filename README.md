@@ -38,3 +38,10 @@ Para cambiar de temática o sumar un país, se agregan o editan estos JSON. El c
 - [ ] Política de privacidad publicada (Tiiny Host) y formulario de Seguridad de los datos.
 - [ ] Ícono, pantalla de inicio y firma de la versión release.
 - [ ] Ilustraciones finales en estilo animé shonen.
+
+## Chat de duelos y denuncias
+
+- **Chat:** en Desafíos, cada duelo por turnos con un amigo tiene un botón 💬. Respeta el ajuste de chat del Perfil (libre, solo frases o apagado; los menores solo frases). El texto se filtra (malas palabras en es/en/de/fr/it/pt, enlaces, correos y teléfonos) al mandar y al mostrar. Los mensajes viven en `duels/{id}/chat` y solo los escriben los dos jugadores si son amigos.
+- **Denuncias:** ⚑ al lado de cada mensaje del rival, y "Denunciar una respuesta incorrecta" al final de cada partida. Se guardan en la colección `reports` (una por persona y por pregunta o mensaje).
+- **Revisarlas:** en la consola de Firebase (Firestore → `reports`) o en la app: tocar 5 veces la tarjeta "Tu ID" en Desafíos. La primera vez muestra el ID del teléfono; hay que crear en Firestore la colección `admins` con un documento cuyo ID sea ese. Desde ahí se marcan como resueltas o descartadas.
+- La notificación de mensajes nuevos es la función `avisarChat` (`functions/index.js`); se sube con `firebase deploy --only functions`.
