@@ -251,7 +251,7 @@ function challenges(){const done=save.lastDaily===today,c=cname(save.country||"A
   return `${topbar()}<div class="sect">${T("dailyT")}</div><div class="card" style="margin-top:10px"><div class="ct">${IC("llama")}${T("dailyStreak",{n:save.streak,d:T(save.streak===1?"day":"days")})}</div><p class="mut" style="margin-top:8px;font-size:14px">${T("dailyP")}</p>
   <button class="bigbtn gold" data-act="daily" ${done?"disabled":""}>${done?T("dailyDoneB")+" · "+untilMidnight():T("dailyPlay")}</button></div>
   <div class="sect">${T("cupsT")}</div>${cupsBox()}
-  <div class="sect">${T("duels")}</div><div id="duelbox">${duelBox()}</div>${ONLINE.enabled?`<div class="sect">${T("tFriendsT")}</div><div id="tbox">${tBox()}</div><div class="sect">${T("frT")}</div><div id="frbox">${frBox()}</div>`:""}
+  <div class="sect">${T("duels")}</div><div id="duelbox">${duelBox()}</div>${ONLINE.enabled?`<div class="sect">${T("tFriendsT")}</div><div id="tbox">${tBox()}</div><div class="sect">${T("frT")}</div><div id="frbox">${frBox()}</div><div class="sect">${T("grT")}</div><div id="grbox">${grBox()}</div><div class="sect">${T("tmT")}</div><div id="tmbox">${tmBox()}</div>`:""}
   <div class="sect">${T("rankCountry",{c:c[2]+" "+c[1]})}</div><div class="list"><div class="offer">${IC("trofeo")}<div><b>${esc(save.name)}</b><small>${T("rankWeek")}</small></div><b style="margin-inline-start:auto;font-size:22px">${save.weekStars}</b></div>
   <div class="offer">${IC("estrella")}<div><b>${T("rankTotal")}</b></div><b style="margin-inline-start:auto;font-size:22px">${totalStars()}</b></div></div><p class="note">${T("rankSoon")}</p>`}
 let duelP=null;
@@ -298,14 +298,16 @@ let CHAT=null;
 const chatPh=()=>L.chatPhrases||D.chat||[];
 const chatOk=d=>online&&window.Duel&&chatMode()!=="off"&&d&&d.players&&d.players.length===2&&friends.some(f=>f.ok&&d.players.includes(f.uid));
 const chatNew=d=>!!(d.lc&&d.lc.u!==Duel.me&&d.lc.t>((save.chatSeen||{})[d.id]||0));
-function chatSeenUpd(){if(!CHAT)return;const d=duels.find(x=>x.id===CHAT.id);if(d&&d.lc){save.chatSeen=save.chatSeen||{};if((save.chatSeen[d.id]||0)<d.lc.t){save.chatSeen[d.id]=d.lc.t;persist()}}}
-function chatOpen(id){const d=duels.find(x=>x.id===id);if(!chatOk(d))return;chatClose();
-  const o=d.players.find(u=>u!==Duel.me),name=(d.names||{})[o]||d.oname||"Rival",free=chatMode()==="free";CHAT={id,msgs:null,un:null,o,name,last:0};
+function chatSeenUpd(){if(!CHAT)return;const d=CHAT.col==="groups"?groups.find(x=>x.id===CHAT.id):CHAT.col==="teams"?(team&&team.id===CHAT.id?team:null):duels.find(x=>x.id===CHAT.id);if(d&&d.lc){save.chatSeen=save.chatSeen||{};if((save.chatSeen[d.id]||0)<d.lc.t){save.chatSeen[d.id]=d.lc.t;persist()}}}
+function chatOpen(id){const d=duels.find(x=>x.id===id);if(!chatOk(d))return;
+  const o=d.players.find(u=>u!==Duel.me);chatRoom("duels",id,(d.names||{})[o]||d.oname||"Rival")}
+/* sala de chat: duels, groups o teams (mismo formato de mensajes en {col}/{id}/chat) */
+function chatRoom(col,id,name,names){if(!online||!window.Duel||chatMode()==="off")return;chatClose();const free=chatMode()==="free";CHAT={col,id,msgs:null,un:null,name,names:names||null,last:0};
   modal(`<div class="chat"><h2>💬 ${esc(name)}</h2><div class="chatlog" id="chatlog"><p class="note">${T("loading")}</p></div>
   <div class="chatph">${chatPh().map((p,k)=>`<button class="chip" data-act="chatph" data-v="${k}">${esc(p)}</button>`).join("")}</div>
   ${free?`<div class="chatin"><input class="inp" id="chatx" maxlength="120" placeholder="${T("chatHint")}" autocomplete="off"><button class="bigbtn sm" data-act="chatsend" aria-label="${T("chatSend")}">➤</button></div>`:`<p class="note">${T(isMinor()?"chatMinor":"chatPhrOnly")}</p>`}
   <button class="bigbtn ghost" data-act="chatx">${T("close")}</button></div>`);
-  Duel.watchChat(id,l=>{if(!CHAT||CHAT.id!==id)return;if(!$("#chatlog"))return chatClose();CHAT.msgs=l;chatDraw()}).then(un=>{if(CHAT&&CHAT.id===id)CHAT.un=un;else un()});
+  Duel.watchChat(id,l=>{if(!CHAT||CHAT.id!==id)return;if(!$("#chatlog"))return chatClose();CHAT.msgs=l;chatDraw()},col).then(un=>{if(CHAT&&CHAT.id===id)CHAT.un=un;else un()});
   chatSeenUpd();const b=$("#duelbox");if(b)b.innerHTML=duelBox()}
 function chatClose(){if(CHAT&&CHAT.un)CHAT.un();CHAT=null}
 function chatDraw(){const box=$("#chatlog");if(!box||!CHAT)return;const l=CHAT.msgs,hid=save.chatHid||{};
@@ -313,18 +315,18 @@ function chatDraw(){const box=$("#chatlog");if(!box||!CHAT)return;const l=CHAT.m
   const rows=l.filter(m=>!hid[m.id]).map(m=>{const mine=m.u===Duel.me;let tx;
     if(m.k!=null)tx=chatPh()[m.k];else if(m.x&&(mine||chatMode()==="free"))tx=Duel.cleanText(m.x);
     if(!tx)return "";
-    return `<div class="cmsg ${mine?"me":""}"><span>${esc(tx)}</span>${mine?"":`<button class="crep" data-act="chatrep" data-v="${m.id}" aria-label="${T("repMsg")}" title="${T("repMsg")}">⚑</button>`}</div>`}).join("");
+    return `<div class="cmsg ${mine?"me":""}"><span>${CHAT.names&&!mine?`<b class="cwho">${esc(CHAT.names[m.u]||"…")}</b>`:""}${esc(tx)}</span>${mine?"":`<button class="crep" data-act="chatrep" data-v="${m.id}" aria-label="${T("repMsg")}" title="${T("repMsg")}">⚑</button>`}</div>`}).join("");
   box.innerHTML=rows||`<p class="note">${T("chatEmpty",{n:esc(CHAT.name)})}</p>`;box.scrollTop=box.scrollHeight;chatSeenUpd()}
 function chatSend(m){if(!CHAT)return;const now=Date.now();if(now-CHAT.last<1200)return;
   if(m.x!=null){const i=$("#chatx");m.x=Duel.cleanText(m.x);if(!m.x)return;if(i)i.value=""}
-  CHAT.last=now;sfx("kick");Duel.sendChat(CHAT.id,m).catch(()=>banner(T("chatErr"),"small bad"))}
+  CHAT.last=now;sfx("kick");Duel.sendChat(CHAT.id,m,CHAT.col).catch(()=>banner(T("chatErr"),"small bad"))}
 function chatRep(mid){if(!CHAT||!CHAT.msgs)return;const m=CHAT.msgs.find(x=>x.id===mid);if(!m)return;
   const tx=m.k!=null?chatPh()[m.k]:Duel.cleanText(m.x||"");
   sheet(`<h2>⚑ ${T("repMsg")}</h2><p class="mut">${T("repMsgP",{n:esc(CHAT.name)})}</p><blockquote class="repq">${esc(tx||"")}</blockquote>
   <button class="bigbtn" data-act="chatrepok" data-v="${mid}">${T("repSend")}</button><button class="bigbtn ghost" data-act="sheetx">${T("cancel")}</button>`)}
 function chatRepOk(mid){if(!CHAT||!CHAT.msgs)return;const m=CHAT.msgs.find(x=>x.id===mid);if(!m)return;
   save.chatHid=save.chatHid||{};save.chatHid[mid]=1;persist();sheetX();chatDraw();
-  repSend({ty:"chat",ref:mid,d:CHAT.id,who:m.u,x:m.x||"",k:m.k!=null?m.k:-1,nm:CHAT.name})}
+  repSend({ty:{groups:"gchat",teams:"tchat"}[CHAT.col]||"chat",ref:mid,d:CHAT.id,who:m.u,x:m.x||"",k:m.k!=null?m.k:-1,nm:String(CHAT.names&&CHAT.names[m.u]||CHAT.name).slice(0,30)})}
 
 /* ventana encima de otra (sin cerrar la de abajo), para denunciar desde la pantalla final o el chat */
 function sheet(html){sheetX();const v=document.createElement("div");v.className="veil top";v.innerHTML=`<div class="modal" role="dialog">${html}</div>`;document.body.appendChild(v);const b=v.querySelector("button:not(:disabled)");if(b)b.focus()}
@@ -382,8 +384,9 @@ function admSet(v){const[st,ids]=v.split("|"),l=ids.split(",");Duel.reportSet(l,
 let friends=[],tourneys=[],frRes=null,TN=null,rivals=[];
 function socialInit(){Duel.profile(save.name,save.fcode).then(r=>{if(r.code){save.fcode=r.code;persist()}socialRefresh()}).catch(()=>{});
   Duel.recentRivals().then(l=>{rivals=l;socialRefresh()}).catch(()=>{});frLink();
-  Duel.watchFriends(l=>{friends=l;socialRefresh()});Duel.watchTourneys(l=>{tourneys=l;socialRefresh()})}
-function socialRefresh(){const f=$("#frbox"),t=$("#tbox"),db=$("#duelbox");if(db)db.innerHTML=duelBox();if(f){const q=($("#frq")||{}).value||"",fo=document.activeElement&&document.activeElement.id==="frq";f.innerHTML=frBox();const i=$("#frq");if(i){i.value=q;if(fo)i.focus()}}if(t)t.innerHTML=tBox()}
+  Duel.watchFriends(l=>{friends=l;socialRefresh()});Duel.watchTourneys(l=>{tourneys=l;socialRefresh()});
+  Duel.watchGroups(l=>{groups=l;socialRefresh();if(GT&&$("#grview"))grDraw()});Duel.myTeam().then(teamWatch).catch(()=>{})}
+function socialRefresh(){const f=$("#frbox"),t=$("#tbox"),db=$("#duelbox");if(db)db.innerHTML=duelBox();if(f){const q=($("#frq")||{}).value||"",fo=document.activeElement&&document.activeElement.id==="frq";f.innerHTML=frBox();const i=$("#frq");if(i){i.value=q;if(fo)i.focus()}}if(t)t.innerHTML=tBox();const gb=$("#grbox"),tb=$("#tmbox");if(gb)gb.innerHTML=grBox();if(tb)tb.innerHTML=tmBox();weekPub()}
 function frBox(){if(!online)return `<p class="note">${T("loading")}</p>`;
   const req=friends.filter(f=>!f.ok&&!f.mine),sent=friends.filter(f=>!f.ok&&f.mine),ok=friends.filter(f=>f.ok).sort((a,b)=>a.name.localeCompare(b.name));
   const av=n=>`<span class="frav">${esc((n||"?").slice(0,2).toUpperCase())}</span>`;
@@ -411,6 +414,111 @@ function frWa(){const c=Duel.code||save.fcode;if(!c)return;const url=(ONLINE.sha
 function frLink(){const c=new URLSearchParams(location.search).get("amigo");if(!c||save.frLinked===c)return;save.frLinked=c;persist();
   Duel.byCode(c).then(p=>{if(!p||friends.some(f=>f.uid===p.uid))return;frRes=[p];
     modal(`<span class="frav big">${esc(p.nick.slice(0,2).toUpperCase())}</span><h2>${T("frLinkT",{n:esc(p.nick)})}</h2><p class="mut">ID ${esc(p.code||"")}</p><button class="bigbtn gold" data-act="fraddm" data-v="${p.uid}">${T("frAdd")}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`)}).catch(()=>{})}
+/* ===== grupos de amigos (src/duel.js: groups) =====
+   Un grupo tiene nombre, su tabla de la semana (estrellas de cada uno) y su chat. Sirve también para armar un torneo con un toque. */
+let groups=[],GN=null,GT=null;
+function grBox(){if(!online)return `<p class="note">${T("loading")}</p>`;const nf=friends.filter(f=>f.ok).length;
+  return `<button class="bigbtn gold" data-act="grnew" ${nf?"":"disabled"}>${T("grNew")}</button>${nf?"":`<p class="note">${T("grNeedFr")}</p>`}
+  <div class="list">${groups.slice().sort((a,b)=>((b.lc||{}).t||0)-((a.lc||{}).t||0)).map(g=>`<div class="offer gr" data-act="grview" data-v="${g.id}"><span class="frav grav">${esc(g.name.slice(0,2).toUpperCase())}</span><div><b>${esc(g.name)}</b><small>${T("grMembers",{n:g.members.length})}</small></div>${chatMode()!=="off"?`<button class="bigbtn ghost sm chatb" data-act="grchat" data-v="${g.id}" aria-label="${T("chatOpen")}">💬${chatNew(g)?`<i class="dot"></i>`:""}</button>`:""}</div>`).join("")}</div>
+  ${groups.length?"":`<p class="note">${T("grNone")}</p>`}`}
+/* elegir amigos: para crear un grupo o sumar gente a uno */
+function grPick(title,sub,btn,act,skip){if(!GN)GN={sel:new Set(),name:""};const ok=friends.filter(f=>f.ok&&!(skip||[]).includes(f.uid)).sort((a,b)=>a.name.localeCompare(b.name));
+  modal(`<h2>${title}</h2>${sub}<div class="sub">${T("grPick",{n:GN.sel.size})}</div><div class="list tfr">${ok.map(f=>`<button class="opt" data-act="grpf" data-v="${f.uid}" aria-pressed="${GN.sel.has(f.uid)}"><span class="frav">${esc(f.name.slice(0,2).toUpperCase())}</span><div>${esc(f.name)}</div><span class="ck">${GN.sel.has(f.uid)?"✓":""}</span></button>`).join("")||`<p class="note">${T("frNone")}</p>`}</div>
+  <button class="bigbtn gold" data-act="${act}" ${GN.sel.size?"":"disabled"}>${btn}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`);
+  const i=$("#grname");if(i){i.value=GN.name;i.oninput=()=>{GN.name=i.value}}}
+function grNew(){grPick(T("grNew"),`<p class="mut">${T("grNewP")}</p><input class="inp" id="grname" maxlength="24" placeholder="${T("grNamePh")}" autocomplete="off">`,T("grCreate"),"grcreate")}
+function grAddOpen(id){const g=groups.find(x=>x.id===id);if(!g)return;GN.gid=id;grPick(T("grAdd"),`<p class="mut">${esc(g.name)} · ${T("grMembers",{n:g.members.length})}</p>`,T("grAdd"),"graddok",g.members)}
+function grCreate(btn){const name=(GN.name||"").trim()||T("grNamePh"),fr=friends.filter(f=>f.ok&&GN.sel.has(f.uid)).map(f=>({uid:f.uid,name:f.name}));if(!fr.length)return;btn.disabled=true;
+  Duel.groupCreate(name,save.name,fr).then(id=>{GN=null;closeModal();banner(T("grCreated",{n:name}),"small good");setTimeout(()=>grView(id),300)}).catch(e=>{btn.disabled=false;banner(T(e.message==="name"?"grBadName":"chatErr"),"small bad")})}
+function grView(id){const g=groups.find(x=>x.id===id);if(!g)return;GT={id,rows:null};grDraw();
+  Duel.profiles(g.members).then(l=>{if(!GT||GT.id!==id)return;const wk=String(weekKey());GT.rows=g.members.map(u=>{const p=l.find(x=>x.uid===u);return {u,name:(p&&p.nick)||(g.names||{})[u]||"…",s:u===Duel.me?save.weekStars:p&&p.wk===wk?p.ws|0:0}}).sort((a,b)=>b.s-a.s||a.name.localeCompare(b.name));grDraw()}).catch(()=>{})}
+function grDraw(){if(!GT)return;const g=groups.find(x=>x.id===GT.id);if(!g)return closeModal();const own=g.owner===Duel.me,n=g.members.length;
+  const rows=GT.rows?GT.rows.map((r,k)=>`<div class="trow ${r.u===Duel.me?"me":""}"><span>${k<3&&r.s?["🥇","🥈","🥉"][k]:k+1}</span><b>${esc(r.name)}${r.u===g.owner?` <small class="pill">${T("grOwner")}</small>`:""}</b><i>${r.s} ★</i>${own&&r.u!==Duel.me?`<button class="lnk x" data-act="grkick" data-v="${r.u}" aria-label="${T("tmKick")}">✕</button>`:"<small></small>"}</div>`).join(""):`<p class="note">${T("loading")}</p>`;
+  modal(`<div id="grview"></div><span class="frav big grav">${esc(g.name.slice(0,2).toUpperCase())}</span><h2>${esc(g.name)}</h2><p class="mut">${T("grMembers",{n})}</p>
+  <div class="sub">${T("grWeek")}</div><div class="ttable">${rows}</div>
+  <div class="row2">${chatMode()!=="off"?`<button class="bigbtn" data-act="grchat" data-v="${g.id}">💬 ${T("grChat")}${chatNew(g)?` <i class="dot"></i>`:""}</button>`:""}<button class="bigbtn gold" data-act="grtour" data-v="${g.id}">🏆 ${T("grTourney")}</button></div>
+  <div class="row2"><button class="bigbtn ghost" data-act="gradd" data-v="${g.id}" ${n>=20?"disabled":""}>➕ ${T("grAdd")}</button>${own?`<button class="bigbtn ghost" data-act="grren" data-v="${g.id}">✎ ${T("grRename")}</button>`:""}</div>
+  <button class="lnk" data-act="grleave" data-v="${g.id}">${T("grLeave")}</button><button class="bigbtn ghost" data-act="close">${T("back")}</button>`)}
+function grChat(id){const g=groups.find(x=>x.id===id);if(g)chatRoom("groups",id,g.name,g.names)}
+/* torneo del grupo: abre el armado de torneo con los integrantes que son tus amigos ya elegidos */
+function grTour(id){const g=groups.find(x=>x.id===id);if(!g)return;TN={cup:0,sel:new Set(g.members.filter(u=>u!==Duel.me&&friends.some(f=>f.ok&&f.uid===u)).slice(0,7))};tNew()}
+
+/* ===== equipos (src/duel.js: teams) =====
+   Hasta 20 jugadores con capitán. El capitán arma el escudo combinando forma, borde, franjas, colores, símbolo y cinta.
+   Los puntos del equipo son las estrellas de la semana de todos; hay ranking semanal. Un jugador está en un solo equipo. */
+let team=null,teamUn=null,TE=null,TR=null;
+function teamWatch(id){if(teamUn){teamUn();teamUn=null}team=null;if(!id){socialRefresh();return}
+  Duel.watchTeam(id,d=>{if(d&&!d.members.includes(Duel.me))d=null;team=d;if(!d&&teamUn){teamUn();teamUn=null}weekPub(true);socialRefresh();if($("#tmview"))tmView()}).then(un=>{teamUn=un})}
+/* publica las estrellas de la semana (perfil público y puntos del equipo) cuando cambian */
+function weekPub(force){if(!online||!window.Duel||!Duel.pubWeek)return;const k=weekKey()+":"+save.weekStars+":"+(team?team.id:"");if(!force&&weekPub.k===k)return;weekPub.k=k;
+  Duel.pubWeek(weekKey(),save.weekStars).catch(()=>{});if(team)Duel.teamScore(team.id,weekKey(),save.weekStars).catch(()=>{})}
+const tmPts=t=>t&&t.wk===String(weekKey())?t.ws|0:0;
+function tmBox(){if(!online)return `<p class="note">${T("loading")}</p>`;
+  if(team)return `<div class="offer tm" data-act="tmview">${crestSVG(team.crest,team.name,"crs")}<div><b>${esc(team.name)}</b><small>${T("tmPts",{n:tmPts(team)})} · ${team.members.length}/20</small>${team.cap===Duel.me?`<small class="won">${T("tmCap")}${Object.keys(team.req||{}).length?` · ${T("tmReqN",{n:Object.keys(team.req).length})}`:""}</small>`:""}</div>${chatMode()!=="off"?`<button class="bigbtn ghost sm chatb" data-act="tmchat" aria-label="${T("chatOpen")}">💬${chatNew(team)?`<i class="dot"></i>`:""}</button>`:""}</div>
+    <button class="bigbtn ghost" data-act="tmrank">🏆 ${T("tmRank")}</button>`;
+  return `<p class="note">${T("tmNone")}</p><div class="row2"><button class="bigbtn gold" data-act="tmnew">${T("tmNew")}</button><button class="bigbtn ghost" data-act="tmrank">🏆 ${T("tmRank")}</button></div>`}
+function tmView(){const t=team;if(!t)return closeModal();const cap=t.cap===Duel.me,wk=String(weekKey()),sc=t.sc||{},req=Object.entries(t.req||{});
+  const rows=t.members.map(u=>({u,name:(t.names||{})[u]||"…",s:sc[u]&&sc[u].w===wk?sc[u].s|0:0})).sort((a,b)=>b.s-a.s||a.name.localeCompare(b.name))
+    .map((r,k)=>`<div class="trow ${r.u===Duel.me?"me":""}"><span>${k+1}</span><b>${esc(r.name)}${r.u===t.cap?` <small class="pill">🎖 ${T("tmCap")}</small>`:""}</b><i>${r.s} ★</i>${cap&&r.u!==Duel.me?`<span class="tmact"><button class="lnk" data-act="tmcapq" data-v="${r.u}" aria-label="${T("tmMakeCap")}" title="${T("tmMakeCap")}">🎖</button><button class="lnk x" data-act="tmkickq" data-v="${r.u}" aria-label="${T("tmKick")}">✕</button></span>`:"<small></small>"}</div>`).join("");
+  modal(`<div id="tmview"></div><div class="crbig">${crestSVG(t.crest,t.name)}</div><h2>${esc(t.name)}</h2><p class="mut">${T("tmPts",{n:tmPts(t)})} · ${t.members.length}/20 · ${T(t.open?"tmOpenL":"tmClosedL")}</p>
+  ${cap&&req.length?`<div class="sub">${T("tmReq")}</div><div class="list">${req.map(([u,n])=>`<div class="offer fr"><span class="frav">${esc(String(n).slice(0,2).toUpperCase())}</span><div><b>${esc(n)}</b></div><button class="bigbtn sm" data-act="tmacc" data-v="${u}">${T("frAccept")}</button><button class="bigbtn ghost sm x" data-act="tmdec" data-v="${u}" aria-label="${T("frDecline")}">✕</button></div>`).join("")}</div>`:""}
+  <div class="sub">${T("grWeek")}</div><div class="ttable">${rows}</div>
+  <div class="row2">${chatMode()!=="off"?`<button class="bigbtn" data-act="tmchat">💬 ${T("grChat")}</button>`:""}<button class="bigbtn ghost" data-act="tmrank">🏆 ${T("tmRank")}</button></div>
+  ${cap?`<div class="row2"><button class="bigbtn gold" data-act="tmedit">🛡 ${T("tmEdit")}</button><button class="bigbtn ghost" data-act="tmopen">${T(t.open?"tmMakeClosed":"tmMakeOpen")}</button></div>`:""}
+  <button class="lnk" data-act="tmleaveq">${T("tmLeave")}</button><button class="bigbtn ghost" data-act="close">${T("back")}</button>`)}
+function tmConfirm(msg,act,v,yes){modal(`<h2>${msg}</h2><button class="bigbtn" data-act="${act}" data-v="${v||""}">${yes}</button><button class="bigbtn ghost" data-act="tmview">${T("cancel")}</button>`)}
+/* ranking de la semana y buscador; tocando un equipo se ve su escudo y se puede entrar o pedir entrar */
+function tmRank(){TR={l:null,res:null};tmRankDraw();Duel.teamRank(weekKey()).then(l=>{if(TR){TR.l=l;tmRankDraw()}}).catch(()=>{if(TR){TR.l=[];tmRankDraw()}})}
+const tmRow=(t,k)=>`<div class="offer tm ${team&&team.id===t.id?"me":""}" data-act="tmpeek" data-v="${t.id}">${k!=null?`<span class="tmk">${k<3?["🥇","🥈","🥉"][k]:k+1}</span>`:""}${crestSVG(t.crest,t.name,"crs")}<div><b>${esc(t.name)}</b><small>${(t.members||[]).length}/20 · ${T(t.open?"tmOpenL":"tmClosedL")}</small></div><b class="tmws">${tmPts(t)} ★</b></div>`;
+function tmRankDraw(){if(!TR)return;const q=($("#tmq")||{}).value||"";
+  modal(`<h2>🏆 ${T("tmRank")}</h2><p class="mut">${T("tmRankP")}</p>
+  <div class="frs"><input class="inp" id="tmq" maxlength="20" placeholder="${T("tmSearchPh")}" autocomplete="off"><button class="bigbtn sm" data-act="tmsearch">${T("frSearch")}</button></div>
+  ${TR.res?`<div class="list">${TR.res.map(t=>tmRow(t)).join("")||`<p class="note">${T("tmNoRes")}</p>`}</div>`:""}
+  <div class="sub">${T("tmWeekT")}</div><div class="list">${TR.l===null?`<p class="note">${T("loading")}</p>`:TR.l.map((t,k)=>tmRow(t,k)).join("")||`<p class="note">${T("tmRankNone")}</p>`}</div>
+  <button class="bigbtn ghost" data-act="close">${T("back")}</button>`);const i=$("#tmq");if(i)i.value=q}
+function tmPeek(id){Duel.teamGet(id).then(t=>{if(!t)return;const mine=team&&team.id===id;if(mine)return tmView();const asked=!!(t.req||{})[Duel.me],full=t.members.length>=20;
+  modal(`<div class="crbig">${crestSVG(t.crest,t.name)}</div><h2>${esc(t.name)}</h2><p class="mut">${T("tmPts",{n:tmPts(t)})} · ${t.members.length}/20 · ${T(t.open?"tmOpenL":"tmClosedL")}</p>
+  <div class="ttable">${t.members.map(u=>`<div class="trow"><span>·</span><b>${esc((t.names||{})[u]||"…")}${u===t.cap?` <small class="pill">🎖 ${T("tmCap")}</small>`:""}</b><i></i><small></small></div>`).join("")}</div>
+  ${team?`<p class="note">${T("tmAlready")}</p>`:full?`<p class="note">${T("tmFull")}</p>`:asked?`<p class="note">${T("tmAsked",{n:esc(t.name)})}</p>`:`<button class="bigbtn gold" data-act="tmjoin" data-v="${id}">${T(t.open?"tmJoin":"tmAsk")}</button>`}
+  <button class="bigbtn ghost" data-act="tmrank">${T("back")}</button>`)}).catch(()=>{})}
+function tmJoin(id,btn){btn.disabled=true;Duel.teamJoin(id,save.name).then(r=>{if(r==="in"){teamWatch(id);closeModal();banner(T("tmJoined"),"small good")}else{banner(T("tmAskedS"),"small");tmPeek(id)}})
+  .catch(e=>{btn.disabled=false;banner(T(e.message==="full"?"tmFull":"chatErr"),"small bad")})}
+
+/* ===== escudo: forma, borde, franjas, 3 colores, símbolo y cinta con el nombre =====
+   Se dibuja en SVG. Cuando estén las piezas recortadas de Gemini (arte-gemini/escudos) se cambian las formas y símbolos por esas imágenes. */
+const CR_COL=["#d32f2f","#c2185b","#7b1fa2","#303f9f","#1976d2","#4fc3f7","#00897b","#2e7d32","#9ccc65","#fdd835","#fb8c00","#6d4c41","#9e9e9e","#212121","#ffffff","#0d1b3d"];
+const CR_SH=["M10 8H90V55C90 85 70 102 50 112C30 102 10 85 10 55Z","M8 58A42 42 0 1 0 92 58A42 42 0 1 0 8 58Z","M8 12H92L50 112Z","M50 4L94 58L50 112L6 58Z","M50 4L92 28V84L50 108L8 84V28Z","M32 12H68L92 36V80L68 104H32L8 80V36Z","M10 6L30 16L50 6L70 16L90 6V60C90 88 70 102 50 112C30 102 10 88 10 60Z","M12 58A38 50 0 1 0 88 58A38 50 0 1 0 12 58Z","M26 14H74Q90 14 90 30V86Q90 102 74 102H26Q10 102 10 86V30Q10 14 26 14Z"];
+const CR_PT=["","M16 0h13v124h-13zM43.5 0h13v124h-13zM71 0h13v124h-13z","M0 42h100v26h-100z","M-10 96L96 -10L110 4L4 110z","M50 0h50v124h-50z","M50 0h50v58h-50zM0 58h50v66h-50z","M0 38L50 72L100 38V60L50 94L0 60z"];
+const CR_SY=["⚽","👟","⭐","⚡","🦁","🦅","🐺","🐂","☀️","⛰️","🌊","🔥","🌿","🏰","⚓","🥅",""];
+const CR_BD=[null,["#f5c542","#8a5a00"],["#e0e6ea","#5f6b73"],["#d08a4a","#6b3a12"]];
+const CR_RB=["","M4 98H18V94H82V98H96L90 106L96 114H82V118H18V114H4L10 106Z","M8 102Q50 86 92 102V118Q50 102 8 118Z","M8 94Q50 110 92 94V110Q50 126 8 110Z","M10 95H98L90 115H2Z","M6 99Q28 89 50 99T94 99V115Q72 125 50 115T6 115Z","M14 95H86L92 101V109L86 115H14L8 109V101Z"];
+const CR_DEF={s:0,b:1,y:0,r:1,p:1,c1:3,c2:14,c3:14};
+let crN=0;
+const lum=h=>{const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255};
+function crestSVG(c,name,cls){c={...CR_DEF,...(c||{})};const k="cr"+(++crN),sh=CR_SH[c.s]||CR_SH[0],c1=CR_COL[c.c1]||CR_COL[3],c2=CR_COL[c.c2]||CR_COL[14],c3=CR_COL[c.c3]||CR_COL[14],bd=CR_BD[c.b],rb=CR_RB[c.r],sy=CR_SY[c.y]||"";
+  const nm=String(name||"").toUpperCase().slice(0,20),fs=nm.length>9?9:10;
+  return `<svg class="crest ${cls||""}" viewBox="0 0 100 124" role="img" aria-label="${esc(name||"")}"><defs><clipPath id="${k}"><path d="${sh}"/></clipPath><linearGradient id="${k}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>
+  <g clip-path="url(#${k})"><path d="${sh}" fill="${c1}"/>${CR_PT[c.p]?`<path d="${CR_PT[c.p]}" fill="${c2}"/>`:""}<path d="${sh}" fill="url(#${k}g)"/></g>
+  ${bd?`<path d="${sh}" fill="none" stroke="${bd[1]}" stroke-width="7" stroke-linejoin="round"/><path d="${sh}" fill="none" stroke="${bd[0]}" stroke-width="4.5" stroke-linejoin="round"/>`:`<path d="${sh}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/>`}
+  ${sy?`<text x="50" y="${c.r?54:60}" font-size="34" text-anchor="middle" dominant-baseline="central">${sy}</text>`:""}
+  ${rb&&nm?`<path d="${rb}" fill="${c3}" stroke="rgba(0,0,0,.4)" stroke-width="1.2"/><text x="50" y="${c.r===3?105:c.r===2?107:106.5}" font-size="${fs.toFixed(1)}"${nm.length>9?` textLength="${c.r===4||c.r===1?70:76}" lengthAdjust="spacingAndGlyphs"`:""} font-weight="800" text-anchor="middle" dominant-baseline="central" fill="${lum(c3)>.6?"#14202e":"#fff"}" font-family="Lilita One,Montserrat,sans-serif" letter-spacing=".5">${esc(nm)}</text>`:""}</svg>`}
+/* editor del escudo (capitán al crear o editar) */
+function crEdit(newTeam){const t=team;TE={tab:"s",nw:!!newTeam,name:newTeam?"":t.name,open:newTeam?true:!!t.open,crest:{...CR_DEF,...(newTeam?{}:t.crest)}};crDraw()}
+function crDraw(){if(!TE)return;const c=TE.crest,tb=TE.tab,TABS=[["s","crShape"],["b","crBorder"],["p","crStripes"],["col","crColors"],["y","crSymbol"],["r","crRibbon"]];
+  let opts="";
+  if(tb==="col")opts=[["c1","crC1"],["c2","crC2"],["c3","crC3"]].map(([key,l])=>`<div class="sub">${T(l)}</div><div class="crcols">${CR_COL.map((h,i)=>`<button class="crcol" style="background:${h}" data-act="crset" data-v="${key}:${i}" aria-pressed="${c[key]===i}" aria-label="${h}"></button>`).join("")}</div>`).join("");
+  else{const n={s:CR_SH.length,b:CR_BD.length,p:CR_PT.length,y:CR_SY.length,r:CR_RB.length}[tb];
+    opts=`<div class="cropts">${[...Array(n)].map((_,i)=>`<button class="crop" data-act="crset" data-v="${tb}:${i}" aria-pressed="${c[tb]===i}">${crestSVG({...c,[tb]:i},TE.name||T("tmNamePh"),"crs")}</button>`).join("")}</div>`}
+  modal(`<h2>${T(TE.nw?"tmNew":"tmEdit")}</h2>${TE.nw?`<p class="mut">${T("tmNewP")}</p>`:""}
+  <div class="crbig">${crestSVG(c,TE.name||T("tmNamePh"))}</div>
+  ${TE.nw?`<input class="inp" id="tmname" maxlength="20" placeholder="${T("tmNamePh")}" autocomplete="off"><div class="row2"><button class="opt" data-act="crop" data-v="1" aria-pressed="${TE.open}"><div>${T("tmOpen")}</div></button><button class="opt" data-act="crop" data-v="0" aria-pressed="${!TE.open}"><div>${T("tmClosed")}</div></button></div>`:""}
+  <div class="crtabs">${TABS.map(([k,l])=>`<button class="chip" data-act="crtab" data-v="${k}" aria-pressed="${tb===k}">${T(l)}</button>`).join("")}</div>${opts}
+  <button class="bigbtn gold" data-act="crsave">${T(TE.nw?"tmCreate":"tmSave")}</button><button class="bigbtn ghost" data-act="${TE.nw?"close":"tmview"}">${T("cancel")}</button>`);
+  const i=$("#tmname");if(i){i.value=TE.name;i.oninput=()=>{TE.name=i.value;const b=document.querySelector(".crbig");if(b)b.innerHTML=crestSVG(TE.crest,TE.name||T("tmNamePh"))}}}
+function crSave(btn){if(!TE)return;btn.disabled=true;const e=TE;
+  if(e.nw){const nm=(e.name||"").trim();if(nm.length<2){btn.disabled=false;return banner(T("tmNameShort"),"small bad")}
+    Duel.teamCreate(nm,save.name,e.crest,e.open).then(id=>{TE=null;teamWatch(id);closeModal();banner(T("tmCreated",{n:nm}),"small good")}).catch(x=>{btn.disabled=false;banner(T(x.message==="name"?"grBadName":"chatErr"),"small bad")});return}
+  Duel.teamEdit(team.id,{crest:e.crest}).then(()=>{TE=null;tmView()}).catch(()=>{btn.disabled=false;banner(T("chatErr"),"small bad")})}
 /* estado de un torneo de amigos: posiciones, si terminó y el premio de cada uno */
 function tState(t){const res=t.res||{},played=Object.keys(res),done=played.length>=t.inv.length||Date.now()>t.ends;
   const pts=r=>r.us!=null?(r.us-r.them)*100+r.us:r.ok,rank=played.map(u=>({u,...res[u]})).sort((a,b)=>pts(b)-pts(a)||a.ms-b.ms),my=rank.findIndex(r=>r.u===Duel.me);
@@ -1452,7 +1560,42 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="tgo")return tPlay(v);
   if(a==="tclaim"){const tt=tourneys.find(x=>x.id===v);if(!tt)return;const s=tState(tt);if(!s.done||!s.prize||s.claimed)return;save.tcl=save.tcl||{};save.tcl[v]=1;save.coins+=s.prize;persist();sfx("coin");closeModal();banner(`+${s.prize}`);return render()}
   if(a==="chat")return chatOpen(v);
-  if(a==="chatx"){chatClose();closeModal();const b=$("#duelbox");if(b)b.innerHTML=duelBox();return}
+  if(a==="chatx"){const c=CHAT;chatClose();closeModal();socialRefresh();if(c&&c.col==="groups")grView(c.id);else if(c&&c.col==="teams")tmView();return}
+  if(a==="grnew"){GN=null;return grNew()}
+  if(a==="grpf"){GN.sel.has(v)?GN.sel.delete(v):GN.sel.size<19&&GN.sel.add(v);const sc=(document.querySelector(".modal")||{}).scrollTop;if($("#grname"))grNew();else grAddOpen(GN.gid);const m=document.querySelector(".modal");if(m)m.scrollTop=sc;return}
+  if(a==="grcreate")return grCreate(t);
+  if(a==="grview"){if(e.target.closest("[data-act=grchat]"))return;return grView(v)}
+  if(a==="grchat")return grChat(v);
+  if(a==="grtour")return grTour(v);
+  if(a==="gradd"){GN={sel:new Set(),gid:v};return grAddOpen(v)}
+  if(a==="graddok"){const fr=friends.filter(f=>f.ok&&GN.sel.has(f.uid)).map(f=>({uid:f.uid,name:f.name}));t.disabled=true;Duel.groupAdd(GN.gid,fr).then(()=>{const id=GN.gid;GN=null;grView(id)}).catch(()=>{t.disabled=false;banner(T("chatErr"),"small bad")});return}
+  if(a==="grkick"){const g=groups.find(x=>x.id===GT.id),n=g&&(g.names||{})[v]||"…";return modal(`<h2>${T("tmKickT",{n:esc(n)})}</h2><button class="bigbtn" data-act="grkickok" data-v="${v}">${T("tmKick")}</button><button class="bigbtn ghost" data-act="grback">${T("cancel")}</button>`)}
+  if(a==="grkickok"){const id=GT.id;Duel.groupKick(id,v).then(()=>grView(id)).catch(()=>banner(T("chatErr"),"small bad"));return}
+  if(a==="grback")return grView(GT.id);
+  if(a==="grren"){const g=groups.find(x=>x.id===v);if(!g)return;modal(`<h2>${T("grRename")}</h2><input class="inp" id="grname2" maxlength="24" autocomplete="off"><button class="bigbtn gold" data-act="grrenok" data-v="${v}">${T("grSave")}</button><button class="bigbtn ghost" data-act="grback">${T("cancel")}</button>`);$("#grname2").value=g.name;return}
+  if(a==="grrenok"){const n=(($("#grname2")||{}).value||"").trim();if(!n)return;Duel.groupRename(v,n).then(()=>grView(v)).catch(e=>banner(T(e.message==="name"?"grBadName":"chatErr"),"small bad"));return}
+  if(a==="grleave"){const g=groups.find(x=>x.id===v);return modal(`<h2>${T("grLeaveT",{n:esc(g?g.name:"")})}</h2><button class="bigbtn" data-act="grleaveok" data-v="${v}">${T("grLeave")}</button><button class="bigbtn ghost" data-act="grback">${T("cancel")}</button>`)}
+  if(a==="grleaveok"){closeModal();GT=null;Duel.groupKick(v,Duel.me).catch(()=>banner(T("chatErr"),"small bad"));return}
+  if(a==="tmview"){if(e.target.closest("[data-act=tmchat]"))return;return tmView()}
+  if(a==="tmchat"){if(team)chatRoom("teams",team.id,team.name,team.names);return}
+  if(a==="tmnew"){if(team)return banner(T("tmAlready"),"small");return crEdit(true)}
+  if(a==="tmedit")return crEdit(false);
+  if(a==="crtab"){TE.tab=v;return crDraw()}
+  if(a==="crset"){const [k,i]=v.split(":");TE.crest[k]=+i;const sc=(document.querySelector(".modal")||{}).scrollTop;crDraw();const m=document.querySelector(".modal");if(m)m.scrollTop=sc;return}
+  if(a==="crop"){TE.open=v==="1";const sc=(document.querySelector(".modal")||{}).scrollTop;crDraw();const m=document.querySelector(".modal");if(m)m.scrollTop=sc;return}
+  if(a==="crsave")return crSave(t);
+  if(a==="tmopen"){Duel.teamEdit(team.id,{open:!team.open}).catch(()=>banner(T("chatErr"),"small bad"));return}
+  if(a==="tmacc"||a==="tmdec"){t.disabled=true;Duel.teamAccept(team.id,v,a==="tmacc").then(ok=>{if(a==="tmacc"&&!ok)banner(T("tmFull"),"small bad")}).catch(()=>banner(T("chatErr"),"small bad"));return}
+  if(a==="tmkickq")return tmConfirm(T("tmKickT",{n:esc((team.names||{})[v]||"…")}),"tmkick",v,T("tmKick"));
+  if(a==="tmkick"){Duel.teamLeave(team.id,v).then(()=>tmView()).catch(()=>banner(T("chatErr"),"small bad"));return}
+  if(a==="tmcapq")return tmConfirm(T("tmMakeCapT",{n:esc((team.names||{})[v]||"…")}),"tmcap",v,T("tmMakeCap"));
+  if(a==="tmcap"){Duel.teamCaptain(team.id,v).then(()=>tmView()).catch(()=>banner(T("chatErr"),"small bad"));return}
+  if(a==="tmleaveq"){const nx=team.cap===Duel.me&&team.members.find(u=>u!==Duel.me);return tmConfirm(T("tmLeaveT",{n:esc(team.name)})+(nx?`<p class="mut">${T("tmLeaveCap",{n:esc((team.names||{})[nx]||"…")})}</p>`:""),"tmleave","",T("tmLeave"))}
+  if(a==="tmleave"){const id=team.id;closeModal();Duel.teamLeave(id).then(()=>teamWatch(null)).catch(()=>banner(T("chatErr"),"small bad"));return}
+  if(a==="tmrank")return tmRank();
+  if(a==="tmsearch"){const q=(($("#tmq")||{}).value||"").trim();if(q.length<2)return banner(T("frShort"),"small");t.disabled=true;Duel.teamSearch(q).then(r=>{if(TR){TR.res=r;tmRankDraw()}}).catch(()=>{t.disabled=false});return}
+  if(a==="tmpeek")return tmPeek(v);
+  if(a==="tmjoin")return tmJoin(v,t);
   if(a==="chatph")return chatSend({k:+v});
   if(a==="chatsend")return chatSend({x:($("#chatx")||{}).value||""});
   if(a==="chatrep")return chatRep(v);

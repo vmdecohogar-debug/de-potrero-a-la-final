@@ -109,16 +109,16 @@ async function get(id) { await ready; const s = await getDoc(doc(db, "duels", id
    duels/{id}/chat/{msg}: u (quién), t (hora del servidor) y k (frase predeterminada) o x (texto libre, ya filtrado).
    Solo lo leen los dos jugadores y solo escriben si son amigos (firestore.rules). En el duelo queda lc = {u, t}
    del último mensaje, para marcar los no leídos sin escuchar cada chat. */
-async function sendChat(id, m) {
+async function sendChat(id, m, col = "duels") {
   await ready;
   const d = { u: me, t: serverTimestamp() };
   if (m.k != null) d.k = m.k; else d.x = cleanText(m.x).slice(0, 120);
   if (d.x != null && !d.x.trim()) return;
-  await addDoc(collection(db, "duels", id, "chat"), d);
-  updateDoc(doc(db, "duels", id), { lc: { u: me, t: Date.now() } }).catch(() => {});
+  await addDoc(collection(db, col, id, "chat"), d);
+  updateDoc(doc(db, col, id), { lc: { u: me, t: Date.now() } }).catch(() => {});
 }
-function watchChat(id, cb) {
-  return ready.then(() => onSnapshot(query(collection(db, "duels", id, "chat"), orderBy("t", "asc"), limitToLast(60)),
+function watchChat(id, cb, col = "duels") {
+  return ready.then(() => onSnapshot(query(collection(db, col, id, "chat"), orderBy("t", "asc"), limitToLast(60)),
     snap => cb(snap.docs.map(x => { const d = x.data({ serverTimestamps: "estimate" }); return { id: x.id, ...d, t: d.t && d.t.toMillis ? d.t.toMillis() : Date.now() } })),
     () => cb(null)));
 }
@@ -397,6 +397,161 @@ async function samples(list) {
   await ready;
   await addDoc(collection(db, "samples"), { u: me, s: list.slice(0, 200).flat(), t: serverTimestamp() });
 }
+/* ===== estrellas de la semana en el perfil público (tabla de grupos y puntos del equipo) ===== */
+async function pubWeek(wk, ws) {
+  await ready;
+  await setDoc(doc(db, "profiles", me), { wk: String(wk), ws: Math.max(0, Math.min(5000, ws | 0)) }, { merge: true });
+}
+async function profiles(uids) {
+  await ready;
+  const l = await Promise.all(uids.slice(0, 25).map(u => getDoc(doc(db, "profiles", u)).catch(() => null)));
+  return l.filter(x => x && x.exists()).map(x => ({ uid: x.id, ...x.data() }));
+}
+
+/* ===== grupos de amigos =====
+   groups/{id}: name, owner, members (hasta 20), names {uid: apodo}, lc (último mensaje del chat).
+   Cualquiera del grupo suma amigos o se va; el creador además saca gente, cambia el nombre o lo borra.
+   El chat vive en groups/{id}/chat, igual que el de los duelos. */
+const GMAX = 20, TMAX = 20;
+const cleanName = (n, max) => { n = cleanText(String(n || "").replace(/\s+/g, " ").trim()).slice(0, max); return /\*\*/.test(n) ? "" : n };
+async function groupCreate(name, nick, friends) {
+  await ready;
+  name = cleanName(name, 24); if (!name) throw new Error("name");
+  const members = [me, ...friends.map(f => f.uid).filter(u => u !== me)].slice(0, GMAX), names = { [me]: cleanNick(nick) };
+  friends.forEach(f => { if (members.includes(f.uid)) names[f.uid] = f.name });
+  const ref = await addDoc(collection(db, "groups"), { name, owner: me, members, names, created: serverTimestamp() });
+  return ref.id;
+}
+function watchGroups(cb) {
+  return ready.then(() => onSnapshot(query(collection(db, "groups"), where("members", "array-contains", me)),
+    snap => cb(snap.docs.map(x => ({ id: x.id, ...x.data() }))), () => cb([])));
+}
+async function groupAdd(id, friends) {
+  await ready;
+  const ref = doc(db, "groups", id);
+  return runTransaction(db, async tx => {
+    const d = (await tx.get(ref)).data(), members = d.members.slice(), names = { ...d.names };
+    friends.forEach(f => { if (!members.includes(f.uid) && members.length < GMAX) { members.push(f.uid); names[f.uid] = f.name } });
+    tx.update(ref, { members, names });
+  });
+}
+async function groupKick(id, uid) {
+  await ready;
+  const ref = doc(db, "groups", id);
+  return runTransaction(db, async tx => {
+    const d = (await tx.get(ref)).data();
+    if (uid === me && d.owner === me) { // el creador se va: pasa el grupo al siguiente, o se borra si queda vacío
+      const rest = d.members.filter(u => u !== me);
+      if (!rest.length) { tx.delete(ref); return }
+      tx.update(ref, { members: rest, owner: rest[0] }); return;
+    }
+    tx.update(ref, { members: d.members.filter(u => u !== uid) });
+  });
+}
+async function groupRename(id, name) { await ready; name = cleanName(name, 24); if (!name) throw new Error("name"); await updateDoc(doc(db, "groups", id), { name }) }
+
+/* ===== equipos =====
+   teams/{id}: name, nl (para buscar), cap (capitán), members (hasta 20), names, crest (escudo armado por el capitán),
+   open (cualquiera entra) o cerrado (piden entrar en req {uid: apodo} y el capitán acepta),
+   sc {uid: {w: semana, s: estrellas}} que pone cada integrante, y wk + ws = semana y puntos del equipo para el ranking.
+   Un jugador está en un solo equipo (se guarda en profiles.tm). Chat en teams/{id}/chat. */
+const okCrest = c => {
+  const n = (v, max) => Math.max(0, Math.min(max, v | 0));
+  c = c || {}; return { s: n(c.s, 8), b: n(c.b, 3), y: n(c.y, 16), r: n(c.r, 6), p: n(c.p, 6), c1: n(c.c1, 15), c2: n(c.c2, 15), c3: n(c.c3, 15) };
+};
+async function teamCreate(name, nick, crest, open) {
+  await ready;
+  name = cleanName(name, 20); if (!name) throw new Error("name");
+  const ref = await addDoc(collection(db, "teams"), {
+    name, nl: low(name), cap: me, members: [me], names: { [me]: cleanNick(nick) }, crest: okCrest(crest), open: !!open,
+    req: {}, sc: {}, wk: "", ws: 0, n: 1, created: serverTimestamp()
+  });
+  await setDoc(doc(db, "profiles", me), { tm: ref.id }, { merge: true });
+  return ref.id;
+}
+function watchTeam(id, cb) {
+  return ready.then(() => onSnapshot(doc(db, "teams", id), s => cb(s.exists() ? { id, ...s.data() } : null), () => cb(null)));
+}
+async function myTeam() {
+  await ready;
+  const snap = await getDocs(query(collection(db, "teams"), where("members", "array-contains", me), limit(1)));
+  return snap.empty ? null : snap.docs[0].id;
+}
+async function teamGet(id) { await ready; const s = await getDoc(doc(db, "teams", id)); return s.exists() ? { id, ...s.data() } : null }
+async function teamEdit(id, ch) {
+  await ready;
+  const d = {};
+  if (ch.crest) d.crest = okCrest(ch.crest);
+  if (ch.open != null) d.open = !!ch.open;
+  if (ch.name != null) { d.name = cleanName(ch.name, 20); if (!d.name) throw new Error("name"); d.nl = low(d.name) }
+  await updateDoc(doc(db, "teams", id), d);
+}
+async function teamJoin(id, nick) {
+  await ready;
+  const ref = doc(db, "teams", id);
+  const r = await runTransaction(db, async tx => {
+    const d = (await tx.get(ref)).data();
+    if (!d) throw new Error("gone");
+    if (d.members.includes(me)) return "in";
+    if (d.members.length >= TMAX) throw new Error("full");
+    if (!d.open) { tx.update(ref, { [`req.${me}`]: cleanNick(nick) }); return "req" }
+    tx.update(ref, { members: [...d.members, me], [`names.${me}`]: cleanNick(nick), n: d.members.length + 1 });
+    return "in";
+  });
+  if (r === "in") await setDoc(doc(db, "profiles", me), { tm: id }, { merge: true });
+  return r;
+}
+async function teamAccept(id, uid, yes) {
+  await ready;
+  const ref = doc(db, "teams", id);
+  return runTransaction(db, async tx => {
+    const d = (await tx.get(ref)).data(), req = { ...(d.req || {}) }, nick = req[uid]; delete req[uid];
+    if (!yes || !nick || d.members.includes(uid) || d.members.length >= TMAX) { tx.update(ref, { req }); return false }
+    tx.update(ref, { req, members: [...d.members, uid], [`names.${uid}`]: nick, n: d.members.length + 1 });
+    return true;
+  });
+}
+/* saca a alguien (capitán) o se va uno mismo; si se va el capitán, la cinta pasa al que sigue; si no queda nadie, se borra */
+async function teamLeave(id, uid) {
+  await ready;
+  uid = uid || me;
+  const ref = doc(db, "teams", id);
+  await runTransaction(db, async tx => {
+    const d = (await tx.get(ref)).data(); if (!d) return;
+    const rest = d.members.filter(u => u !== uid), sc = { ...(d.sc || {}) }; delete sc[uid];
+    if (!rest.length) { tx.delete(ref); return }
+    const ws = Object.entries(sc).filter(([u, v]) => rest.includes(u) && v.w === d.wk).reduce((a, [, v]) => a + (v.s | 0), 0);
+    tx.update(ref, { members: rest, n: rest.length, sc, ws, cap: d.cap === uid ? rest[0] : d.cap });
+  });
+  if (uid === me) await setDoc(doc(db, "profiles", me), { tm: null }, { merge: true });
+}
+async function teamCaptain(id, uid) { await ready; await updateDoc(doc(db, "teams", id), { cap: uid }) }
+/* cada integrante pone sus estrellas de la semana y se recalcula el total del equipo */
+async function teamScore(id, wk, s) {
+  await ready;
+  const ref = doc(db, "teams", id);
+  return runTransaction(db, async tx => {
+    const d = (await tx.get(ref)).data(); if (!d || !d.members.includes(me)) return;
+    s = Math.max(0, Math.min(500, s | 0)); wk = String(wk);
+    const cur = (d.sc || {})[me];
+    if (cur && cur.w === wk && cur.s === s && d.wk === wk) return;
+    const sc = { ...(d.sc || {}), [me]: { w: wk, s } };
+    const ws = Object.entries(sc).filter(([u, v]) => d.members.includes(u) && v.w === wk).reduce((a, [, v]) => a + (v.s | 0), 0);
+    tx.update(ref, { [`sc.${me}`]: { w: wk, s }, wk, ws });
+  });
+}
+async function teamRank(wk) {
+  await ready;
+  const snap = await getDocs(query(collection(db, "teams"), where("wk", "==", String(wk)), orderBy("ws", "desc"), limit(30)));
+  return snap.docs.map(x => ({ id: x.id, ...x.data() }));
+}
+async function teamSearch(term) {
+  await ready;
+  const t = low(String(term || "").trim()); if (t.length < 2) return [];
+  const snap = await getDocs(query(collection(db, "teams"), where("nl", ">=", t), where("nl", "<=", t + "\uf8ff"), limit(15)));
+  return snap.docs.map(x => ({ id: x.id, ...x.data() }));
+}
+
 async function loadSamples() {
   await ready;
   const snap = await getDocs(query(collection(db, "samples"), orderBy("t", "desc"), limit(25)));
@@ -456,4 +611,4 @@ async function cloudSave(d, t) {
   return true;
 }
 
-window.Duel = { account, google, cloudLoad, cloudSave, recentRivals, byCode, turnCreate, turnSubmit, liveFind, liveInvite, liveAbort, watchInvites, liveAccept, liveDecline, livePut, liveWait, liveEnd, samples, loadSamples,  cleanNick, profile, search, befriend, accept, unfriend, watchFriends, createTourney, watchTourneys, tourneyResult, get code() { return myCode }, sendChat, watchChat, cleanText, report, isAdmin, reports, reportSet, init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };
+window.Duel = { account, google, cloudLoad, cloudSave, recentRivals, byCode, turnCreate, turnSubmit, liveFind, liveInvite, liveAbort, watchInvites, liveAccept, liveDecline, livePut, liveWait, liveEnd, samples, loadSamples,  cleanNick, profile, search, befriend, accept, unfriend, watchFriends, createTourney, watchTourneys, tourneyResult, get code() { return myCode }, sendChat, watchChat, cleanText, pubWeek, profiles, groupCreate, watchGroups, groupAdd, groupKick, groupRename, teamCreate, watchTeam, myTeam, teamGet, teamEdit, teamJoin, teamAccept, teamLeave, teamCaptain, teamScore, teamRank, teamSearch, report, isAdmin, reports, reportSet, init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };

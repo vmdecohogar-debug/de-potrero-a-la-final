@@ -174,5 +174,11 @@
  "chatEmpty":"Todavía no hay mensajes. Mándale uno a {n}.",
  "chatPhrOnly":"Tienes el chat en “solo frases”. Puedes cambiarlo en Perfil.",
  "repQP":"Elige la pregunta que tiene algo mal. La vamos a revisar.",
- "repNote":"Cuéntanos más (opcional)"
+ "repNote":"Cuéntanos más (opcional)",
+ "grNewP": "Ponle nombre y elige a tus amigos. Tienen su tabla de la semana y su chat.",
+ "grNeedFr": "Agrega amigos para crear un grupo.",
+ "grBadName": "Elige otro nombre",
+ "tmNewP": "Elige un nombre y arma el escudo. Vas a ser el capitán.",
+ "tmNone": "No estás en un equipo. Crea uno o súmate a otro.",
+ "tmJoined": "¡Ya eres parte del equipo!"
 }
