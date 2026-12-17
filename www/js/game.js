@@ -968,7 +968,7 @@ function dtErrQ(){const f=FMS[Math.floor(Math.random()*FMS.length)],ps=fmPos(f,4
   return {type:"err",f,ps,ok,v}}
 /* niveles del DT: cada nivel es de un solo tipo y van rotando (situación, contra-táctica, encontrá el error).
    La dificultad sube cada 5 niveles. El último nivel es la final: mezcla los tres tipos. */
-const DT_TYPES=["sit","counter","err","read","setp","theory","form"],dtType=lv=>dtI(lv)===DT_ZL-1?"mix":DT_TYPES[dtI(lv)%DT_TYPES.length],dtTier=lv=>Math.min(6,dtZ(lv)+1);
+const DT_TYPES=["sit","counter","read","setp","theory","form"],dtType=lv=>dtI(lv)===DT_ZL-1?"mix":DT_TYPES[dtI(lv)%DT_TYPES.length],dtTier=lv=>Math.min(6,dtZ(lv)+1);
 /* DT por canchas: 20 niveles en cada una, del potrero a la final del mundo; la dificultad sube con la cancha */
 let dtZone=0;const dtZoneOpen=z=>z===0||(save.dt.stars[z*DT_ZL-1]||0)>0;
 function dtPick(type,tier,n){const seen=new Set(save.dtSeen||[]),all=DTS.filter(s=>s.type===type);
@@ -1030,7 +1030,7 @@ function dtCard(c,r){const g=G,q=g.qs[g.i];
   if(c==="ht"&&q.type==="setp"){q.steps.slice(g.sp.length).map(st=>st[1]).filter(z=>!document.querySelector(`.spz[data-v="${z}"].lbon`)).slice(0,r==="b"?1:2).forEach(z=>document.querySelector(`.spz[data-v="${z}"]`)?.classList.add("lbon","hint"));return}
   if(c==="ht"){if(q.type==="setp"||q.type==="form"){const st=q.steps[g.sp.length];if(st)document.querySelector(`.spz[data-v="${st[1]}"]`)?.classList.add("hint");return}if(q.type==="err"){const t=q.ok[0],e=document.querySelector(`.chip[data-v="${t}"]`);if(e)e.classList.add("hint");return}return poll(q.r.map(v=>v===2?1:0),r)}
   if(c==="x2")g.second=true;
-  if(c==="sw"){clearInterval(tick);g.qs[g.i]=q.type==="err"?dtErrQ():(dtPick(q.type,dtTier(g.lv),4).find(s=>!g.qs.includes(s))||dtErrQ());return dtRender()}
+  if(c==="sw"){clearInterval(tick);g.qs[g.i]=q.type==="err"?dtErrQ():(dtPick(q.type,dtTier(g.lv),4).find(s=>!g.qs.includes(s))||q);return dtRender()}
   if(c==="ff"){if(q.type==="err"){shuffle(q.ps.map((_,i)=>i).filter(i=>!q.ok.includes(i))).slice(0,6).forEach(i=>document.querySelector(`.chip[data-v="${i}"]`)?.classList.add("gone"))}
     else if(q.type==="setp"||q.type==="form"){const used=q.steps.map(x=>x[1]),z=q.zones.find(z=>!used.includes(z));document.querySelector(`.spz[data-v="${z}"]`)?.classList.add("gone")}
     else{const k=q.r.indexOf(0),e=document.querySelector(`.ans[data-v="${k}"]`);if(e){e.disabled=true;e.classList.add("gone")}}}}
@@ -1063,7 +1063,7 @@ function dtView(){const open=dtOpen(),st=save.dt.stars;
   let top=`<div class="card dtintro"><div class="ct">${sv("clip",20)}${T("dtT")}</div><p class="mut">${T("dtP")}</p>`;
   if(!open&&!save.dtDemo)top+=`<button class="bigbtn gold" data-act="dtdemo">${T("dtDemoB")}</button><p class="note">${T("dtDemoP")}</p>`;
   else if(!open)top+=`<div class="dtlock">🔒 <div><b>${T("dtLockT")}</b><small>${T("dtLockP")}</small></div></div><div class="row2"><button class="bigbtn" data-act="playnext">${T("dtGoPotrero")}</button>${save.noAds?"":`<button class="bigbtn gold" data-act="shopgo">${T("shopPremium")}</button>`}</div>`;
-  if(D.testTools)top+=`<button class="bigbtn ghost" data-act="dtmodel">🧪 ♟ ⇄ 🔍 ▶ ⚑ 📖 🧩</button>`;
+  if(D.testTools)top+=`<button class="bigbtn ghost" data-act="dtmodel">🧪 ♟ ⇄ ▶ ⚑ 📖 🧩</button>`;
   top+=`</div>`;
   const TI={sit:"♟",counter:"⇄",err:"🔍",read:"▶",setp:"⚑",theory:"📖",form:"🧩",mix:"🏆"},TN={sit:"dtSit",counter:"dtCounter",err:"dtErr",read:"dtRead",setp:"dtSetp",theory:"dtTheory",form:"dtForm"};
   const zi=dtZone,base=zi*DT_ZL;
