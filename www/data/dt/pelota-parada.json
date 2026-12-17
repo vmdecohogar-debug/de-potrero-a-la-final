@@ -90,6 +90,10 @@
    "it": {
     "q": "Calcio d'angolo a favore. Il tuo 2 è il più alto e difendono a zona. Manda ognuno al suo posto.",
     "x": "Contro la zona il più alto attacca il centro dell'area; un altro prende il primo palo e qualcuno aspetta la respinta al limite."
+   },
+   "ar": {
+    "q": "ركنية هجومية. رقم 2 حقك الأطول وهم يدافعون منطقة. ودّ كل لاعب لمكانه.",
+    "x": "ضد دفاع المنطقة، الأطول يهاجم نص الصندوق؛ واحد ثاني ياخذ القائم القريب وواحد ينتظر عند حد الصندوق للمتابعة."
    }
   },
   {
@@ -144,6 +148,10 @@
    "it": {
     "q": "Angolo a favore. Sono altissimi e vincono tutto di testa; il tuo 10 ha un gran piede. Prepara lo schema.",
     "x": "Se vincono tutto di testa, sorprendili corto: il 10 riceve, il 6 porta via la marcatura sul primo palo e il 9 aspetta sul secondo."
+   },
+   "ar": {
+    "q": "ركنية هجومية. هم طوال مرّة ويكسبون كل شي في الهوا؛ رقم 10 حقك عنده لمسة حلوة. رتّب اللعبة.",
+    "x": "إذا يكسبون كل شي في الهوا، فاجئهم بالقصيرة: رقم 10 يستلم، رقم 6 يسحب المراقبين للقائم القريب ورقم 9 ينتظر عند البعيد."
    }
   },
   {
@@ -198,6 +206,10 @@
    "it": {
     "q": "Angolo a favore. Marcano a uomo e il loro miglior colpitore di testa copre il primo palo. Posiziona i giocatori.",
     "x": "Se il primo palo è chiuso, si va sul secondo: il 9 attacca lì, il 2 lotta al centro e l'8 copre la respinta."
+   },
+   "ar": {
+    "q": "ركنية هجومية. يراقبون لصيق وأحسن واحد عندهم بالرأس يحرس القائم القريب. وزّع لاعبيك.",
+    "x": "إذا القريب مغطّى، روح للبعيد: رقم 9 يهاجمه، رقم 2 يقاتل في النص ورقم 8 يغطي المتابعة."
    }
   },
   {
@@ -252,6 +264,10 @@
    "it": {
     "q": "Punizione appena fuori area. Il tuo 10 calcia benissimo. Prepara lo schema.",
     "x": "Calcia chi tira meglio; un altro finta per far esitare barriera e portiere, e il 9 aspetta la respinta."
+   },
+   "ar": {
+    "q": "ضربة حرة قدّام الصندوق على طول. رقم 10 حقك يسددها بشكل رهيب. رتّب اللعبة.",
+    "x": "أحسن مسدد عندك يضربها؛ واحد ثاني يسوي ركضة وهمية يربك الحائط والحارس، ورقم 9 ينتظر المتابعة."
    }
   },
   {
@@ -306,6 +322,10 @@
    "it": {
     "q": "Punizione vicino alla bandierina. I loro centrali sono bassi. Posiziona i giocatori.",
     "x": "Con centrali bassi il cross va al centro per il 2 e sul secondo palo per il 6; il 5 resta fuori per le respinte."
+   },
+   "ar": {
+    "q": "ضربة حرة قريب من الراية الركنية. قلوب دفاعهم قصار. وزّع لاعبيك.",
+    "x": "مع قلوب دفاع قصار، العرضية للنص لرقم 2 وللقائم البعيد لرقم 6؛ رقم 5 يبقى برا للكورات المشتتة."
    }
   },
   {
@@ -360,6 +380,10 @@
    "it": {
     "q": "Angolo all'ultimo minuto, perdi 0-1. I più alti sono il 9, il 4 e il 2 (il più alto). Manda ognuno.",
     "x": "Per coprire tutta la porta: uno per palo e il più alto sul dischetto, dove cadono quasi tutti i cross."
+   },
+   "ar": {
+    "q": "ركنية في آخر دقيقة وأنتم متأخرين 0-1. أطول لاعبينك 9 و4 و2 (الأطول). ودّ كل واحد.",
+    "x": "عشان تغطي المرمى كله، واحد عند كل قائم والأطول عند نقطة الجزاء، هناك تنزل أغلب العرضيات."
    }
   },
   {
@@ -414,6 +438,10 @@
    "it": {
     "q": "Corner a favore. Il tuo 6 è il migliore di testa, il 7 è rapidissimo ad anticipare e l'8 calcia bene da fuori.",
     "x": "Il migliore di testa attacca il dischetto, il più rapido prende il primo palo e chi calcia bene aspetta al limite."
+   },
+   "ar": {
+    "q": "ركنية هجومية. رقم 6 حقك أحسن واحد بالرأس، رقم 7 سريع مرّة يسبق، ورقم 8 يسدد زين من بعيد.",
+    "x": "أحسن رأسي يهاجم نقطة الجزاء، السريع يكسب القائم القريب، والمسدد من بعيد ينتظر عند حد الصندوق."
    }
   },
   {
@@ -468,6 +496,10 @@
    "it": {
     "q": "Punizione dal limite. L'11 calcia benissimo, il 7 è rapido per la finta e il 9 segue sempre l'azione.",
     "x": "Uno finta per spostare barriera e portiere, il miglior tiratore calcia e il 9 segue per la respinta."
+   },
+   "ar": {
+    "q": "ضربة حرة على حد الصندوق. رقم 11 حقك يسددها بشكل رهيب، رقم 7 سريع في التمويه، ورقم 9 دايم يتابع.",
+    "x": "لاعب يموّه عشان يحرك الحائط والحارس، أحسن مسدد يسدد، ورقم 9 يتابع للكورة المرتدة."
    }
   },
   {
@@ -522,6 +554,10 @@
    "it": {
     "q": "Corner a favore. Gli avversari mettono tutti i lunghi in area. L'8 è molto tecnico, il 5 è il migliore di testa e il 9 arriva bene sul secondo palo.",
     "x": "Contro un'area piena di lunghi conviene giocarlo corto col tecnico per cambiare l'angolo del cross."
+   },
+   "ar": {
+    "q": "ركنية هجومية. معبّين الصندوق بكل طوالهم. رقم 8 حقك مهاري مرّة، رقم 5 أحسن رأسي، ورقم 9 يوصل زين للقائم البعيد.",
+    "x": "ضد صندوق مليان مدافعين طوال، العبها قصيرة مع لاعبك المهاري عشان تغيّر زاوية العرضية."
    }
   },
   {
@@ -576,6 +612,10 @@
    "it": {
     "q": "Punizione centrale. Il 10 batte, il 4 è grosso e lo vuoi dentro la barriera avversaria per coprire la visuale al portiere, e il 9 aspetta la respinta.",
     "x": "Un tuo giocatore nella barriera copre la visuale al portiere; il tiratore calcia e il 9 segue."
+   },
+   "ar": {
+    "q": "ضربة حرة في النص. رقم 10 يسددها، رقم 4 ضخم وتبيه داخل حائطهم يسد نظر الحارس، ورقم 9 ينتظر المتابعة.",
+    "x": "لاعب منكم داخل حائطهم يسد نظر الحارس؛ المسدد يسدد ورقم 9 يتابع."
    }
   },
   {
@@ -630,6 +670,10 @@
    "it": {
     "q": "Punizione vicino alla fascia. Il 2 è il più alto, l'11 è rapido sul primo palo e il 5 resta fuori per la respinta.",
     "x": "Sul cross laterale il più alto va sul dischetto, il rapido sul primo palo e uno aspetta la respinta al limite."
+   },
+   "ar": {
+    "q": "ضربة حرة قريب من خط التماس. رقم 2 حقك الأطول، رقم 11 سريع يهاجم القائم القريب، ورقم 5 يبقى برا للكورة المشتتة.",
+    "x": "في العرضية من الطرف، الأطول لنقطة الجزاء، السريع للقائم القريب، وواحد ينتظر عند حد الصندوق للمشتتة."
    }
   },
   {
@@ -684,6 +728,10 @@
    "it": {
     "q": "Corner a favore. Il portiere avversario esce male sul secondo palo. Il 4 è il più alto, il 9 è rapido e il 10 calcia bene da fuori.",
     "x": "Se il portiere soffre i cross lunghi, manda il più alto sul secondo palo; il rapido porta via le marcature sul primo."
+   },
+   "ar": {
+    "q": "ركنية هجومية. حارسهم ضعيف في الكورات عند القائم البعيد. رقم 4 حقك الأطول، رقم 9 سريع، ورقم 10 يسدد زين من برا.",
+    "x": "إذا الحارس يعاني مع العرضيات الطويلة، ودّ الأطول للقائم البعيد؛ السريع يسحب المراقبين للقريب."
    }
   },
   {
@@ -738,6 +786,10 @@
    "it": {
     "q": "Punizione dalla lunetta. Il 10 è mancino e il 7 destro: il 10 finta e calcia il 7. L'8 si infila nella barriera.",
     "x": "Con due tiratori di piede diverso uno finta e l'altro calcia: il portiere non capisce da che parte andrà."
+   },
+   "ar": {
+    "q": "ضربة حرة عند القوس. رقم 10 أعسر ورقم 7 يمين: رقم 10 يعدّي فوقها ورقم 7 يسدد. رقم 8 يدخل حائطهم.",
+    "x": "مع مسددين برجلين مختلفة، واحد يموّه والثاني يسدد: الحارس ما يقدر يقرا وين بتروح."
    }
   },
   {
@@ -792,6 +844,10 @@
    "it": {
     "q": "Corner a favore. Gli avversari difendono a zona e non lasciano nessuno vicino alla bandierina. Il 7 è molto tecnico, il 2 il più alto e il 9 anticipa bene.",
     "x": "Se nessuno esce sul corner, giocarlo corto ti dà vantaggio: crossi da un angolo migliore con la difesa disordinata."
+   },
+   "ar": {
+    "q": "ركنية هجومية. يدافعون منطقة وما يخلون أحد قريب من الراية. رقم 7 حقك مهاري مرّة، رقم 2 الأطول ورقم 9 يقرا اللعب زين.",
+    "x": "إذا ما أحد يغطي الركنية، القصيرة تعطيك أفضلية: تعرّض من زاوية أحسن والدفاع مو مرتب."
    }
   },
   {
@@ -846,6 +902,10 @@
    "it": {
     "q": "Ultimo minuto, sotto 0-1, corner a favore: sale il tuo portiere 1, altissimo. Il 4 arriva bene sul secondo palo e il 9 anticipa sul primo.",
     "x": "Con il portiere su, mettilo sul dischetto: è lì che cadono più palloni e dove la sua altezza pesa di più."
+   },
+   "ar": {
+    "q": "آخر دقيقة، متأخرين 0-1، ركنية هجومية: حارسك الضخم رقم 1 طلع. رقم 4 يوصل زين للقائم البعيد ورقم 9 يسبق عند القريب.",
+    "x": "والحارس فوق، حطه عند نقطة الجزاء: أغلب الكورات تنزل هناك وطوله يفرق أكثر."
    }
   },
   {
@@ -900,6 +960,10 @@
    "it": {
     "q": "Punizione centrale all'ultimo minuto. L'11 è rapido per la finta, il 5 è forte per entrare in barriera e il 10 è il tiratore.",
     "x": "La finta sposta il portiere, l'uomo in barriera gli copre la visuale e il miglior tiratore conclude."
+   },
+   "ar": {
+    "q": "ضربة حرة في النص في آخر دقيقة. رقم 11 سريع يعدّي فوقها، رقم 5 قوي يدخل الحائط، ورقم 10 هو المسدد.",
+    "x": "التمويه يحرك الحارس، اللي في الحائط يسد نظره، وأحسن مسدد عندك يخلّص."
    }
   },
   {
@@ -954,6 +1018,10 @@
    "it": {
     "q": "Punizione laterale: gli avversari tengono la linea alta al limite. Il 6 è il più alto, il 3 attacca il secondo palo e l'8 arriva da dietro.",
     "x": "Contro una linea alta chi arriva da dietro è lanciato: l'8 parte dal limite, il più alto al centro e il 3 sul secondo palo."
+   },
+   "ar": {
+    "q": "ضربة حرة من الطرف: خطهم عالي عند حد الصندوق. رقم 6 الأطول، رقم 3 يهاجم القائم البعيد، ورقم 8 يجي من ورا.",
+    "x": "ضد الخط العالي، اللي يجون متأخرين يوصلون بأقصى سرعة: رقم 8 يبدأ من حد الصندوق، الأطول للنص ورقم 3 للبعيد."
    }
   },
   {
@@ -1008,6 +1076,10 @@
    "it": {
     "q": "Corner a favore. Marcature a uomo e un portiere altissimo che domina il centro. Vai a rientrare sul primo palo: il 9 è il più rapido a spizzare, il 4 la spinge dentro sul secondo e il 6 resta fuori.",
     "x": "Se il portiere domina il dischetto meglio una palla veloce sul primo palo da spizzare: chi è sul secondo la mette dentro."
+   },
+   "ar": {
+    "q": "ركنية هجومية. يراقبون لصيق وحارسهم طويل مرّة ومسيطر على النص. تلعبها داخلة للقائم القريب: رقم 9 أسرع واحد يحوّلها، رقم 4 يكمّلها عند البعيد، ورقم 6 يبقى برا.",
+    "x": "إذا الحارس مسيطر على نقطة الجزاء، الكورة السريعة للقريب مع تحويلة أحسن: اللي عند البعيد يكمّلها."
    }
   }
  ]

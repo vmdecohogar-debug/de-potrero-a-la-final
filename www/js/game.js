@@ -13,22 +13,34 @@ let save=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)save={...save,...s};
   else{const o=JSON.parse(localStorage.getItem(OLDKEY));if(o){["stars","coins","streak","lastDaily","played","noAds","weekStars","week"].forEach(k=>{if(o[k]!==undefined)save[k]=o[k]});if(o.me&&o.me.name&&o.me.name!=="Vos")save.name=o.me.name}}}catch(e){}
 save.a11y={...DEF.a11y,...save.a11y};save.eq={...DEF.eq,...save.eq};if(!Array.isArray(save.inv))save.inv=DEF.inv.slice();save.st={...DEF.st,...save.st};
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
+/* t: cuándo cambió el guardado; con Google, el cambio se sube a la nube a los pocos segundos */
+let cloudTm=null;const saveT0=save.t||0; // el guardado como estaba al abrir, antes de cualquier cambio
+const persist=()=>{save.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}if(save.gAcc&&window.Duel){clearTimeout(cloudTm);cloudTm=setTimeout(cloudPush,8000)}};
 /* idiomas: textos en data/lang/<idioma>.json; preguntas por ID con todas las traducciones adentro.
    Español: voseo para AR/UY/PY, tuteo (es-tu) para el resto, y jerga por país (slang.es.json). */
-const LANGS=[["es","Español","🇪🇸"],["en","English","🇬🇧"],["de","Deutsch","🇩🇪"],["fr","Français","🇫🇷"],["it","Italiano","🇮🇹"]];
+const LANGS=[["es","Español","🇪🇸"],["en","English","🇬🇧"],["de","Deutsch","🇩🇪"],["fr","Français","🇫🇷"],["it","Italiano","🇮🇹"],["ar","العربية","🇸🇦"]];
+/* Árabe: la interfaz habla en dialecto del Golfo (base saudí en ar.json) y slang.ar.json lo ajusta para Catar y Emiratos.
+   Preguntas y datos en árabe estándar, como en los programas de preguntas de la región. Pantalla de derecha a izquierda. */
+const GULF=["QA","SA","AE"];
 const VOSEO=["AR","UY","PY"];
 const fresh=!localStorage.getItem(KEY);
-if(fresh){const nl=(navigator.language||"es").slice(0,2).toLowerCase();if(LANGS.some(x=>x[0]===nl))save.lang=nl;for(const l of [...(navigator.languages||[]),navigator.language||""]){const m=/[-_]([A-Za-z]{2})$/.exec(l),c=m&&m[1].toUpperCase();if(c&&"AR UY CL PY MX CO PE EC BO VE ES US BR DE FR IT GB".split(" ").includes(c)){save.country=c;break}}}
+if(fresh){const nl=(navigator.language||"es").slice(0,2).toLowerCase();if(LANGS.some(x=>x[0]===nl))save.lang=nl;for(const l of [...(navigator.languages||[]),navigator.language||""]){const m=/[-_]([A-Za-z]{2})$/.exec(l),c=m&&m[1].toUpperCase();if(c&&"AR UY CL PY MX CO PE EC BO VE ES US BR DE FR IT GB QA SA AE".split(" ").includes(c)){save.country=c;break}}}
 if(!LANGS.some(x=>x[0]===save.lang))save.lang="es";
 const LG=save.lang;
 const deepMerge=(a,b)=>{const o=Array.isArray(a)?a.slice():{...a};for(const[k,v]of Object.entries(b||{}))o[k]=(v&&typeof v==="object"&&!Array.isArray(v)&&a&&typeof a[k]==="object")?deepMerge(a[k],v):v;return o};
 let L=await getJSON("data/lang/es.json");
 if(LG!=="es")L=deepMerge(L,await getJSON(`data/lang/${LG}.json`).catch(()=>({})));
-const ctry=()=>save.country||"AR";
+const ctry=()=>save.country||(LG==="ar"?"SA":"AR");
+const RTL=LG==="ar";document.documentElement.lang=LG;document.documentElement.dir=RTL?"rtl":"ltr";
+/* números como se usan en cada país: Arabia y Catar con cifras arábigas orientales (١٢٣), Emiratos con 123 */
+const LOC=LG==="ar"?"ar-"+(GULF.includes(ctry())?ctry():"SA"):"es-AR";
+const EDIG=LG==="ar"&&new Intl.NumberFormat(LOC).resolvedOptions().numberingSystem==="arab";
+const toE=t=>t.replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+if(EDIG){const fix=n=>{if(n.nodeType===3){const p=n.parentNode&&n.parentNode.nodeName;if(p!=="SCRIPT"&&p!=="STYLE"&&/[0-9]/.test(n.nodeValue))n.nodeValue=toE(n.nodeValue)}else if(n.nodeType===1&&n.nodeName!=="SCRIPT"&&n.nodeName!=="STYLE")n.childNodes.forEach(fix)};
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")fix(m.target);else m.addedNodes.forEach(fix)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})}
 let SL=null;
 if(LG==="es"&&!VOSEO.includes(ctry())){L=deepMerge(L,await getJSON("data/lang/es-tu.json").catch(()=>({})))}
-if(LG==="es"){const all=await getJSON("data/lang/slang.es.json").catch(()=>({}));const m=all[ctry()];
+if(LG==="es"||LG==="ar"){const all=await getJSON(`data/lang/slang.${LG}.json`).catch(()=>({}));const m=all[ctry()];
   if(m&&Object.keys(m).length){const keys=Object.keys(m).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));SL={re:new RegExp("(?<![\\p{L}])("+keys.join("|")+")(?![\\p{L}])","gu"),m}}}
 const sl=s=>SL&&typeof s==="string"?s.replace(SL.re,w=>SL.m[w]??w):s;
 const slDeep=v=>typeof v==="string"?sl(v):Array.isArray(v)?v.map(slDeep):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,slDeep(x)])):v;
@@ -37,13 +49,15 @@ const T=(k,v)=>{let s=L[k]??k;if(v)for(const[a,b]of Object.entries(v))s=String(s
 const FACTS=slDeep(await getJSON(`data/facts.${LG}.json`).catch(()=>getJSON("data/facts.es.json")));
 const toQ=x=>{const tr=x[LG]||x.es;return {q:sl(tr.q),o:tr.o.map(sl),c:x.c,t:(L.topics&&L.topics[x.t])||x.t,id:x.id,d:x.d||1}};
 const GENERAL=(await getJSON("data/questions/general.json")).filter(x=>x[LG]||LG==="es").map(toQ);
-const LOCAL_AR=(LG==="es"&&ctry()==="AR")?(await getJSON("data/questions/local.AR.es.json")).map(x=>({...x,d:x.d||1})):[];
+/* preguntas propias del país: Argentina en español; Catar, Arabia y Emiratos en árabe */
+const LOCALQ=["AR.es","QA.ar","SA.ar","AE.ar"],lk=ctry()+"."+LG;
+const LOCAL_AR=LOCALQ.includes(lk)?(await getJSON(`data/questions/local.${lk}.json`).catch(()=>[])).map(x=>({...x,q:sl(x.q),o:x.o.map(sl),d:x.d||1})):[];
 const QBYID=Object.fromEntries(GENERAL.map(q=>[q.id,q]));
 if(L.zones)D.zones=D.zones.map((z,i)=>({...z,...(L.zones[i]||{})}));
 if(SL)D.zones=D.zones.map(z=>{const o={...z};for(const k of ["name","sub","rivals","prize"])if(o[k]!=null)o[k]=slDeep(o[k]);return o});
 const ZS=D.zones,ZLEN=ZS.map(z=>z.levels||20),ZST=ZLEN.map((_,i)=>ZLEN.slice(0,i).reduce((a,b)=>a+b,0)),NLV=ZLEN.reduce((a,b)=>a+b,0);
 /* potrero según el país: imágenes de Leonardo para España, Alemania, Francia, Italia y Reino Unido */
-{const PC={ES:"es",DE:"de",FR:"fr",IT:"it",GB:"gb"}[ctry()];if(PC)ZS[0]={...ZS[0],background:`img/potreros/${PC}.webp`}}
+{const PC={ES:"es",DE:"de",FR:"fr",IT:"it",GB:"gb",QA:"golfo",SA:"golfo",AE:"golfo"}[ctry()];if(PC)ZS[0]={...ZS[0],background:`img/potreros/${PC}.webp`}}
 const zOf=lv=>{let i=0;while(i<ZS.length-1&&lv>=ZST[i+1])i++;return i},iZ=lv=>lv-ZST[zOf(lv)],isFin=lv=>iZ(lv)===ZLEN[zOf(lv)]-1;
 /* migración: el potrero pasó de 20 a 12 niveles (12-15). Se reubican las estrellas guardadas. */
 if(!save.lay&&Object.keys(save.stars||{}).length){const o=save.stars,n={};for(const[k,v]of Object.entries(o)){const lv=+k,z=Math.floor(lv/20),i=lv%20;
@@ -53,9 +67,9 @@ const ONLINE=await getJSON("data/online.json").catch(()=>({enabled:false}));
 window.AD_AGE=save.byear?new Date().getFullYear()-save.byear:0;if(window.NativeAds)NativeAds.init();
 const CAP=window.Capacitor&&Capacitor.Plugins||{};
 /* países: los que tienen preguntas propias van primero */
-const COUNTRIES0=[["AR","Argentina","🇦🇷",1],["UY","Uruguay","🇺🇾"],["CL","Chile","🇨🇱"],["PY","Paraguay","🇵🇾"],["MX","México","🇲🇽"],["CO","Colombia","🇨🇴"],["PE","Perú","🇵🇪"],["EC","Ecuador","🇪🇨"],["BO","Bolivia","🇧🇴"],["VE","Venezuela","🇻🇪"],["ES","España","🇪🇸"],["US","Estados Unidos","🇺🇸"],["BR","Brasil","🇧🇷"],["DE","Alemania","🇩🇪"],["FR","Francia","🇫🇷"],["IT","Italia","🇮🇹"],["GB","Reino Unido","🇬🇧"],["XX","Otro país","🌎"]];
+const COUNTRIES0=[["AR","Argentina","🇦🇷",1],["UY","Uruguay","🇺🇾"],["CL","Chile","🇨🇱"],["PY","Paraguay","🇵🇾"],["MX","México","🇲🇽"],["CO","Colombia","🇨🇴"],["PE","Perú","🇵🇪"],["EC","Ecuador","🇪🇨"],["BO","Bolivia","🇧🇴"],["VE","Venezuela","🇻🇪"],["ES","España","🇪🇸"],["US","Estados Unidos","🇺🇸"],["BR","Brasil","🇧🇷"],["DE","Alemania","🇩🇪"],["FR","Francia","🇫🇷"],["IT","Italia","🇮🇹"],["GB","Reino Unido","🇬🇧"],["QA","Catar","🇶🇦",1],["SA","Arabia Saudita","🇸🇦",1],["AE","Emiratos Árabes Unidos","🇦🇪",1],["XX","Otro país","🌎"]];
 const COUNTRIES=COUNTRIES0.map(([k,n,f,x])=>[k,(L.countries&&L.countries[k])||n,f,x]);
-const detectCountry=()=>{const ls=[...(navigator.languages||[]),navigator.language||""];for(const l of ls){const m=/[-_]([A-Za-z]{2})$/.exec(l);if(m){const c=m[1].toUpperCase();if(COUNTRIES.some(x=>x[0]===c))return c}}return "AR"};
+const detectCountry=()=>{const ls=[...(navigator.languages||[]),navigator.language||""];for(const l of ls){const m=/[-_]([A-Za-z]{2})$/.exec(l);if(m){const c=m[1].toUpperCase();if(COUNTRIES.some(x=>x[0]===c))return c}}return LG==="ar"?"SA":"AR"};
 const cname=c=>(COUNTRIES.find(x=>x[0]===c)||COUNTRIES[COUNTRIES.length-1]);
 function relaunch(){const u=location.pathname+"?rapido"+(location.hash||"");location.replace(u)}
 /* ===== utilidades ===== */
@@ -144,7 +158,7 @@ const sv=(k,w=24)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}">${SV[k]}
 let tab="inicio",G=null,tick=null,busy=false,mapZone=zOf(curLevel());
 function topbar(){const lv=curLevel(),z=ZS[zOf(lv)];regen();
   return `<header class="top"><div class="av kit">${esc((save.name||"?").slice(0,2).toUpperCase())}</div><div class="who"><b>${esc(save.name||"")}</b><small>${T("levelT",{n:lv+1})} · ${esc(zShort(z))}</small></div>
-  <span class="chip gold" data-k="c">${IC("moneda")}<span>${save.coins.toLocaleString("es-AR")}</span></span><span class="chip" data-k="l">${IC("corazon")}<span>${save.lives}</span></span>
+  <span class="chip gold" data-k="c">${IC("moneda")}<span>${save.coins.toLocaleString(LOC)}</span></span><span class="chip" data-k="l">${IC("corazon")}<span>${save.lives}</span></span>
   <button class="gear" data-tab="perfil" aria-label="${T("profile")}">⚙</button></header>`}
 function nav(){return `<nav class="nav">${[["inicio","home","navHome"],["cancha","pitch","navMap"],["dt","clip","navDT"],["sedes","cup","navSedes"],["desafios","swords","navChallenges"],["tienda","bag","navShop"],["perfil","user","navProfile"]]
   .map(([k,i,l])=>`<button class="ni" data-tab="${k}" aria-pressed="${tab===k}">${sv(i)}<span>${T(l)}</span></button>`).join("")}</nav>`}
@@ -161,10 +175,10 @@ function intro(){const r=rng(7),order=shuffle(VMB,r);let last=0;
   el.addEventListener("click",end);setTimeout(end,save.a11y.calm?900:(g0+1.6)*1000)}
 /* portada "Tocá para jugar" (Tactix11): a la izquierda el potrero del país, a la derecha el estadio, con el corte diagonal dorado y el escudo en el centro.
    Argentina, Latinoamérica y el resto usan su propio potrero (img/portadas/ar.webp). */
-const PORTADA={ES:"es",DE:"de",FR:"fr",IT:"it",GB:"gb"};
+const PORTADA={ES:"es",DE:"de",FR:"fr",IT:"it",GB:"gb",QA:"golfo",SA:"golfo",AE:"golfo"};
 function titleScreen(){const pc=PORTADA[ctry()],left=`img/portadas/${pc||"ar"}.webp`,el=document.createElement("div");el.className="title tx";
   el.innerHTML=`<div class="tbg"><i class="pa" style="background-image:url(${left})"></i><i class="pb" style="background-image:url(img/portadas/estadio.webp)"></i><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="42" y1="0" x2="58" y2="100" stroke="#FFD600" stroke-width=".9" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg></div>
-  <img class="tlogo" src="img/logo-tactix11.webp" alt="Tactix11"><div class="tsub">${esc(T("tagline"))}</div><div class="tap">${T("tapToPlay")}</div>`;
+  <img class="tlogo" src="img/logo-tactix11${LG==="ar"?"-ar":""}.webp" onerror="this.onerror=null;this.src='img/logo-tactix11.webp'" alt="Tactix11"><div class="tsub">${esc(T("tagline"))}</div><div class="tap">${T("tapToPlay")}</div>`;
   document.body.appendChild(el);el.addEventListener("click",()=>{ac();sfx("whistle");el.remove();if(!save.onb)onboarding(save.onbStep||0);else render()})}
 
 /* ===== bienvenida: idioma, país, accesibilidad y nombre ===== */
@@ -196,7 +210,7 @@ function render(){clearInterval(tick);G=null;busy=false;if(save.week!==weekKey()
   else if(tab==="tienda")body=shop();
   else body=profile();
   $("#app").innerHTML=`<main class="scr ${tab==="inicio"?"home":tab==="cancha"?"mapv":tab==="sedes"?"sedes":""}">${body}</main>${nav()}`;scrollTo(0,0);if(tab==="sedes")sedeInit();
-  if(tab==="desafios"&&ONLINE.enabled)loadDuel();
+  if(tab==="desafios"&&ONLINE.enabled)loadDuel().catch(()=>{});
   if(tab==="inicio"&&save.onb&&save.byear)setTimeout(()=>{if(tab!=="inicio"||G||document.querySelector(".veil,.penov,.loader"))return;if(save.welcome){save.welcome=false;persist();return modal(`<h2>${T("welcomePackT")}</h2><p>${T("welcomePackP")}</p><button class="bigbtn gold" data-act="pack">${T("packOpen")}</button>`)}if(save.ballDay!==today)dailyBalls()},500);
   if(tab==="cancha"){const c=document.querySelector(".nd.cur");if(c)c.scrollIntoView({block:"center"})}}
 function home(){const lv=curLevel(),zi=zOf(lv),z=ZS[zi],ZL=ZLEN[zi],inZ=iZ(lv),fin=inZ===ZL-1,done=save.lastDaily===today;
@@ -238,11 +252,37 @@ function challenges(){const done=save.lastDaily===today,c=cname(save.country||"A
   <button class="bigbtn gold" data-act="daily" ${done?"disabled":""}>${done?T("dailyDoneB")+" · "+untilMidnight():T("dailyPlay")}</button></div>
   <div class="sect">${T("cupsT")}</div>${cupsBox()}
   <div class="sect">${T("duels")}</div><div id="duelbox">${duelBox()}</div>${ONLINE.enabled?`<div class="sect">${T("tFriendsT")}</div><div id="tbox">${tBox()}</div><div class="sect">${T("frT")}</div><div id="frbox">${frBox()}</div><div class="sect">${T("grT")}</div><div id="grbox">${grBox()}</div><div class="sect">${T("tmT")}</div><div id="tmbox">${tmBox()}</div>`:""}
-  <div class="sect">${T("rankCountry",{c:c[2]+" "+c[1]})}</div><div class="list"><div class="offer">${IC("trofeo")}<div><b>${esc(save.name)}</b><small>${T("rankWeek")}</small></div><b style="margin-left:auto;font-size:22px">${save.weekStars}</b></div>
-  <div class="offer">${IC("estrella")}<div><b>${T("rankTotal")}</b></div><b style="margin-left:auto;font-size:22px">${totalStars()}</b></div></div><p class="note">${T("rankSoon")}</p>`}
-function loadDuel(){if(window.Duel||duelLoading)return;duelLoading=true;const sc=document.createElement("script");sc.src="js/duel.js";
-  sc.onload=()=>{Duel.init(ONLINE.firebase).then(()=>{online=true;Duel.saveProfile({nick:save.name,cm:chatMode()});Duel.watchMine(list=>{duels=list;if(CHAT)chatSeenUpd();socialRefresh()});repFlush();if(new URLSearchParams(location.search).has("denuncias"))setTimeout(admOpen,800);socialInit();registerPush();smpLoad();Duel.watchInvites(liveInvited);
-    const dl=new URLSearchParams(location.search).get("duelo");if(dl)Duel.join(dl,save.name).then(()=>Duel.get(dl)).then(d=>{if(d&&Duel.myTurn(d))turnPlay(d,false)}).catch(()=>{})}).catch(()=>{})};document.head.appendChild(sc)}
+  <div class="sect">${T("rankCountry",{c:c[2]+" "+c[1]})}</div><div class="list"><div class="offer">${IC("trofeo")}<div><b>${esc(save.name)}</b><small>${T("rankWeek")}</small></div><b style="margin-inline-start:auto;font-size:22px">${save.weekStars}</b></div>
+  <div class="offer">${IC("estrella")}<div><b>${T("rankTotal")}</b></div><b style="margin-inline-start:auto;font-size:22px">${totalStars()}</b></div></div><p class="note">${T("rankSoon")}</p>`}
+let duelP=null;
+function loadDuel(){if(duelP)return duelP;duelLoading=true;return duelP=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="js/duel.js";sc.onerror=rej;
+  sc.onload=()=>{Duel.init(ONLINE.firebase).then(()=>{online=true;res();cloudStart();Duel.saveProfile({nick:save.name,cm:chatMode()});Duel.watchMine(list=>{duels=list;if(CHAT)chatSeenUpd();socialRefresh()});repFlush();if(new URLSearchParams(location.search).has("denuncias"))setTimeout(admOpen,800);socialInit();registerPush();smpLoad();Duel.watchInvites(liveInvited);
+    const dl=new URLSearchParams(location.search).get("duelo");if(dl)Duel.join(dl,save.name).then(()=>Duel.get(dl)).then(d=>{if(d&&Duel.myTurn(d))turnPlay(d,false)}).catch(()=>{})}).catch(rej)};document.head.appendChild(sc)})}
+
+/* ===== progreso guardado con Google (src/duel.js: google, cloudLoad, cloudSave) =====
+   Al abrir: si la nube tiene un guardado más nuevo (se jugó en otro celular), se trae; si no, se sube el de acá. */
+function cloudPush(){clearTimeout(cloudTm);cloudTm=null;if(save.gAcc&&window.Duel&&online)Duel.cloudSave(JSON.stringify(save),save.t||Date.now()).catch(()=>{})}
+function cloudStart(){const a=Duel.account();if(!a){if(save.gAcc){delete save.gAcc;persist()}return}
+  if(!save.gAcc||save.gAcc.email!==a.email){save.gAcc={email:a.email};try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
+  Duel.cloudLoad().then(c=>{if(c&&c.d&&c.t>saveT0+2000)useCloud(c);else cloudPush()}).catch(()=>{})}
+function useCloud(c){try{const o=JSON.parse(c.d);o.t=c.t;o.gAcc=save.gAcc;localStorage.setItem(KEY,JSON.stringify(o));sessionStorage.setItem("gSynced","1")}catch(e){return}location.reload()}
+const gSum=o=>T("gSum",{s:Object.values(o.stars||{}).reduce((a,b)=>a+b,0),c:o.coins||0});
+let gPend=null;
+async function googleGo(){
+  try{await Promise.race([loadDuel(),new Promise((_,r)=>setTimeout(()=>r(new Error("offline")),20000))]);
+    const r=await Duel.google();save.gAcc={email:r.email};
+    // esa cuenta ya tenía progreso (otro celular): se elige con cuál seguir
+    const c=r.switched?await Duel.cloudLoad():null;let o=null;try{o=c&&c.d&&JSON.parse(c.d)}catch(e){}
+    if(o){gPend=c;return modal(`<h2>${T("gPickT")}</h2><p>${T("gPickP",{a:gSum(o),b:gSum(save)})}</p><button class="bigbtn gold" data-act="gcloud">${T("gUseCloud")}</button><button class="bigbtn ghost" data-act="glocal">${T("gUseLocal")}</button>`)}
+    if(r.switched)return gKeep()
+    persist();cloudPush();sfx("coin");banner(T("gDone"));render()}
+  catch(e){if(/cancel|closed-by-user|12501/i.test(String(e&&(e.code||e.message)||"")))return;console.warn("google",e);banner(T("gErr"),"small bad")}}
+/* se sigue con el progreso de este celular en la cuenta de Google a la que se entró (otro uid: se recarga) */
+async function gKeep(){persist();clearTimeout(cloudTm);cloudTm=null;await Duel.cloudSave(JSON.stringify(save),save.t).catch(()=>{});banner(T("gDone"));setTimeout(()=>location.reload(),900)}
+function googleRow(){const ic=`<span class="fl">☁</span>`;
+  if(!ONLINE.enabled)return `<button class="opt" disabled>${ic}<div>${T("saveGoogle")}<small>${T("saveGoogleD")}</small></div><span class="pill">${T("soon")}</span></button>`;
+  if(save.gAcc)return `<div class="opt" aria-pressed="true">${ic}<div>${T("gOn")}<small>${esc(save.gAcc.email||"")}</small></div><span class="pill">✓</span></div>`;
+  return `<button class="opt" data-act="google">${ic}<div>${T("saveGoogle")}<small>${T("saveGoogleD")}</small></div></button>`}
 function registerPush(){const PN=CAP.PushNotifications;if(!PN)return;PN.addListener("registration",t=>Duel.saveToken(t.value,"android"));
   PN.addListener("pushNotificationActionPerformed",()=>{tab="desafios";render()});PN.requestPermissions().then(r=>{if(r.receive==="granted")PN.register()})}
 function duelBox(){if(!ONLINE.enabled)return `<div class="card" style="margin-top:10px"><div class="ct" style="color:var(--green)">${sv("swords",18)}${T("duels")}</div><p class="mut" style="margin-top:8px;font-size:14px">${T("duelsSoon")}</p></div>`;
@@ -314,7 +354,7 @@ function qRepOk(){const s=RQSEL;if(!s||s.why==null)return;const x=s.x,id=rqId(x)
   repSend({ty:"q",ref:id,qt:rqText(x).slice(0,400),ok:rqAns(x).slice(0,150),opts:(x.q.o||[]).slice(0,4).map(o=>String(o).slice(0,150)),why:s.why,nt,lg:LG,md:(RQ.g&&RQ.g.mode)||""})}
 /* las denuncias quedan en el teléfono hasta que se pueden subir (sin internet se mandan después) */
 function repSend(r){save.repQ=(save.repQ||[]).concat([r]).slice(-30);persist();banner(T("repThanks"),"small good");
-  if(online)repFlush();else if(ONLINE.enabled)loadDuel()}
+  if(online)repFlush();else if(ONLINE.enabled)loadDuel().catch(()=>{})}
 function repFlush(){if(!online||!window.Duel||!Duel.report||repFlush.busy)return;const q=(save.repQ||[]).slice();if(!q.length)return;repFlush.busy=true;
   (async()=>{for(const r of q){try{await Duel.report(r)}catch(e){if(!String(e.code||e.message).includes("permission"))break}save.repQ=(save.repQ||[]).filter(x=>x!==r&&JSON.stringify(x)!==JSON.stringify(r));persist()}})().finally(()=>{repFlush.busy=false})}
 
@@ -517,7 +557,7 @@ function tDone(g,quit){G=null;clearInterval(tick);const ms=Date.now()-g.t0+(quit
 const SEDES=[["potrero",0,50],["uruguay",1930,100],["brasil",1950,250],["inglaterra",1966,500],["argentina",1978,1000],["mexico",1986,1500],["italia",1990,2500],["francia",1998,4000],["japon",2002,6000],["alemania",2006,8000],["catar",2022,12000],["eeuu",2026,20000]];
 const SEDE_HOUSE=.10,sedeDT=i=>i%2===1,sedePrize=(i,n)=>Math.round(SEDES[i][2]*n*(1-SEDE_HOUSE)),sedeAcc=i=>Math.min(.78,.45+i*.03),
   sedeZ=i=>Math.min(ZS.length-1,Math.floor(i/2)),sedeImg=i=>`img/sedes/${SEDES[i][0]}.webp`,sedeName=i=>(L.sedes||[])[i]||SEDES[i][0],
-  sedeTitle=i=>SEDES[i][1]?`${SEDES[i][1]} · ${sedeName(i)}`:sedeName(i),fmtN=n=>n.toLocaleString("es-AR");
+  sedeTitle=i=>SEDES[i][1]?`${SEDES[i][1]} · ${sedeName(i)}`:sedeName(i),fmtN=n=>n.toLocaleString(LOC);
 save.sede=save.sede||{at:0,won:{}};save.sede.won=save.sede.won||{};
 const sedeOpen=i=>i===0||(save.sede.won[i-1]||0)>0;
 const sedeOpp=(name,acc)=>botOpp(name,acc);
@@ -580,7 +620,7 @@ function profile(){const c=cname(save.country||"AR");
   ${framePick()}<div class="sect">${T("profile")}</div><label class="lbin">${T("name")}</label><input class="inp" id="nm" maxlength="14" value="${esc(save.name)}" aria-label="${T("name")}"><label class="lbin">${T("teamName")}</label><input class="inp" id="tm" maxlength="20" value="${esc(save.team||"")}" placeholder="${T("teamPh")}" aria-label="${T("teamName")}" autocomplete="off">
   <div class="list"><button class="opt" data-act="pickcountry"><span class="fl">${c[2]}</span><div>${T("country")}<small>${c[1]}</small></div></button>
   <button class="opt" data-act="picklang"><span class="fl">${(LANGS.find(x=>x[0]===save.lang)||LANGS[0])[2]}</span><div>${T("language")}<small>${(LANGS.find(x=>x[0]===save.lang)||LANGS[0])[1]}</small></div></button>
-  <button class="opt" disabled><span class="fl">☁</span><div>${T("saveGoogle")}<small>${T("saveGoogleD")}</small></div><span class="pill">${T("soon")}</span></button></div>
+  ${googleRow()}</div>
   <div class="sect">${T("chatT")}</div><div class="opts">${[["free","chatFree"],["phrases","chatPhr"],["off","chatOff"]].map(([k,l])=>`<button class="opt" data-act="chatset" data-v="${k}" aria-pressed="${chatMode()===k}" ${k==="free"&&isMinor()?"disabled":""}><div>${T(l)}<small>${T(l+"D")}</small></div></button>`).join("")}</div>${isMinor()?`<p class="note">${T("chatMinor")}</p>`:""}
   <div class="sect">${T("a11y")}</div>${a11yOpts()}${D.testTools?`<button class="bigbtn ghost" data-act="reset" style="margin-top:18px">${T("resetB")}</button>`:""}<p class="note">${T("version")} ${esc(String(D.version||""))}</p>`}
 
@@ -1407,9 +1447,9 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   const a=t.dataset.act,v=t.dataset.v;
   if(a==="lang"){if(save.lang===v)return;save.lang=v;save.onbStep=0;persist();return relaunch()}
   if(a==="setlang"){if(save.lang===v)return closeModal();save.lang=v;persist();return relaunch()}
-  if(a==="country"){onbCountry=v;if(document.querySelector(".onb"))return onboarding(1);const ch=save.country!==v;save.country=v;persist();closeModal();return ch&&save.lang==="es"?relaunch():render()}
+  if(a==="country"){onbCountry=v;if(document.querySelector(".onb"))return onboarding(1);const ch=save.country!==v;save.country=v;persist();closeModal();return ch&&(save.lang==="es"||save.lang==="ar")?relaunch():render()}
   if(a==="a11y"){save.a11y[v]=!save.a11y[v];persist();applyA11y();t.setAttribute("aria-pressed",save.a11y[v]);if(v==="sound"&&save.a11y.sound)sfx("ok");if(v==="vib")haptic("ok");return}
-  if(a==="onb"){if(+v===2){const ch=save.country!==onbCountry;save.country=onbCountry;save.onbStep=2;persist();if(ch&&save.lang==="es")return relaunch()}return onboarding(+v)}
+  if(a==="onb"){if(+v===2){const ch=save.country!==onbCountry;save.country=onbCountry;save.onbStep=2;persist();if(ch&&(save.lang==="es"||save.lang==="ar"))return relaunch()}return onboarding(+v)}
   if(a==="onbage"){if(!readYear())return;save.onbStep=4;persist();return onboarding(4)}
   if(a==="ageset"){if(!readYear())return;closeModal();return render()}
   if(a==="chatset"){if(v==="free"&&isMinor())return;save.chat=v;persist();if(online&&window.Duel)Duel.saveProfile({cm:chatMode()}).catch(()=>{});return render()}
@@ -1487,14 +1527,17 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="room"){closeModal();tab="perfil";return render()}
   if(a==="closerender"){closeModal();return render()}
   if(a==="close")return closeModal();
+  if(a==="google"){t.disabled=true;banner(T("gWait"));return googleGo().finally(()=>{t.disabled=false})}
+  if(a==="gcloud"){closeModal();return useCloud(gPend)}
+  if(a==="glocal"){closeModal();return gKeep()}
   if(a==="adlife")return fakeAd("rewarded",()=>{addLives(1);persist();render()});
   if(a==="buy"){if(v==="prem"){if(save.noAds)return;save.noAds=true;save.coins+=3000;save.packs=(save.packs||0)+1;save.dtPacks=(save.dtPacks||0)+1}if(v==="c1")save.coins+=1000;if(v==="c2"){save.coins+=5000;addLives(3)}
     if(v==="refill"){if(save.lives>=LMAX)return modal(`<h2>${T("livesFullT")}</h2><p>${T("livesFullP",{n:LMAX})}</p><button class="bigbtn" data-act="close">${T("close")}</button>`);if(save.coins<300)return needCoins();save.coins-=300;addLives(5)}
     persist();sfx("coin");return render()}
   if(a==="reset")return modal(`<h2>${T("resetT")}</h2><p>${T("resetP")}</p><button class="bigbtn ghost" data-act="close">${T("cancel")}</button><button class="bigbtn" style="background:var(--bad);box-shadow:0 5px 0 #8a1d26" data-act="resetyes">${T("resetYes")}</button>`);
   if(a==="resetyes"){try{localStorage.removeItem(KEY);localStorage.removeItem(OLDKEY)}catch(e){}location.reload();return}
-  if(a==="pickcountry")return modal(`<h2>${T("country")}</h2><div class="opts" style="text-align:left">${COUNTRIES.map(([k,n,f])=>`<button class="opt" data-act="country" data-v="${k}" aria-pressed="${save.country===k}"><span class="fl">${f}</span>${n}</button>`).join("")}</div>`);
-  if(a==="picklang")return modal(`<h2>${T("language")}</h2><div class="opts" style="text-align:left">${LANGS.map(([k,n,f])=>`<button class="opt" data-act="setlang" data-v="${k}" aria-pressed="${save.lang===k}"><span class="fl">${f}</span>${n}</button>`).join("")}</div>`);
+  if(a==="pickcountry")return modal(`<h2>${T("country")}</h2><div class="opts" style="text-align:start">${COUNTRIES.map(([k,n,f])=>`<button class="opt" data-act="country" data-v="${k}" aria-pressed="${save.country===k}"><span class="fl">${f}</span>${n}</button>`).join("")}</div>`);
+  if(a==="picklang")return modal(`<h2>${T("language")}</h2><div class="opts" style="text-align:start">${LANGS.map(([k,n,f])=>`<button class="opt" data-act="setlang" data-v="${k}" aria-pressed="${save.lang===k}"><span class="fl">${f}</span>${n}</button>`).join("")}</div>`);
   if(a==="tquit"){closeModal();if(G&&G.mode==="ft")tDone(G,true);if(G&&G.mode==="h2h")h2hQuit();return}
   if(a==="frcopy"){const c=Duel.code||save.fcode;if(c){try{navigator.clipboard.writeText(c)}catch(e){}banner(T("frCopied",{c}),"small")}return}
   if(a==="frsearch"){const q=($("#frq")||{}).value||"";if(q.trim().length<2)return banner(T("frShort"),"small");t.disabled=true;Duel.search(q).then(r=>{frRes=r;socialRefresh()}).catch(()=>{frRes=[];socialRefresh()});return}
@@ -1582,7 +1625,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="hdecl"){closeModal();Duel.liveDecline(v).catch(()=>{});return}
   if(a==="duelplay"){const d=duels.find(x=>x.id===v);if(d){if(d.fm==="m")turnPlay(d,d.t===0&&d.players[0]===Duel.me);else startDuel(d)}return}
   if(a==="duelrandom"){t.disabled=true;Duel.random(save.name,duelQids()).then(id=>Duel.get(id)).then(d=>{if(d&&Duel.myTurn(d))startDuel(d);else render()});return}
-  if(a==="duelinvite"){t.disabled=true;Duel.turnCreate(save.name,null,null).then(async id=>{const url=(ONLINE.shareUrl||`https://${ONLINE.firebase.projectId}.web.app/`)+"?duelo="+id,txt=`Te desafío a un duelo en Tactix11 ⚽ ${url}`;
+  if(a==="duelinvite"){t.disabled=true;Duel.turnCreate(save.name,null,null).then(async id=>{const url=(ONLINE.shareUrl||`https://${ONLINE.firebase.projectId}.web.app/`)+"?duelo="+id,txt=T("duelShare",{url});
     try{if(navigator.share)await navigator.share({text:txt});else location.href="https://wa.me/?text="+encodeURIComponent(txt)}catch(e){}const d=await Duel.get(id);if(d)turnPlay(d,true)});return}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="frq"){const b=document.querySelector('[data-act="frsearch"]');if(b)b.click()}if(e.key==="Enter"&&e.target.id==="chatx"){e.preventDefault();chatSend({x:e.target.value})}});
@@ -1591,6 +1634,10 @@ document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.tar
 setInterval(()=>{if(!G&&save.lives<5){const b=save.lives;regen();if(save.lives!==b&&document.querySelector(".top"))render()}},60e3);
 if(D.testTools)window.__t={panorama:(i,l)=>panorama(ZS[i],i,l,()=>{}),g:()=>G,reward:(c,o)=>rewardFx(c,o),chest:w=>chestOpen(w),coins:(el,n)=>{const c=save.coins;save.coins+=n;persist();coinFly(el,c,save.coins)},login:()=>loginModal()};
 applyCos();applyFrame();
+// con Google: Firebase se carga al rato de abrir para traer o subir el progreso
+if(save.gAcc&&ONLINE.enabled)setTimeout(()=>loadDuel().catch(()=>{}),2500);
+if(sessionStorage.getItem("gSynced")){sessionStorage.removeItem("gSynced");setTimeout(()=>banner(T("gSynced")),1500)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&cloudTm)cloudPush()});
 const skipIntro=new URLSearchParams(location.search).has("rapido");
 if(skipIntro){if(!save.onb)onboarding(save.onbStep||0);else{render();if(DTM)dtStart(0,"m")}}else intro();
 if(save.onb)scheduleStreak();
