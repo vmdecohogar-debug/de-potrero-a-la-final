@@ -688,7 +688,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .bwrap .replay{position:absolute;right:6px;bottom:6px;padding:4px 10px;border-radius:999px;border:1px solid #ffffff50;background:#050814c0;color:#fff;font:800 11px var(--tf)}
 .thico{font-size:54px;text-align:center;margin:6px 0 4px;filter:drop-shadow(0 4px 8px #0008)}
 .spz{cursor:pointer}.spz circle{fill:#FFD60022;stroke:#FFD600;stroke-width:1.4;stroke-dasharray:3 2}
-.spz text{fill:#fff;font:800 6.5px var(--tf);paint-order:stroke;stroke:#050814;stroke-width:2px}
+.spz text.lbl{display:none}.spz.lbon text.lbl,.spz.done text.lbl{display:inline}.spz text{fill:#fff;font:800 6.5px var(--tf);paint-order:stroke;stroke:#050814;stroke-width:2px}
 .spz:active circle,.spz.hint circle{fill:#FFD60055}.spz.hint circle{animation:goldpulse 1s infinite}.spz.gone{opacity:.15;pointer-events:none}.spz.done{pointer-events:none}
 .board .mv.cur circle{stroke:#FFD600;stroke-width:3;animation:chipp 1.2s infinite}
 .board .chip.ghost{opacity:.85}.board .chip.ghost circle{fill:none;stroke:var(--ok);stroke-width:2;stroke-dasharray:3 2}.board .chip.ghost text{fill:var(--ok)}

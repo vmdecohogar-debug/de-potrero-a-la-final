@@ -379,7 +379,7 @@ function finish(){const g=G;clearInterval(tick);const d=g.us-g.them,stars=starsF
   const last=g.lv===NLV-1,title=win?(g.fin?(last?T("champion"):T("wonFinal")):T("won")):d===0?T("drew"):T("lostM");
   const share=`Del potrero a la final ⚽ ${T("levelT",{n:g.lv+1})}: ${g.us}-${g.them} ${"⭐".repeat(stars)}`;G.share=share;
   const show=()=>{modal(`<h2>${title}</h2><div class="fscore">${g.us} – ${g.them}</div><div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>
-  ${coins?`<div class="coins">${IC("moneda")}+${coins}</div><button class="bigbtn gold x2b" data-act="x2" data-v="${coins}">${save.noAds?"":"▶ "}${T("x2coins",{n:coins})}</button>`:""}${d<0?`<p>${T("lifeLost")}</p>`:""}${win&&g.fin?`<p><b>${esc(g.z.prize)}</b></p>`:""}
+  ${x2Box(coins)}${d<0?`<p>${T("lifeLost")}</p>`:""}${win&&g.fin?`<p><b>${esc(g.z.prize)}</b></p>`:""}
   ${newAch.length?`<div class="achrow">${IC("trofeo")}${newAch.map(a=>esc(L.achList[a][0])).join(" · ")}</div>`:""}
   ${win&&!last?`<button class="bigbtn" data-act="nextlv">${T("nextLevel")}</button>`:""}
   ${!win&&!g.extra?`<button class="bigbtn gold" data-act="extra"><span>${T("extraTime")}</span></button><p style="margin-top:4px;font-size:13px">${T("extraTimeD")}</p>`:""}
@@ -444,6 +444,9 @@ function cosTap(kind,id){const it=cosItem(kind,id),price=it[1];if(price<0&&!save
   if(save.inv.includes(id)||!price){if(!save.inv.includes(id))save.inv.push(id);save.eq[kind]=id;persist();applyCos();sfx("ok");return render()}
   modal(`<h2>${esc((L.cos||{})[id]||id)}</h2><div class="pvbig">${cosPreview(kind,it)}</div><button class="bigbtn gold" data-act="cosbuy" data-v="${kind}:${id}">${T("buyFor")} ${IC("moneda")}${price}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`)}
 function cosBuy(kind,id){const price=cosItem(kind,id)[1];if(save.coins<price)return needCoins();save.coins-=price;save.inv.push(id);save.eq[kind]=id;persist();applyCos();sfx("coin");closeModal();render();banner(T("boughtOk"),"small good")}
+/* premio con botón para duplicar; con premium se duplica solo, sin video ni botón */
+function x2Box(coins){if(!coins)return "";if(save.noAds){save.coins+=coins;persist();return `<div class="coins">${IC("moneda")}+${coins*2} <small>×2</small></div>`}
+  return `<div class="coins">${IC("moneda")}+${coins}</div><button class="bigbtn gold x2b" data-act="x2" data-v="${coins}">▶ ${T("x2coins",{n:coins})}</button>`}
 function needCoins(){modal(`<h2>${T("needCoins")}</h2><p>${T("needCoinsP")}</p>${save.noAds?"":`<button class="bigbtn gold" data-act="adcoins">${T("adCoins",{n:D.adCoins||100})}</button>`}<button class="bigbtn ghost" data-act="shopgo">${T("navShop")}</button><button class="bigbtn ghost" data-act="close">${T("close")}</button>`)}
 
 /* ===== torneos: 8 jugadores, cuartos, semis, final y 3.er puesto =====
@@ -794,7 +797,7 @@ function formBoard(q){const Z=q.Z,bench=[[110,184],[140,184],[170,184]];
     +q.zones.map(z=>{const [x,y]=Z[z];return `<g class="spz fz" data-act="spz" data-v="${z}" role="button" tabindex="0"><circle cx="${x}" cy="${y}" r="10"/></g>`}).join("")
     +q.steps.map((st,i)=>mvChip(bench[i][0],bench[i][1],st[0],"us")).join(""),dtBg(),"0 0 280 198")}
 function setpBoard(q){const Z=SP.zones,start=[[124,46],[124,68],[124,90]],LP={np:[0,-13.5,"middle"],fp:[-13,2.5,"end"],ps:[4,-13.5,"end"],eb:[-13,2.5,"end"],sh:[-13,2.5,"end"],tk:[-13,2.5,"end"],du:[-13,2.5,"end"],wl:[0,-13.5,"middle"],reb:[-13,2.5,"end"]};
-  return pitchSVG(q.zones.map(z=>{const [x,y]=Z[z];return `<g class="spz" data-act="spz" data-v="${z}" role="button" tabindex="0"><circle cx="${x}" cy="${y}" r="11"/><text x="${x+(LP[z]||LP.np)[0]}" y="${y+(LP[z]||LP.np)[1]}" text-anchor="${(LP[z]||LP.np)[2]}">${esc(T("spZ_"+z))}</text></g>`}).join("")
+  return pitchSVG(q.zones.map(z=>{const [x,y]=Z[z];return `<g class="spz" data-act="spz" data-v="${z}" role="button" tabindex="0"><circle cx="${x}" cy="${y}" r="11"/><text class="lbl" x="${x+(LP[z]||LP.np)[0]}" y="${y+(LP[z]||LP.np)[1]}" text-anchor="${(LP[z]||LP.np)[2]}">${esc(T("spZ_"+z))}</text></g>`}).join("")
     +q.steps.map((st,i)=>mvChip(start[i][0],start[i][1],st[0],"us")).join("")+`<g class="sball"><circle cx="${q.ball[0]}" cy="${q.ball[1]}" r="4"/></g>`,dtBg(),"82.4 0 197.6 120")}
 function spStep(){const g=G,q=g.qs[g.i],k=g.sp.length,el=$("#spgo");document.querySelectorAll(".board .mv").forEach((e,i)=>e.classList.toggle("cur",i===k));if(el&&k<3)el.textContent=q.type==="form"?T("dtFormGo",{n:q.steps[k][0],r:q.ro[k]||""}):T("dtSetpGo",{n:q.steps[k][0]})}
 function spTap(z){const g=G;if(busy||!g)return;const q=g.qs[g.i];if((q.type!=="setp"&&q.type!=="form")||g.sp.length>=3)return;const k=g.sp.length,[x,y]=spZ(q)[z],dup=g.sp.filter(v=>v===z).length;g.sp.push(z);sfx("tap");
@@ -822,6 +825,8 @@ function dtRender(){const g=G;if(!g)return;busy=false;clearInterval(tick);clearI
 function dtCard(c,r){const g=G,q=g.qs[g.i];
   if(c==="t10")g.tl=(g.tl||0)+TSEC[r||"b"];
   if(c==="sh")g.shieldQ=g.i;
+  /* pelota parada: la pizarra no tiene carteles; la pista muestra 1 (bronce) o 2 (plata y oro) de los lugares que faltan */
+  if(c==="ht"&&q.type==="setp"){q.steps.slice(g.sp.length).map(st=>st[1]).filter(z=>!document.querySelector(`.spz[data-v="${z}"].lbon`)).slice(0,r==="b"?1:2).forEach(z=>document.querySelector(`.spz[data-v="${z}"]`)?.classList.add("lbon","hint"));return}
   if(c==="ht"){if(q.type==="setp"||q.type==="form"){const st=q.steps[g.sp.length];if(st)document.querySelector(`.spz[data-v="${st[1]}"]`)?.classList.add("hint");return}if(q.type==="err"){const t=q.ok[0],e=document.querySelector(`.chip[data-v="${t}"]`);if(e)e.classList.add("hint");return}return poll(q.r.map(v=>v===2?1:0),r)}
   if(c==="x2")g.second=true;
   if(c==="sw"){clearInterval(tick);g.qs[g.i]=q.type==="err"?dtErrQ():(dtPick(q.type,dtTier(g.lv),4).find(s=>!g.qs.includes(s))||dtErrQ());return dtRender()}
@@ -849,7 +854,7 @@ function dtEnd(ok){const g=G;clearInterval(tick);const stars=ok?(g.conf>=85?3:g.
   if(!g.demo&&ok){evAdd("dt");save.dt.stars[g.lv]=Math.max(prev,stars);coins=Math.max(0,stars-prev)*(25+5*dtZ(g.lv))+(dtI(g.lv)===DT_ZL-1&&!prev?300:0);save.coins+=coins;if(!prev&&(dtI(g.lv)%4===3||dtI(g.lv)===DT_ZL-1)){save.dtPacks=(save.dtPacks||0)+1;g.dtPack=1}}
   persist();if(ok){sfx("crowd",2);haptic("goal")}
   const show=()=>{modal(`<h2>${ok?T("dtStay"):T("dtFiredT")}</h2><div class="fscore">${g.conf}%</div><p>${T("dtConf")}</p>${ok?`<div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>`:""}
-  ${g.dtPack?`<button class="dtgot" data-act="pack" data-v="dt"><img src="img/cartas/sobre-dt.webp" alt=""><b>${T("dtPackGot")}</b></button>`:""}${coins?`<div class="coins">${IC("moneda")}+${coins}</div><button class="bigbtn gold x2b" data-act="x2" data-v="${coins}">${save.noAds?"":"▶ "}${T("x2coins",{n:coins})}</button>`:""}
+  ${g.dtPack?`<button class="dtgot" data-act="pack" data-v="dt"><img src="img/cartas/sobre-dt.webp" alt=""><b>${T("dtPackGot")}</b></button>`:""}${x2Box(coins)}
   ${g.demo?`<p>${T("dtDemoEnd")}</p>${save.noAds?"":`<button class="bigbtn gold" data-act="shopgo">${T("shopPremium")}</button>`}`:ok&&g.lv<DT_N-1?`<button class="bigbtn" data-act="dtlv" data-v="${g.lv+1}">${T("nextLevel")}</button>`:""}
   ${!ok&&!g.demo?`<button class="bigbtn" data-act="dtlv" data-v="${g.lv}">${T("retry")}</button>`:""}<button class="bigbtn ghost" data-act="dttab">${T("back")}</button>`)};
   const fin=ok&&!g.demo&&dtI(g.lv)===DT_ZL-1&&!prev,z=dtZ(g.lv);G=null;if(fin){dtZone=Math.min(ZS.length-1,z+1);return panorama(ZS[z],z,z===ZS.length-1,show,z<ZS.length-1?T("dtZoneNext",{n:z+2}):T("dtChamp"))}show()}
