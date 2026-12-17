@@ -322,6 +322,9 @@
   "FR": "France",
   "IT": "Italy",
   "GB": "United Kingdom",
+  "QA": "Qatar",
+  "SA": "Saudi Arabia",
+  "AE": "United Arab Emirates",
   "XX": "Other country"
  },
  "shopGrass": "Pitches",
