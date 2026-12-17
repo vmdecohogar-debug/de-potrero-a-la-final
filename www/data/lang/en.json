@@ -810,5 +810,18 @@
  "sedeToFinal": "You're through to the final.",
  "sedeQuitP": "If you leave, you lose the entry you paid.",
  "sedeYou": "You",
- "sedes": ["The Street Pitch", "Uruguay", "Brazil", "England", "Argentina", "Mexico", "Italy", "France", "Japan", "Germany", "Qatar", "United States"]
+ "sedes": ["The Street Pitch", "Uruguay", "Brazil", "England", "Argentina", "Mexico", "Italy", "France", "Japan", "Germany", "Qatar", "United States"],
+  "rewT":"Rewards!",
+  "chestT":"Chest!",
+  "chestS":"Chest",
+  "chestTap":"Tap the chest to open it",
+  "chestRacha":"7 days in a row",
+  "chestCamp":"You're the champion",
+  "chestZona":"Zone complete",
+  "frameT":"Frame",
+  "frameD":"Shown on your zone card and on the venues.",
+  "frame_none":"No frame",
+  "frame_estadio":"Stadium",
+  "frame_gema":"Gem",
+  "frame_escudo":"Crest"
 }

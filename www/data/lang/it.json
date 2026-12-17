@@ -759,5 +759,18 @@
  "sedeToFinal": "Sei in finale.",
  "sedeQuitP": "Se abbandoni, perdi la quota pagata.",
  "sedeYou": "Tu",
- "sedes": ["Il campetto", "Uruguay", "Brasile", "Inghilterra", "Argentina", "Messico", "Italia", "Francia", "Giappone", "Germania", "Qatar", "Stati Uniti"]
+ "sedes": ["Il campetto", "Uruguay", "Brasile", "Inghilterra", "Argentina", "Messico", "Italia", "Francia", "Giappone", "Germania", "Qatar", "Stati Uniti"],
+  "rewT":"Ricompense!",
+  "chestT":"Forziere!",
+  "chestS":"Forziere",
+  "chestTap":"Tocca il forziere per aprirlo",
+  "chestRacha":"7 giorni di fila",
+  "chestCamp":"Sei campione",
+  "chestZona":"Zona completata",
+  "frameT":"Cornice",
+  "frameD":"Si vede sulla carta della tua zona e nelle sedi.",
+  "frame_none":"Senza cornice",
+  "frame_estadio":"Stadio",
+  "frame_gema":"Gemma",
+  "frame_escudo":"Stemma"
 }

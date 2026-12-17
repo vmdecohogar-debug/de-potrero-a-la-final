@@ -703,5 +703,18 @@
  "sedeToFinal": "Pasaste a la final.",
  "sedeQuitP": "Si abandonás, perdés la entrada que pagaste.",
  "sedeYou": "Vos",
- "sedes": ["El Potrero", "Uruguay", "Brasil", "Inglaterra", "Argentina", "México", "Italia", "Francia", "Japón", "Alemania", "Catar", "Estados Unidos"]
+ "sedes": ["El Potrero", "Uruguay", "Brasil", "Inglaterra", "Argentina", "México", "Italia", "Francia", "Japón", "Alemania", "Catar", "Estados Unidos"],
+  "rewT":"¡Recompensas!",
+  "chestT":"¡Cofre!",
+  "chestS":"Cofre",
+  "chestTap":"Tocá el cofre para abrirlo",
+  "chestRacha":"7 días seguidos",
+  "chestCamp":"Saliste campeón",
+  "chestZona":"Zona completada",
+  "frameT":"Marco",
+  "frameD":"Se ve en la tarjeta de tu zona y en las sedes.",
+  "frame_none":"Sin marco",
+  "frame_estadio":"Estadio",
+  "frame_gema":"Gema",
+  "frame_escudo":"Escudo"
 }
