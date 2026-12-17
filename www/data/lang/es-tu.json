@@ -82,7 +82,9 @@
    "Junta 60 estrellas"
   ]
  },
- "saveGoogleD": "Para no perder nada si cambias de celular. Se activa con la versión online.",
+ "saveGoogleD": "Para no perder nada si cambias de celular.",
+ "gPickP": "En tu cuenta de Google: {a}. En este celular: {b}. ¿Con cuál sigues?",
+ "gErr": "No se pudo conectar con Google. Prueba de nuevo.",
  "shopRefillD": "Sumas 5 vidas (máximo {n})",
  "rankSoon": "El ranking con otros jugadores de tu país se activa con la versión online. También podrás armar tu propio equipo con amigos y ponerle el nombre que quieras.",
  "notifB": "Juega el desafío de hoy y no pierdas tu racha.",
