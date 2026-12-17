@@ -154,10 +154,10 @@ function intro(){const r=rng(7),order=shuffle(VMB,r);let last=0;
   document.body.appendChild(el);let gone=false;const end=()=>{if(gone)return;gone=true;el.classList.add("out");setTimeout(()=>el.remove(),500);titleScreen()};
   el.addEventListener("click",end);setTimeout(end,save.a11y.calm?900:(g0+1.6)*1000)}
 /* portada "Tocá para jugar" (Tactix11): a la izquierda el potrero del país, a la derecha el estadio, con el corte diagonal dorado y el escudo en el centro.
-   Argentina, Latinoamérica y el resto siguen con el fondo del potrero de siempre. */
+   Argentina, Latinoamérica y el resto usan su propio potrero (img/portadas/ar.webp). */
 const PORTADA={ES:"es",DE:"de",FR:"fr",IT:"it",GB:"gb"};
-function titleScreen(){const pc=PORTADA[ctry()],left=pc?`img/portadas/${pc}.webp`:"img/fondo-potrero.webp",el=document.createElement("div");el.className="title tx";
-  el.innerHTML=`<div class="tbg"><i class="pa ${pc?"":"old"}" style="background-image:url(${left})"></i><i class="pb" style="background-image:url(img/portadas/estadio.webp)"></i><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="42" y1="0" x2="58" y2="100" stroke="#FFD600" stroke-width=".9" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg></div>
+function titleScreen(){const pc=PORTADA[ctry()],left=`img/portadas/${pc||"ar"}.webp`,el=document.createElement("div");el.className="title tx";
+  el.innerHTML=`<div class="tbg"><i class="pa" style="background-image:url(${left})"></i><i class="pb" style="background-image:url(img/portadas/estadio.webp)"></i><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="42" y1="0" x2="58" y2="100" stroke="#FFD600" stroke-width=".9" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg></div>
   <img class="tlogo" src="img/logo-tactix11.webp" alt="Tactix11"><div class="tsub">${esc(T("tagline"))}</div><div class="tap">${T("tapToPlay")}</div>`;
   document.body.appendChild(el);el.addEventListener("click",()=>{ac();sfx("whistle");el.remove();if(!save.onb)onboarding(save.onbStep||0);else render()})}
 
