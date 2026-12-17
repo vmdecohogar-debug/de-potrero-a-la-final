@@ -468,6 +468,15 @@
  "frSentS": "Solicitud enviada",
  "frSent": "Solicitud enviada a {n}",
  "frNowFriends": "¡Ahora sos amigo de {n}!",
+ "frWa": "Invitar por WhatsApp",
+ "frWaText": "¡Jugá conmigo a Tactix11! ⚽ Agregame como amigo con mi ID {c}: {u}",
+ "frSug": "Gente que quizás conozcas",
+ "frHide": "Ocultar",
+ "frWhyLive": "Jugaron hace poco",
+ "frWhyDuel": "Se enfrentaron en un duelo",
+ "frWhyFof": "Amigo de {n}",
+ "frWhyTourney": "Jugó un torneo con vos",
+ "frLinkT": "¿Agregar a {n} como amigo?",
  "frRemove": "Quitar",
  "frRemoveT": "¿Quitar a {n} de tus amigos?",
  "tFriendsT": "Torneos con amigos",
@@ -728,5 +737,6 @@
   "frame_gema":"Gema",
   "frame_escudo":"Escudo",
   "trSedes":"Sedes ganadas",
-  "trZonas":"Zonas conquistadas"
+  "trZonas":"Zonas conquistadas",
+ "duelShare": "Te desafío a un duelo en Tactix11 ⚽ {url}"
 }

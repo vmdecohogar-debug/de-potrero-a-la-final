@@ -259,6 +259,15 @@
     "Serviva più pressione sul 10"
    ],
    "x": "Quando la linea sale deve salire tutta insieme. Un difensore che resta dietro rompe il fuorigioco."
+  },
+  "ar": {
+   "q": "شوف اللعبة: سجّلوا هدف. وين الغلط؟",
+   "o": [
+    "رقم 3 تأخّر ورا الخط وخلّى المهاجم مو متسلل",
+    "الحارس طلع متأخر",
+    "رقم 10 كان لازم يضغط أكثر"
+   ],
+   "x": "لما يتقدّم خط الدفاع لازم يتحرك كله مع بعض. مدافع واحد يتأخر يخرّب مصيدة التسلل."
   }
  },
  {
@@ -521,6 +530,15 @@
     "Il 6 doveva seguire l'11"
    ],
    "x": "Se un terzino sale, qualcuno deve coprire il suo spazio: un centrocampista o un centrale che scala."
+  },
+  "ar": {
+   "q": "هجموا من اليمين وسجّلوا. وين الغلط؟",
+   "o": [
+    "رقم 4 تقدّم وما أحد غطّى وراه",
+    "رقم 2 راقب المهاجم غلط",
+    "رقم 6 كان لازم يلحق رقم 11"
+   ],
+   "x": "إذا تقدّم الظهير لازم أحد يغطي مكانه: لاعب وسط أو قلب دفاع يميل للطرف."
   }
  },
  {
@@ -757,6 +775,15 @@
     "Il portiere doveva uscire"
    ],
    "x": "Su ogni angolo a favore devono restare due giocatori dietro per fermare il contropiede."
+  },
+  "ar": {
+   "q": "ركنية لكم، وسجّلوا عليكم من هجمة مرتدة. وين الغلط؟",
+   "o": [
+    "ما أحد بقى ورا يغطي المرتدة",
+    "العرضية كانت ضعيفة",
+    "الحارس كان لازم يطلع"
+   ],
+   "x": "في كل ركنية هجومية خلّ لاعبين اثنين ورا عشان توقف الهجمة المرتدة."
   }
  },
  {
@@ -1019,6 +1046,15 @@
     "Il 3 doveva chiudere il cross"
    ],
    "x": "Su un cross qualcuno deve coprire il secondo palo. Guardare solo la palla lascia libero chi arriva da dietro."
+  },
+  "ar": {
+   "q": "عرضية من يسارهم وهدف. وين الغلط؟",
+   "o": [
+    "ما أحد راقب القائم البعيد",
+    "الحارس بقى على خطه",
+    "رقم 3 كان لازم يقطع العرضية"
+   ],
+   "x": "في العرضيات لازم أحد يحرس القائم البعيد. اللي يتابع الكورة بس يخلّي اللاعب المتأخر حر."
   }
  },
  {
@@ -1255,6 +1291,15 @@
     "Il loro 10 è semplicemente bravo"
    ],
    "x": "Il pressing funziona se si va in gruppo. Da soli si lascia spazio tra le linee."
+  },
+  "ar": {
+   "q": "بنوا اللعب من ورا وسدّدوا. وين الغلط؟",
+   "o": [
+    "رقم 5 ضغط لحاله وخلّى فراغ وراه",
+    "قلبا الدفاع ما طلعوا",
+    "رقم 10 حقهم لاعب مرّة قوي"
+   ],
+   "x": "الضغط ينفع لما يطلع اللاعبين مع بعض. لاعب واحد لحاله يفتح مساحة بين الخطوط."
   }
  },
  {
@@ -1465,6 +1510,15 @@
     "Il 6 non ha chiesto palla"
    ],
    "x": "Uscire palla al piede va bene, ma con l'attaccante addosso conviene lanciare lungo o cambiare lato."
+  },
+  "ar": {
+   "q": "ضربة مرمى، وسجّلوا. وين الغلط؟",
+   "o": [
+    "لعبها قصيرة ومهاجمهم واقف جنبه",
+    "رقم 2 كان لازم يبتعد أكثر",
+    "رقم 6 ما طلب الكورة"
+   ],
+   "x": "البناء من ورا زين، بس إذا الخصم ضاغط فوقك العبها طويلة أو غيّر الجهة."
   }
  },
  {
@@ -1727,6 +1781,15 @@
     "I difensori sono lenti"
    ],
    "x": "La linea alta funziona solo con pressione sulla palla. Se l'avversario ha tempo, ti lancia alle spalle."
+  },
+  "ar": {
+   "q": "كورة طويلة ورا دفاعكم وهدف. وين الغلط؟",
+   "o": [
+    "الخط عالي مرّة وما أحد ضغط على اللي مرّر",
+    "الحارس كان لازم يطلع بدري",
+    "المدافعين بطيئين"
+   ],
+   "x": "الخط العالي ما ينفع إلا مع ضغط على الكورة. تعطي الخصم وقت، يلعبها وراك."
   }
  },
  {
@@ -1937,6 +2000,15 @@
     "Il loro portiere ha parato bene"
    ],
    "x": "Su un cross gli attaccanti si dividono: primo palo, secondo palo e dischetto."
+  },
+  "ar": {
+   "q": "عرضيتكم راحت على الفاضي. وين الغلط؟",
+   "o": [
+    "رقم 9 ورقم 11 راحوا الاثنين للقائم القريب وما أحد راح للبعيد",
+    "العرضية كانت قوية زيادة",
+    "حارسهم صدّ صدّة حلوة"
+   ],
+   "x": "في العرضية المهاجمين يتوزعون: واحد للقريب، واحد للبعيد، وواحد لنقطة الجزاء."
   }
  },
  {
@@ -2121,6 +2193,15 @@
     "Il 6 doveva marcare il 9"
    ],
    "x": "Il retropassaggio deve essere forte e lontano dall'attaccante, oppure in fallo laterale."
+  },
+  "ar": {
+   "q": "تمريرة راجعة لحارسكم وسجّلوا. وين الغلط؟",
+   "o": [
+    "رقم 2 رجّعها قصيرة ورقم 9 حقهم قريب",
+    "الحارس كان لازم يبقى على خطه",
+    "رقم 6 كان لازم يراقب رقم 9"
+   ],
+   "x": "التمريرة الراجعة لازم تكون قوية وبعيدة عن المهاجم، أو طلّعها برا وخلاص."
   }
  },
  {
@@ -2357,6 +2438,15 @@
     "Il portiere era avanzato"
    ],
    "x": "Il mediano deve seguire chi si inserisce; se guarda solo la palla, l'avversario arriva libero."
+  },
+  "ar": {
+   "q": "لاعبهم جا من ورا وسجّل. وين الغلط؟",
+   "o": [
+    "رقم 5 تابع الكورة وما لحق رقم 8 حقهم",
+    "قلبا الدفاع طلعوا متأخر",
+    "الحارس طلع من خطه"
+   ],
+   "x": "لاعب الارتكاز لازم يلحق اللي يجون من ورا؛ إذا تابع الكورة بس، يوصل اللاعب حر."
   }
  },
  {
@@ -2619,6 +2709,15 @@
     "Il portiere è uscito tardi"
    ],
    "x": "Se sale un terzino l'altro resta: se salgono entrambi, il contropiede non trova copertura."
+  },
+  "ar": {
+   "q": "ضيّعتوا الكورة فوق وانضربتوا بمرتدة. وين الغلط؟",
+   "o": [
+    "الظهيرين تقدّموا مع بعض وخلّوا الأطراف فاضية",
+    "رقم 2 كان لازم يروح لرقم 9",
+    "الحارس طلع متأخر"
+   ],
+   "x": "إذا طلع ظهير، الثاني يبقى: إذا طلعوا الاثنين المرتدة ما تلقى أحد يغطي."
   }
  },
  {
@@ -2855,6 +2954,15 @@
     "Il cross era imparabile"
    ],
    "x": "Sui corner contro qualcuno deve stare sul primo palo: è lì che si spizzano più palloni."
+  },
+  "ar": {
+   "q": "ركنية عليكم وحوّلوها برأسية عند القائم القريب. وين الغلط؟",
+   "o": [
+    "رقم 7 بقى برا وما أحد غطّى القائم القريب",
+    "الحارس كان لازم يطلع لها",
+    "العرضية ما تنصد"
+   ],
+   "x": "في الركنيات ضدك لازم أحد يمسك القائم القريب: هناك تصير أغلب التحويلات."
   }
  },
  {
@@ -3117,6 +3225,15 @@
     "Il portiere era mal posizionato"
    ],
    "x": "Se un centrocampista esce in pressione, un altro deve coprire il suo spazio; altrimenti c'è un uomo libero tra le linee."
+  },
+  "ar": {
+   "q": "رقم 10 حقهم استلم حر بين الخطوط وسدّد. وين الغلط؟",
+   "o": [
+    "رقم 8 تقدّم يضغط وخلّى رقم 10 حر وراه",
+    "قلبا الدفاع كان لازم يطلعون",
+    "الحارس كان واقف غلط"
+   ],
+   "x": "إذا لاعب الوسط طلع يضغط، لازم أحد يغطي مكانه؛ وإلا يبقى لاعب حر بين الخطوط."
   }
  },
  {
@@ -3327,6 +3444,15 @@
     "C'erano pochi giocatori in area"
    ],
    "x": "Sul cross basso il 9 deve anticipare il difensore sul primo palo, non aspettare."
+  },
+  "ar": {
+   "q": "رقم 7 حقكم رجّعها والمدافع شتّتها. وين الغلط؟",
+   "o": [
+    "رقم 9 وقف مكانه بدل ما يهاجم القائم القريب",
+    "رقم 7 كان لازم يسدد",
+    "ما كان فيه لاعبين كفاية في الصندوق"
+   ],
+   "x": "في العرضية الأرضية، رقم 9 لازم يسبق المدافع للقائم القريب، مو ينتظر الكورة."
   }
  },
  {
@@ -3563,6 +3689,15 @@
     "Il portiere è uscito tardi"
    ],
    "x": "Portare palla verso una zona piena di avversari è rischioso: se un compagno è libero, la palla va a lui."
+  },
+  "ar": {
+   "q": "ضيّعتوها في الوسط وانسجل عليكم. وين الغلط؟",
+   "o": [
+    "رقم 5 راوغ زيادة بدل ما يمرر لرقم 8 الحر",
+    "رقم 8 كان لازم ينزل يستلم",
+    "الحارس طلع متأخر"
+   ],
+   "x": "المراوغة وسط الزحمة خطر: إذا فيه زميل حر، الكورة تروح له."
   }
  },
  {
@@ -3773,6 +3908,15 @@
     "Mancava un centrocampista"
    ],
    "x": "Il terzino lato debole stringe, ma senza perdere di vista l'ala della sua fascia."
+  },
+  "ar": {
+   "q": "حوّلوا اللعب وسجّلوا من الجهة البعيدة. وين الغلط؟",
+   "o": [
+    "رقم 3 كان داخل زيادة وجناحهم بروحه في الجهة البعيدة",
+    "رقم 2 ما نط للرأسية",
+    "كنتوا تحتاجون لاعب وسط زيادة"
+   ],
+   "x": "ظهير الجهة البعيدة يدخل للعمق، بس عمره ما يغفل عن الجناح اللي في جهته."
   }
  },
  {
@@ -4009,6 +4153,15 @@
     "I centrali dovevano salire"
    ],
    "x": "Il pressing è di squadra: se gli attaccanti saltano e il centrocampo non sale, si apre un buco al centro."
+  },
+  "ar": {
+   "q": "تضغطون فوق وهم يطلعون بالكورة بسهولة. وين الغلط؟",
+   "o": [
+    "رقم 5 ما تقدّم مع الضغط وخلّى رقم 6 حقهم حر",
+    "رقم 9 ضغط زيادة",
+    "قلبا الدفاع كان لازم يتقدمون"
+   ],
+   "x": "الضغط شغل فريق: إذا طلعوا اللي قدّام والوسط ما لحقهم، تنفتح فجوة في النص."
   }
  },
  {
@@ -4193,6 +4346,15 @@
     "Il portiere non ha chiuso lo specchio"
    ],
    "x": "In inferiorità il difensore indietreggia e temporeggia finché arriva l'aiuto; la scivolata è l'ultima risorsa."
+  },
+  "ar": {
+   "q": "مرتدة: رقم 9 حقهم واحد ضد واحد مع رقم 2 حقكم، وسجّل. وين الغلط؟",
+   "o": [
+    "رقم 2 رمى نفسه بدل ما ينتظر رقم 6 يساعده",
+    "رقم 6 كان لازم يسوي خطأ بدري",
+    "الحارس ما سكّر الزاوية"
+   ],
+   "x": "لما تكون أقل عدد، المدافع يرجع ويأخّر لين توصل المساعدة؛ الرمي على الكورة آخر حل."
   }
  },
  {
@@ -4403,6 +4565,15 @@
     "Il 2 doveva murare il tiro"
    ],
    "x": "Su ogni tiro i difensori corrono verso la porta per arrivare sulla respinta prima dell'attaccante."
+  },
+  "ar": {
+   "q": "تسديدة بعيدة، الحارس صدّها وسجّلوا من المتابعة. وين الغلط؟",
+   "o": [
+    "رقم 4 تابع الكورة وما هاجم المتابعة",
+    "الحارس كان لازم يمسكها",
+    "رقم 2 كان لازم يصد التسديدة"
+   ],
+   "x": "في كل تسديدة المدافعين يركضون للمرمى عشان يسبقون المهاجم على المتابعة."
   }
  },
  {
@@ -4613,6 +4784,15 @@
     "Il portiere era avanzato"
    ],
    "x": "I primi secondi dopo la perdita sono decisivi: se nessuno pressa, l'avversario ha tempo per il lancio."
+  },
+  "ar": {
+   "q": "ضيّعتوا الكورة في الهجوم وانسجل عليكم على طول. وين الغلط؟",
+   "o": [
+    "رقم 10 واللي حوله ما ضغطوا أول ما ضاعت الكورة",
+    "رقم 2 كان متقدم",
+    "الحارس كان برا خطه"
+   ],
+   "x": "أول ثواني بعد ما تضيع الكورة هي الأهم: إذا ما أحد ضغط، عندهم وقت للتمريرة الطويلة."
   }
  }
 ]

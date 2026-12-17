@@ -332,6 +332,9 @@
   "FR": "France",
   "IT": "Italy",
   "GB": "United Kingdom",
+  "QA": "Qatar",
+  "SA": "Saudi Arabia",
+  "AE": "United Arab Emirates",
   "XX": "Other country"
  },
  "shopGrass": "Pitches",
@@ -575,6 +578,15 @@
  "frSentS": "Request sent",
  "frSent": "Request sent to {n}",
  "frNowFriends": "You and {n} are now friends!",
+ "frWa": "Invite on WhatsApp",
+ "frWaText": "Play Tactix11 with me! ⚽ Add me as a friend with my ID {c}: {u}",
+ "frSug": "People you may know",
+ "frHide": "Hide",
+ "frWhyLive": "Played you recently",
+ "frWhyDuel": "You faced each other in a duel",
+ "frWhyFof": "Friend of {n}",
+ "frWhyTourney": "Played a tournament with you",
+ "frLinkT": "Add {n} as a friend?",
  "frRemove": "Remove",
  "frRemoveT": "Remove {n} from your friends?",
  "tFriendsT": "Tournaments with friends",
@@ -835,5 +847,6 @@
   "frame_gema":"Gem",
   "frame_escudo":"Crest",
   "trSedes":"Venues won",
-  "trZonas":"Zones conquered"
+  "trZonas":"Zones conquered",
+ "duelShare": "I challenge you to a duel on Tactix11 ⚽ {url}"
 }
