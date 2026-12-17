@@ -761,3 +761,21 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .sddots{display:flex;justify-content:center;gap:6px;padding:14px 0 8px}
 .sddots i{width:6px;height:6px;border-radius:3px;background:#ffffff40;transition:width .25s,background .25s}.sddots i.on{width:20px;background:#FFD600}
 .modal .sdmini{height:120px;margin:-6px -6px 10px;border-radius:14px;background-size:cover;background-position:center 60%}
+
+/* pizarra del DT: fondo de pizarra verde, líneas y jugadas en tiza */
+.scr.dt .board{border-radius:10px;box-shadow:0 0 0 5px #7a4f2a,0 0 0 7px #3b220f,0 10px 24px #0009;margin:7px auto}
+.scr.dt .board .pf{fill:#1c4a38;stroke:none}
+.scr.dt .board.img .pl{stroke:#f2efe4d9;stroke-width:1.3;filter:url(#chalk)}
+.scr.dt .board .sa{stroke-width:2.6;stroke-dasharray:6 5;filter:url(#chalk)}
+.scr.dt .board .sa.g{stroke:#f2efe4}.scr.dt .board .sa.r{stroke:#ff9b9b}.scr.dt .board .sa.y{stroke:#ffe27a}.scr.dt .board .sa.b{stroke:#9fdcff}
+.scr.dt .board .sz.g{fill:#f2efe41a;stroke:#f2efe4}.scr.dt .board .sz.r{fill:#ff9b9b1f;stroke:#ff9b9b}.scr.dt .board .sz.y{fill:#ffe27a1f;stroke:#ffe27a}.scr.dt .board .sz.b{fill:#9fdcff1a;stroke:#9fdcff}
+.scr.dt .board .sl{stroke:#ff9b9b;filter:url(#chalk)}
+.scr.dt .board .chip.us circle{fill:#1c4a38e6;stroke:#f2efe4;stroke-width:1.6}.scr.dt .board .chip.us text{fill:#f2efe4}
+.scr.dt .board .chip.them circle{fill:#1c4a38e6;stroke:#ff9b9b;stroke-width:1.6}.scr.dt .board .chip.them text{fill:#ff9b9b}
+.scr.dt .board .sball circle,.scr.dt .board .sball.mv circle{fill:#ffe27a;stroke:#5a3d00}
+.scr.dt .board .sball .halo{fill:none;stroke:#ffe27a}
+.scr.dt .board .chip.ok circle{fill:var(--ok);stroke:#fff;stroke-width:2.5}.scr.dt .board .chip.ok text{fill:#0B132B}
+.scr.dt .board .chip.bad circle{fill:var(--bad);stroke:#fff}.scr.dt .board .chip.bad text{fill:#fff}
+.scr.dt .board .chip.hint circle,.scr.dt .board .mv.hi circle,.scr.dt .board .mv.cur circle{stroke:#FFD600;stroke-width:3}
+.scr.dt .board .chip.ghost circle{fill:none;stroke:#f2efe4;stroke-dasharray:3 2}.scr.dt .board .chip.ghost text{fill:#f2efe4}
+.scr.dt .board .bench{fill:#3b220fcc;stroke:#7a4f2a}
