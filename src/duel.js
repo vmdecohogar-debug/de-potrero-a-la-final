@@ -4,7 +4,10 @@
    Turnos: A juega ronda 1 -> B juega rondas 1 y 2 -> A juega rondas 2 y 3 -> B juega ronda 3 -> fin.
    Cada cambio de turno dispara una notificación "Te toca" (functions/index.js). */
 import { initializeApp } from "firebase/app";
-import { getAuth, signInAnonymously, onAuthStateChanged } from "firebase/auth";
+import {
+  getAuth, signInAnonymously, onAuthStateChanged, GoogleAuthProvider,
+  linkWithCredential, linkWithPopup, signInWithCredential, signInWithPopup
+} from "firebase/auth";
 import {
   getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, query, where, orderBy, limit,
   getDocs, onSnapshot, runTransaction, serverTimestamp, deleteDoc
@@ -340,4 +343,55 @@ async function loadSamples() {
   return out.filter(r => r[0] >= 1 && r[0] <= 3 && r[2] > 300 && r[2] < 60000);
 }
 
-window.Duel = { turnCreate, turnSubmit, liveFind, liveInvite, liveAbort, watchInvites, liveAccept, liveDecline, livePut, liveWait, liveEnd, samples, loadSamples,  cleanNick, profile, search, befriend, accept, unfriend, watchFriends, createTourney, watchTourneys, tourneyResult, get code() { return myCode }, say, init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };
+/* ===== cuenta de Google y progreso en la nube =====
+   La sesión arranca anónima. Con Google se vincula esa misma cuenta (mismo uid: amigos, duelos y
+   torneos siguen igual). Si esa cuenta de Google ya estaba usada en otro celular, se entra a ella.
+   En Android el plugin nativo (@capacitor-firebase/authentication, skipNativeAuth) solo trae el
+   token de Google; la sesión la maneja este SDK web. En el navegador se usa la ventana de Google.
+   saves/{uid}: d (el guardado del juego en JSON), t (cuándo se guardó, ms). */
+const isGoogle = () => !!(auth && auth.currentUser && auth.currentUser.providerData.some(p => p.providerId === "google.com"));
+function account() {
+  const u = auth && auth.currentUser;
+  if (!isGoogle()) return null;
+  const g = u.providerData.find(p => p.providerId === "google.com") || {};
+  return { uid: u.uid, email: g.email || u.email || "", name: g.displayName || u.displayName || "" };
+}
+async function google() {
+  await ready;
+  if (isGoogle()) return { ...account(), switched: false };
+  const FA = window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() && Capacitor.Plugins.FirebaseAuthentication;
+  const before = auth.currentUser.uid;
+  let cred = null;
+  try {
+    if (FA) {
+      const r = await FA.signInWithGoogle();
+      cred = GoogleAuthProvider.credential(r.credential && r.credential.idToken);
+      await linkWithCredential(auth.currentUser, cred);
+    } else {
+      await linkWithPopup(auth.currentUser, new GoogleAuthProvider());
+    }
+  } catch (e) {
+    // esa cuenta de Google ya tiene su propio progreso (por ejemplo, de otro celular): se entra a ella
+    if (e && e.code === "auth/credential-already-in-use") {
+      const c = GoogleAuthProvider.credentialFromError(e) || cred;
+      if (c) await signInWithCredential(auth, c);
+      else await signInWithPopup(auth, new GoogleAuthProvider());
+    } else throw e;
+  }
+  me = auth.currentUser.uid;
+  return { ...account(), switched: me !== before };
+}
+async function cloudLoad() {
+  await ready;
+  if (!isGoogle()) return null;
+  const s = await getDoc(doc(db, "saves", me));
+  return s.exists() ? s.data() : null;
+}
+async function cloudSave(d, t) {
+  await ready;
+  if (!isGoogle()) return false;
+  await setDoc(doc(db, "saves", me), { d, t, updated: serverTimestamp() });
+  return true;
+}
+
+window.Duel = { account, google, cloudLoad, cloudSave, turnCreate, turnSubmit, liveFind, liveInvite, liveAbort, watchInvites, liveAccept, liveDecline, livePut, liveWait, liveEnd, samples, loadSamples,  cleanNick, profile, search, befriend, accept, unfriend, watchFriends, createTourney, watchTourneys, tourneyResult, get code() { return myCode }, say, init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };
