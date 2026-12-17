@@ -184,7 +184,7 @@
  "shopPremiumD": "Keine Werbung, 3000 Münzen, je ein Päckchen jeder Art, extra Kartenplatz von Anfang an, Trainermodus frei, 2 Elfmeter pro Tag und doppelte Tagesbelohnungen",
  "shopCoins1": "Münzbeutel",
  "shopCoins1D": "1000 Münzen",
- "shopCoins2": "Münztruhe",
+ "shopCoins2": "Münztresor",
  "shopCoins2D": "5000 Münzen + 3 Leben",
  "shopRefill": "Leben auffüllen",
  "shopRefillD": "+5 Leben (max. {n})",
@@ -772,5 +772,7 @@
   "frame_none":"Kein Rahmen",
   "frame_estadio":"Stadion",
   "frame_gema":"Edelstein",
-  "frame_escudo":"Wappen"
+  "frame_escudo":"Wappen",
+  "trSedes":"Gewonnene Spielorte",
+  "trZonas":"Eroberte Zonen"
 }

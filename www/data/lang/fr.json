@@ -184,7 +184,7 @@
  "shopPremiumD": "Sans pub, 3000 pièces, une pochette de chaque type, emplacement de carte en plus dès le début, mode coach débloqué, 2 penalties par jour et récompenses du jour doublées",
  "shopCoins1": "Sac de pièces",
  "shopCoins1D": "1000 pièces",
- "shopCoins2": "Coffre de pièces",
+ "shopCoins2": "Coffre-fort de pièces",
  "shopCoins2D": "5000 pièces + 3 vies",
  "shopRefill": "Recharger les vies",
  "shopRefillD": "+5 vies (max {n})",
@@ -772,5 +772,7 @@
   "frame_none":"Sans cadre",
   "frame_estadio":"Stade",
   "frame_gema":"Gemme",
-  "frame_escudo":"Blason"
+  "frame_escudo":"Blason",
+  "trSedes":"Villes gagnées",
+  "trZonas":"Zones conquises"
 }
