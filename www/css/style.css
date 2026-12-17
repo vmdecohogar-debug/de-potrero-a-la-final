@@ -31,6 +31,11 @@ h1,h2,h3,.tf{font-family:var(--tf);font-weight:800;letter-spacing:.2px}
 .ni svg{width:24px;height:24px}
 .ni[aria-pressed=true]{color:var(--green)}
 .ni[aria-pressed=true] svg{filter:drop-shadow(0 0 6px #00e67680)}
+/* barra inferior: fichas low poly (img/nav/<pestaña>.webp); la activa se agranda y brilla */
+.ni .nimg{width:34px;height:34px;display:block;opacity:.7;filter:saturate(.75) drop-shadow(0 2px 2px #0008);transition:transform .15s,opacity .15s}
+.ni[aria-pressed=true] .nimg{opacity:1;transform:translateY(-3px) scale(1.14);filter:drop-shadow(0 0 8px #ffd60099) drop-shadow(0 2px 2px #0008)}
+.ni[aria-pressed=true]{color:#ffd600}
+body.calm .ni .nimg{transition:none}
 /* ===== inicio con dos paisajes ===== */
 .home{padding-top:calc(10px + var(--safe-t))}
 .panor{position:absolute;left:0;right:0;top:0;height:470px;overflow:hidden;z-index:0}
