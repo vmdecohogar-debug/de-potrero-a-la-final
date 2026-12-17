@@ -3,7 +3,9 @@
    IDs de PRUEBA de Google: reemplazar por los reales antes de publicar. */
 window.NativeAds=(()=>{
   const C=window.Capacitor,A=C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.AdMob;
-  const IDS={rewarded:"ca-app-pub-3940256099942544/5224354917",interstitial:"ca-app-pub-3940256099942544/1033173712"};
+  const IOS=!!(C&&C.getPlatform&&C.getPlatform()==="ios");
+  const IDS=IOS?{rewarded:"ca-app-pub-3940256099942544/1712485313",interstitial:"ca-app-pub-3940256099942544/4411468910"}
+              :{rewarded:"ca-app-pub-3940256099942544/5224354917",interstitial:"ca-app-pub-3940256099942544/1033173712"};
   const TESTING=true;
   let ready=false;
   const NPA=()=>{const a=window.AD_AGE||0;return !a||a<16}; // menores o edad desconocida: sin anuncios personalizados

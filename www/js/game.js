@@ -283,7 +283,7 @@ function googleRow(){const ic=`<span class="fl">☁</span>`;
   if(!ONLINE.enabled)return `<button class="opt" disabled>${ic}<div>${T("saveGoogle")}<small>${T("saveGoogleD")}</small></div><span class="pill">${T("soon")}</span></button>`;
   if(save.gAcc)return `<div class="opt" aria-pressed="true">${ic}<div>${T("gOn")}<small>${esc(save.gAcc.email||"")}</small></div><span class="pill">✓</span></div>`;
   return `<button class="opt" data-act="google">${ic}<div>${T("saveGoogle")}<small>${T("saveGoogleD")}</small></div></button>`}
-function registerPush(){const PN=CAP.PushNotifications;if(!PN)return;PN.addListener("registration",t=>Duel.saveToken(t.value,"android"));
+function registerPush(){const PN=CAP.PushNotifications;if(!PN)return;PN.addListener("registration",t=>Duel.saveToken(t.value,(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform())||"android"));
   PN.addListener("pushNotificationActionPerformed",()=>{tab="desafios";render()});PN.requestPermissions().then(r=>{if(r.receive==="granted")PN.register()})}
 function duelBox(){if(!ONLINE.enabled)return `<div class="card" style="margin-top:10px"><div class="ct" style="color:var(--green)">${sv("swords",18)}${T("duels")}</div><p class="mut" style="margin-top:8px;font-size:14px">${T("duelsSoon")}</p></div>`;
   if(!online)return `<p class="note">${T("loading")}</p>`;

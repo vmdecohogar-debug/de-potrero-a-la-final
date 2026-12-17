@@ -3,7 +3,7 @@
 (Antes "Del potrero a la final".)
 
 Juego de trivia de fútbol. Sos un pibe que arranca en el potrero y, respondiendo preguntas, llega a la final del mundo.
-Primera versión: Zona 1 (el potrero), modo Local de Argentina y desafío diario. Android y web; iPhone más adelante.
+Primera versión: Zona 1 (el potrero), modo Local de Argentina y desafío diario. Android, iPhone y web.
 
 ## Cómo está armado (esqueleto)
 
@@ -25,10 +25,12 @@ Para cambiar de temática o sumar un país, se agregan o editan estos JSON. El c
 - `www/js/game.js`: motor (mapa de pases, partido, animaciones, estrellas, vidas, córner, racha diaria, estilos de personaje).
 - `www/js/ads.js`: AdMob en el celular; en la web muestra anuncios simulados.
 - `android/`: proyecto Android generado por Capacitor.
+- `ios/`: proyecto de iPhone generado por Capacitor (Xcode, paquetes Swift).
 
 ## Probar
 
 - **Android:** cada cambio en `main` compila un APK en GitHub (pestaña Actions, artefacto `de-potrero-a-la-final-apk`). Descargarlo en el celular e instalarlo (hay que permitir "instalar apps desconocidas").
+- **iPhone:** GitHub compila la app en una Mac (pestaña Actions, "Compilar iPhone"). Sin cuenta de Apple solo comprueba que compila. Con los secretos de abajo, la firma y la sube a TestFlight, y se instala desde la app TestFlight del iPhone.
 - **Web:** `npm run serve` y abrir http://localhost:8080, o descargar el artefacto `de-potrero-a-la-final-web`.
 
 ## Antes de publicar en Google Play
@@ -45,3 +47,17 @@ Para cambiar de temática o sumar un país, se agregan o editan estos JSON. El c
 - **Denuncias:** ⚑ al lado de cada mensaje del rival, y "Denunciar una respuesta incorrecta" al final de cada partida. Se guardan en la colección `reports` (una por persona y por pregunta o mensaje).
 - **Revisarlas:** en la consola de Firebase (Firestore → `reports`) o en la app: tocar 5 veces la tarjeta "Tu ID" en Desafíos. La primera vez muestra el ID del teléfono; hay que crear en Firestore la colección `admins` con un documento cuyo ID sea ese. Desde ahí se marcan como resueltas o descartadas.
 - La notificación de mensajes nuevos es la función `avisarChat` (`functions/index.js`); se sube con `firebase deploy --only functions`.
+
+## iPhone: secretos de GitHub para TestFlight
+
+Se cargan en Settings → Secrets and variables → Actions del repositorio.
+
+| Secreto | Qué es |
+| --- | --- |
+| `APPLE_TEAM_ID` | Team ID de 10 letras de la cuenta de Apple Developer (Membership details) |
+| `APP_STORE_CONNECT_KEY_ID` | Key ID de la clave de la API de App Store Connect (rol Admin) |
+| `APP_STORE_CONNECT_ISSUER_ID` | Issuer ID que aparece arriba de la lista de claves |
+| `APP_STORE_CONNECT_KEY` | Contenido completo del archivo `AuthKey_XXXX.p8` |
+| `GOOGLE_SERVICE_INFO_PLIST` | Contenido completo de `GoogleService-Info.plist` (app de iOS en Firebase) |
+
+Antes de publicar en el App Store: reemplazar el ID de prueba de AdMob en `ios/App/App/Info.plist` y los IDs de anuncios de iOS en `www/js/ads.js`.
