@@ -1,4 +1,4 @@
-/* Del potrero a la final · v1.0
+/* Tactix11 (antes "Del potrero a la final") · v1.0
    Motor del juego. El contenido (zonas, preguntas, textos, datos curiosos) se carga desde /data.
    Los textos de la interfaz están en data/lang/<idioma>.json. */
 (async()=>{
@@ -127,6 +127,7 @@ const SV={
  swords:'<path d="M4 4l9 9M4 4h4M4 4v4M20 4l-9 9M20 4h-4M20 4v4M8 15l-3 3 1 1 3-3M16 15l3 3-1 1-3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
  bag:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
  clip:'<rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 2.5h6v2H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 9l2.5 2.5M9.5 9L7 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="1.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 14c1.5 3 3.5 3 5.2 2.3M12.8 14.8l1.4 1.5-1.8.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ cup:'<path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3M12 14v3M8 20h8M9.5 17h5v3h-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
  user:'<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/>',
  short:'<circle cx="6" cy="17" r="3" fill="#fff"/><path d="M10 15l8-6" stroke="#00E676" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 3"/><path d="M15 8h4v4" fill="none" stroke="#00E676" stroke-width="2.5" stroke-linecap="round"/>',
  long:'<circle cx="5" cy="19" r="3" fill="#fff"/><path d="M8 16C10 6 16 4 20 6" fill="none" stroke="#FFD600" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 3"/><path d="M17 3l3 3-3 3" fill="none" stroke="#FFD600" stroke-width="2.5" stroke-linecap="round"/>',
@@ -139,7 +140,7 @@ function topbar(){const lv=curLevel(),z=ZS[zOf(lv)];regen();
   return `<header class="top"><div class="av kit">${esc((save.name||"?").slice(0,2).toUpperCase())}</div><div class="who"><b>${esc(save.name||"")}</b><small>${T("levelT",{n:lv+1})} · ${esc(zShort(z))}</small></div>
   <span class="chip gold">${IC("moneda")}${save.coins.toLocaleString("es-AR")}</span><span class="chip">${IC("corazon")}${save.lives}</span>
   <button class="gear" data-tab="perfil" aria-label="${T("profile")}">⚙</button></header>`}
-function nav(){return `<nav class="nav">${[["inicio","home","navHome"],["cancha","pitch","navMap"],["dt","clip","navDT"],["desafios","swords","navChallenges"],["tienda","bag","navShop"],["perfil","user","navProfile"]]
+function nav(){return `<nav class="nav">${[["inicio","home","navHome"],["cancha","pitch","navMap"],["dt","clip","navDT"],["sedes","cup","navSedes"],["desafios","swords","navChallenges"],["tienda","bag","navShop"],["perfil","user","navProfile"]]
   .map(([k,i,l])=>`<button class="ni" data-tab="${k}" aria-pressed="${tab===k}">${sv(i)}<span>${T(l)}</span></button>`).join("")}</nav>`}
 function modal(html){closeModal();const v=document.createElement("div");v.className="veil";v.innerHTML=`<div class="modal" role="dialog">${html}</div>`;document.body.appendChild(v);const b=v.querySelector("button:not(:disabled)");if(b)b.focus()}
 function closeModal(){document.querySelectorAll(".veil").forEach(v=>v.remove())}
@@ -152,8 +153,12 @@ function intro(){const r=rng(7),order=shuffle(VMB,r);let last=0;
   el.innerHTML=`<div class="stage">${blocks}<div class="g">${[..."GAMES"].map((c,i)=>`<span style="animation-delay:${(g0+i*.08).toFixed(2)}s">${c}</span>`).join("")}</div></div>`;
   document.body.appendChild(el);let gone=false;const end=()=>{if(gone)return;gone=true;el.classList.add("out");setTimeout(()=>el.remove(),500);titleScreen()};
   el.addEventListener("click",end);setTimeout(end,save.a11y.calm?900:(g0+1.6)*1000)}
-function titleScreen(){const[a,b,c,d]=L.title;const el=document.createElement("div");el.className="title";
-  el.innerHTML=`<div class="logo"><div class="s">${esc(a)}</div><div class="w ${b.length>8?"lg":""}" style="background-image:url(${ZS[0].background})">${esc(b)}</div><div class="s">${esc(c)}</div><div class="w" style="background-image:url(img/zonas/mundial.webp);background-position:center 25%">${esc(d)}</div></div><div class="tap">${T("tapToPlay")}</div>`;
+/* portada "Tocá para jugar" (Tactix11): a la izquierda el potrero del país, a la derecha el estadio, con el corte diagonal dorado y el escudo en el centro.
+   Argentina, Latinoamérica y el resto siguen con el fondo del potrero de siempre. */
+const PORTADA={ES:"es",DE:"de",FR:"fr",IT:"it",GB:"gb"};
+function titleScreen(){const pc=PORTADA[ctry()],left=pc?`img/portadas/${pc}.webp`:"img/fondo-potrero.webp",el=document.createElement("div");el.className="title tx";
+  el.innerHTML=`<div class="tbg"><i class="pa ${pc?"":"old"}" style="background-image:url(${left})"></i><i class="pb" style="background-image:url(img/portadas/estadio.webp)"></i><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="42" y1="0" x2="58" y2="100" stroke="#FFD600" stroke-width=".9" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg></div>
+  <img class="tlogo" src="img/logo-tactix11.webp" alt="Tactix11"><div class="tsub">${esc(T("tagline"))}</div><div class="tap">${T("tapToPlay")}</div>`;
   document.body.appendChild(el);el.addEventListener("click",()=>{ac();sfx("whistle");el.remove();if(!save.onb)onboarding(save.onbStep||0);else render()})}
 
 /* ===== bienvenida: idioma, país, accesibilidad y nombre ===== */
@@ -180,10 +185,11 @@ function render(){clearInterval(tick);G=null;busy=false;if(save.week!==weekKey()
   if(tab==="inicio")body=home();
   else if(tab==="cancha")body=mapView();
   else if(tab==="dt")body=dtView();
+  else if(tab==="sedes")body=sedesView();
   else if(tab==="desafios")body=challenges();
   else if(tab==="tienda")body=shop();
   else body=profile();
-  $("#app").innerHTML=`<main class="scr ${tab==="inicio"?"home":tab==="cancha"?"mapv":""}">${body}</main>${nav()}`;scrollTo(0,0);
+  $("#app").innerHTML=`<main class="scr ${tab==="inicio"?"home":tab==="cancha"?"mapv":tab==="sedes"?"sedes":""}">${body}</main>${nav()}`;scrollTo(0,0);if(tab==="sedes")sedeInit();
   if(tab==="desafios"&&ONLINE.enabled)loadDuel();
   if(tab==="inicio"&&save.onb&&save.byear)setTimeout(()=>{if(tab!=="inicio"||G||document.querySelector(".veil,.penov,.loader"))return;if(save.welcome){save.welcome=false;persist();return modal(`<h2>${T("welcomePackT")}</h2><p>${T("welcomePackP")}</p><button class="bigbtn gold" data-act="pack">${T("packOpen")}</button>`)}if(save.ballDay!==today)dailyBalls()},500);
   if(tab==="cancha"){const c=document.querySelector(".nd.cur");if(c)c.scrollIntoView({block:"center"})}}
@@ -284,6 +290,60 @@ function tDone(g,quit){G=null;clearInterval(tick);const ms=Date.now()-g.t0+(quit
   Duel.tourneyResult(g.tid,{us:g.us,them:quit?g.us+3:g.them,ms}).then(()=>{if(quit){tab="desafios";return render()}modal(`<h2>${T("tPlayed")}</h2><div class="fscore">${g.us} – ${g.them}</div><p>${T("tPlayedP")}</p><button class="bigbtn" data-act="tviewc" data-v="${g.tid}">${T("tTable")}</button><button class="bigbtn ghost" data-act="closerender">${T("back")}</button>`)})
   .catch(e=>modal(`<p>${esc(e.message)}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`))}
 
+/* ===== sedes (estilo Pool): 12 sedes con entrada y premio. Alternan trivia y Modo DT, y se juegan 1 vs 1 o de a 4 (semifinal y final).
+   La casa se queda con el 10 %: el 1 vs 1 paga 1,8 veces la entrada y el de a 4 paga 3,6 veces, solo al campeón.
+   Una sede se abre al ganar un partido en la anterior. Los rivales salen de sedeOpp: hoy son bots; para jugar contra personas
+   alcanza con devolver ahí un rival en vivo (como liveOpp en los duelos) en lugar del bot. */
+const SEDES=[["potrero",0,50],["uruguay",1930,100],["brasil",1950,250],["inglaterra",1966,500],["argentina",1978,1000],["mexico",1986,1500],["italia",1990,2500],["francia",1998,4000],["japon",2002,6000],["alemania",2006,8000],["catar",2022,12000],["eeuu",2026,20000]];
+const SEDE_HOUSE=.10,sedeDT=i=>i%2===1,sedePrize=(i,n)=>Math.round(SEDES[i][2]*n*(1-SEDE_HOUSE)),sedeAcc=i=>Math.min(.78,.45+i*.03),
+  sedeZ=i=>Math.min(ZS.length-1,Math.floor(i/2)),sedeImg=i=>`img/sedes/${SEDES[i][0]}.webp`,sedeName=i=>(L.sedes||[])[i]||SEDES[i][0],
+  sedeTitle=i=>SEDES[i][1]?`${SEDES[i][1]} · ${sedeName(i)}`:sedeName(i),fmtN=n=>n.toLocaleString("es-AR");
+save.sede=save.sede||{at:0,won:{}};save.sede.won=save.sede.won||{};
+const sedeOpen=i=>i===0||(save.sede.won[i-1]||0)>0;
+const sedeOpp=(name,acc)=>botOpp(name,acc);
+let SEDE=null;
+function sedesView(){return `${topbar()}<div class="sdh"><h1>${T("sedesT")}</h1><p>${T("sedesP")}</p></div>
+  <div class="sdc" id="sdc">${SEDES.map((s,i)=>{const op=sedeOpen(i);return `<div class="sdk ${op?"":"lock"}" data-i="${i}"><div class="sdi" style="background-image:url(${sedeImg(i)})"></div><span class="sdn">${T("sedeN",{n:i+1,t:SEDES.length})}</span>
+    <div class="sdb"><span class="sdt ${sedeDT(i)?"dt":""}">${sedeDT(i)?T("navDT"):T("sedeTrivia")}</span>${s[1]?`<b class="sdy">${s[1]}</b>`:""}<h2>${esc(sedeName(i))}</h2>
+    <div class="sdm"><div><small>${T("cupEntry")}</small><b>${IC("moneda")}${fmtN(s[2])}</b></div><div><small>${T("sedePrize1")}</small><b class="g">${IC("moneda")}${fmtN(sedePrize(i,2))}</b></div></div></div>
+    ${op?"":`<div class="sdl"><span>🔒</span><small>${T("sedeLock",{s:esc(sedeName(i-1))})}</small></div>`}</div>`}).join("")}</div>
+  <div class="sdbtns"><button class="sdg g" data-act="sedego" data-v="2" id="sd2"></button><button class="sdg y" data-act="sedego" data-v="4" id="sd4"></button></div>
+  <div class="sddots">${SEDES.map(()=>`<i></i>`).join("")}</div>`}
+const sedeCur=()=>+(($("#sdc")||{}).dataset?.cur||0);
+function sedeInit(){const c=$("#sdc");if(!c)return;const cards=[...c.querySelectorAll(".sdk")],dots=[...document.querySelectorAll(".sddots i")];
+  const center=k=>k.offsetLeft-(c.clientWidth-k.offsetWidth)/2;
+  const sync=()=>{const mid=c.scrollLeft+c.clientWidth/2;let best=0,bd=1e9;cards.forEach((k,i)=>{const d=Math.abs(k.offsetLeft+k.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});
+    if(c.dataset.cur===String(best))return;c.dataset.cur=best;save.sede.at=best;cards.forEach((k,i)=>k.classList.toggle("on",i===best));dots.forEach((d,i)=>d.classList.toggle("on",i===best));
+    const op=sedeOpen(best);[2,4].forEach(n=>{const b=$("#sd"+n);b.disabled=!op;b.innerHTML=`<b>${n===2?T("sede1v1"):T("sede4")}</b><small>${T("sedePrizeS",{n:fmtN(sedePrize(best,n))})}</small>`})};
+  c.scrollLeft=center(cards[Math.min(save.sede.at||0,cards.length-1)]);sync();
+  c.addEventListener("scroll",()=>requestAnimationFrame(sync),{passive:true});
+  cards.forEach((k,i)=>k.addEventListener("click",()=>{if(c.dataset.cur!==String(i))c.scrollTo({left:center(k),behavior:save.a11y.calm?"auto":"smooth"})}))}
+function sedeGo(i,n){if(!sedeOpen(i))return;const fee=SEDES[i][2];if(save.coins<fee)return needCoins();save.coins-=fee;save.sede.at=i;persist();sfx("coin");closeModal();
+  const base=Math.floor(Math.random()*1e6);SEDE={i,n,round:0,opps:[0,1].map(k=>botName(base+k*7919))};sedeMatch()}
+const sedeRound=S=>S.n===4?(S.round?T("sedeFinal"):T("sedeSemi")):T("sede1v1");
+function sedeMatch(){const S=SEDE;if(!S)return;const i=S.i,opp=S.opps[S.round],acc=sedeAcc(i)+(S.round?.04:0),tag=`${sedeTitle(i)} · ${sedeRound(S)}`;G=null;
+  S.go=()=>{if(sedeDT(i))return sedeDtStart(i,opp,acc);
+    h2hStart({opp:sedeOpp(opp,acc),zi:sedeZ(i),ko:true,boost:i>=8?1:0,tag,onEnd:x=>sedeEnd(x.win,x)});G.sede=true;G.z={...G.z,background:sedeImg(i)}};
+  modal(`<div class="sdmini" style="background-image:url(${sedeImg(i)})"></div><div class="tag">${esc(sedeTitle(i))} · ${sedeDT(i)?T("navDT"):T("sedeTrivia")}</div><h2>${sedeRound(S)}</h2><p>${T("vs")} <b>${esc(opp)}</b></p>
+    ${S.n===4?`<div class="brk"><i class="${S.round?"ok":"cur"}">${T("sedeSemi")}</i><i class="${S.round?"cur":""}">${T("sedeFinal")}</i></div>`:""}<button class="bigbtn" data-act="sedeplay">${T("play")}</button>`)}
+/* Modo DT en la sede: las mismas jugadas del DT (una de cada tipo) y el rival responde a la par; gana el que acierta más. Si empatan, desempate de a una */
+function sedeDtStart(i,opp,acc){const z=sedeZ(i),qs=dtMix(Math.min(6,z+1));
+  G={mode:"dt",lv:z*DT_ZL,qs,i:0,conf:100,good:0,zi:Math.min(3,z),phase:"q",rival:opp,bg:sedeImg(i),sede:{i,opp,acc,bot:qs.map(()=>Math.random()<acc),extra:0}};
+  loader(()=>handPick(()=>{sfx("whistle");dtRender()}))}
+const sedeBot=(g,n)=>g.sede.bot.slice(0,n).filter(Boolean).length;
+function sedeDtEnd(g){const s=g.sede,us=g.good,them=sedeBot(g,g.qs.length);
+  if(us===them&&s.extra<3){s.extra++;const q=shuffle(dtMix(Math.min(6,sedeZ(s.i)+1)))[0];if(q){g.qs.push(q);s.bot.push(Math.random()<s.acc);banner(T("cupPenT"));return dtRender()}}
+  clearInterval(tick);G=null;sedeEnd(us===them?Math.random()<.5:us>them,{us,them})}
+function sedeEnd(win,r={}){const S=SEDE;G=null;clearInterval(tick);if(!S)return render();
+  const score=r.us!=null&&!r.quit?`<div class="fscore">${r.us} – ${r.them}${r.pen?` <small>(${T("hPens")})</small>`:""}</div>`:"";
+  if(S.n===4&&S.round===0&&win&&!r.quit){S.round=1;sfx("crowd",2);return modal(`<h2>${T("cupWinT")}</h2>${score}<p>${T("sedeToFinal")}</p><button class="bigbtn" data-act="sedenext">${T("cupNext")}</button>`)}
+  SEDE=null;
+  if(win&&!r.quit){const p=sedePrize(S.i,S.n),first=!save.sede.won[S.i];save.coins+=p;save.sede.won[S.i]=(save.sede.won[S.i]||0)+1;const unl=first&&S.i+1<SEDES.length;if(unl)save.sede.at=S.i+1;
+    persist();sfx("crowd",2);haptic("goal");
+    return modal(`<div class="sdmini" style="background-image:url(${sedeImg(S.i)})"></div><h2>${S.n===4?T("sedeChamp"):T("won")}</h2>${score}<div class="coins">${IC("moneda")} +${fmtN(p)}</div>${unl?`<p>${T("sedeUnlock",{s:esc(sedeTitle(S.i+1))})}</p>`:""}<button class="bigbtn" data-act="closerender">${T("continue")}</button>`)}
+  persist();sfx("bad");
+  return modal(`<h2>${r.quit?T("hQuitT"):T("lostM")}</h2>${score}<p>${T("sedeLostP")}</p><button class="bigbtn" data-act="sedeagain" data-v="${S.i}:${S.n}">${T("sedeAgain",{n:fmtN(SEDES[S.i][2])})}</button><button class="bigbtn ghost" data-act="closerender">${T("continue")}</button>`)}
+
 /* ===== tienda ===== */
 function shop(){return `${topbar()}<div class="sect">${T("navShop")}</div><div class="list">
   <div class="offer prem">${IC("trofeo")}<div><b>${T("shopPremium")}</b><small>${T("shopPremiumD")}</small></div><button class="bigbtn gold" data-act="buy" data-v="prem" ${save.noAds?"disabled":""}>${save.noAds?T("bought"):"2,99 USD"}</button></div>
@@ -326,7 +386,7 @@ function kickoff(){handPick(()=>{sfx("whistle");renderMatch()})}
 function matchHead(){const g=G,mode=g.mode==="level"||g.mode==="h2h";
   return `<div class="mbg" style="background-image:url(${mode?g.z.background:ZS[0].background})"></div>
   <div class="qtop"><button class="back" data-act="quit" aria-label="${T("quit")}">‹</button><div class="score"><span>${shirt(eqItem("kit"),20)}<br><em class="tmn ${(save.team||"").length>12?"long":""}">${esc(save.team?save.team.toUpperCase():T("us"))}</em></span><b>${g.us} – ${g.them}</b><span>${esc(g.rival.toUpperCase())}</span></div><span class="clock">${Math.min(90,g.min)}'</span></div>
-  ${mode?`<div class="strip ${g.z.look==="potrero"&&save.eq.grass==="g0"?"dirt":""}" style="${g.z.look==="potrero"&&save.eq.grass==="g0"?"":`background:linear-gradient(90deg,${eqItem("grass")[3]},${eqItem("grass")[2]} 50%,${eqItem("grass")[3]})`}"><span class="gl"></span><span class="gr"></span>${[0,1,2,3,4].map(i=>`<i class="${i===g.sec?"on":""}"></i>`).join("")}<span class="ball" style="left:${10+g.sec*20}%"><img src="img/icons/pelota.webp" alt=""></span></div>
+  ${mode?`<div class="strip img" style="background-image:url(${stripImg(g.z)})"><span class="gl"></span><span class="gr"></span>${[0,1,2,3,4].map(i=>`<i class="${i===g.sec?"on":""}"></i>`).join("")}<span class="ball" style="left:${10+g.sec*20}%"><img src="img/icons/pelota.webp" alt=""></span></div>
   <div class="secname"><span>${T("sec")[g.sec]}</span><b>${g.phase==="def"?"🛡 "+T("defendT"):""}</b></div>`:""}`}
 function renderMatch(){busy=false;clearInterval(tick);const g=G;let body="";
   if(g.phase==="act"){const s=g.sec,shotD=s===4?2:3,shotL=s===4?"aShotNear":s===3?"aShotFar":s===2?"aShotMid":"aShotNo";
@@ -378,7 +438,7 @@ function finish(){const g=G;clearInterval(tick);const d=g.us-g.them,stars=starsF
   if(save.lives<5&&!save.lifeT)save.lifeT=Date.now();
   if(!g.counted){save.played++;g.counted=true;if(win&&g.mode==="level")evAdd("lv")}persist();checkGlobalAch();
   const last=g.lv===NLV-1,title=win?(g.fin?(last?T("champion"):T("wonFinal")):T("won")):d===0?T("drew"):T("lostM");
-  const share=`Del potrero a la final ⚽ ${T("levelT",{n:g.lv+1})}: ${g.us}-${g.them} ${"⭐".repeat(stars)}`;G.share=share;
+  const share=`Tactix11 ⚽ ${T("levelT",{n:g.lv+1})}: ${g.us}-${g.them} ${"⭐".repeat(stars)}`;G.share=share;
   const show=()=>{modal(`<h2>${title}</h2><div class="fscore">${g.us} – ${g.them}</div><div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>
   ${x2Box(coins)}${d<0?`<p>${T("lifeLost")}</p>`:""}${win&&g.fin?`<p><b>${esc(g.z.prize)}</b></p>`:""}
   ${newAch.length?`<div class="achrow">${IC("trofeo")}${newAch.map(a=>esc(L.achList[a][0])).join(" · ")}</div>`:""}
@@ -551,9 +611,13 @@ function maybeInter(then){const g=G;if(!save.noAds&&g&&g.mode==="level"&&g.lv>=D
 
 /* ===== cosméticos de la tienda: césped, camiseta y pizarra de preguntas ===== */
 const COS={
- grass:[["g0",0,"#1f6b37","#124526","rayas"],["e1",-1,"#c9a24a","#8a6a22","anchas"],["e4",-1,"#2f5a44","#1c3a2b","cuadros"],["e5",-1,"#1b3a6a","#0a1a3a","noche"],["e8",-1,"#7fb7b0","#3d6f6a","diag"],["e11",-1,"#2f9a4a","#16602a","cuadros"],["g1",150,"#2b8040","#165a2a","anchas"],["g2",200,"#25773d","#145027","cuadros"],["g3",250,"#1b5a3a","#0a2a22","noche"],["g4",300,"#3a8f30","#21611b","diag"],["g5",500,"#6f8f22","#3d5a10","oro"]],
+ grass:[["g0",0,"#1f6b37","#124526","rayas"],["e1",-1,"#c9a24a","#8a6a22","anchas"],["e4",-1,"#2f5a44","#1c3a2b","cuadros"],["e5",-1,"#1b3a6a","#0a1a3a","noche"],["e8",-1,"#7fb7b0","#3d6f6a","diag"],["e11",-1,"#2f9a4a","#16602a","cuadros"],["g1",150,"#2b8040","#165a2a","anchas"],["g2",200,"#25773d","#145027","cuadros"],["g3",250,"#1b5a3a","#0a2a22","noche"],["g4",300,"#3a8f30","#21611b","diag"],["g5",500,"#6f8f22","#3d5a10","oro"],["g6",350,"#8a7a2a","#4f4a18","rayas"],["g7",400,"#1b2a5a","#0a1030","noche"]],
  kit:[["k0",0,"#f4f7ff","#1b2a4a"],["k1",100,"#e53935","#ffffff"],["k2",100,"#1e5bd6","#ffffff"],["k3",100,"#1fa34a","#ffffff"],["k4",120,"#ffd600","#14213d"],["k5",120,"#151515","#ffd600"],["k6",150,"#7b1e3a","#ffffff"],["k7",150,"#ff7a1a","#14213d"],["k8",200,"#7fd3ff","#ffffff",1],["k9",200,"#e53935","#151515",1],["e2",-1,"#c62828","#1e5bd6",1],["e3",-1,"#c6ff00","#151515"],["e6",-1,"#ff7a1a","#151515",1],["e7",-1,"#ffd600","#151515",1],["e9",-1,"#efe3c8","#7b1e3a"],["e10",-1,"#5a6170","#d9dde6"],["e12",-1,"#ffffff","#d4a800",1]],
  board:[["b0",0],["b1",150],["b2",200],["b3",250],["b4",300]]};
+/* céspedes en 3D: cada césped tiene su imagen (img/cespedes/<id>.webp). La franja del partido usa la cancha de la zona
+   (tierra, pasto ralo, pasto gastado) mientras el césped sea el clásico; si equipás otro, se ve ese césped. */
+const grassImg=id=>`img/cespedes/${id}.webp`,FRANJA={potrero:"potrero",barrio:"barrio",ascenso:"ascenso"};
+const stripImg=z=>save.eq.grass==="g0"&&FRANJA[z.look]?`img/franjas/${FRANJA[z.look]}.webp`:grassImg(save.eq.grass);
 const cosItem=(kind,id)=>COS[kind].find(x=>x[0]===id)||COS[kind][0];
 const eqItem=kind=>cosItem(kind,save.eq[kind]);
 const shirt=(it,w=22)=>{const[,,c1,c2,st]=it;return `<svg class="shirt" viewBox="0 0 24 24" width="${w}" height="${w}"><defs><clipPath id="sc${it[0]}"><path d="M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-1 2-2.4 3-4 3S9 5 8 3z"/></clipPath></defs><path d="M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-1 2-2.4 3-4 3S9 5 8 3z" fill="${c1}"/>${st?`<g clip-path="url(#sc${it[0]})" fill="${c2}"><rect x="9" y="0" width="2.2" height="24"/><rect x="13" y="0" width="2.2" height="24"/><rect x="5" y="0" width="2.2" height="24"/><rect x="17" y="0" width="2.2" height="24"/></g>`:""}<path d="M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-1 2-2.4 3-4 3S9 5 8 3z" fill="none" stroke="${st?"#0006":c2}" stroke-width="1.2"/></svg>`};
@@ -569,7 +633,7 @@ function grassLayer(it,x,y,w,h,uid){const[id,,c1,c2,pat]=it;let defs=`<linearGra
 function applyCos(){const k=eqItem("kit");document.documentElement.style.setProperty("--kit1",k[2]);document.documentElement.style.setProperty("--kit2",k[3]);const rv=k[0]==="k1"?["#f4f7ff","#a3202b"]:["#e0313d","#ffffff"];document.documentElement.style.setProperty("--riv1",rv[0]);document.documentElement.style.setProperty("--riv2",rv[1]);
   document.body.dataset.board=save.eq.board}
 function cosPreview(kind,it){
-  if(kind==="grass"){const g=grassLayer(it,0,0,96,60,"p"+it[0]);return `<svg viewBox="0 0 96 60" width="96" height="60"><defs>${g.defs}</defs>${g.body}<g stroke="#fff" stroke-opacity=".35" fill="none" stroke-width="1.5"><rect x="5" y="5" width="86" height="50" rx="2"/><line x1="48" y1="5" x2="48" y2="55"/><circle cx="48" cy="30" r="9"/></g></svg>`}
+  if(kind==="grass")return `<img class="gimg" src="${grassImg(it[0])}" alt="" loading="lazy">`;
   if(kind==="kit")return shirt(it,54);
   return `<div class="qprev" data-board="${it[0]}"><span>?</span></div>`}
 function cosSection(kind,title){return `<div class="sect">${T(title)}</div><div class="cosg">${COS[kind].map(it=>{const[id,price]=it,own=save.inv.includes(id),on=save.eq[kind]===id;
@@ -946,7 +1010,7 @@ function dtStart(lv,demo){if(demo===true){save.dtDemo=true;persist()}
   G={mode:"dt",lv,demo,qs:demo==="m"?dtModel():demo?dtMix(1):dtPlan(lv),i:0,conf:100,good:0,zi:Math.min(3,zOf(curLevel())),phase:"q",rival:""};
   loader(()=>handPick(()=>{sfx("whistle");dtRender()}))}
 function dtRender(){const g=G;if(!g)return;busy=false;clearInterval(tick);clearInterval(g.rt);g.sp=[];const q=g.qs[g.i],n=g.qs.length,lic=dtTier(g.lv)-1;g.second=false;
-  const head=`<div class="qtop"><button class="back" data-act="quit" aria-label="${T("quit")}">‹</button><div class="dthd"><small>${T("dtT")} · ${T("zone")} ${dtZ(g.lv)+1}${g.demo?" · "+T("dtDemoTag"):""}</small><b>${esc(zShort(ZS[dtZ(g.lv)]))} · ${T("dtLv",{n:dtI(g.lv)+1})}${dtI(g.lv)===DT_ZL-1?" · "+T("dtFinal"):""}</b></div><span class="clock">${g.i+1}/${n}</span></div>
+  const head=`<div class="qtop"><button class="back" data-act="quit" aria-label="${T("quit")}">‹</button><div class="dthd">${g.sede?`<small>${T("navDT")} · ${esc(sedeTitle(g.sede.i))}${g.i>=g.qs.length-g.sede.extra&&g.sede.extra?" · "+T("cupPenT"):""}</small><b>${esc(save.name||T("sedeYou"))} ${g.good} – ${sedeBot(g,g.i)} ${esc(g.sede.opp)}</b>`:`<small>${T("dtT")} · ${T("zone")} ${dtZ(g.lv)+1}${g.demo?" · "+T("dtDemoTag"):""}</small><b>${esc(zShort(ZS[dtZ(g.lv)]))} · ${T("dtLv",{n:dtI(g.lv)+1})}${dtI(g.lv)===DT_ZL-1?" · "+T("dtFinal"):""}</b>`}</div><span class="clock">${g.i+1}/${n}</span></div>
   <div class="conf"><span>${T("dtConf")}</span><div class="cbar"><i style="width:${g.conf}%" class="${g.conf<35?"lo":g.conf<65?"mid":""}"></i></div><b>${g.conf}%</b></div>`;
   let body;
   if(q.type==="err"){body=`<div class="qcard slidein dtc"><div class="qcat"><span>${T("dtErr")}</span><span>${esc(q.f)}</span></div><div class="qq">${T("dtErrQ",{f:q.f})}</div><div class="tbar"><i id="tb"></i></div></div>
@@ -956,7 +1020,7 @@ function dtRender(){const g=G;if(!g)return;busy=false;clearInterval(tick);clearI
     if(q.type==="setp"||q.type==="form")body=`<div class="bwrap">${q.type==="form"?formBoard(q):setpBoard(q)}</div><div class="qcard slidein dtc"><div class="qcat"><span>${cat}</span></div><div class="qq">${esc(q.q)}</div><div class="spgo" id="spgo"></div><div class="tbar"><i id="tb"></i></div></div>`;
     else body=`${q.type==="theory"?`<div class="thico slidein">📖</div>`:`<div class="bwrap">${q.type==="read"?readBoard(q)+`<button class="replay" data-act="dtreplay">${T("dtReplay")}</button>`:dtBoard(q)}</div>`}<div class="qcard slidein dtc"><div class="qcat"><span>${cat}</span></div><div class="qq">${esc(q.q)}</div><div class="tbar"><i id="tb"></i></div></div>
     <div class="answers">${ord.map((k,i)=>`<button class="ans slidein" data-act="dtans" data-v="${k}"><span class="lt">${"ABCD"[i]}</span><span class="tx">${esc(q.o[k])}</span><span class="mk"></span></button>`).join("")}</div>`}
-  $("#app").innerHTML=`<main class="scr match dt"><div class="mbg" style="background-image:url(${ZS[dtZ(g.lv)].background})"></div>${head}${body}<div id="fb"></div>${handBar()}</main>`;
+  $("#app").innerHTML=`<main class="scr match dt"><div class="mbg" style="background-image:url(${g.bg||ZS[dtZ(g.lv)].background})"></div>${head}${body}<div id="fb"></div>${handBar()}</main>`;
   if(q.type==="read")playRead();if(q.type==="setp"||q.type==="form")spStep();
   const per=q.type==="err"?Math.max(7,12-dtZ(g.lv)):q.type==="setp"||q.type==="form"?30:q.type==="read"?Math.max(20,26-dtZ(g.lv)):Math.max(14,20-dtZ(g.lv));let t=per;g.tl=0;const tb=$("#tb");tick=setInterval(()=>{if(G&&G.paused)return;if(G&&G.tl){t+=G.tl;G.tl=0}t-=.1;if(tb)tb.style.width=Math.max(0,Math.min(1,t/per)*100)+"%";if(t<=0){clearInterval(tick);dtAnswer(-1)}},100)}
 function dtCard(c,r){const g=G,q=g.qs[g.i];
@@ -985,9 +1049,9 @@ function dtAnswer(k,isChip){if(busy||!G||G.mode!=="dt")return;const g=G,q=g.qs[g
   $("#fb").innerHTML=`<div class="dtfb r${r} slidein"><b>${r===2?"✓":r===1?"⚠":"✗"} ${esc(ttl)} <span>${d>0?"+":""}${d}%</span></b><p>${esc(why)}</p>${d<0&&!g.saved?`<button class="bigbtn gold" data-act="dtsave" data-v="${-d}">${save.noAds?"":"▶ "}${T("dtSaveConf")}</button>`:""}<button class="bigbtn" data-act="dtnext">${T("dtNext")}</button></div>`;
   $("#fb").scrollIntoView({block:"nearest",behavior:save.a11y.calm?"auto":"smooth"})}
 function dtNext(){const g=G;if(!g)return;
-  if(g.conf<=0)return modal(`<h2>${T("dtFiredT")}</h2><p>${T("dtFiredP")}</p>${g.last?"":`<button class="bigbtn gold" data-act="dtlast">${T("dtLast")}</button>`}<button class="bigbtn ghost" data-act="dtfired">${T("dtAccept")}</button>`);
+  if(g.conf<=0&&!g.sede)return modal(`<h2>${T("dtFiredT")}</h2><p>${T("dtFiredP")}</p>${g.last?"":`<button class="bigbtn gold" data-act="dtlast">${T("dtLast")}</button>`}<button class="bigbtn ghost" data-act="dtfired">${T("dtAccept")}</button>`);
   g.i++;if(g.i>=g.qs.length)return dtEnd(true);dtRender()}
-function dtEnd(ok){const g=G;clearInterval(tick);const stars=ok?(g.conf>=85?3:g.conf>=55?2:1):0,prev=save.dt.stars[g.lv]||0;let coins=0;
+function dtEnd(ok){const g=G;if(g&&g.sede)return sedeDtEnd(g);clearInterval(tick);const stars=ok?(g.conf>=85?3:g.conf>=55?2:1):0,prev=save.dt.stars[g.lv]||0;let coins=0;
   if(!g.demo&&ok){evAdd("dt");save.dt.stars[g.lv]=Math.max(prev,stars);coins=Math.max(0,stars-prev)*(25+5*dtZ(g.lv))+(dtI(g.lv)===DT_ZL-1&&!prev?300:0);save.coins+=coins;if(!prev&&(dtI(g.lv)%4===3||dtI(g.lv)===DT_ZL-1)){save.dtPacks=(save.dtPacks||0)+1;g.dtPack=1}}
   persist();if(ok){sfx("crowd",2);haptic("goal")}
   const show=()=>{modal(`<h2>${ok?T("dtStay"):T("dtFiredT")}</h2><div class="fscore">${g.conf}%</div><p>${T("dtConf")}</p>${ok?`<div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>`:""}
@@ -1042,7 +1106,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="play")return choose(v);
   if(a==="ans")return answer(+v);
   if(a==="second"){closeModal();sfx("whistle");return renderMatch()}
-  if(a==="quit"){if(G&&G.mode==="h2h"&&G.cup)return modal(`<h2>${T("cupQuitT")}</h2><p>${T("cupQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="cupquit">${T("quitYes")}</button>`);if(G&&G.mode==="h2h"&&G.ft)return modal(`<h2>${T("cupQuitT")}</h2><p>${T("tQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="tquit">${T("quitYes")}</button>`);if(G&&G.mode==="h2h")return modal(`<h2>${T("hQuitT")}</h2><p>${T("hQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="hquit">${T("quitYes")}</button>`);if(G&&G.mode==="cup")return modal(`<h2>${T("cupQuitT")}</h2><p>${T("cupQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="cupquit">${T("quitYes")}</button>`);if(G&&G.mode==="dt"){clearInterval(tick);G=null;tab="dt";return render()}if(G&&G.mode==="ft")return modal(`<h2>${T("cupQuitT")}</h2><p>${T("tQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="tquit">${T("quitYes")}</button>`);if(!G||G.mode!=="level"){G=null;return render()}return modal(`<h2>${T("quitT")}</h2><p>${T("quitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="quityes">${T("quitYes")}</button>`)}
+  if(a==="quit"){if(G&&G.sede)return modal(`<h2>${T("hQuitT")}</h2><p>${T("sedeQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="${G.mode==="h2h"?"hquit":"sedequit"}">${T("quitYes")}</button>`);if(G&&G.mode==="h2h"&&G.cup)return modal(`<h2>${T("cupQuitT")}</h2><p>${T("cupQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="cupquit">${T("quitYes")}</button>`);if(G&&G.mode==="h2h"&&G.ft)return modal(`<h2>${T("cupQuitT")}</h2><p>${T("tQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="tquit">${T("quitYes")}</button>`);if(G&&G.mode==="h2h")return modal(`<h2>${T("hQuitT")}</h2><p>${T("hQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="hquit">${T("quitYes")}</button>`);if(G&&G.mode==="cup")return modal(`<h2>${T("cupQuitT")}</h2><p>${T("cupQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="cupquit">${T("quitYes")}</button>`);if(G&&G.mode==="dt"){clearInterval(tick);G=null;tab="dt";return render()}if(G&&G.mode==="ft")return modal(`<h2>${T("cupQuitT")}</h2><p>${T("tQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="tquit">${T("quitYes")}</button>`);if(!G||G.mode!=="level"){G=null;return render()}return modal(`<h2>${T("quitT")}</h2><p>${T("quitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="quityes">${T("quitYes")}</button>`)}
   if(a==="quityes"){clearInterval(tick);save.lives=Math.max(0,save.lives-1);if(!save.lifeT)save.lifeT=Date.now();save.played++;persist();closeModal();G=null;tab="cancha";return render()}
   if(a==="nextlv"){const lv=G.lv+1;closeModal();return maybeInter(()=>startLevel(lv))}
   if(a==="retry"){const lv=G.lv;closeModal();return startLevel(lv)}
@@ -1097,6 +1161,11 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="shopgo"){closeModal();tab="tienda";return render()}
   if(a==="cupinfo")return cupInfo(+v);
   if(a==="cupgo")return cupStart(+v);
+  if(a==="sedego")return sedeGo(sedeCur(),+v);
+  if(a==="sedeplay"){closeModal();return SEDE&&SEDE.go&&SEDE.go()}
+  if(a==="sedenext"){closeModal();return sedeMatch()}
+  if(a==="sedeagain"){closeModal();const[i,n]=v.split(":").map(Number);return sedeGo(i,n)}
+  if(a==="sedequit"){closeModal();clearInterval(tick);G=null;return sedeEnd(false,{quit:true})}
   if(a==="cupplay"||a==="cupnext"){closeModal();if(a==="cupnext")return cupMatch();return CUP&&CUP.go&&CUP.go()}
   if(a==="cupquit"){clearInterval(tick);G=null;CUP=null;closeModal();return render()}
   if(a==="room"){closeModal();tab="perfil";return render()}
@@ -1142,7 +1211,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="hdecl"){closeModal();Duel.liveDecline(v).catch(()=>{});return}
   if(a==="duelplay"){const d=duels.find(x=>x.id===v);if(d){if(d.fm==="m")turnPlay(d,d.t===0&&d.players[0]===Duel.me);else startDuel(d)}return}
   if(a==="duelrandom"){t.disabled=true;Duel.random(save.name,duelQids()).then(id=>Duel.get(id)).then(d=>{if(d&&Duel.myTurn(d))startDuel(d);else render()});return}
-  if(a==="duelinvite"){t.disabled=true;Duel.turnCreate(save.name,null,null).then(async id=>{const url=(ONLINE.shareUrl||`https://${ONLINE.firebase.projectId}.web.app/`)+"?duelo="+id,txt=`Te desafío a un duelo en Del potrero a la final ⚽ ${url}`;
+  if(a==="duelinvite"){t.disabled=true;Duel.turnCreate(save.name,null,null).then(async id=>{const url=(ONLINE.shareUrl||`https://${ONLINE.firebase.projectId}.web.app/`)+"?duelo="+id,txt=`Te desafío a un duelo en Tactix11 ⚽ ${url}`;
     try{if(navigator.share)await navigator.share({text:txt});else location.href="https://wa.me/?text="+encodeURIComponent(txt)}catch(e){}const d=await Duel.get(id);if(d)turnPlay(d,true)});return}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="frq"){const b=document.querySelector('[data-act="frsearch"]');if(b)b.click()}});

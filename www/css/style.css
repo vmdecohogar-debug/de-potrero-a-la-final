@@ -1,4 +1,4 @@
-/* Del potrero a la final · v1.0 · estilo app deportiva */
+/* Tactix11 (antes "Del potrero a la final") · v1.0 · estilo app deportiva */
 :root{--bg1:#0B132B;--bg2:#050814;--card:#0f1a38;--line:#ffffff1c;--txt:#f4f7ff;--mut:#8a96b3;
  --green:#00E676;--green2:#00b85c;--gold:#FFD600;--gold2:#c99a00;--ok:#00E676;--bad:#FF4D5A;
  --tf:Montserrat,system-ui,sans-serif;--bf:Inter,system-ui,sans-serif;--fs:1;
@@ -89,7 +89,7 @@ h1,h2,h3,.tf{font-family:var(--tf);font-weight:800;letter-spacing:.2px}
 .goaltxt{text-anchor:end;font:800 12px var(--tf);fill:var(--gold);letter-spacing:1.5px}
 /* ===== partido ===== */
 .match{padding-top:calc(10px + var(--safe-t))}
-.mbg{position:absolute;left:0;right:0;top:0;height:330px;background-size:cover;background-position:30% top;z-index:0}
+.mbg{position:absolute;left:0;right:0;top:0;height:330px;background-size:cover;background-position:30% 42%;z-index:0}
 .mbg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05081450 0,#0B132Bdd 230px,#050814 330px)}
 .match>*:not(.mbg){position:relative;z-index:1}
 .qtop{display:flex;align-items:center;gap:8px}
@@ -711,3 +711,53 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .hopt{width:100%;margin-top:10px;text-align:left}
 .hsearch{display:flex;justify-content:center;margin-bottom:8px}.hsearch img{width:64px;height:64px;animation:roll 1.1s linear infinite}
 .lnk{background:none;border:0;padding:0;color:var(--gold);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+/* portada Tactix11: potrero del país | estadio, corte dorado y escudo */
+.title.tx{background:#050814;justify-content:center;gap:0}
+.title.tx .tbg{position:absolute;inset:0;overflow:hidden}
+.title.tx .tbg i{position:absolute;inset:0;background-size:cover;background-position:center}
+.title.tx .tbg .pa{clip-path:polygon(0 0,42% 0,58% 100%,0 100%);background-position:30% center}
+.title.tx .tbg .pa.old{background-position:32% center}
+.title.tx .tbg .pb{clip-path:polygon(42% 0,100% 0,100% 100%,58% 100%);background-position:70% center}
+.title.tx .tbg svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 6px #FFD600aa)}
+.title.tx .tbg:after{content:"";position:absolute;inset:0;background:radial-gradient(70% 45% at 50% 42%,#05081488,#05081400 75%),linear-gradient(180deg,#05081455 0,#05081400 25%,#05081400 60%,#050814dd 100%)}
+.title.tx .tlogo{position:relative;width:min(76vw,330px);height:auto;filter:drop-shadow(0 10px 24px #000c);animation:logoin .9s cubic-bezier(.2,.9,.3,1.2) both}
+.title.tx .tsub{position:relative;margin-top:10px;font:700 15px var(--tf);letter-spacing:1px;color:#fff;text-shadow:0 2px 6px #000,0 0 12px #000}
+.title.tx .tap{position:relative;margin-top:30px;padding:8px 18px;border-radius:999px;background:#050814b8;text-shadow:none}
+/* franja del partido y vista de la tienda con las canchas en 3D */
+.strip.img{background-size:cover;background-position:center;background-color:#1d5a2e}
+.strip.img:after,.strip.img .gl,.strip.img .gr{display:none}
+.strip.img i.on{background:#ffffff2e;box-shadow:inset 0 0 0 2px #FFD60099}
+.cz .pv .gimg{width:96px;height:60px;object-fit:cover;border-radius:8px;display:block;box-shadow:0 2px 6px #0006}
+/* ===== sedes: carrusel de tarjetas con entrada y premio ===== */
+.scr.sedes{padding-left:0;padding-right:0}
+.scr.sedes .top{margin-left:16px;margin-right:16px}
+.sdh{padding:6px 20px 0}.sdh h1{margin:0;font:800 28px var(--tf);color:#fff}.sdh p{margin:4px 0 0;font:500 13px/1.35 var(--bf);color:#aab4cc}
+.sdc{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 13vw 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sdc::-webkit-scrollbar{display:none}
+.sdk{position:relative;flex:0 0 74vw;max-width:360px;aspect-ratio:3/4;border-radius:22px;overflow:hidden;scroll-snap-align:center;border:3px solid #ffffff1c;background:#0b132b;transform:scale(.92);opacity:.6;transition:transform .3s,opacity .3s,border-color .3s,box-shadow .3s}
+.sdk.on{transform:none;opacity:1;border-color:#FFD600;box-shadow:0 0 22px #FFD60066}
+.sdk .sdi{position:absolute;inset:0;background-size:cover;background-position:center}
+.sdk:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05081400 40%,#050814cc 72%,#050814f2 100%);pointer-events:none}
+.sdk .sdn{position:absolute;left:12px;top:12px;z-index:2;padding:4px 10px;border-radius:999px;background:#050814d0;font:800 12px var(--tf);color:#fff}
+.sdk .sdb{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 14px 14px}
+.sdk .sdt{display:inline-block;padding:2px 10px;border-radius:999px;background:#1fd16a;color:#06301a;font:800 10px var(--tf);letter-spacing:2px;text-transform:uppercase}
+.sdk .sdt.dt{background:#3a8bff;color:#071a3a}
+.sdk .sdy{display:block;margin-top:4px;font:italic 800 38px/1 var(--tf);color:#FFD600;text-shadow:0 3px 8px #000a}
+.sdk h2{margin:2px 0 10px;font:italic 800 26px/1.05 var(--tf);color:#fff;text-shadow:0 3px 8px #000a}
+.sdk .sdm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sdk .sdm div{padding:6px 10px;border-radius:12px;background:#05081499}
+.sdk .sdm small{display:block;font:600 11px var(--bf);color:#c5cde0}
+.sdk .sdm b{display:flex;align-items:center;gap:5px;font:800 18px var(--tf);color:#fff}.sdk .sdm b.g{color:#FFD600}.sdk .sdm .ic{width:18px;height:18px}
+.sdk.lock .sdi{filter:grayscale(.85) brightness(.55)}
+.sdk .sdl{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 24px 90px;text-align:center}
+.sdk .sdl span{font-size:44px;filter:drop-shadow(0 4px 8px #000)}.sdk .sdl small{font:700 13px var(--bf);color:#fff;text-shadow:0 2px 6px #000}
+.sdbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px 0}
+.sdg{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 6px;border-radius:16px;border:0;font:800 19px var(--tf);cursor:pointer}
+.sdg small{font:700 12px var(--bf);opacity:.85}
+.sdg.g{background:linear-gradient(180deg,#3ee07f,#17b257);color:#063018;box-shadow:0 4px 0 #0d7a3a}
+.sdg.y{background:linear-gradient(180deg,#ffe066,#f4b912);color:#3a2a00;box-shadow:0 4px 0 #a87b00}
+.sdg:disabled{filter:grayscale(1);opacity:.45;cursor:default}
+.sdg:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+.sddots{display:flex;justify-content:center;gap:6px;padding:14px 0 8px}
+.sddots i{width:6px;height:6px;border-radius:3px;background:#ffffff40;transition:width .25s,background .25s}.sddots i.on{width:20px;background:#FFD600}
+.modal .sdmini{height:120px;margin:-6px -6px 10px;border-radius:14px;background-size:cover;background-position:center 60%}
