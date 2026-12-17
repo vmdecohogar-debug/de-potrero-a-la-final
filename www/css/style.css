@@ -464,6 +464,8 @@ body.calm .pimg{animation:none}
 .frid b{font:800 28px var(--tf);letter-spacing:4px;color:var(--gold)}
 .frid .bigbtn{width:auto;margin:0 0 0 auto;min-height:44px;padding:0 16px;font-size:14px}
 .frs{display:flex;gap:10px;margin-top:12px}
+.bigbtn.wa{margin-top:10px;background:linear-gradient(#2fe07a,#1aa952);color:#04140b}
+.frav.big{width:72px;height:72px;font-size:26px;margin:4px auto 0}
 .frs .inp{margin:0;padding:12px 14px;font-size:17px;flex:1;min-width:0}
 .frs .bigbtn{width:auto;margin:0;min-height:50px;padding:0 16px;font-size:14px}
 .frav{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#00e676,#00a854);color:#04140b;font:800 14px var(--tf)}
@@ -780,3 +782,119 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .scr.dt .board .chip.hint circle,.scr.dt .board .mv.hi circle,.scr.dt .board .mv.cur circle{stroke:#FFD600;stroke-width:3}
 .scr.dt .board .chip.ghost circle{fill:none;stroke:#f2efe4;stroke-dasharray:3 2}.scr.dt .board .chip.ghost text{fill:#f2efe4}
 .scr.dt .board .bench{fill:#3b220fcc;stroke:#7a4f2a}
+
+/* ===== botones de juego con imagen (arte de Leonardo): la imagen se estira por el medio y las puntas quedan redondas; el texto va con código ===== */
+.bigbtn:not(.x),.sdg{--cap:30px;background:none;border-style:solid;border-color:transparent;border-width:0 var(--cap);border-radius:0;border-image:url(../img/ui/btn-verde.webp) 0 60 fill / 0 var(--cap) stretch;box-shadow:none;
+ padding:0 4px 4px;font:400 calc(21px*var(--fs)) Lilita,var(--tf);letter-spacing:.6px;color:#fff;text-shadow:0 2px 0 #0b4a1a,0 0 2px #0b4a1a,0 0 6px #0b4a1a99;filter:drop-shadow(0 5px 6px #0007);transition:transform .08s,filter .08s}
+.bigbtn:not(.x):active,.sdg:active:not(:disabled){transform:translateY(3px) scale(.97);box-shadow:none;filter:drop-shadow(0 2px 3px #0007) brightness(.93)}
+.bigbtn.gold:not(.x),.sdg.y{border-image-source:url(../img/ui/btn-oro.webp);color:#fff;text-shadow:0 2px 0 #7a3a00,0 0 2px #7a3a00,0 0 6px #7a3a0099;box-shadow:none}
+.bigbtn.ghost:not(.x){border-image-source:url(../img/ui/btn-gris.webp);color:#fff;text-shadow:0 2px 0 #2a2f3a,0 0 2px #2a2f3a,0 0 6px #2a2f3a99;box-shadow:none;background:none}
+.bigbtn.blue:not(.x){border-image-source:url(../img/ui/btn-azul.webp);text-shadow:0 2px 0 #0b2a6a,0 0 2px #0b2a6a}
+.bigbtn:not(.x):disabled{filter:grayscale(.85) brightness(.7);transform:none}
+.bigbtn:not(.x) .ic{filter:drop-shadow(0 2px 0 #0006)}
+.bigbtn.sm:not(.x),.offer .bigbtn:not(.x),.frid .bigbtn,.mrow .bigbtn{--cap:21px;font-size:15px;padding:0 2px 3px}
+.mrow .bigbtn{--cap:20px;font-size:13px}
+.frs .bigbtn{--cap:25px}
+.sdg{--cap:30px;min-height:62px;padding:4px 0 8px;font:400 19px/1.05 Lilita,var(--tf);white-space:nowrap}
+.sdg.g,.sdg.y{color:#fff;background:none;box-shadow:none}
+.sdg small{font:700 12px var(--bf);text-shadow:0 1px 0 #0008;opacity:.95}
+.sdg:disabled{filter:grayscale(1) brightness(.75);opacity:.6}
+.pk-ic,.pk-ic.big{background:url(../img/cartas/sobre.webp) center/contain no-repeat;border:0;border-radius:0}
+
+/* ===== marcos (Estadio, Gema, Escudo o sin marco), elegidos desde el perfil ===== */
+.frm{display:none;position:absolute;inset:0;z-index:4;pointer-events:none;border-style:solid;border-color:transparent;filter:drop-shadow(0 3px 3px #0008)}
+.frm .orn{display:none;position:absolute;left:50%;top:-6px;width:36px;transform:translateX(-50%)}
+body[data-fr=estadio] .frm{display:block;border-width:26px;border-image:url(../img/marcos/estadio.webp) 50 / 26px round}
+body[data-fr=gema] .frm{display:block;border-width:24px;border-image:url(../img/marcos/gema.webp) 48 / 24px stretch}
+body[data-fr=escudo] .frm{display:block;border-width:30px 15px 54px;border-image:url(../img/marcos/escudo.webp) 75 40 135 40 / 30px 15px 54px stretch}
+body[data-fr=escudo] .frm .orn{display:block}
+body:not([data-fr=none]) .scr.home .hero{border-radius:8px;border-color:transparent;padding:30px 30px 28px}
+body[data-fr=escudo] .scr.home .hero{padding:44px 24px 60px}
+body:not([data-fr=none]) .sdk{border-color:transparent;border-radius:8px}
+body:not([data-fr=none]) .sdk .sdn{left:26px;top:26px}
+body:not([data-fr=none]) .sdk .sdb{padding:0 26px 26px}
+body[data-fr=escudo] .sdk .sdb{padding:0 18px 56px}
+body[data-fr=escudo] .sdk .sdn{top:40px}
+/* selector del perfil */
+.frg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.frb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:14px;background:#ffffff0a;border:2px solid #ffffff1a;cursor:pointer;font:800 12px var(--tf);color:var(--txt)}
+.frb[aria-pressed=true]{border-color:var(--gold);background:#ffd60014;box-shadow:0 0 14px #ffd60033}
+.frp{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden}
+.frp .ph{position:absolute;inset:3px;background:center/cover;border-radius:4px}
+.frg .frp .frm{display:none;border-image:none}
+.frg .frp[data-fr=none] .ph{inset:0;border-radius:10px;outline:2px solid #ffffff22;outline-offset:-2px}
+.frg .frp[data-fr=estadio] .frm{display:block;border-width:13px;border-image:url(../img/marcos/estadio.webp) 50 / 13px round}
+.frg .frp[data-fr=gema] .frm{display:block;border-width:12px;border-image:url(../img/marcos/gema.webp) 48 / 12px stretch}
+.frg .frp[data-fr=escudo] .frm{display:block;border-width:15px 8px 27px;border-image:url(../img/marcos/escudo.webp) 75 40 135 40 / 15px 8px 27px stretch}
+.frg .frp .frm .orn{display:none}
+.frg .frp[data-fr=escudo] .frm .orn{display:block;width:20px;top:-4px}
+
+/* ===== efectos de premio: lienzo de partículas, contador flotante, pantalla de recompensa y cofre ===== */
+.fxc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:96}
+.fxhud{position:fixed;top:calc(12px + var(--safe-t,0px));right:12px;z-index:97;display:flex;gap:6px;pointer-events:none;animation:fxin .2s ease-out}
+.fxhud.out{opacity:0;transition:opacity .3s}
+@keyframes fxin{from{opacity:0;transform:translateY(-8px)}}
+.fxhud .pk-ic{width:18px;height:24px}
+.chip.hit{animation:chiphit .2s ease-out}
+@keyframes chiphit{45%{transform:scale(1.16);filter:brightness(1.6)}}
+.rwd,.chest{position:fixed;inset:0;z-index:85;cursor:pointer;overflow:hidden;user-select:none;-webkit-user-select:none}
+.rwd .dim,.chest .dim{position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 38%,#2a1700dd,#000000ec);opacity:0;transition:opacity .18s}
+.rwd.on .dim,.chest.on .dim{opacity:1}
+.rwd .rays,.chest .rays{position:absolute;left:50%;top:32%;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:repeating-conic-gradient(#ffcc5544 0 6deg,transparent 6deg 20deg);-webkit-mask:radial-gradient(closest-side,#000,transparent 70%);mask:radial-gradient(closest-side,#000,transparent 70%);animation:rspin 14s linear infinite;opacity:0;transition:opacity .5s .25s}
+.rwd.on .rays,.chest.on .rays{opacity:1}
+@keyframes rspin{to{transform:rotate(360deg)}}
+.rwd .emb{position:absolute;left:50%;top:32%;width:200px;height:200px;margin:-100px 0 0 -100px;background:center/contain no-repeat;opacity:0}
+.rwd.on .emb{animation:remb .52s .2s cubic-bezier(.2,1.2,.4,1) forwards,rembdim .5s .9s ease-out forwards}
+@keyframes remb{0%{opacity:0;transform:scale(.2)}45%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes rembdim{from{opacity:1;transform:scale(1)}to{opacity:.38;transform:translateY(-8px) scale(1.05)}}
+.rwd .eglow{position:absolute;left:50%;top:32%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(closest-side,#fff,#ffe08a 35%,#ff9a1a55 60%,transparent);opacity:0}
+.rwd.on .eglow{animation:reglow .6s .2s ease-out forwards}
+@keyframes reglow{0%{opacity:0;transform:scale(.3)}40%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.5)}}
+.rwd .star{position:absolute;left:50%;top:32%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;opacity:0;pointer-events:none;
+ background:radial-gradient(closest-side,#fff 0,#fff8d0 18%,#ffcc4488 35%,transparent 60%),repeating-conic-gradient(#fff6 0 3deg,transparent 3deg 24deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent)}
+.rwd.on .star{animation:rstar .42s ease-out}
+@keyframes rstar{0%{opacity:0;transform:scale(.2) rotate(0)}35%{opacity:1;transform:scale(1.3) rotate(25deg)}100%{opacity:0;transform:scale(.6) rotate(40deg)}}
+.rwd .streak{position:absolute;left:-10%;right:-10%;top:calc(32% + 64px);height:70px;margin-top:-35px;opacity:0;background:radial-gradient(50% 50% at 50% 50%,#fff 0,#ffd166 18%,#ff9a1a77 45%,transparent 70%)}
+.rwd .streak:after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:linear-gradient(90deg,transparent,#fff 30%,#fff 70%,transparent)}
+.rwd.on .streak{animation:rstreak .62s .62s ease-out forwards}
+@keyframes rstreak{0%{opacity:0;transform:scaleX(0) scaleY(.4)}35%{opacity:1;transform:scaleX(1.1) scaleY(1)}100%{opacity:.55;transform:scaleX(1) scaleY(.75)}}
+.rwd h4,.chest h4{position:absolute;left:0;right:0;top:calc(32% + 42px);margin:0;text-align:center;font:400 44px/1 Lilita,var(--tf);color:#fff3c4;text-shadow:0 3px 0 #7a3a00,0 0 14px #ff9a1a;opacity:0}
+.rwd.on h4{animation:rtitle .38s .7s ease-out forwards}
+@keyframes rtitle{from{opacity:0;transform:scale(1.35)}to{opacity:1;transform:scale(1)}}
+.rwd .rsub{position:absolute;left:0;right:0;top:calc(32% + 92px);margin:0;text-align:center;font:800 13px var(--tf);letter-spacing:1.5px;text-transform:uppercase;color:#ffe9b0;opacity:0}
+.rwd.on .rsub{animation:rfade .4s .9s forwards}
+@keyframes rfade{to{opacity:1}}
+.rwd .items{position:absolute;left:0;right:0;top:calc(32% + 122px);display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding:0 16px}
+.rwd .slot{position:relative;width:76px;height:76px;display:grid;place-items:center;border-radius:14px;background:radial-gradient(circle at 40% 30%,#5a46b8,#2a1f6b);border:2px solid #ffd77a;box-shadow:0 0 22px #ffcc5566;opacity:0}
+.rwd .slot img{width:56px;height:56px;object-fit:contain}
+.rwd .slot b{position:absolute;left:-6px;right:-6px;bottom:-12px;text-align:center;font:400 17px Lilita,var(--tf);color:#fff;text-shadow:0 2px 0 #000,0 0 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rwd.on .slot{animation:rslot .34s calc(1s + var(--i)*.14s) ease-out forwards}
+@keyframes rslot{0%{opacity:0;transform:scale(0)}60%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+.rwd .tap,.chest .tap{position:absolute;left:0;right:0;bottom:calc(60px + var(--safe-b,0px));text-align:center;font:400 18px Lilita,var(--tf);color:#ffe9b0;opacity:0}
+.rwd.ready .tap{animation:rblink 1.3s ease-in-out infinite}
+@keyframes rblink{0%,100%{opacity:.25}50%{opacity:1}}
+.rwd.out .dim,.rwd.out .rays,.rwd.out .emb,.rwd.out .streak,.rwd.out h4,.rwd.out .rsub,.rwd.out .tap{animation:none;opacity:0;transition:opacity .28s}
+.rwd.out .slot{animation:none;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s}
+.rwd.calm *{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+.chest.out{opacity:0;transition:opacity .3s}
+.chest .ctag{position:absolute;left:0;right:0;top:calc(14% + var(--safe-t,0px));margin:0;text-align:center;font:800 13px var(--tf);letter-spacing:2px;text-transform:uppercase;color:#ffe9b0}
+.chest h4{top:calc(14% + 26px + var(--safe-t,0px));opacity:1;animation:rtitle .4s .2s ease-out both}
+.chest .cbox{position:absolute;left:50%;top:32%;width:230px;margin:-40px 0 0 -115px;background:none;border:0;padding:0;cursor:pointer;animation:cdrop .6s cubic-bezier(.2,1.3,.4,1) both,cidle 1.6s .6s ease-in-out infinite}
+.chest .cbox img{width:100%;display:block;filter:drop-shadow(0 12px 14px #000a) drop-shadow(0 0 20px #ffcc5566)}
+.chest.on .tap{animation:rblink 1.3s .8s ease-in-out infinite}
+@keyframes cdrop{0%{opacity:0;transform:translateY(-140px) scale(.6)}100%{opacity:1;transform:none}}
+@keyframes cidle{0%,100%{transform:none}50%{transform:translateY(-6px) rotate(-1deg)}}
+.chest .cbox.shake{animation:cshake .6s linear both}
+@keyframes cshake{0%,100%{transform:none}10%,50%,90%{transform:translateX(-7px) rotate(-4deg)}30%,70%{transform:translateX(7px) rotate(4deg)}}
+.chest .cbox.pop{animation:cpop .3s ease-out forwards}
+@keyframes cpop{to{transform:scale(1.35);opacity:0;filter:brightness(3)}}
+@media (prefers-reduced-motion:reduce){.rwd .rays,.chest .rays,.chest .cbox,.rwd.ready .tap{animation:none}}
+body.calm .rwd .rays,body.calm .chest .rays,body.calm .chest .cbox{animation:none}
+/* sala de trofeos: placas de sedes y zonas */
+.room.plq{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tpl{text-align:center}
+.tpl i{display:block;aspect-ratio:4/3;border-radius:10px;background:center/cover;border:2px solid #ffffff1a;filter:grayscale(1) brightness(.35)}
+.tpl.on i{filter:none;border-color:var(--gold);box-shadow:0 0 12px #ffd60055}
+.tpl b{display:block;font:800 11px var(--tf);margin-top:6px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpl small{display:block;font-size:11px;color:var(--mut);margin-top:2px}
+.tpl.on small{color:var(--gold)}
