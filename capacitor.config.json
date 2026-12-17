@@ -11,6 +11,12 @@
       "insetsHandling": "css",
       "style": "DARK",
       "initialViewportFitValueHint": "cover"
+    },
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": [
+        "google.com"
+      ]
     }
   }
 }

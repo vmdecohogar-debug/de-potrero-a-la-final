@@ -13,7 +13,9 @@ let save=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)save={...save,...s};
   else{const o=JSON.parse(localStorage.getItem(OLDKEY));if(o){["stars","coins","streak","lastDaily","played","noAds","weekStars","week"].forEach(k=>{if(o[k]!==undefined)save[k]=o[k]});if(o.me&&o.me.name&&o.me.name!=="Vos")save.name=o.me.name}}}catch(e){}
 save.a11y={...DEF.a11y,...save.a11y};save.eq={...DEF.eq,...save.eq};if(!Array.isArray(save.inv))save.inv=DEF.inv.slice();save.st={...DEF.st,...save.st};
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
+/* t: cuándo cambió el guardado; con Google, el cambio se sube a la nube a los pocos segundos */
+let cloudTm=null;const saveT0=save.t||0; // el guardado como estaba al abrir, antes de cualquier cambio
+const persist=()=>{save.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}if(save.gAcc&&window.Duel){clearTimeout(cloudTm);cloudTm=setTimeout(cloudPush,8000)}};
 /* idiomas: textos en data/lang/<idioma>.json; preguntas por ID con todas las traducciones adentro.
    Español: voseo para AR/UY/PY, tuteo (es-tu) para el resto, y jerga por país (slang.es.json). */
 const LANGS=[["es","Español","🇪🇸"],["en","English","🇬🇧"],["de","Deutsch","🇩🇪"],["fr","Français","🇫🇷"],["it","Italiano","🇮🇹"],["ar","العربية","🇸🇦"]];
@@ -208,7 +210,7 @@ function render(){clearInterval(tick);G=null;busy=false;if(save.week!==weekKey()
   else if(tab==="tienda")body=shop();
   else body=profile();
   $("#app").innerHTML=`<main class="scr ${tab==="inicio"?"home":tab==="cancha"?"mapv":tab==="sedes"?"sedes":""}">${body}</main>${nav()}`;scrollTo(0,0);if(tab==="sedes")sedeInit();
-  if(tab==="desafios"&&ONLINE.enabled)loadDuel();
+  if(tab==="desafios"&&ONLINE.enabled)loadDuel().catch(()=>{});
   if(tab==="inicio"&&save.onb&&save.byear)setTimeout(()=>{if(tab!=="inicio"||G||document.querySelector(".veil,.penov,.loader"))return;if(save.welcome){save.welcome=false;persist();return modal(`<h2>${T("welcomePackT")}</h2><p>${T("welcomePackP")}</p><button class="bigbtn gold" data-act="pack">${T("packOpen")}</button>`)}if(save.ballDay!==today)dailyBalls()},500);
   if(tab==="cancha"){const c=document.querySelector(".nd.cur");if(c)c.scrollIntoView({block:"center"})}}
 function home(){const lv=curLevel(),zi=zOf(lv),z=ZS[zi],ZL=ZLEN[zi],inZ=iZ(lv),fin=inZ===ZL-1,done=save.lastDaily===today;
@@ -252,9 +254,35 @@ function challenges(){const done=save.lastDaily===today,c=cname(save.country||"A
   <div class="sect">${T("duels")}</div><div id="duelbox">${duelBox()}</div>${ONLINE.enabled?`<div class="sect">${T("tFriendsT")}</div><div id="tbox">${tBox()}</div><div class="sect">${T("frT")}</div><div id="frbox">${frBox()}</div>`:""}
   <div class="sect">${T("rankCountry",{c:c[2]+" "+c[1]})}</div><div class="list"><div class="offer">${IC("trofeo")}<div><b>${esc(save.name)}</b><small>${T("rankWeek")}</small></div><b style="margin-inline-start:auto;font-size:22px">${save.weekStars}</b></div>
   <div class="offer">${IC("estrella")}<div><b>${T("rankTotal")}</b></div><b style="margin-inline-start:auto;font-size:22px">${totalStars()}</b></div></div><p class="note">${T("rankSoon")}</p>`}
-function loadDuel(){if(window.Duel||duelLoading)return;duelLoading=true;const sc=document.createElement("script");sc.src="js/duel.js";
-  sc.onload=()=>{Duel.init(ONLINE.firebase).then(()=>{online=true;Duel.saveProfile({nick:save.name,cm:chatMode()});Duel.watchMine(list=>{duels=list;if(CHAT)chatSeenUpd();socialRefresh()});repFlush();if(new URLSearchParams(location.search).has("denuncias"))setTimeout(admOpen,800);socialInit();registerPush();smpLoad();Duel.watchInvites(liveInvited);
-    const dl=new URLSearchParams(location.search).get("duelo");if(dl)Duel.join(dl,save.name).then(()=>Duel.get(dl)).then(d=>{if(d&&Duel.myTurn(d))turnPlay(d,false)}).catch(()=>{})}).catch(()=>{})};document.head.appendChild(sc)}
+let duelP=null;
+function loadDuel(){if(duelP)return duelP;duelLoading=true;return duelP=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="js/duel.js";sc.onerror=rej;
+  sc.onload=()=>{Duel.init(ONLINE.firebase).then(()=>{online=true;res();cloudStart();Duel.saveProfile({nick:save.name,cm:chatMode()});Duel.watchMine(list=>{duels=list;if(CHAT)chatSeenUpd();socialRefresh()});repFlush();if(new URLSearchParams(location.search).has("denuncias"))setTimeout(admOpen,800);socialInit();registerPush();smpLoad();Duel.watchInvites(liveInvited);
+    const dl=new URLSearchParams(location.search).get("duelo");if(dl)Duel.join(dl,save.name).then(()=>Duel.get(dl)).then(d=>{if(d&&Duel.myTurn(d))turnPlay(d,false)}).catch(()=>{})}).catch(rej)};document.head.appendChild(sc)})}
+
+/* ===== progreso guardado con Google (src/duel.js: google, cloudLoad, cloudSave) =====
+   Al abrir: si la nube tiene un guardado más nuevo (se jugó en otro celular), se trae; si no, se sube el de acá. */
+function cloudPush(){clearTimeout(cloudTm);cloudTm=null;if(save.gAcc&&window.Duel&&online)Duel.cloudSave(JSON.stringify(save),save.t||Date.now()).catch(()=>{})}
+function cloudStart(){const a=Duel.account();if(!a){if(save.gAcc){delete save.gAcc;persist()}return}
+  if(!save.gAcc||save.gAcc.email!==a.email){save.gAcc={email:a.email};try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
+  Duel.cloudLoad().then(c=>{if(c&&c.d&&c.t>saveT0+2000)useCloud(c);else cloudPush()}).catch(()=>{})}
+function useCloud(c){try{const o=JSON.parse(c.d);o.t=c.t;o.gAcc=save.gAcc;localStorage.setItem(KEY,JSON.stringify(o));sessionStorage.setItem("gSynced","1")}catch(e){return}location.reload()}
+const gSum=o=>T("gSum",{s:Object.values(o.stars||{}).reduce((a,b)=>a+b,0),c:o.coins||0});
+let gPend=null;
+async function googleGo(){
+  try{await Promise.race([loadDuel(),new Promise((_,r)=>setTimeout(()=>r(new Error("offline")),20000))]);
+    const r=await Duel.google();save.gAcc={email:r.email};
+    // esa cuenta ya tenía progreso (otro celular): se elige con cuál seguir
+    const c=r.switched?await Duel.cloudLoad():null;let o=null;try{o=c&&c.d&&JSON.parse(c.d)}catch(e){}
+    if(o){gPend=c;return modal(`<h2>${T("gPickT")}</h2><p>${T("gPickP",{a:gSum(o),b:gSum(save)})}</p><button class="bigbtn gold" data-act="gcloud">${T("gUseCloud")}</button><button class="bigbtn ghost" data-act="glocal">${T("gUseLocal")}</button>`)}
+    if(r.switched)return gKeep()
+    persist();cloudPush();sfx("coin");banner(T("gDone"));render()}
+  catch(e){if(/cancel|closed-by-user|12501/i.test(String(e&&(e.code||e.message)||"")))return;console.warn("google",e);banner(T("gErr"),"small bad")}}
+/* se sigue con el progreso de este celular en la cuenta de Google a la que se entró (otro uid: se recarga) */
+async function gKeep(){persist();clearTimeout(cloudTm);cloudTm=null;await Duel.cloudSave(JSON.stringify(save),save.t).catch(()=>{});banner(T("gDone"));setTimeout(()=>location.reload(),900)}
+function googleRow(){const ic=`<span class="fl">☁</span>`;
+  if(!ONLINE.enabled)return `<button class="opt" disabled>${ic}<div>${T("saveGoogle")}<small>${T("saveGoogleD")}</small></div><span class="pill">${T("soon")}</span></button>`;
+  if(save.gAcc)return `<div class="opt" aria-pressed="true">${ic}<div>${T("gOn")}<small>${esc(save.gAcc.email||"")}</small></div><span class="pill">✓</span></div>`;
+  return `<button class="opt" data-act="google">${ic}<div>${T("saveGoogle")}<small>${T("saveGoogleD")}</small></div></button>`}
 function registerPush(){const PN=CAP.PushNotifications;if(!PN)return;PN.addListener("registration",t=>Duel.saveToken(t.value,"android"));
   PN.addListener("pushNotificationActionPerformed",()=>{tab="desafios";render()});PN.requestPermissions().then(r=>{if(r.receive==="granted")PN.register()})}
 function duelBox(){if(!ONLINE.enabled)return `<div class="card" style="margin-top:10px"><div class="ct" style="color:var(--green)">${sv("swords",18)}${T("duels")}</div><p class="mut" style="margin-top:8px;font-size:14px">${T("duelsSoon")}</p></div>`;
@@ -324,7 +352,7 @@ function qRepOk(){const s=RQSEL;if(!s||s.why==null)return;const x=s.x,id=rqId(x)
   repSend({ty:"q",ref:id,qt:rqText(x).slice(0,400),ok:rqAns(x).slice(0,150),opts:(x.q.o||[]).slice(0,4).map(o=>String(o).slice(0,150)),why:s.why,nt,lg:LG,md:(RQ.g&&RQ.g.mode)||""})}
 /* las denuncias quedan en el teléfono hasta que se pueden subir (sin internet se mandan después) */
 function repSend(r){save.repQ=(save.repQ||[]).concat([r]).slice(-30);persist();banner(T("repThanks"),"small good");
-  if(online)repFlush();else if(ONLINE.enabled)loadDuel()}
+  if(online)repFlush();else if(ONLINE.enabled)loadDuel().catch(()=>{})}
 function repFlush(){if(!online||!window.Duel||!Duel.report||repFlush.busy)return;const q=(save.repQ||[]).slice();if(!q.length)return;repFlush.busy=true;
   (async()=>{for(const r of q){try{await Duel.report(r)}catch(e){if(!String(e.code||e.message).includes("permission"))break}save.repQ=(save.repQ||[]).filter(x=>x!==r&&JSON.stringify(x)!==JSON.stringify(r));persist()}})().finally(()=>{repFlush.busy=false})}
 
@@ -484,7 +512,7 @@ function profile(){const c=cname(save.country||"AR");
   ${framePick()}<div class="sect">${T("profile")}</div><label class="lbin">${T("name")}</label><input class="inp" id="nm" maxlength="14" value="${esc(save.name)}" aria-label="${T("name")}"><label class="lbin">${T("teamName")}</label><input class="inp" id="tm" maxlength="20" value="${esc(save.team||"")}" placeholder="${T("teamPh")}" aria-label="${T("teamName")}" autocomplete="off">
   <div class="list"><button class="opt" data-act="pickcountry"><span class="fl">${c[2]}</span><div>${T("country")}<small>${c[1]}</small></div></button>
   <button class="opt" data-act="picklang"><span class="fl">${(LANGS.find(x=>x[0]===save.lang)||LANGS[0])[2]}</span><div>${T("language")}<small>${(LANGS.find(x=>x[0]===save.lang)||LANGS[0])[1]}</small></div></button>
-  <button class="opt" disabled><span class="fl">☁</span><div>${T("saveGoogle")}<small>${T("saveGoogleD")}</small></div><span class="pill">${T("soon")}</span></button></div>
+  ${googleRow()}</div>
   <div class="sect">${T("chatT")}</div><div class="opts">${[["free","chatFree"],["phrases","chatPhr"],["off","chatOff"]].map(([k,l])=>`<button class="opt" data-act="chatset" data-v="${k}" aria-pressed="${chatMode()===k}" ${k==="free"&&isMinor()?"disabled":""}><div>${T(l)}<small>${T(l+"D")}</small></div></button>`).join("")}</div>${isMinor()?`<p class="note">${T("chatMinor")}</p>`:""}
   <div class="sect">${T("a11y")}</div>${a11yOpts()}${D.testTools?`<button class="bigbtn ghost" data-act="reset" style="margin-top:18px">${T("resetB")}</button>`:""}<p class="note">${T("version")} ${esc(String(D.version||""))}</p>`}
 
@@ -1391,6 +1419,9 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="room"){closeModal();tab="perfil";return render()}
   if(a==="closerender"){closeModal();return render()}
   if(a==="close")return closeModal();
+  if(a==="google"){t.disabled=true;banner(T("gWait"));return googleGo().finally(()=>{t.disabled=false})}
+  if(a==="gcloud"){closeModal();return useCloud(gPend)}
+  if(a==="glocal"){closeModal();return gKeep()}
   if(a==="adlife")return fakeAd("rewarded",()=>{addLives(1);persist();render()});
   if(a==="buy"){if(v==="prem"){if(save.noAds)return;save.noAds=true;save.coins+=3000;save.packs=(save.packs||0)+1;save.dtPacks=(save.dtPacks||0)+1}if(v==="c1")save.coins+=1000;if(v==="c2"){save.coins+=5000;addLives(3)}
     if(v==="refill"){if(save.lives>=LMAX)return modal(`<h2>${T("livesFullT")}</h2><p>${T("livesFullP",{n:LMAX})}</p><button class="bigbtn" data-act="close">${T("close")}</button>`);if(save.coins<300)return needCoins();save.coins-=300;addLives(5)}
@@ -1460,6 +1491,10 @@ document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.tar
 setInterval(()=>{if(!G&&save.lives<5){const b=save.lives;regen();if(save.lives!==b&&document.querySelector(".top"))render()}},60e3);
 if(D.testTools)window.__t={panorama:(i,l)=>panorama(ZS[i],i,l,()=>{}),g:()=>G,reward:(c,o)=>rewardFx(c,o),chest:w=>chestOpen(w),coins:(el,n)=>{const c=save.coins;save.coins+=n;persist();coinFly(el,c,save.coins)},login:()=>loginModal()};
 applyCos();applyFrame();
+// con Google: Firebase se carga al rato de abrir para traer o subir el progreso
+if(save.gAcc&&ONLINE.enabled)setTimeout(()=>loadDuel().catch(()=>{}),2500);
+if(sessionStorage.getItem("gSynced")){sessionStorage.removeItem("gSynced");setTimeout(()=>banner(T("gSynced")),1500)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&cloudTm)cloudPush()});
 const skipIntro=new URLSearchParams(location.search).has("rapido");
 if(skipIntro){if(!save.onb)onboarding(save.onbStep||0);else{render();if(DTM)dtStart(0,"m")}}else intro();
 if(save.onb)scheduleStreak();
