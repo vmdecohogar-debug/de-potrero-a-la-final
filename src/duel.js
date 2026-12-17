@@ -7,7 +7,7 @@ import { initializeApp } from "firebase/app";
 import { getAuth, signInAnonymously, onAuthStateChanged } from "firebase/auth";
 import {
   getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, query, where, orderBy, limit,
-  getDocs, onSnapshot, runTransaction, serverTimestamp, deleteDoc
+  getDocs, onSnapshot, runTransaction, serverTimestamp, deleteDoc, limitToLast
 } from "firebase/firestore";
 
 const PLAN = [ // [quién juega (0=A,1=B), desde, hasta) sobre las 9 preguntas
@@ -29,7 +29,7 @@ function init(cfg) {
 async function saveProfile(p) {
   await ready;
   const d = { updated: serverTimestamp() };
-  for (const k of ["nick", "base", "color", "num"]) if (p[k] !== undefined) d[k] = p[k];
+  for (const k of ["nick", "base", "color", "num", "cm"]) if (p[k] !== undefined) d[k] = p[k];
   await setDoc(doc(db, "players", me), d, { merge: true });
 }
 async function saveToken(token, platform) {
@@ -102,24 +102,71 @@ function watchMine(cb) {
 }
 async function get(id) { await ready; const s = await getDoc(doc(db, "duels", id)); return s.exists() ? { id, ...s.data() } : null }
 
-async function say(id, k) {
-  const ref = doc(db, "duels", id);
-  await runTransaction(db, async tx => {
-    const s = await tx.get(ref); const c = (s.data().chat || []).concat([{ u: me, k, t: Date.now() }]).slice(-30);
-    tx.update(ref, { chat: c, updated: serverTimestamp() });
-  });
+/* ===== chat de duelos con amigos =====
+   duels/{id}/chat/{msg}: u (quién), t (hora del servidor) y k (frase predeterminada) o x (texto libre, ya filtrado).
+   Solo lo leen los dos jugadores y solo escriben si son amigos (firestore.rules). En el duelo queda lc = {u, t}
+   del último mensaje, para marcar los no leídos sin escuchar cada chat. */
+async function sendChat(id, m) {
+  await ready;
+  const d = { u: me, t: serverTimestamp() };
+  if (m.k != null) d.k = m.k; else d.x = cleanText(m.x).slice(0, 120);
+  if (d.x != null && !d.x.trim()) return;
+  await addDoc(collection(db, "duels", id, "chat"), d);
+  updateDoc(doc(db, "duels", id), { lc: { u: me, t: Date.now() } }).catch(() => {});
 }
+function watchChat(id, cb) {
+  return ready.then(() => onSnapshot(query(collection(db, "duels", id, "chat"), orderBy("t", "asc"), limitToLast(60)),
+    snap => cb(snap.docs.map(x => { const d = x.data({ serverTimestamps: "estimate" }); return { id: x.id, ...d, t: d.t && d.t.toMillis ? d.t.toMillis() : Date.now() } })),
+    () => cb(null)));
+}
+
+/* ===== denuncias =====
+   reports/{uid_ref}: una por persona y por cosa denunciada (pregunta o mensaje), así no se repiten.
+   ty "q": pregunta con respuesta dudosa (ref = id de la pregunta). ty "chat": mensaje del chat (ref = id del mensaje).
+   Solo los administradores (colección admins, se agregan a mano en la consola de Firebase) las leen y las marcan. */
+async function report(r) {
+  await ready;
+  const ref = String(r.ref).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
+  await setDoc(doc(db, "reports", me + "_" + ref), { ...r, ref, by: me, st: "new", t: serverTimestamp() });
+}
+async function isAdmin() { await ready; try { return (await getDoc(doc(db, "admins", me))).exists() } catch (e) { return false } }
+async function reports() {
+  await ready;
+  const snap = await getDocs(query(collection(db, "reports"), orderBy("t", "desc"), limit(300)));
+  return snap.docs.map(x => { const d = x.data(); return { id: x.id, ...d, t: d.t && d.t.toMillis ? d.t.toMillis() : 0 } });
+}
+async function reportSet(ids, st) { await ready; await Promise.all(ids.map(id => updateDoc(doc(db, "reports", id), { st }))) }
 
 /* ===== amigos =====
    profiles/{uid}: perfil público (apodo, apodo en minúsculas para buscar, ID corto).
    codes/{ID}: reserva del ID corto (6 letras/números), para buscar por ID.
    friendships/{uidA_uidB}: solicitud (ok=false) o amistad (ok=true); uids ordenados. */
 const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+/* ===== filtro de malas palabras (es, en, de, fr, it, pt) =====
+   Se compara cada palabra sin tildes, en minúsculas, sin letras repetidas y con los números que imitan letras
+   (p0rr0, put4). PRE: palabras que empiezan así. ANY: raíces que no aparecen dentro de palabras comunes. */
+const PRE = ["puta","puto","putit","putaz","pute","mierd","pijud","verga","vergud","concha","conchud","culiad","culia","culear","forro","pelotud","boludo","boluda","idiot","imbecil","estupid","tarad","mogolic","subnormal","retrasad","maric","trolo","cabron","joder","jodete","gilipo","pendej","chinga","mamon","mamaguev","huevon","weon","ojete","pajer","sorete","malparid","hijuep","hdp","ctm","ptm","nazi","hitler","fuck","fuk","fck","shit","bitch","btch","cunt","nigg","faggot","whore","slut","porn","pussy","bastard","asshole","wank","twat","motherf","scheis","hure","fotze","wichser","arschloch","arsch","fick","schwuchtel","missgeburt","spast","merde","putain","salop","connard","connass","encul","batard","cazz","stronz","puttan","vaffanc","coglion","minchia","froc","caralh","buceta","viado","arrombad","cuzao"];
+const ANY = ["hijodeput","hijaputa","hijueput","conchatum","conchesumad","mierda","pelotud","motherfuck","fuck","bitch","cunt","nigg","whore","asshole","scheiss","arschloch","wichser","fotze","connard","encule","salope","putain","vaffancul","stronzo","puttana","caralho","filhodaput","gilipoll","malparid"];
+const EXACT = ["culo","culos","pija","pijas","orto","ass","sex","sexo","cul","conne","pene","teta","tetas","tits","boob","boobs","dick","dicks","dickhead","cock","cocks","fag","fags","retard","retarded","nique","pede","troia","porra","fdp","mrd","nsfw"];
+const LEET = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "@": "a", "$": "s", "!": "i", "€": "e" };
+const norm = w => w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss")
+  .replace(/[0134578@$!€]/g, c => LEET[c]).replace(/[^a-z]/g, "").replace(/(.)\1+/g, "$1");
+const NPRE = PRE.map(norm), NANY = ANY.map(norm), NEX = new Set(EXACT.map(norm));
+const bad = w => { const n = norm(w); return !!n && (NEX.has(n) || NPRE.some(p => n.startsWith(p)) || NANY.some(p => n.includes(p))) };
+/* tapa las palabras feas, los enlaces, los correos, los @usuarios y los números largos (teléfonos) */
+function cleanText(t) {
+  t = String(t || "").replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+  t = t.replace(/(https?:\/\/|www\.)\S+|\S+\.(com|net|org|ar|es|io|me|ly|gg|app|link|xyz)(\/\S*)?|\S+@\S+|@\w{2,}|(\+?\d[\d\s.-]{6,}\d)/gi, m => "*".repeat(Math.min(8, m.length)));
+  // letras separadas ("p u t a", "p.u.t.a") se miran juntas
+  t = t.replace(/\b(\S[\s._-]){2,}\S\b/g, m => bad(m.replace(/[\s._-]/g, "")) ? "*".repeat(m.length) : m);
+  return t.replace(/[\p{L}\p{N}@$!€]+/gu, w => bad(w) ? w[0] + "*".repeat(Math.max(2, w.length - 1)) : w);
+}
+/* en los apodos se busca además cualquier raíz escondida dentro del nombre */
 const BAD = ["puta","puto","mierda","pija","verga","concha","culo","forro","pelotud","boludo","idiota","imbecil","nazi","hitler","fuck","shit","bitch","dick","cunt","nigg","fag","whore","slut","porn","sex","scheiss","hure","fotze","wichser","merde","pute","salope","connard","encul","cazzo","stronz","puttana","vaffan","troia","coño","gilipoll","cabron","maric","joder","pendej","chinga"];
 function cleanNick(n) {
   n = String(n || "").trim().slice(0, 14) || "Jugador";
-  const flat = n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z]/g, "").replace(/0/g, "o");
-  return BAD.some(w => flat.includes(w.normalize("NFD").replace(/[̀-ͯ]/g, ""))) ? "Jugador" : n;
+  const flat = n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "").replace(/0/g, "o");
+  return BAD.some(w => flat.includes(w.normalize("NFD").replace(/[\u0300-\u036f]/g, ""))) || n.split(/[\s._-]+/).some(bad) ? "Jugador" : n;
 }
 const low = n => n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 let myCode = null;
@@ -340,4 +387,4 @@ async function loadSamples() {
   return out.filter(r => r[0] >= 1 && r[0] <= 3 && r[2] > 300 && r[2] < 60000);
 }
 
-window.Duel = { turnCreate, turnSubmit, liveFind, liveInvite, liveAbort, watchInvites, liveAccept, liveDecline, livePut, liveWait, liveEnd, samples, loadSamples,  cleanNick, profile, search, befriend, accept, unfriend, watchFriends, createTourney, watchTourneys, tourneyResult, get code() { return myCode }, say, init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };
+window.Duel = { turnCreate, turnSubmit, liveFind, liveInvite, liveAbort, watchInvites, liveAccept, liveDecline, livePut, liveWait, liveEnd, samples, loadSamples,  cleanNick, profile, search, befriend, accept, unfriend, watchFriends, createTourney, watchTourneys, tourneyResult, get code() { return myCode }, sendChat, watchChat, cleanText, report, isAdmin, reports, reportSet, init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };
