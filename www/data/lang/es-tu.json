@@ -163,5 +163,6 @@
  "sedeLock": "Gana un partido en {s} para abrirla",
  "sedeLostP": "Perdiste la entrada. Puedes volver a intentarlo cuando quieras.",
  "sedeQuitP": "Si abandonas, pierdes la entrada que pagaste.",
- "sedeYou": "Tú"
+ "sedeYou": "Tú",
+  "chestTap":"Toca el cofre para abrirlo"
 }

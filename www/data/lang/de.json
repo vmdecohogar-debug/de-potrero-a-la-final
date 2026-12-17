@@ -759,5 +759,18 @@
  "sedeToFinal": "Du stehst im Finale.",
  "sedeQuitP": "Wenn du aufgibst, verlierst du deinen Einsatz.",
  "sedeYou": "Du",
- "sedes": ["Der Bolzplatz", "Uruguay", "Brasilien", "England", "Argentinien", "Mexiko", "Italien", "Frankreich", "Japan", "Deutschland", "Katar", "USA"]
+ "sedes": ["Der Bolzplatz", "Uruguay", "Brasilien", "England", "Argentinien", "Mexiko", "Italien", "Frankreich", "Japan", "Deutschland", "Katar", "USA"],
+  "rewT":"Belohnungen!",
+  "chestT":"Truhe!",
+  "chestS":"Truhe",
+  "chestTap":"Tippe auf die Truhe, um sie zu öffnen",
+  "chestRacha":"7 Tage am Stück",
+  "chestCamp":"Du bist Meister",
+  "chestZona":"Zone geschafft",
+  "frameT":"Rahmen",
+  "frameD":"Zu sehen auf deiner Zonenkarte und bei den Spielorten.",
+  "frame_none":"Kein Rahmen",
+  "frame_estadio":"Stadion",
+  "frame_gema":"Edelstein",
+  "frame_escudo":"Wappen"
 }

@@ -759,5 +759,18 @@
  "sedeToFinal": "Tu es en finale.",
  "sedeQuitP": "Si tu abandonnes, tu perds ta mise.",
  "sedeYou": "Toi",
- "sedes": ["Le terrain vague", "Uruguay", "Brésil", "Angleterre", "Argentine", "Mexique", "Italie", "France", "Japon", "Allemagne", "Qatar", "États-Unis"]
+ "sedes": ["Le terrain vague", "Uruguay", "Brésil", "Angleterre", "Argentine", "Mexique", "Italie", "France", "Japon", "Allemagne", "Qatar", "États-Unis"],
+  "rewT":"Récompenses !",
+  "chestT":"Coffre !",
+  "chestS":"Coffre",
+  "chestTap":"Touche le coffre pour l'ouvrir",
+  "chestRacha":"7 jours d'affilée",
+  "chestCamp":"Tu es champion",
+  "chestZona":"Zone terminée",
+  "frameT":"Cadre",
+  "frameD":"Visible sur la carte de ta zone et sur les villes hôtes.",
+  "frame_none":"Sans cadre",
+  "frame_estadio":"Stade",
+  "frame_gema":"Gemme",
+  "frame_escudo":"Blason"
 }
