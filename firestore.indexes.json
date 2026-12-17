@@ -8,7 +8,9 @@
     { "collectionGroup": "matches", "queryScope": "COLLECTION", "fields": [
       { "fieldPath": "st", "order": "ASCENDING" }, { "fieldPath": "at", "order": "DESCENDING" } ] },
     { "collectionGroup": "matches", "queryScope": "COLLECTION", "fields": [
-      { "fieldPath": "players", "arrayConfig": "CONTAINS" }, { "fieldPath": "at", "order": "DESCENDING" } ] }
+      { "fieldPath": "players", "arrayConfig": "CONTAINS" }, { "fieldPath": "at", "order": "DESCENDING" } ] },
+    { "collectionGroup": "teams", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "wk", "order": "ASCENDING" }, { "fieldPath": "ws", "order": "DESCENDING" } ] }
   ],
   "fieldOverrides": []
 }
