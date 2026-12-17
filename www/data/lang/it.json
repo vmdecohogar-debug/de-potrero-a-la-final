@@ -184,7 +184,7 @@
  "shopPremiumD": "Senza pubblicità, 3000 monete, una bustina per tipo, slot carta extra fin dall'inizio, modalità mister sbloccata, 2 rigori al giorno e premi giornalieri doppi",
  "shopCoins1": "Sacchetto di monete",
  "shopCoins1D": "1000 monete",
- "shopCoins2": "Forziere di monete",
+ "shopCoins2": "Caveau di monete",
  "shopCoins2D": "5000 monete + 3 vite",
  "shopRefill": "Ricarica vite",
  "shopRefillD": "+5 vite (max {n})",
@@ -772,5 +772,7 @@
   "frame_none":"Senza cornice",
   "frame_estadio":"Stadio",
   "frame_gema":"Gemma",
-  "frame_escudo":"Stemma"
+  "frame_escudo":"Stemma",
+  "trSedes":"Sedi vinte",
+  "trZonas":"Zone conquistate"
 }

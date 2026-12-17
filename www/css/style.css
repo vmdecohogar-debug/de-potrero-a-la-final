@@ -888,3 +888,11 @@ body[data-fr=escudo] .sdk .sdn{top:40px}
 @keyframes cpop{to{transform:scale(1.35);opacity:0;filter:brightness(3)}}
 @media (prefers-reduced-motion:reduce){.rwd .rays,.chest .rays,.chest .cbox,.rwd.ready .tap{animation:none}}
 body.calm .rwd .rays,body.calm .chest .rays,body.calm .chest .cbox{animation:none}
+/* sala de trofeos: placas de sedes y zonas */
+.room.plq{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tpl{text-align:center}
+.tpl i{display:block;aspect-ratio:4/3;border-radius:10px;background:center/cover;border:2px solid #ffffff1a;filter:grayscale(1) brightness(.35)}
+.tpl.on i{filter:none;border-color:var(--gold);box-shadow:0 0 12px #ffd60055}
+.tpl b{display:block;font:800 11px var(--tf);margin-top:6px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpl small{display:block;font-size:11px;color:var(--mut);margin-top:2px}
+.tpl.on small{color:var(--gold)}

@@ -184,7 +184,7 @@
  "shopPremiumD": "Sin anuncios, 3000 monedas, un sobre de cada tipo, casilla de cartas extra desde el inicio, modo DT desbloqueado, 2 penales por día y premios diarios dobles",
  "shopCoins1": "Bolsa de monedas",
  "shopCoins1D": "1000 monedas",
- "shopCoins2": "Cofre de monedas",
+ "shopCoins2": "Bóveda de monedas",
  "shopCoins2D": "5000 monedas + 3 vidas",
  "shopRefill": "Recargar vidas",
  "shopRefillD": "Sumás 5 vidas (máximo {n})",
@@ -716,5 +716,7 @@
   "frame_none":"Sin marco",
   "frame_estadio":"Estadio",
   "frame_gema":"Gema",
-  "frame_escudo":"Escudo"
+  "frame_escudo":"Escudo",
+  "trSedes":"Sedes ganadas",
+  "trZonas":"Zonas conquistadas"
 }

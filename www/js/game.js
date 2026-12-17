@@ -699,8 +699,12 @@ function cupEnd(win){const r=CUP.round;G=null;let place=0,next=null;
   persist();modal(`<h2>${T("cupOut")}</h2><p>${place===4?T("cupFourth"):T("cupOutP")}</p><button class="bigbtn" data-act="closerender">${T("continue")}</button>`)}
 
 /* ===== sala de trofeos ===== */
+/* sala de trofeos: además de las copas, las sedes ganadas y las zonas conquistadas (final de la zona ganada) */
+function trophyExtra(){const won=(save.sede&&save.sede.won)||{},ns=SEDES.filter((_,i)=>won[i]>0).length,zs=ZS.map((z,i)=>({z,i,ok:save.stars[ZST[i]+ZLEN[i]-1]>0})),nz=zs.filter(x=>x.ok).length;
+  return `<div class="sect">${T("trSedes")} · ${ns}/${SEDES.length}</div><div class="room plq">${SEDES.map((_,i)=>{const n=won[i]||0;return `<div class="tpl ${n?"on":""}"><i style="background-image:url(${sedeImg(i)})"></i><b>${esc(sedeName(i))}</b><small>${n?"🏆 ×"+n:T("trophyNone")}</small></div>`}).join("")}</div>
+  <div class="sect">${T("trZonas")} · ${nz}/${ZS.length}</div><div class="room plq">${zs.map(({z,i,ok})=>`<div class="tpl ${ok?"on":""}"><i style="background-image:url(${z.background})"></i><b>${esc(zShort(z))}</b><small>${ok?"★ "+T("zone")+" "+(i+1):T("trophyNone")}</small></div>`).join("")}</div>`}
 function trophyRoom(){const cups=save.cups||{};return `<div class="sect">${T("trophyRoom")}</div><div class="room">${CUPS.map((c,i)=>{const t=cups[i]||[0,0,0],any=t[0]+t[1]+t[2];
-  return `<div class="tro ${t[0]?"gold":any?"some":""}"><img src="${cupImg(i)}" alt=""><b>${esc(cupName(i))}</b><small>${any?`🏆${t[0]} 🥈${t[1]} 🥉${t[2]}`:T("trophyNone")}</small></div>`}).join("")}</div>${Object.keys(save.evCups||{}).length?`<div class="sect">${T("evCupsT")}</div><div class="room">${Object.entries(save.evCups).map(([id,n])=>{const e=EVL.find(x=>x.id===id);return e?`<div class="tro gold evc"><img src="img/trofeos/${e.cup}.webp" alt=""><b>${esc(evName(e))}</b><small>🏆 ×${n}</small></div>`:""}).join("")}</div>`:""}`}
+  return `<div class="tro ${t[0]?"gold":any?"some":""}"><img src="${cupImg(i)}" alt=""><b>${esc(cupName(i))}</b><small>${any?`🏆${t[0]} 🥈${t[1]} 🥉${t[2]}`:T("trophyNone")}</small></div>`}).join("")}</div>${Object.keys(save.evCups||{}).length?`<div class="sect">${T("evCupsT")}</div><div class="room">${Object.entries(save.evCups).map(([id,n])=>{const e=EVL.find(x=>x.id===id);return e?`<div class="tro gold evc"><img src="img/trofeos/${e.cup}.webp" alt=""><b>${esc(evName(e))}</b><small>🏆 ×${n}</small></div>`:""}).join("")}</div>`:""}${trophyExtra()}`}
 
 
 /* ===== premios diarios (racha de 7 días) y eventos semanales automáticos =====

@@ -184,7 +184,7 @@
  "shopPremiumD": "No ads, 3000 coins, one pack of each kind, extra card slot from the start, Coach mode unlocked, 2 penalties a day and double daily rewards",
  "shopCoins1": "Bag of coins",
  "shopCoins1D": "1000 coins",
- "shopCoins2": "Chest of coins",
+ "shopCoins2": "Coin vault",
  "shopCoins2D": "5000 coins + 3 lives",
  "shopRefill": "Refill lives",
  "shopRefillD": "Add 5 lives (max {n})",
@@ -823,5 +823,7 @@
   "frame_none":"No frame",
   "frame_estadio":"Stadium",
   "frame_gema":"Gem",
-  "frame_escudo":"Crest"
+  "frame_escudo":"Crest",
+  "trSedes":"Venues won",
+  "trZonas":"Zones conquered"
 }
