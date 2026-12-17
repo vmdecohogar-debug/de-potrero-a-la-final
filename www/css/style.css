@@ -688,7 +688,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .bwrap .replay{position:absolute;right:6px;bottom:6px;padding:4px 10px;border-radius:999px;border:1px solid #ffffff50;background:#050814c0;color:#fff;font:800 11px var(--tf)}
 .thico{font-size:54px;text-align:center;margin:6px 0 4px;filter:drop-shadow(0 4px 8px #0008)}
 .spz{cursor:pointer}.spz circle{fill:#FFD60022;stroke:#FFD600;stroke-width:1.4;stroke-dasharray:3 2}
-.spz text{fill:#fff;font:800 6.5px var(--tf);paint-order:stroke;stroke:#050814;stroke-width:2px}
+.spz text.lbl{display:none}.spz.lbon text.lbl,.spz.done text.lbl{display:inline}.spz text{fill:#fff;font:800 6.5px var(--tf);paint-order:stroke;stroke:#050814;stroke-width:2px}
 .spz:active circle,.spz.hint circle{fill:#FFD60055}.spz.hint circle{animation:goldpulse 1s infinite}.spz.gone{opacity:.15;pointer-events:none}.spz.done{pointer-events:none}
 .board .mv.cur circle{stroke:#FFD600;stroke-width:3;animation:chipp 1.2s infinite}
 .board .chip.ghost{opacity:.85}.board .chip.ghost circle{fill:none;stroke:var(--ok);stroke-width:2;stroke-dasharray:3 2}.board .chip.ghost text{fill:var(--ok)}
@@ -702,3 +702,12 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .board .bench{fill:#050814b0;stroke:#ffffff30}
 .board .chip.fixd{opacity:.8}.board .chip.fixd circle{stroke:#fff;stroke-width:1}
 .spz.fz circle{fill:#ffffff14;stroke:#fff;stroke-width:1.3;stroke-dasharray:3 2}.spz.fz:active circle,.spz.fz.hint circle{fill:#FFD60055;stroke:#FFD600}
+/* partido 1 contra 1 */
+.htag{margin-top:6px;font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;opacity:.9}
+.hsub{margin:4px 0 8px;font-size:14px;color:#c9d3ea}
+.qcard.hdv{border-color:#FFD60088;box-shadow:0 0 0 2px #FFD60033}
+.qcard.hdv .hsub{margin:2px 0 6px;font-size:13px}
+.hwait{margin-top:12px;text-align:center;font-size:15px;font-weight:700;color:#c9d3ea}
+.hopt{width:100%;margin-top:10px;text-align:left}
+.hsearch{display:flex;justify-content:center;margin-bottom:8px}.hsearch img{width:64px;height:64px;animation:roll 1.1s linear infinite}
+.lnk{background:none;border:0;padding:0;color:var(--gold);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}

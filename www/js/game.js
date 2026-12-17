@@ -229,14 +229,15 @@ function challenges(){const done=save.lastDaily===today,c=cname(save.country||"A
   <div class="sect">${T("rankCountry",{c:c[2]+" "+c[1]})}</div><div class="list"><div class="offer">${IC("trofeo")}<div><b>${esc(save.name)}</b><small>${T("rankWeek")}</small></div><b style="margin-left:auto;font-size:22px">${save.weekStars}</b></div>
   <div class="offer">${IC("estrella")}<div><b>${T("rankTotal")}</b></div><b style="margin-left:auto;font-size:22px">${totalStars()}</b></div></div><p class="note">${T("rankSoon")}</p>`}
 function loadDuel(){if(window.Duel||duelLoading)return;duelLoading=true;const sc=document.createElement("script");sc.src="js/duel.js";
-  sc.onload=()=>{Duel.init(ONLINE.firebase).then(()=>{online=true;Duel.saveProfile({nick:save.name});Duel.watchMine(list=>{duels=list;const b=$("#duelbox");if(b)b.innerHTML=duelBox()});socialInit();registerPush()}).catch(()=>{})};document.head.appendChild(sc)}
+  sc.onload=()=>{Duel.init(ONLINE.firebase).then(()=>{online=true;Duel.saveProfile({nick:save.name});Duel.watchMine(list=>{duels=list;const b=$("#duelbox");if(b)b.innerHTML=duelBox()});socialInit();registerPush();smpLoad();Duel.watchInvites(liveInvited);
+    const dl=new URLSearchParams(location.search).get("duelo");if(dl)Duel.join(dl,save.name).then(()=>Duel.get(dl)).then(d=>{if(d&&Duel.myTurn(d))turnPlay(d,false)}).catch(()=>{})}).catch(()=>{})};document.head.appendChild(sc)}
 function registerPush(){const PN=CAP.PushNotifications;if(!PN)return;PN.addListener("registration",t=>Duel.saveToken(t.value,"android"));
   PN.addListener("pushNotificationActionPerformed",()=>{tab="desafios";render()});PN.requestPermissions().then(r=>{if(r.receive==="granted")PN.register()})}
 function duelBox(){if(!ONLINE.enabled)return `<div class="card" style="margin-top:10px"><div class="ct" style="color:var(--green)">${sv("swords",18)}${T("duels")}</div><p class="mut" style="margin-top:8px;font-size:14px">${T("duelsSoon")}</p></div>`;
   if(!online)return `<p class="note">${T("loading")}</p>`;
-  const row=d=>{const o=d.players.find(u=>u!==Duel.me),on=o?d.names[o]:"…",m=Duel.score(d,Duel.me),os=o?Duel.score(d,o):0,mine=Duel.myTurn(d);
+  const row=d=>{const o=d.players.find(u=>u!==Duel.me),on=o?(d.names||{})[o]||d.oname||"…":d.oname||"…",m=Duel.score(d,Duel.me),os=o?Duel.score(d,o):0,mine=Duel.myTurn(d);
     return `<div class="offer"><div><b>${esc(on)}</b><small>${d.status==="done"?`${m} - ${os}`:mine?T("duelYourTurn"):T("duelWaiting")}</small></div>${mine?`<button class="bigbtn gold" data-act="duelplay" data-v="${d.id}">${T("play")}</button>`:""}</div>`};
-  return `<div class="row2"><button class="bigbtn ghost" data-act="duelrandom">${T("duelRandom")}</button><button class="bigbtn ghost" data-act="duelinvite">${T("duelInvite")}</button></div><div class="list">${duels.map(row).join("")}</div>`}
+  return `<div class="row2"><button class="bigbtn gold" data-act="honline">⚡ ${T("hOnline")}</button><button class="bigbtn ghost" data-act="duelinvite">${T("duelInvite")}</button></div><p class="note">${T("hOnlineP")} <button class="lnk" data-act="hhow">${T("hHow")}</button></p><div class="list">${duels.map(row).join("")}</div>`}
 
 /* ===== amigos y torneos entre amigos (Firebase, src/duel.js) ===== */
 let friends=[],tourneys=[],frRes=null,TN=null;
@@ -250,11 +251,11 @@ function frBox(){if(!online)return `<p class="note">${T("loading")}</p>`;
   <div class="frs"><input class="inp" id="frq" maxlength="14" placeholder="${T("frSearchPh")}" autocomplete="off"><button class="bigbtn sm" data-act="frsearch">${T("frSearch")}</button></div>
   <div id="frres">${frRes===null?"":frRes.length?`<div class="list">${frRes.map(r=>{const f=friends.find(x=>x.uid===r.uid);return `<div class="offer fr">${av(r.nick)}<div><b>${esc(r.nick)}</b><small>ID ${esc(r.code||"")}</small></div>${f?`<span class="pill">${T(f.ok?"frIsFriend":"frPending")}</span>`:`<button class="bigbtn sm" data-act="fradd" data-v="${r.uid}">${T("frAdd")}</button>`}</div>`}).join("")}</div>`:`<p class="note">${T("frNoRes")}</p>`}</div>
   ${req.length?`<div class="sub">${T("frReq")}</div><div class="list">${req.map(f=>`<div class="offer fr">${av(f.name)}<div><b>${esc(f.name)}</b><small>${T("frWants")}</small></div><button class="bigbtn sm" data-act="fracc" data-v="${f.id}">${T("frAccept")}</button><button class="bigbtn ghost sm x" data-act="frno" data-v="${f.id}" aria-label="${T("frDecline")}">✕</button></div>`).join("")}</div>`:""}
-  <div class="sub">${T("frList")} · ${ok.length}</div><div class="list">${ok.length?ok.map(f=>`<div class="offer fr">${av(f.name)}<div><b>${esc(f.name)}</b></div><button class="bigbtn ghost sm x" data-act="frdel" data-v="${f.id}" aria-label="${T("frRemove")}">✕</button></div>`).join(""):`<p class="note">${T("frNone")}</p>`}
+  <div class="sub">${T("frList")} · ${ok.length}</div><div class="list">${ok.length?ok.map(f=>`<div class="offer fr">${av(f.name)}<div><b>${esc(f.name)}</b></div><button class="bigbtn sm" data-act="hchal" data-v="${f.uid}">⚔ ${T("hChalB")}</button><button class="bigbtn ghost sm x" data-act="frdel" data-v="${f.id}" aria-label="${T("frRemove")}">✕</button></div>`).join(""):`<p class="note">${T("frNone")}</p>`}
   ${sent.map(f=>`<div class="offer fr dim">${av(f.name)}<div><b>${esc(f.name)}</b><small>${T("frSentS")}</small></div><button class="bigbtn ghost sm x" data-act="frno" data-v="${f.id}" aria-label="${T("cancel")}">✕</button></div>`).join("")}</div>`}
 /* estado de un torneo de amigos: posiciones, si terminó y el premio de cada uno */
 function tState(t){const res=t.res||{},played=Object.keys(res),done=played.length>=t.inv.length||Date.now()>t.ends;
-  const rank=played.map(u=>({u,...res[u]})).sort((a,b)=>b.ok-a.ok||a.ms-b.ms),my=rank.findIndex(r=>r.u===Duel.me);
+  const pts=r=>r.us!=null?(r.us-r.them)*100+r.us:r.ok,rank=played.map(u=>({u,...res[u]})).sort((a,b)=>pts(b)-pts(a)||a.ms-b.ms),my=rank.findIndex(r=>r.u===Duel.me);
   const n=played.length,prize=!done||my<0?0:n<2?t.fee:my<3?Math.round(t.fee*n*CUP_SPLIT[my]):0;
   return {done,played:n,rank,my,prize,mine:!!res[Duel.me],claimed:!!(save.tcl||{})[t.id]}}
 function tBox(){if(!online)return `<p class="note">${T("loading")}</p>`;const nf=friends.filter(f=>f.ok).length;
@@ -263,7 +264,7 @@ function tBox(){if(!online)return `<p class="note">${T("loading")}</p>`;const nf
     const st=s.done?(s.my>=0?(s.played<2?T("tRefund"):T("tPlace",{n:s.my+1})):T("tOver")):s.mine?T("tWaiting",{n:t.inv.length-s.played}):T("tLeft",{h:Math.max(1,Math.ceil((t.ends-Date.now())/3600000))});
     return `<div class="offer cup tr" data-act="tview" data-v="${t.id}"><img class="cupimg" src="${cupImg(t.cup)}" alt=""><div><b>${esc(T("tOf",{n:(t.names||{})[t.host]||"…"}))}</b><small>${T("cupEntry")}: ${IC("moneda")}${t.fee} · ${s.played}/${t.inv.length}</small><small class="${s.done?"won":""}">${st}</small></div>${act}</div>`}).join("")}</div>`}
 function tView(id){const t=tourneys.find(x=>x.id===id);if(!t)return;const s=tState(t),n=t.qids.length;
-  const rows=s.rank.map((r,k)=>`<div class="trow ${r.u===Duel.me?"me":""}"><span>${k<3&&s.played>1?["🥇","🥈","🥉"][k]:k+1}</span><b>${esc((t.names||{})[r.u]||"…")}</b><i>${r.ok}/${n}</i><small>${Math.round(r.ms/1000)} s</small></div>`).join("")
+  const rows=s.rank.map((r,k)=>`<div class="trow ${r.u===Duel.me?"me":""}"><span>${k<3&&s.played>1?["🥇","🥈","🥉"][k]:k+1}</span><b>${esc((t.names||{})[r.u]||"…")}</b><i>${r.us!=null?`${r.us}-${r.them}`:`${r.ok}/${n}`}</i><small>${Math.round(r.ms/1000)} s</small></div>`).join("")
     +t.inv.filter(u=>!(t.res||{})[u]).map(u=>`<div class="trow dim"><span>·</span><b>${esc((t.names||{})[u]||"…")}</b><i>${T(s.done?"tDidnt":"tNotYet")}</i><small></small></div>`).join("");
   const pool=t.fee*Math.max(s.played,2);
   modal(`<img class="cupbig" src="${cupImg(t.cup)}" alt=""><h2>${esc(T("tOf",{n:(t.names||{})[t.host]||"…"}))}</h2><p class="mut">${T("tRules",{n})}</p>
@@ -278,9 +279,9 @@ function tCreate(btn){const c=CUPS[TN.cup],fr=friends.filter(f=>f.ok&&TN.sel.has
   Duel.createTourney({cup:TN.cup,fee:c.fee,qids,friends:fr,nick:save.name}).then(()=>{TN=null;closeModal();banner(T("tCreated"))}).catch(e=>{btn.disabled=false;banner(e.message,"small bad")})}
 function tPlay(id){const t=tourneys.find(x=>x.id===id);if(!t||tState(t).mine)return;if(save.coins<t.fee)return needCoins();
   save.coins-=t.fee;save.tpaid=save.tpaid||{};save.tpaid[id]=1;persist();sfx("coin");closeModal();
-  G={mode:"ft",tid:id,qs:t.qids.map(q=>QBYID[q]).filter(Boolean),i:0,ok:0,res:[],us:0,them:0,min:0,rival:T("tOf",{n:(t.names||{})[t.host]||"…"}),phase:"q",t0:Date.now()};G.q=G.qs[0];renderMatch()}
+  const t0=Date.now(),c=CUPS[t.cup]||CUPS[0];h2hStart({opp:botOpp(botName(hHash(id)),c.acc,id),seed:id,tag:T("tOf",{n:(t.names||{})[t.host]||"…"}),boost:c.d[3]>=3?1:0,onEnd:r=>tDone({tid:id,t0,us:r.us,them:r.them},r.quit)});G.tid=id;G.ft=true}
 function tDone(g,quit){G=null;clearInterval(tick);const ms=Date.now()-g.t0+(quit?600000:0);
-  Duel.tourneyResult(g.tid,g.ok,ms).then(()=>{if(quit){tab="desafios";return render()}modal(`<h2>${T("tPlayed")}</h2><div class="fscore">${g.ok}/${g.qs.length}</div><p>${T("tPlayedP")}</p><button class="bigbtn" data-act="tviewc" data-v="${g.tid}">${T("tTable")}</button><button class="bigbtn ghost" data-act="closerender">${T("back")}</button>`)})
+  Duel.tourneyResult(g.tid,{us:g.us,them:quit?g.us+3:g.them,ms}).then(()=>{if(quit){tab="desafios";return render()}modal(`<h2>${T("tPlayed")}</h2><div class="fscore">${g.us} – ${g.them}</div><p>${T("tPlayedP")}</p><button class="bigbtn" data-act="tviewc" data-v="${g.tid}">${T("tTable")}</button><button class="bigbtn ghost" data-act="closerender">${T("back")}</button>`)})
   .catch(e=>modal(`<p>${esc(e.message)}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`))}
 
 /* ===== tienda ===== */
@@ -322,7 +323,7 @@ function loader(then){const f=FACTS[Math.floor(Math.random()*FACTS.length)],el=d
 function tutorial(i){const s=[["⏱","tutT1","tutP1"],["⚽","tutT2","tutP2"],["🛡","tutT3","tutP3"]][i];
   modal(`<div class="coach">${s[0]}</div><h2>${T(s[1])}</h2><p>${T(s[2])}</p><button class="bigbtn" data-act="tut" data-v="${i+1}">${i<2?T("next"):T("gotIt")}</button>`)}
 function kickoff(){handPick(()=>{sfx("whistle");renderMatch()})}
-function matchHead(){const g=G,mode=g.mode==="level";
+function matchHead(){const g=G,mode=g.mode==="level"||g.mode==="h2h";
   return `<div class="mbg" style="background-image:url(${mode?g.z.background:ZS[0].background})"></div>
   <div class="qtop"><button class="back" data-act="quit" aria-label="${T("quit")}">‹</button><div class="score"><span>${shirt(eqItem("kit"),20)}<br><em class="tmn ${(save.team||"").length>12?"long":""}">${esc(save.team?save.team.toUpperCase():T("us"))}</em></span><b>${g.us} – ${g.them}</b><span>${esc(g.rival.toUpperCase())}</span></div><span class="clock">${Math.min(90,g.min)}'</span></div>
   ${mode?`<div class="strip ${g.z.look==="potrero"&&save.eq.grass==="g0"?"dirt":""}" style="${g.z.look==="potrero"&&save.eq.grass==="g0"?"":`background:linear-gradient(90deg,${eqItem("grass")[3]},${eqItem("grass")[2]} 50%,${eqItem("grass")[3]})`}"><span class="gl"></span><span class="gr"></span>${[0,1,2,3,4].map(i=>`<i class="${i===g.sec?"on":""}"></i>`).join("")}<span class="ball" style="left:${10+g.sec*20}%"><img src="img/icons/pelota.webp" alt=""></span></div>
@@ -340,12 +341,12 @@ function qCard(){const g=G,q=g.q,order=shuffle([0,1,2,3]);g.order=order;
   const lbl=g.mode==="level"?(g.phase==="def"?T("defendT"):T({short:"aShort",long:"aLong",shot:"aShot"}[g.action])):T("question",{i:g.i+1,n:g.qs.length});
   return `<div class="qcard slidein"><div class="qcat"><span>${esc(lbl)}</span><span>${esc(q.t)}</span></div><div class="qq">${esc(q.q)}</div><div class="tbar"><i id="tb"></i></div></div>
   <div class="answers">${order.map((k,i)=>`<button class="ans slidein" data-act="ans" data-v="${k}"><span class="lt">${"ABCD"[i]}</span><span class="tx">${esc(q.o[k])}</span><span class="mk"></span></button>`).join("")}</div>${handBar()}`}
-function startTimer(){const per=(G&&G.per)||D.perQ||15;let t=per;G.tl=0;const tb=$("#tb");tick=setInterval(()=>{if(G&&G.paused)return;if(G&&G.tl){t+=G.tl;G.tl=0}t-=.1;if(tb)tb.style.width=Math.max(0,Math.min(1,t/per)*100)+"%";if(t<=0){clearInterval(tick);answer(-1)}},100)}
+function startTimer(){const per=(G&&G.per)||D.perQ||15;let t=per;G.tl=0;G.t0q=performance.now();const tb=$("#tb");tick=setInterval(()=>{if(G&&G.paused)return;if(G&&G.tl){t+=G.tl;G.tl=0}t-=.1;if(tb)tb.style.width=Math.max(0,Math.min(1,t/per)*100)+"%";if(t<=0){clearInterval(tick);answer(-1)}},100)}
 function choose(a){const g=G,s=g.sec;g.action=a;const base=a==="short"?1:a==="long"?2:(s===4?2:3);g.q=pickQ(effD(base,g.zi));g.phase="q";sfx("kick");renderMatch()}
 function answer(k){if(busy||!G)return;const g=G,q=g.q||g.qs[g.i],right=k===q.c;
   if(!right&&k>=0&&g.second){g.second=false;const e=document.querySelector(`.ans[data-v="${k}"]`);if(e){e.disabled=true;e.classList.add("bad","gone");e.querySelector(".mk").textContent="✗"}sfx("bad");haptic("bad");banner(T("tryAgain"),"small");return}
   busy=true;clearInterval(tick);g.second=false;
-  save.st.answered++;if(right){save.st.correct++;evAdd("ok")}persist();
+  save.st.answered++;if(right){save.st.correct++;evAdd("ok")}if(k>=-1&&g.t0q)smpAdd(q.d||1,right,performance.now()-g.t0q);persist();
   document.querySelectorAll(".ans").forEach(b=>{b.disabled=true;const bk=+b.dataset.v,mk=b.querySelector(".mk");if(bk===q.c){b.classList.add("ok");mk.textContent="✓"}else if(bk===k){b.classList.add("bad");mk.textContent="✗"}else b.classList.add("dim")});
   if(right){sfx("ok");haptic("ok");sparkle(document.querySelector(".ans.ok"))}
   else{sfx("bad");haptic("bad");const b=document.querySelector(".ans.bad")||document.querySelector(".answers");if(b&&!save.a11y.calm)b.classList.add("shake");if(k<0)banner(T("timeUp"),"small bad")}
@@ -379,7 +380,7 @@ function finish(){const g=G;clearInterval(tick);const d=g.us-g.them,stars=starsF
   const last=g.lv===NLV-1,title=win?(g.fin?(last?T("champion"):T("wonFinal")):T("won")):d===0?T("drew"):T("lostM");
   const share=`Del potrero a la final ⚽ ${T("levelT",{n:g.lv+1})}: ${g.us}-${g.them} ${"⭐".repeat(stars)}`;G.share=share;
   const show=()=>{modal(`<h2>${title}</h2><div class="fscore">${g.us} – ${g.them}</div><div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>
-  ${coins?`<div class="coins">${IC("moneda")}+${coins}</div><button class="bigbtn gold x2b" data-act="x2" data-v="${coins}">${save.noAds?"":"▶ "}${T("x2coins",{n:coins})}</button>`:""}${d<0?`<p>${T("lifeLost")}</p>`:""}${win&&g.fin?`<p><b>${esc(g.z.prize)}</b></p>`:""}
+  ${x2Box(coins)}${d<0?`<p>${T("lifeLost")}</p>`:""}${win&&g.fin?`<p><b>${esc(g.z.prize)}</b></p>`:""}
   ${newAch.length?`<div class="achrow">${IC("trofeo")}${newAch.map(a=>esc(L.achList[a][0])).join(" · ")}</div>`:""}
   ${win&&!last?`<button class="bigbtn" data-act="nextlv">${T("nextLevel")}</button>`:""}
   ${!win&&!g.extra?`<button class="bigbtn gold" data-act="extra"><span>${T("extraTime")}</span></button><p style="margin-top:4px;font-size:13px">${T("extraTimeD")}</p>`:""}
@@ -409,6 +410,139 @@ function nextQuiz(){const g=G;if(!g)return;if(g.mode==="cup"){const r=cupAfterQ(
   modal(`<h2>${T("dailyT")}</h2><div class="fscore">${g.ok}/${g.qs.length}</div><div class="coins">${IC("moneda")}+50</div><p>${T("dailyStreak",{n:save.streak,d:T(save.streak===1?"day":"days")})} ${IC("llama")}</p><button class="bigbtn" data-act="closerender">${T("continue")}</button>`)}
 function duelQids(){return shuffle(GENERAL.filter(q=>q.d>=2)).slice(0,9).map(q=>q.id)}
 function startDuel(d){const t=Duel.myTurn(d);if(!t)return;const o=d.players.find(u=>u!==Duel.me);G={mode:"duel",duel:d.id,qs:t.qids.map(id=>QBYID[id]).filter(Boolean),i:0,ok:0,res:[],us:0,them:0,min:0,rival:o?d.names[o]:"Rival",phase:"q"};G.q=G.qs[0];renderMatch()}
+
+/* ===== partido 1 contra 1: online, amigos, copas y torneos =====
+   Misma cancha de 5 tramos que los niveles, vista desde vos (0 tu área … 4 área rival).
+   En cada jugada los dos eligen pase corto, pase largo o remate y responden su pregunta (más difícil cuanto más lejos).
+   Si acierta uno solo, gana la jugada y avanza lo que eligió (el remate acertado es gol).
+   Si aciertan o fallan los dos, la pelota sale dividida: una pregunta más para los dos. Si vuelven a empatar, la gana el que ataca
+   (el que tiene la pelota: el último que ganó una jugada; después de un gol, saca el que lo recibió).
+   9 jugadas de 10 minutos. El rival es una persona en vivo, la grabación de una persona (por turnos) o un bot.
+   Rival (opp): {name, play(key,mine,d,act) → Promise<{a,ok,ms}>, rec?, end?}. Las claves de cada jugada ("j3", "j3d1", "p2")
+   son las mismas para los dos, así cada uno calcula el mismo resultado. */
+const H_PLAYS=9,H_DV=1,H_ADV={short:1,long:2};
+const hLegal=(p,a)=>a==="short"?p<4:a==="long"?p<3:p>=2;
+const hDiff=(p,a,boost=0)=>Math.min(3,(a==="short"?1:a==="long"?2:p===4?2:3)+boost);
+const hFix=(p,a)=>hLegal(p,a)?a:p>=2?"shot":p<3?"long":"short";
+const hHash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+/* pregunta según semilla y clave: los dos jugadores ven la misma (si tienen el mismo idioma) */
+function hQ(seed,key,d){const pool=GENERAL.filter(q=>q.d===d),r=rng(hHash(seed+":"+key)%233280);return pool[Math.floor(r()*pool.length)]||GENERAL[0]}
+/* registros de respuestas reales (acierto y tiempo por dificultad) para que los bots respondan como personas */
+const SMP_DEF={1:.74,2:.58,3:.44};
+function smpAdd(d,ok,ms){if(!(ms>0))return;save.smp=(save.smp||[]).concat([[d,ok?1:0,Math.round(ms)]]).slice(-200);
+  const pool=save.smpPool=save.smpPool||[];pool.push([d,ok?1:0,Math.round(ms)]);if(pool.length>800)pool.splice(0,pool.length-800);
+  if(online&&window.Duel&&Duel.samples&&save.smp.length>=20){const s=save.smp;save.smp=[];Duel.samples(s).catch(()=>{save.smp=s.concat(save.smp||[]).slice(-200)})}}
+function smpLoad(){if(!window.Duel||!Duel.loadSamples||smpLoad.done)return;smpLoad.done=true;
+  Duel.loadSamples().then(l=>{if(l&&l.length){save.smpPool=l.concat(save.smpPool||[]).slice(-800);persist()}}).catch(()=>{})}
+/* respuesta de bot: acierto con la tasa real de esa dificultad (o la del torneo) y un tiempo real de ese tipo de respuesta */
+function botAns(d,acc,r=Math.random){const pool=(save.smpPool||[]).filter(s=>s[0]===d),per=(D.perQ||15)*1000;
+  const rate=acc!=null?acc:pool.length>=15?pool.reduce((a,s)=>a+s[1],0)/pool.length:SMP_DEF[d]||.55,ok=r()<rate;
+  const same=pool.filter(s=>s[1]===(ok?1:0));let ms;
+  if(same.length>=8)ms=same[Math.floor(r()*same.length)][2]*(.85+r()*.3);
+  else{let u=0,v=0;while(!u)u=r();v=r();const z=Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);ms=Math.exp(Math.log(ok?4200+d*700:6500)+.42*z)}
+  return {ok,ms:Math.round(Math.max(1200,Math.min(per-200,ms)))}}
+function botPick(p,r=Math.random){const x=r();if(p>=3)return x<.75?"shot":hLegal(p,"short")?"short":"shot";if(p===2)return x<.25?"shot":x<.65?"long":"short";return x<.45?"long":"short"}
+/* bot: si se pasa una semilla, responde siempre igual (torneo de amigos: todos juegan contra el mismo rival) */
+function botOpp(name,acc,seed){return {name,bot:true,play(key,mine,d,act){const r=seed!=null?rng(hHash(seed+"/"+key)%233280):Math.random;
+  const p=act==null?2:act,a=key[0]==="j"&&!key.includes("d")?botPick(p,r):mine.a,dd=key.includes("d")||key[0]==="p"?d:hDiff(p,a,(G&&G.boost)||0),x=botAns(dd,acc,r);return Promise.resolve({a,ok:x.ok,ms:x.ms})}}}
+/* grabación de una persona (duelo por turnos); si falta una jugada, responde como bot */
+function ghostOpp(name,rec,acc){const b=botOpp(name,acc);return {name,play(key,mine,d,act){const e=rec&&rec[key];if(!e)return b.play(key,mine,d,act);return Promise.resolve({a:hFix(act,e.a),ok:!!e.ok,ms:e.ms})}}}
+function h2hStart(o){clearInterval(tick);G={mode:"h2h",h2h:true,opp:o.opp,rival:o.opp.name,seed:o.seed||String(Math.random()).slice(2),zi:o.zi||0,z:ZS[o.zi||0],boost:o.boost||0,
+  us:0,them:0,min:0,sec:2,k:0,dv:0,phase:"act",pos:o.kick||"me",rec:{},log:[],ko:!!o.ko,onEnd:o.onEnd,tag:o.tag||""};
+  loader(()=>{if(!save.h2hTut)return h2hTut(0);sfx("whistle");h2hRender()})}
+/* explicación antes del primer partido 1 contra 1 (también desde "¿Cómo se juega?") */
+function h2hTut(i,again){const s=[["⚔","hTutT1","hTutP1"],["⚡","hTutT2","hTutP2"],["⚽","hTutT3","hTutP3"]][i];
+  modal(`<div class="coach">${s[0]}</div><h2>${T(s[1])}</h2><p>${T(s[2])}</p><button class="bigbtn" data-act="htut" data-v="${i<2?i+1:again?"x":"go"}">${i<2?T("next"):T("gotIt")}</button>`)}
+const hKey=g=>g.pen?"p"+g.pen:g.dv?`j${g.k}d${g.dv}`:"j"+g.k;
+function h2hRender(){const g=G;if(!g||g.mode!=="h2h")return;busy=false;clearInterval(tick);let body="";
+  const tag=g.tag?`<div class="htag">${esc(g.tag)}</div>`:"";
+  if(g.phase==="act"){const s=g.sec,shotL=s===4?"aShotNear":s===3?"aShotFar":s===2?"aShotMid":"aShotNo";
+    const lvl=d=>`<span class="lvl l${d}">${T(["","easy","medium","hard"][d])}</span>`;
+    const act=(k,desc,why)=>{const off=!hLegal(s,k);return `<button class="act slidein" data-act="hact" data-v="${k}" ${off?"disabled":""}><span class="ai">${sv(k,30)}</span><div><b>${T({short:"aShort",long:"aLong",shot:"aShot"}[k])}</b><small>${T(off?why:desc)}</small></div>${off?`<span class="lock">🔒 ${T("notNow")}</span>`:lvl(hDiff(s,k,g.boost))}</button>`};
+    body=`${tag}<div class="phase">${T("hChoose")}</div><p class="hsub">${g.pos==="me"?"⚽ "+T("hPosMe"):"🛡 "+T("hPosThem",{n:esc(g.rival)})}</p><div class="acts">${act("short","aShortD","noShort")}${act("long","aLongD","noLong")}${act("shot",shotL,"aShotNo")}</div>`}
+  else{const q=g.q,order=shuffle([0,1,2,3]);g.order=order;
+    const lbl=g.pen?T("hPen",{n:g.pen}):g.dv?T("hLoose"):T({short:"aShort",long:"aLong",shot:"aShot"}[g.action]);
+    body=`${tag}<div class="qcard slidein ${g.dv||g.pen?"hdv":""}"><div class="qcat"><span>${esc(lbl)}</span><span>${esc(q.t)}</span></div>${g.dv||g.pen?`<p class="hsub">${T("hLooseP")}</p>`:""}<div class="qq">${esc(q.q)}</div><div class="tbar"><i id="tb"></i></div></div>
+    <div class="answers">${order.map((k,i)=>`<button class="ans slidein" data-act="hans" data-v="${k}"><span class="lt">${"ABCD"[i]}</span><span class="tx">${esc(q.o[k])}</span><span class="mk"></span></button>`).join("")}</div><div id="hwait"></div>`}
+  $("#app").innerHTML=`<main class="scr match">${matchHead()}${body}</main>`;
+  if(g.phase==="q"){const per=D.perQ||15;let t=per;g.t0=performance.now();const tb=$("#tb");tick=setInterval(()=>{t-=.1;if(tb)tb.style.width=Math.max(0,t/per*100)+"%";if(t<=0){clearInterval(tick);h2hAnswer(-1)}},100)}
+  else{let t=12;tick=setInterval(()=>{t-=1;if(t<=0){clearInterval(tick);h2hAct(hLegal(g.sec,"long")?"long":hLegal(g.sec,"short")?"short":"shot")}},1000)}}
+function h2hAct(a){const g=G;if(!g||g.phase!=="act"||!hLegal(g.sec,a))return;clearInterval(tick);g.action=a;g.d=hDiff(g.sec,a,g.boost);g.q=pickQ(g.d,"h2h");g.phase="q";sfx("kick");h2hRender()}
+function h2hAnswer(k){const g=G;if(busy||!g||g.mode!=="h2h"||g.phase!=="q")return;busy=true;clearInterval(tick);
+  const q=g.q,ok=k===q.c,ms=k<0?(D.perQ||15)*1000:Math.round(performance.now()-g.t0),key=hKey(g),dv=!!(g.dv||g.pen);
+  document.querySelectorAll(".ans").forEach(b=>{b.disabled=true;const bk=+b.dataset.v,mk=b.querySelector(".mk");if(bk===q.c){b.classList.add("ok");mk.textContent="✓"}else if(bk===k){b.classList.add("bad");mk.textContent="✗"}else b.classList.add("dim")});
+  if(ok){sfx("ok");haptic("ok")}else{sfx("bad");haptic("bad");if(k<0)banner(T("timeUp"),"small bad")}
+  save.st.answered++;if(ok)save.st.correct++;smpAdd(dv?2:g.d,ok,ms);persist();
+  const mine={a:g.action||"short",ok,ms};g.rec[key]=mine;
+  const w=$("#hwait");if(w)w.innerHTML=`<p class="hwait">⏳ ${T("hWait",{n:esc(g.rival)})}</p>`;
+  const t0=performance.now();
+  g.opp.play(key,mine,dv?2:g.d,dv?null:4-g.sec).then(th=>{if(G!==g)return;
+    /* el bot no responde antes de su tiempo: si vos fuiste más rápido, espera lo que le falta */
+    const wait=g.opp.bot?Math.max(0,Math.min(4000,th.ms-ms-(performance.now()-t0))):0;setTimeout(()=>{if(G===g)h2hResolve(mine,th)},wait+600)})
+  .catch(()=>{if(G===g)h2hResolve(mine,{a:"short",ok:false,ms:99999})})}
+function h2hResolve(me,th){const g=G;
+  let win=null;
+  if(me.ok!==th.ok)win=me.ok?"me":"them";
+  if(!win&&g.dv&&!g.pen)win=g.pos;/* empatan otra vez en la dividida: gana el que ataca */
+  const times=`${T("hYou")} ${me.ok?"✓":"✗"} · ${esc(g.rival)} ${th.ok?"✓":"✗"}`;
+  const w=$("#hwait");if(w)w.innerHTML=`<p class="hwait">${times}</p>`;
+  if(g.pen){/* penales: dividida a muerte súbita */
+    if(win){g.log.push([g.pen,"p",win]);return setTimeout(()=>h2hEnd(win==="me"),1400)}
+    g.pen++;if(g.pen>6)return setTimeout(()=>h2hEnd(Math.random()<.5),1400);return setTimeout(()=>h2hLoose(),1400)}
+  if(!win){/* aciertan o fallan los dos: pelota dividida */
+    g.dv++;g.pend=g.pend||{me:g.action,them:th.a};banner(T("hLoose")+" ⚡","small");sfx("kick");return setTimeout(()=>h2hLoose(),1500)}
+  const a=win==="me"?(g.pend?g.pend.me:me.a):(g.pend?g.pend.them:th.a),tie=!!g.dv&&me.ok===th.ok;g.dv=0;g.pend=null;g.log.push([g.k,a,win]);
+  g.pos=a==="shot"?(win==="me"?"them":"me"):win;
+  if(win==="me"){if(a==="shot"){g.us++;save.st.goals++;banner(T("goalUs"));sfx("net");haptic("goal");sparkle($(".score b"),30);g.sec=2}
+    else{g.sec=Math.min(4,g.sec+H_ADV[a]);banner(T(tie?"hTieMe":"hWon"),"small good")}}
+  else{if(a==="shot"){g.them++;banner(T("goalThem"),"bad");sfx("crowd",1);haptic("bad");g.sec=2}
+    else{g.sec=Math.max(0,g.sec-H_ADV[a]);banner(T(tie?"hTieThem":"hLost",{n:g.rival}),"small bad")}}
+  persist();h2hNext(a==="shot"?1900:1500)}
+function h2hLoose(){const g=G;if(!g)return;g.phase="q";g.q=hQ(g.seed,hKey(g),2);h2hRender()}
+function h2hNext(ms){const g=G;setTimeout(()=>{if(G!==g)return;g.k++;g.min=g.k*10;g.phase="act";
+  if(g.k===5&&!g.half){g.half=true;sfx("whistle",2);return modal(`<h2>${T("halfT")}</h2><div class="fscore">${g.us} – ${g.them}</div><button class="bigbtn" data-act="hhalf">${T("secondHalf")}</button>`)}
+  if(g.k>=H_PLAYS){sfx("whistle",3);if(g.ko&&g.us===g.them){g.pen=1;banner(T("cupPenT"));return setTimeout(()=>h2hLoose(),1500)}return h2hEnd(g.us>g.them)}
+  h2hRender()},ms)}
+function h2hEnd(win){const g=G;clearInterval(tick);G=null;evAdd("duel");persist();if(g.opp.end)g.opp.end(g);g.onEnd&&g.onEnd({win,us:g.us,them:g.them,rec:g.rec,pen:!!g.pen,g})}
+function h2hQuit(){const g=G;if(!g)return;clearInterval(tick);G=null;if(g.opp.quit)g.opp.quit();g.onEnd&&g.onEnd({win:false,us:g.us,them:Math.max(g.them,g.us+3),rec:g.rec,quit:true,g})}
+/* pantalla final común */
+function h2hResult(r,extra=""){const t=r.quit?T("hQuitT"):r.us>r.them||r.win?T("won"):r.us===r.them?T("drew"):T("lostM");if(r.win)sfx("crowd",2);
+  modal(`<h2>${t}</h2><div class="fscore">${r.us} – ${r.them}${r.pen?` <small>(${T("hPens")})</small>`:""}</div>${extra}<button class="bigbtn" data-act="closerender">${T("continue")}</button>`)}
+
+/* online global: en vivo. Busca rival unos segundos; si no aparece nadie, juega contra un bot */
+let HSEARCH=null;
+function onlineGo(){if(!online||!window.Duel||!Duel.liveFind)return banner(T("hOffline"),"small bad");
+  const my=HSEARCH={t0:Date.now()};
+  modal(`<div class="hsearch"><img class="spin" src="img/icons/pelota.webp" alt=""></div><h2>${T("hSearch")}</h2><p class="mut">${T("hSearchP")}</p><button class="bigbtn ghost" data-act="hcancel">${T("cancel")}</button>`);
+  Duel.liveFind(save.name,12000).then(m=>{if(HSEARCH!==my)return m&&m.cancel&&m.cancel();HSEARCH=null;closeModal();
+    if(m&&m.id)return liveStart(m);
+    const base=Math.floor(Math.random()*1e6);h2hStart({opp:botOpp(botName(base),null),onEnd:r=>h2hResult(r)})}).catch(()=>{if(HSEARCH!==my)return;HSEARCH=null;closeModal();h2hStart({opp:botOpp(botName(Math.floor(Math.random()*1e6)),null),onEnd:r=>h2hResult(r)})})}
+/* rival en vivo: cada uno escribe su respuesta de la jugada y espera la del otro. Si se desconecta, sigue un bot */
+function liveOpp(m){let miss=0,bot=null;const per=(D.perQ||15)*1000;
+  return {name:m.name,live:true,play(key,mine,d,act){if(bot)return bot.play(key,mine,d,act);
+    return Duel.livePut(m.id,key,mine).then(()=>Duel.liveWait(m.id,key,per+15000)).then(th=>{if(th){miss=0;return {...th,a:th.a?hFix(act==null?2:act,th.a):mine.a}}
+      miss++;if(miss>=2){bot=botOpp(m.name,null);banner(T("hGone",{n:m.name}),"small bad")}return {a:"short",ok:false,ms:99999}})},
+    end(g){Duel.liveEnd(m.id,g.us,g.them).catch(()=>{})},quit(){Duel.liveEnd(m.id,-1,-1).catch(()=>{})}}}
+function liveStart(m){h2hStart({opp:liveOpp(m),seed:m.seed,kick:m.host?"me":"them",onEnd:r=>h2hResult(r)})}
+
+/* amigos: en vivo (invitación que hay que aceptar ahora) o por turnos (juega cuando quiere, contra tu grabación) */
+function frChallenge(uid){const f=friends.find(x=>x.uid===uid);if(!f)return;
+  modal(`<h2>${T("hChal",{n:esc(f.name)})}</h2><button class="opt hopt" data-act="hlive" data-v="${uid}"><span class="fl">⚡</span><div>${T("hLiveB")}<small>${T("hLiveD")}</small></div></button><button class="opt hopt" data-act="hturn" data-v="${uid}"><span class="fl">🕐</span><div>${T("hTurnB")}<small>${T("hTurnD")}</small></div></button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`)}
+function frLive(uid){const f=friends.find(x=>x.uid===uid);if(!f)return;const my=HSEARCH={t0:Date.now()};
+  modal(`<div class="hsearch"><img class="spin" src="img/icons/pelota.webp" alt=""></div><h2>${T("hInvWait",{n:esc(f.name)})}</h2><p class="mut">${T("hInvWaitP")}</p><button class="bigbtn ghost" data-act="hcancel">${T("cancel")}</button>`);
+  Duel.liveInvite(save.name,uid,f.name,60000).then(m=>{if(HSEARCH!==my)return m&&m.cancel&&m.cancel();HSEARCH=null;closeModal();if(m&&m.id)return liveStart(m);
+    modal(`<h2>${T("hNoAns",{n:esc(f.name)})}</h2><p>${T("hNoAnsP")}</p><button class="bigbtn" data-act="hturn" data-v="${uid}">${T("hTurnB")}</button><button class="bigbtn ghost" data-act="close">${T("close")}</button>`)}).catch(e=>{HSEARCH=null;banner(e.message,"small bad")})}
+/* invitaciones en vivo que me llegan mientras tengo la app abierta */
+function liveInvited(list){const inv=list.find(m=>Date.now()-m.at<60000);if(!inv||G||document.querySelector(".veil"))return;
+  modal(`<h2>${T("hInvT",{n:esc(inv.from)})}</h2><p>${T("hInvP")}</p><button class="bigbtn gold" data-act="hacc" data-v="${inv.id}">${T("hAccept")}</button><button class="bigbtn ghost" data-act="hdecl" data-v="${inv.id}">${T("hDecline")}</button>`)}
+/* por turnos: el que invita juega primero (contra un rival simulado) y queda grabado; el amigo juega después contra esa grabación.
+   El resultado que vale es el del partido del amigo, y lo ven los dos. */
+function turnCreate(uid,name){closeModal();Duel.turnCreate(save.name,uid||null,name||null).then(id=>{const d={id,seed:id};turnPlay(d,true)}).catch(e=>banner(e.message,"small bad"))}
+function turnPlay(d,first){const o=d.players&&d.players.find(u=>u!==Duel.me),name=first?(d.oname||T("hGhost")):(d.names||{})[o]||"Rival";
+  const opp=first?botOpp(T("hGhostOf",{n:name}),null):ghostOpp(name,(d.rec||{})[o],null);
+  h2hStart({opp,seed:d.seed||d.id,kick:first?"me":"them",tag:first?T("hFirstTag"):T("hVsRec",{n:name}),onEnd:r=>{
+    Duel.turnSubmit(d.id,r.rec,first?null:{us:r.us,them:r.them}).then(x=>{if(first)return modal(`<h2>${T("duelTurnDone")}</h2><p>${T("hFirstDone")}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`);h2hResult(r)})
+    .catch(e=>modal(`<p>${esc(e.message)}</p><button class="bigbtn" data-act="closerender">${T("back")}</button>`))}})}
 
 /* ===== anuncios ===== */
 function fakeAd(label,then,fail){closeModal();if(window.NativeAds&&NativeAds.ready){const inter=label==="inter";NativeAds.show(inter?"interstitial":"rewarded").then(ok=>{if(ok||inter)then();else if(fail)fail()}).catch(()=>{if(fail)fail()});return}
@@ -444,6 +578,9 @@ function cosTap(kind,id){const it=cosItem(kind,id),price=it[1];if(price<0&&!save
   if(save.inv.includes(id)||!price){if(!save.inv.includes(id))save.inv.push(id);save.eq[kind]=id;persist();applyCos();sfx("ok");return render()}
   modal(`<h2>${esc((L.cos||{})[id]||id)}</h2><div class="pvbig">${cosPreview(kind,it)}</div><button class="bigbtn gold" data-act="cosbuy" data-v="${kind}:${id}">${T("buyFor")} ${IC("moneda")}${price}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`)}
 function cosBuy(kind,id){const price=cosItem(kind,id)[1];if(save.coins<price)return needCoins();save.coins-=price;save.inv.push(id);save.eq[kind]=id;persist();applyCos();sfx("coin");closeModal();render();banner(T("boughtOk"),"small good")}
+/* premio con botón para duplicar; con premium se duplica solo, sin video ni botón */
+function x2Box(coins){if(!coins)return "";if(save.noAds){save.coins+=coins;persist();return `<div class="coins">${IC("moneda")}+${coins*2} <small>×2</small></div>`}
+  return `<div class="coins">${IC("moneda")}+${coins}</div><button class="bigbtn gold x2b" data-act="x2" data-v="${coins}">▶ ${T("x2coins",{n:coins})}</button>`}
 function needCoins(){modal(`<h2>${T("needCoins")}</h2><p>${T("needCoinsP")}</p>${save.noAds?"":`<button class="bigbtn gold" data-act="adcoins">${T("adCoins",{n:D.adCoins||100})}</button>`}<button class="bigbtn ghost" data-act="shopgo">${T("navShop")}</button><button class="bigbtn ghost" data-act="close">${T("close")}</button>`)}
 
 /* ===== torneos: 8 jugadores, cuartos, semis, final y 3.er puesto =====
@@ -471,8 +608,8 @@ function botName(seed){const B=D.bots||{},k=LG==="es"?((save.country==="ES")?"es
 function cupStart(i){const c=CUPS[i];if(save.coins<c.fee)return needCoins();save.coins-=c.fee;persist();sfx("coin");closeModal();
   const base=Math.floor(Math.random()*1e6),names=[0,1,2,3].map(k=>botName(base+k*7919));
   CUP={i,round:0,opps:names.slice(0,4),done:[]};cupMatch()}
-function cupMatch(){const c=CUPS[CUP.i],r=CUP.round,opp=CUP.opps[r],qs=[];for(let k=0;k<5;k++)qs.push(pickQ(c.d[Math.min(3,r+(k>2?1:0))],"cup"));
-  G={mode:"cup",qs,i:0,ok:0,res:[],us:0,them:0,min:0,rival:opp,phase:"q",acc:c.acc+(r===2?.05:0)};
+function cupMatch(){const c=CUPS[CUP.i],r=CUP.round,opp=CUP.opps[r];G=null;
+  CUP.go=()=>{h2hStart({opp:botOpp(opp,c.acc+(r===2?.05:0)),ko:true,boost:c.d[Math.min(3,r)]>=3?1:0,tag:`${cupName(CUP.i)} · ${T("cupRound")[r]}`,onEnd:x=>cupEnd(x.win)});G.cup=true};
   modal(`<div class="tag">${esc(cupName(CUP.i))}</div><h2>${T("cupRound")[r]}</h2><p>${T("vs")} <b>${esc(opp)}</b></p>${cupBracket()}<button class="bigbtn" data-act="cupplay">${T("play")}</button>`)}
 function cupBracket(){const r=CUP.round;return `<div class="brk">${[0,1,2].map(k=>`<i class="${k<r&&r!==3||(r===3&&k<2)?"ok":k===Math.min(r,2)?"cur":""}">${T("cupShort")[k]}</i>`).join("")}</div>`}
 /* después de cada pregunta del torneo: el rival también responde */
@@ -794,12 +931,15 @@ function formBoard(q){const Z=q.Z,bench=[[110,184],[140,184],[170,184]];
     +q.zones.map(z=>{const [x,y]=Z[z];return `<g class="spz fz" data-act="spz" data-v="${z}" role="button" tabindex="0"><circle cx="${x}" cy="${y}" r="10"/></g>`}).join("")
     +q.steps.map((st,i)=>mvChip(bench[i][0],bench[i][1],st[0],"us")).join(""),dtBg(),"0 0 280 198")}
 function setpBoard(q){const Z=SP.zones,start=[[124,46],[124,68],[124,90]],LP={np:[0,-13.5,"middle"],fp:[-13,2.5,"end"],ps:[4,-13.5,"end"],eb:[-13,2.5,"end"],sh:[-13,2.5,"end"],tk:[-13,2.5,"end"],du:[-13,2.5,"end"],wl:[0,-13.5,"middle"],reb:[-13,2.5,"end"]};
-  return pitchSVG(q.zones.map(z=>{const [x,y]=Z[z];return `<g class="spz" data-act="spz" data-v="${z}" role="button" tabindex="0"><circle cx="${x}" cy="${y}" r="11"/><text x="${x+(LP[z]||LP.np)[0]}" y="${y+(LP[z]||LP.np)[1]}" text-anchor="${(LP[z]||LP.np)[2]}">${esc(T("spZ_"+z))}</text></g>`}).join("")
+  return pitchSVG(q.zones.map(z=>{const [x,y]=Z[z];return `<g class="spz" data-act="spz" data-v="${z}" role="button" tabindex="0"><circle cx="${x}" cy="${y}" r="11"/><text class="lbl" x="${x+(LP[z]||LP.np)[0]}" y="${y+(LP[z]||LP.np)[1]}" text-anchor="${(LP[z]||LP.np)[2]}">${esc(T("spZ_"+z))}</text></g>`}).join("")
     +q.steps.map((st,i)=>mvChip(start[i][0],start[i][1],st[0],"us")).join("")+`<g class="sball"><circle cx="${q.ball[0]}" cy="${q.ball[1]}" r="4"/></g>`,dtBg(),"82.4 0 197.6 120")}
 function spStep(){const g=G,q=g.qs[g.i],k=g.sp.length,el=$("#spgo");document.querySelectorAll(".board .mv").forEach((e,i)=>e.classList.toggle("cur",i===k));if(el&&k<3)el.textContent=q.type==="form"?T("dtFormGo",{n:q.steps[k][0],r:q.ro[k]||""}):T("dtSetpGo",{n:q.steps[k][0]})}
 function spTap(z){const g=G;if(busy||!g)return;const q=g.qs[g.i];if((q.type!=="setp"&&q.type!=="form")||g.sp.length>=3)return;const k=g.sp.length,[x,y]=spZ(q)[z],dup=g.sp.filter(v=>v===z).length;g.sp.push(z);sfx("tap");
   const e=document.querySelectorAll(".board .mv")[k];if(e){e.style.transform=`translate(${x+dup*9}px,${y+dup*5}px)`}
   if(g.sp.length<3)return spStep();const sg=$("#spgo");if(sg)sg.textContent="";g.spk=g.sp.filter((v,i)=>v===q.steps[i][1]).length;const r=g.spk===3?2:g.spk===2?1:0;g.second=false;setTimeout(()=>dtAnswer(2-r),500)}
+/* armá la formación: si los lugares están bien pero los números cambiados, se aclara dónde iba cada uno */
+function formSwap(q,g){if(q.type!=="form"||g.spk===3)return "";const right=q.steps.map(x=>x[1]),mis=q.steps.filter((st,i)=>g.sp[i]!==st[1]&&right.includes(g.sp[i]));
+  if(!mis.length)return "";return T(mis.length===q.steps.filter((st,i)=>g.sp[i]!==st[1]).length?"dtFormSwapAll":"dtFormSwap")+" "+q.steps.map((st,i)=>T("dtFormWhere",{n:st[0],r:q.ro[i]||""})).join(", ")+". "}
 function spReveal(){const g=G,q=g.qs[g.i],els=document.querySelectorAll(".board .mv");document.querySelectorAll(".spz").forEach(e=>e.classList.add("done"));
   q.steps.forEach((st,i)=>{const e=els[i];if(!e)return;e.classList.remove("cur");const ok=g.sp[i]===st[1];e.classList.add(ok?"ok":"bad");if(!ok){const [x,y]=spZ(q)[st[1]];e.insertAdjacentHTML("afterend",`<g class="chip us ghost" style="transform:translate(${x}px,${y}px)"><circle r="8.5"/><text y="3.4">${st[0]}</text></g>`)}})}
 function dtStart(lv,demo){if(demo===true){save.dtDemo=true;persist()}
@@ -822,6 +962,8 @@ function dtRender(){const g=G;if(!g)return;busy=false;clearInterval(tick);clearI
 function dtCard(c,r){const g=G,q=g.qs[g.i];
   if(c==="t10")g.tl=(g.tl||0)+TSEC[r||"b"];
   if(c==="sh")g.shieldQ=g.i;
+  /* pelota parada: la pizarra no tiene carteles; la pista muestra 1 (bronce) o 2 (plata y oro) de los lugares que faltan */
+  if(c==="ht"&&q.type==="setp"){q.steps.slice(g.sp.length).map(st=>st[1]).filter(z=>!document.querySelector(`.spz[data-v="${z}"].lbon`)).slice(0,r==="b"?1:2).forEach(z=>document.querySelector(`.spz[data-v="${z}"]`)?.classList.add("lbon","hint"));return}
   if(c==="ht"){if(q.type==="setp"||q.type==="form"){const st=q.steps[g.sp.length];if(st)document.querySelector(`.spz[data-v="${st[1]}"]`)?.classList.add("hint");return}if(q.type==="err"){const t=q.ok[0],e=document.querySelector(`.chip[data-v="${t}"]`);if(e)e.classList.add("hint");return}return poll(q.r.map(v=>v===2?1:0),r)}
   if(c==="x2")g.second=true;
   if(c==="sw"){clearInterval(tick);g.qs[g.i]=q.type==="err"?dtErrQ():(dtPick(q.type,dtTier(g.lv),4).find(s=>!g.qs.includes(s))||dtErrQ());return dtRender()}
@@ -838,7 +980,7 @@ function dtAnswer(k,isChip){if(busy||!G||G.mode!=="dt")return;const g=G,q=g.qs[g
   if(q.type==="err"){document.querySelectorAll(".chip.tap").forEach(c=>{const i=+c.dataset.v;c.classList.remove("tap");if(q.ok.includes(i))c.classList.add("ok");else if(i===k)c.classList.add("bad");else c.classList.add("dim")})}
   else document.querySelectorAll(".ans").forEach(b=>{b.disabled=true;const bk=+b.dataset.v,mk=b.querySelector(".mk"),rr=q.r[bk];if(rr===2){b.classList.add("ok");mk.textContent="✓"}else if(bk===k){b.classList.add(rr===1?"risk":"bad");mk.textContent=rr===1?"⚠":"✗"}else b.classList.add("dim")});
   if(r===2){sfx("ok");haptic("ok")}else{sfx("bad");haptic("bad")}
-  const ttl=k<0?T("dtTime"):r===2?T("dtGood"):r===1?T("dtRisk"):T("dtBad"),why=q.type==="err"?T("dtErrX"):q.type==="setp"||q.type==="form"?T("dtSetpX",{k:g.spk||0})+" "+q.x:q.x;
+  const ttl=k<0?T("dtTime"):r===2?T("dtGood"):r===1?T("dtRisk"):T("dtBad"),why=q.type==="err"?T("dtErrX"):q.type==="setp"||q.type==="form"?T("dtSetpX",{k:g.spk||0})+" "+formSwap(q,g)+q.x:q.x;
   const bar=document.querySelector(".cbar i");if(bar){bar.style.width=g.conf+"%";bar.className=g.conf<35?"lo":g.conf<65?"mid":""}const cb=document.querySelector(".conf b");if(cb)cb.textContent=g.conf+"%";
   $("#fb").innerHTML=`<div class="dtfb r${r} slidein"><b>${r===2?"✓":r===1?"⚠":"✗"} ${esc(ttl)} <span>${d>0?"+":""}${d}%</span></b><p>${esc(why)}</p>${d<0&&!g.saved?`<button class="bigbtn gold" data-act="dtsave" data-v="${-d}">${save.noAds?"":"▶ "}${T("dtSaveConf")}</button>`:""}<button class="bigbtn" data-act="dtnext">${T("dtNext")}</button></div>`;
   $("#fb").scrollIntoView({block:"nearest",behavior:save.a11y.calm?"auto":"smooth"})}
@@ -849,7 +991,7 @@ function dtEnd(ok){const g=G;clearInterval(tick);const stars=ok?(g.conf>=85?3:g.
   if(!g.demo&&ok){evAdd("dt");save.dt.stars[g.lv]=Math.max(prev,stars);coins=Math.max(0,stars-prev)*(25+5*dtZ(g.lv))+(dtI(g.lv)===DT_ZL-1&&!prev?300:0);save.coins+=coins;if(!prev&&(dtI(g.lv)%4===3||dtI(g.lv)===DT_ZL-1)){save.dtPacks=(save.dtPacks||0)+1;g.dtPack=1}}
   persist();if(ok){sfx("crowd",2);haptic("goal")}
   const show=()=>{modal(`<h2>${ok?T("dtStay"):T("dtFiredT")}</h2><div class="fscore">${g.conf}%</div><p>${T("dtConf")}</p>${ok?`<div class="stars">${[0,1,2].map(k=>`<img class="${k<stars?"on":""}" src="img/icons/estrella.webp" alt="">`).join("")}</div>`:""}
-  ${g.dtPack?`<button class="dtgot" data-act="pack" data-v="dt"><img src="img/cartas/sobre-dt.webp" alt=""><b>${T("dtPackGot")}</b></button>`:""}${coins?`<div class="coins">${IC("moneda")}+${coins}</div><button class="bigbtn gold x2b" data-act="x2" data-v="${coins}">${save.noAds?"":"▶ "}${T("x2coins",{n:coins})}</button>`:""}
+  ${g.dtPack?`<button class="dtgot" data-act="pack" data-v="dt"><img src="img/cartas/sobre-dt.webp" alt=""><b>${T("dtPackGot")}</b></button>`:""}${x2Box(coins)}
   ${g.demo?`<p>${T("dtDemoEnd")}</p>${save.noAds?"":`<button class="bigbtn gold" data-act="shopgo">${T("shopPremium")}</button>`}`:ok&&g.lv<DT_N-1?`<button class="bigbtn" data-act="dtlv" data-v="${g.lv+1}">${T("nextLevel")}</button>`:""}
   ${!ok&&!g.demo?`<button class="bigbtn" data-act="dtlv" data-v="${g.lv}">${T("retry")}</button>`:""}<button class="bigbtn ghost" data-act="dttab">${T("back")}</button>`)};
   const fin=ok&&!g.demo&&dtI(g.lv)===DT_ZL-1&&!prev,z=dtZ(g.lv);G=null;if(fin){dtZone=Math.min(ZS.length-1,z+1);return panorama(ZS[z],z,z===ZS.length-1,show,z<ZS.length-1?T("dtZoneNext",{n:z+2}):T("dtChamp"))}show()}
@@ -900,7 +1042,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="play")return choose(v);
   if(a==="ans")return answer(+v);
   if(a==="second"){closeModal();sfx("whistle");return renderMatch()}
-  if(a==="quit"){if(G&&G.mode==="cup")return modal(`<h2>${T("cupQuitT")}</h2><p>${T("cupQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="cupquit">${T("quitYes")}</button>`);if(G&&G.mode==="dt"){clearInterval(tick);G=null;tab="dt";return render()}if(G&&G.mode==="ft")return modal(`<h2>${T("cupQuitT")}</h2><p>${T("tQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="tquit">${T("quitYes")}</button>`);if(!G||G.mode!=="level"){G=null;return render()}return modal(`<h2>${T("quitT")}</h2><p>${T("quitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="quityes">${T("quitYes")}</button>`)}
+  if(a==="quit"){if(G&&G.mode==="h2h"&&G.cup)return modal(`<h2>${T("cupQuitT")}</h2><p>${T("cupQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="cupquit">${T("quitYes")}</button>`);if(G&&G.mode==="h2h"&&G.ft)return modal(`<h2>${T("cupQuitT")}</h2><p>${T("tQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="tquit">${T("quitYes")}</button>`);if(G&&G.mode==="h2h")return modal(`<h2>${T("hQuitT")}</h2><p>${T("hQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="hquit">${T("quitYes")}</button>`);if(G&&G.mode==="cup")return modal(`<h2>${T("cupQuitT")}</h2><p>${T("cupQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="cupquit">${T("quitYes")}</button>`);if(G&&G.mode==="dt"){clearInterval(tick);G=null;tab="dt";return render()}if(G&&G.mode==="ft")return modal(`<h2>${T("cupQuitT")}</h2><p>${T("tQuitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="tquit">${T("quitYes")}</button>`);if(!G||G.mode!=="level"){G=null;return render()}return modal(`<h2>${T("quitT")}</h2><p>${T("quitP")}</p><button class="bigbtn" data-act="close">${T("quitNo")}</button><button class="bigbtn ghost" data-act="quityes">${T("quitYes")}</button>`)}
   if(a==="quityes"){clearInterval(tick);save.lives=Math.max(0,save.lives-1);if(!save.lifeT)save.lifeT=Date.now();save.played++;persist();closeModal();G=null;tab="cancha";return render()}
   if(a==="nextlv"){const lv=G.lv+1;closeModal();return maybeInter(()=>startLevel(lv))}
   if(a==="retry"){const lv=G.lv;closeModal();return startLevel(lv)}
@@ -955,7 +1097,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="shopgo"){closeModal();tab="tienda";return render()}
   if(a==="cupinfo")return cupInfo(+v);
   if(a==="cupgo")return cupStart(+v);
-  if(a==="cupplay"||a==="cupnext"){closeModal();if(a==="cupnext")return cupMatch();return loader(()=>{G.q=G.qs[0];renderMatch()})}
+  if(a==="cupplay"||a==="cupnext"){closeModal();if(a==="cupnext")return cupMatch();return CUP&&CUP.go&&CUP.go()}
   if(a==="cupquit"){clearInterval(tick);G=null;CUP=null;closeModal();return render()}
   if(a==="room"){closeModal();tab="perfil";return render()}
   if(a==="closerender"){closeModal();return render()}
@@ -968,7 +1110,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="resetyes"){try{localStorage.removeItem(KEY);localStorage.removeItem(OLDKEY)}catch(e){}location.reload();return}
   if(a==="pickcountry")return modal(`<h2>${T("country")}</h2><div class="opts" style="text-align:left">${COUNTRIES.map(([k,n,f])=>`<button class="opt" data-act="country" data-v="${k}" aria-pressed="${save.country===k}"><span class="fl">${f}</span>${n}</button>`).join("")}</div>`);
   if(a==="picklang")return modal(`<h2>${T("language")}</h2><div class="opts" style="text-align:left">${LANGS.map(([k,n,f])=>`<button class="opt" data-act="setlang" data-v="${k}" aria-pressed="${save.lang===k}"><span class="fl">${f}</span>${n}</button>`).join("")}</div>`);
-  if(a==="tquit"){closeModal();if(G&&G.mode==="ft")tDone(G,true);return}
+  if(a==="tquit"){closeModal();if(G&&G.mode==="ft")tDone(G,true);if(G&&G.mode==="h2h")h2hQuit();return}
   if(a==="frcopy"){const c=Duel.code||save.fcode;if(c){try{navigator.clipboard.writeText(c)}catch(e){}banner(T("frCopied",{c}),"small")}return}
   if(a==="frsearch"){const q=($("#frq")||{}).value||"";if(q.trim().length<2)return banner(T("frShort"),"small");t.disabled=true;Duel.search(q).then(r=>{frRes=r;socialRefresh()}).catch(()=>{frRes=[];socialRefresh()});return}
   if(a==="fradd"){const r=(frRes||[]).find(x=>x.uid===v);if(!r)return;t.disabled=true;Duel.befriend(v,save.name,r.nick).then(x=>banner(T(x==="ok"?"frNowFriends":"frSent",{n:r.nick}),"small")).catch(()=>{t.disabled=false});return}
@@ -985,10 +1127,23 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="tplay"){const tt=tourneys.find(x=>x.id===v);if(!tt)return;closeModal();return modal(`<img class="cupbig" src="${cupImg(tt.cup)}" alt=""><h2>${esc(T("tOf",{n:(tt.names||{})[tt.host]||"…"}))}</h2><p>${T("tRules",{n:tt.qids.length})}</p><button class="bigbtn gold" data-act="tgo" data-v="${v}">${T("cupPay")} ${IC("moneda")}${tt.fee}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`)}
   if(a==="tgo")return tPlay(v);
   if(a==="tclaim"){const tt=tourneys.find(x=>x.id===v);if(!tt)return;const s=tState(tt);if(!s.done||!s.prize||s.claimed)return;save.tcl=save.tcl||{};save.tcl[v]=1;save.coins+=s.prize;persist();sfx("coin");closeModal();banner(`+${s.prize}`);return render()}
-  if(a==="duelplay"){const d=duels.find(x=>x.id===v);if(d)startDuel(d);return}
+  if(a==="hact")return h2hAct(v);
+  if(a==="hans")return h2hAnswer(+v);
+  if(a==="hhalf"){closeModal();return h2hRender()}
+  if(a==="htut"){if(v==="go"){save.h2hTut=1;persist();closeModal();sfx("whistle");return h2hRender()}if(v==="x")return closeModal();return h2hTut(+v,!G)}
+  if(a==="hhow")return h2hTut(0,true);
+  if(a==="hquit"){closeModal();return h2hQuit()}
+  if(a==="honline")return onlineGo();
+  if(a==="hcancel"){HSEARCH=null;if(window.Duel&&Duel.liveAbort)Duel.liveAbort();return closeModal()}
+  if(a==="hchal")return frChallenge(v);
+  if(a==="hlive")return frLive(v);
+  if(a==="hturn"){const f=friends.find(x=>x.uid===v);return turnCreate(v,f&&f.name)}
+  if(a==="hacc"){closeModal();Duel.liveAccept(v,save.name).then(m=>{if(m)liveStart(m);else banner(T("hLate"),"small bad")}).catch(()=>banner(T("hLate"),"small bad"));return}
+  if(a==="hdecl"){closeModal();Duel.liveDecline(v).catch(()=>{});return}
+  if(a==="duelplay"){const d=duels.find(x=>x.id===v);if(d){if(d.fm==="m")turnPlay(d,d.t===0&&d.players[0]===Duel.me);else startDuel(d)}return}
   if(a==="duelrandom"){t.disabled=true;Duel.random(save.name,duelQids()).then(id=>Duel.get(id)).then(d=>{if(d&&Duel.myTurn(d))startDuel(d);else render()});return}
-  if(a==="duelinvite"){t.disabled=true;Duel.create(save.name,duelQids(),false).then(async id=>{const url=(ONLINE.shareUrl||`https://${ONLINE.firebase.projectId}.web.app/`)+"?duelo="+id,txt=`Te desafío a un duelo en Del potrero a la final ⚽ ${url}`;
-    try{if(navigator.share)await navigator.share({text:txt});else location.href="https://wa.me/?text="+encodeURIComponent(txt)}catch(e){}const d=await Duel.get(id);if(d)startDuel(d)});return}
+  if(a==="duelinvite"){t.disabled=true;Duel.turnCreate(save.name,null,null).then(async id=>{const url=(ONLINE.shareUrl||`https://${ONLINE.firebase.projectId}.web.app/`)+"?duelo="+id,txt=`Te desafío a un duelo en Del potrero a la final ⚽ ${url}`;
+    try{if(navigator.share)await navigator.share({text:txt});else location.href="https://wa.me/?text="+encodeURIComponent(txt)}catch(e){}const d=await Duel.get(id);if(d)turnPlay(d,true)});return}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="frq"){const b=document.querySelector('[data-act="frsearch"]');if(b)b.click()}});
 let nickT=null;document.addEventListener("input",e=>{if(e.target.id==="tm"){save.team=e.target.value.replace(/\s+/g," ").trimStart().slice(0,20);persist();return}if(e.target.id==="nm"&&save.onb){save.name=e.target.value.trim().slice(0,14)||save.name;persist();clearTimeout(nickT);nickT=setTimeout(()=>{if(online&&window.Duel)Duel.profile(save.name,save.fcode).catch(()=>{})},1500)}});

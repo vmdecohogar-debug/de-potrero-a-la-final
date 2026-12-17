@@ -17,7 +17,7 @@ async function push(uid, title, body, duelId) {
     if (String(e.code).includes("registration-token-not-registered")) await p.ref.update({ token: null });
   }
 }
-const score = (d, uid) => (d.answers?.[uid] || []).filter(Boolean).length;
+const score = (d, uid) => d.fm === "m" ? (d.res?.[uid] ?? 0) : (d.answers?.[uid] || []).filter(Boolean).length;
 
 // mismas frases que www/data/theme.json "chat"
 const CHAT = ["👋 ¡Hola!", "🔥 ¡Vamos!", "😎 Te voy a ganar", "😅 ¡Qué difícil!", "👏 ¡Buena!", "⚽ ¡Golazo!", "🤝 Buen partido", "🔁 ¿Revancha?", "⏰ ¡Dale, te toca!", "😂 Jajaja", "😱 ¡No puede ser!", "🏆 ¡Campeón!"];
@@ -37,6 +37,6 @@ exports.avisarTurno = onDocumentUpdated({ document: "duels/{id}", region: "south
   }
   if (b.turn && b.turn !== a.turn) {
     const other = b.players.find(u => u !== b.turn);
-    await push(b.turn, "¡Te toca!", `${b.names[other] || "Tu rival"} ya jugó. Es tu turno en el duelo.`, id);
+    await push(b.turn, "¡Te toca!", b.fm === "m" ? `${b.names[other] || "Tu rival"} te desafió a un partido. Jugá contra su grabación.` : `${b.names[other] || "Tu rival"} ya jugó. Es tu turno en el duelo.`, id);
   }
 });

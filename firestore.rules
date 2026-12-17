@@ -48,12 +48,39 @@ service cloud.firestore {
         && !(request.auth.uid in resource.data.res)
         && request.resource.data.res.diff(resource.data.res).affectedKeys().hasOnly([request.auth.uid]);
     }
+    // partido 1 contra 1 en vivo: online global (st 'open') o invitación a un amigo (st 'inv', inv = uid)
+    match /matches/{id} {
+      allow read: if request.auth != null && (request.auth.uid in resource.data.players
+        || resource.data.st == 'open' || resource.data.inv == request.auth.uid);
+      allow create: if request.auth != null && request.resource.data.host == request.auth.uid
+        && request.resource.data.players == [request.auth.uid] && request.resource.data.status == 'waiting';
+      allow update: if request.auth != null && (
+        request.auth.uid in resource.data.players ||
+        // alguien se suma a una búsqueda abierta o a su invitación
+        (resource.data.status == 'waiting' && (resource.data.st == 'open' || resource.data.inv == request.auth.uid)
+          && request.resource.data.players.size() == 2 && request.resource.data.players[1] == request.auth.uid
+          && request.resource.data.status == 'playing') ||
+        // el invitado dice que no
+        (resource.data.status == 'waiting' && resource.data.inv == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+          && request.resource.data.status == 'declined'));
+    }
+    // respuestas reales (dificultad, acierto, milisegundos) para que los bots respondan como personas
+    match /samples/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.resource.data.u == request.auth.uid
+        && request.resource.data.keys().hasOnly(['u','s','t'])
+        && request.resource.data.s is list && request.resource.data.s.size() <= 600;
+    }
     match /duels/{id} {
       allow read: if request.auth != null
         && (request.auth.uid in resource.data.players || resource.data.open == true
             || resource.data.players.size() == 1);
+      // el que crea va primero; en un duelo por turnos con un amigo ya va el amigo como segundo jugador
       allow create: if request.auth != null
-        && request.resource.data.players == [request.auth.uid];
+        && (request.resource.data.players == [request.auth.uid]
+            || (request.resource.data.get('fm', '') == 'm' && request.resource.data.players.size() == 2
+                && request.resource.data.players[0] == request.auth.uid));
       // participantes, o alguien que se suma a un duelo abierto o por invitación con un solo jugador
       allow update: if request.auth != null && request.resource.data.get('chat', []).size() <= 30 && (
         request.auth.uid in resource.data.players ||

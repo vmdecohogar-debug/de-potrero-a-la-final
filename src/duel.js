@@ -64,7 +64,7 @@ async function join(id, nick) {
     const d = s.data();
     if (d.players.includes(me)) return id;
     if (d.players.length > 1) throw new Error("Ese duelo ya tiene rival");
-    const turn = d.t >= 1 ? me : d.turn; // si A ya jugó su ronda, le toca a B
+    const turn = d.t >= 1 ? me : d.turn; // si A ya jugó su ronda (o su partido), le toca a B
     tx.update(ref, { players: [d.players[0], me], [`names.${me}`]: nick, [`answers.${me}`]: [], open: false, turn, updated: serverTimestamp() });
     return id;
   });
@@ -72,6 +72,7 @@ async function join(id, nick) {
 /* qué preguntas tiene que jugar el usuario en este momento */
 function myTurn(d) {
   if (d.status !== "playing" || d.turn !== me) return null;
+  if (d.fm === "m") return { fm: 1 };
   const [who, a, b] = PLAN[d.t];
   if (d.players[who] !== me && !(who === 1 && d.players.length === 1)) return null;
   return { from: a, to: b, qids: d.qids.slice(a, b) };
@@ -92,7 +93,7 @@ async function submit(id, results) {
     return { t, done };
   });
 }
-function score(d, uid) { return (d.answers[uid] || []).filter(Boolean).length }
+function score(d, uid) { if (d.fm === "m") return (d.res || {})[uid] ?? 0; return (d.answers[uid] || []).filter(Boolean).length }
 function watchMine(cb) {
   return ready.then(() => onSnapshot(
     query(collection(db, "duels"), where("players", "array-contains", me), orderBy("updated", "desc"), limit(20)),
@@ -196,15 +197,147 @@ function watchTourneys(cb) {
   return ready.then(() => onSnapshot(query(collection(db, "tourneys"), where("inv", "array-contains", me), limit(30)),
     snap => cb(snap.docs.map(x => ({ id: x.id, ...x.data() })).sort((a, b) => b.ends - a.ends)), () => cb([])));
 }
-async function tourneyResult(id, ok, ms) {
+async function tourneyResult(id, r) {
   await ready;
   const ref = doc(db, "tourneys", id);
   return runTransaction(db, async tx => {
     const s = await tx.get(ref), d = s.data();
     if (d.res && d.res[me]) return false;
-    tx.update(ref, { [`res.${me}`]: { ok, ms } });
+    tx.update(ref, { [`res.${me}`]: { us: r.us, them: r.them, ok: r.us - r.them, ms: r.ms } });
     return true;
   });
 }
 
-window.Duel = { cleanNick, profile, search, befriend, accept, unfriend, watchFriends, createTourney, watchTourneys, tourneyResult, get code() { return myCode }, say, init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };
+/* ===== partido 1 contra 1 por turnos (duels con fm:"m") =====
+   El que crea juega primero y su partido queda grabado (rec); el rival juega después contra esa grabación.
+   El resultado (res) es el del segundo partido. */
+async function turnCreate(nick, uid, oname) {
+  await ready;
+  const players = uid ? [me, uid] : [me], names = { [me]: cleanNick(nick) };
+  if (uid) names[uid] = oname || "…";
+  const ref = await addDoc(collection(db, "duels"), {
+    fm: "m", players, names, oname: oname || null, seed: Math.random().toString(36).slice(2), rec: {}, answers: {},
+    t: 0, turn: me, open: false, status: "playing", created: serverTimestamp(), updated: serverTimestamp()
+  });
+  return ref.id;
+}
+async function turnSubmit(id, rec, res) {
+  await ready;
+  return runTransaction(db, async tx => {
+    const ref = doc(db, "duels", id), s = await tx.get(ref), d = s.data();
+    if (d.status !== "playing" || d.turn !== me) throw new Error("No es tu turno");
+    if (d.t === 0) {
+      tx.update(ref, { [`rec.${me}`]: rec, t: 1, turn: d.players[1] || null, updated: serverTimestamp() });
+      return { done: false };
+    }
+    const o = d.players.find(u => u !== me);
+    tx.update(ref, { [`rec.${me}`]: rec, t: 2, turn: null, status: "done", res: { [me]: res.us, [o]: res.them }, updated: serverTimestamp() });
+    return { done: true };
+  });
+}
+
+/* ===== partido 1 contra 1 en vivo (matches) =====
+   matches/{id}: host, players, names, seed, status (waiting → playing → done / cancel / declined),
+   st: "open" (online global) o "inv" (invitación a un amigo, inv = uid), at: hora de creación,
+   e: { clave de jugada: { uid: {a, ok, ms} } } con la respuesta de cada uno. */
+let abortLive = null;
+const rid = () => Math.random().toString(36).slice(2);
+function waitJoin(ref, ms) {
+  return new Promise(res => {
+    let done = false, un = null;
+    const finish = async () => {
+      if (done) return; done = true; if (un) un(); clearTimeout(tm); abortLive = null;
+      // nadie se sumó: se cancela, salvo que justo se haya sumado alguien
+      try {
+        const m = await runTransaction(db, async tx => {
+          const s = await tx.get(ref), d = s.data();
+          if (d.status === "waiting") { tx.update(ref, { status: "cancel" }); return null }
+          return d.status === "playing" ? d : null;
+        });
+        res(m ? found(ref.id, m) : null);
+      } catch (e) { res(null) }
+    };
+    const tm = setTimeout(finish, ms);
+    abortLive = finish;
+    un = onSnapshot(ref, s => {
+      const d = s.data();
+      if (!done && d && d.status === "playing") { done = true; un(); clearTimeout(tm); abortLive = null; res(found(ref.id, d)) }
+      if (!done && d && d.status === "declined") finish();
+    }, () => {});
+  });
+}
+function found(id, d) {
+  const o = d.players.find(u => u !== me);
+  return { id, seed: d.seed, host: d.host === me, name: (d.names || {})[o] || "Rival", cancel: () => liveEnd(id, -1, -1).catch(() => {}) };
+}
+async function joinLive(id, nick) {
+  const ref = doc(db, "matches", id);
+  return runTransaction(db, async tx => {
+    const s = await tx.get(ref), d = s.data();
+    if (!d || d.status !== "waiting" || d.host === me) return null;
+    tx.update(ref, { players: [d.host, me], [`names.${me}`]: cleanNick(nick), status: "playing", upd: serverTimestamp() });
+    return { ...d, players: [d.host, me] };
+  });
+}
+/* online global: se suma a una búsqueda reciente de otra persona; si no hay, crea una y espera */
+async function liveFind(nick, ms) {
+  await ready;
+  const snap = await getDocs(query(collection(db, "matches"), where("st", "==", "open"), orderBy("at", "desc"), limit(8)));
+  for (const x of snap.docs) {
+    const d = x.data();
+    if (d.status !== "waiting" || d.host === me || Date.now() - d.at > 20000) continue;
+    try { const m = await joinLive(x.id, nick); if (m) return found(x.id, m) } catch (e) { /* lo tomó otro */ }
+  }
+  const ref = await addDoc(collection(db, "matches"), {
+    host: me, players: [me], names: { [me]: cleanNick(nick) }, seed: rid(), st: "open", inv: null,
+    status: "waiting", at: Date.now(), e: {}, created: serverTimestamp()
+  });
+  return waitJoin(ref, ms);
+}
+async function liveInvite(nick, uid, name, ms) {
+  await ready;
+  const ref = await addDoc(collection(db, "matches"), {
+    host: me, players: [me], names: { [me]: cleanNick(nick) }, seed: rid(), st: "inv", inv: uid,
+    status: "waiting", at: Date.now(), e: {}, created: serverTimestamp()
+  });
+  return waitJoin(ref, ms);
+}
+function liveAbort() { if (abortLive) abortLive() }
+function watchInvites(cb) {
+  return ready.then(() => onSnapshot(query(collection(db, "matches"), where("inv", "==", me), where("status", "==", "waiting")),
+    snap => cb(snap.docs.map(x => { const d = x.data(); return { id: x.id, from: (d.names || {})[d.host] || "…", at: d.at } })), () => cb([])));
+}
+async function liveAccept(id, nick) { await ready; const m = await joinLive(id, nick); return m ? found(id, m) : null }
+async function liveDecline(id) { await ready; await updateDoc(doc(db, "matches", id), { status: "declined" }) }
+async function livePut(id, key, entry) { await updateDoc(doc(db, "matches", id), { [`e.${key}.${me}`]: entry, upd: serverTimestamp() }) }
+/* espera la respuesta del rival en esa jugada; null si no llega a tiempo o abandonó */
+function liveWait(id, key, ms) {
+  return new Promise(res => {
+    let un = null;
+    const end = v => { clearTimeout(tm); if (un) un(); res(v) };
+    const tm = setTimeout(() => end(null), ms);
+    un = onSnapshot(doc(db, "matches", id), s => {
+      const d = s.data(); if (!d) return end(null);
+      const o = d.players.find(u => u !== me), th = ((d.e || {})[key] || {})[o];
+      if (th) return end(th);
+      if (d.status === "done" && (d.fin || {})[o]) end(null);
+    }, () => end(null));
+  });
+}
+async function liveEnd(id, us, them) { await ready; await updateDoc(doc(db, "matches", id), { status: "done", [`fin.${me}`]: [us, them], upd: serverTimestamp() }) }
+
+/* ===== registros de respuestas reales para los bots =====
+   samples/{id}: u (quién), s: [d, ok, ms, d, ok, ms, …] (Firestore no guarda listas dentro de listas), t. */
+async function samples(list) {
+  await ready;
+  await addDoc(collection(db, "samples"), { u: me, s: list.slice(0, 200).flat(), t: serverTimestamp() });
+}
+async function loadSamples() {
+  await ready;
+  const snap = await getDocs(query(collection(db, "samples"), orderBy("t", "desc"), limit(25)));
+  const out = [];
+  snap.docs.forEach(x => { const s = x.data().s || []; for (let i = 0; i + 2 < s.length; i += 3) out.push([s[i], s[i + 1], s[i + 2]]) });
+  return out.filter(r => r[0] >= 1 && r[0] <= 3 && r[2] > 300 && r[2] < 60000);
+}
+
+window.Duel = { turnCreate, turnSubmit, liveFind, liveInvite, liveAbort, watchInvites, liveAccept, liveDecline, livePut, liveWait, liveEnd, samples, loadSamples,  cleanNick, profile, search, befriend, accept, unfriend, watchFriends, createTourney, watchTourneys, tourneyResult, get code() { return myCode }, say, init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };
