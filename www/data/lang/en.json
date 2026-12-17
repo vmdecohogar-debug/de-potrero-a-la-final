@@ -322,6 +322,9 @@
   "FR": "France",
   "IT": "Italy",
   "GB": "United Kingdom",
+  "QA": "Qatar",
+  "SA": "Saudi Arabia",
+  "AE": "United Arab Emirates",
   "XX": "Other country"
  },
  "shopGrass": "Pitches",
@@ -855,5 +858,6 @@
  "repW3":"It's out of date",
  "repW4":"Typo or translation error",
  "repNote":"Tell us more (optional)",
- "repThanks":"Thanks! We'll review it."
+ "repThanks":"Thanks! We'll review it.",
+ "duelShare": "I challenge you to a duel on Tactix11 ⚽ {url}"
 }
