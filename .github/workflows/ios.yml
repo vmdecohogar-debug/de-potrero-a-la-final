@@ -43,6 +43,15 @@ jobs:
         run: |
           if [ -n "$GOOGLE_SERVICE_INFO_PLIST" ]; then
             printf '%s' "$GOOGLE_SERVICE_INFO_PLIST" > ios/App/App/GoogleService-Info.plist
+            # Entrar con Google necesita registrar REVERSED_CLIENT_ID como esquema de URL de la app.
+            REV=$(/usr/libexec/PlistBuddy -c "Print :REVERSED_CLIENT_ID" ios/App/App/GoogleService-Info.plist 2>/dev/null || true)
+            if [ -n "$REV" ]; then
+              P=ios/App/App/Info.plist
+              /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes array" "$P"
+              /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0 dict" "$P"
+              /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" "$P"
+              /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string $REV" "$P"
+            fi
           fi
 
       - name: ¿Hay secretos de Apple para firmar?
