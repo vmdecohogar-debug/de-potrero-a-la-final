@@ -49,7 +49,7 @@ const toQ=x=>{const tr=x[LG]||x.es;return {q:sl(tr.q),o:tr.o.map(sl),c:x.c,t:(L.
 const GENERAL=(await getJSON("data/questions/general.json")).filter(x=>x[LG]||LG==="es").map(toQ);
 /* preguntas propias del país: Argentina en español; Catar, Arabia y Emiratos en árabe */
 const LOCALQ=["AR.es","QA.ar","SA.ar","AE.ar"],lk=ctry()+"."+LG;
-const LOCAL_AR=LOCALQ.includes(lk)?(await getJSON(`data/questions/local.${lk}.json`).catch(()=>[])).map(x=>({...x,d:x.d||1})):[];
+const LOCAL_AR=LOCALQ.includes(lk)?(await getJSON(`data/questions/local.${lk}.json`).catch(()=>[])).map(x=>({...x,q:sl(x.q),o:x.o.map(sl),d:x.d||1})):[];
 const QBYID=Object.fromEntries(GENERAL.map(q=>[q.id,q]));
 if(L.zones)D.zones=D.zones.map((z,i)=>({...z,...(L.zones[i]||{})}));
 if(SL)D.zones=D.zones.map(z=>{const o={...z};for(const k of ["name","sub","rivals","prize"])if(o[k]!=null)o[k]=slDeep(o[k]);return o});
@@ -170,7 +170,7 @@ function intro(){const r=rng(7),order=shuffle(VMB,r);let last=0;
 const PORTADA={ES:"es",DE:"de",FR:"fr",IT:"it",GB:"gb",QA:"golfo",SA:"golfo",AE:"golfo"};
 function titleScreen(){const pc=PORTADA[ctry()],left=`img/portadas/${pc||"ar"}.webp`,el=document.createElement("div");el.className="title tx";
   el.innerHTML=`<div class="tbg"><i class="pa" style="background-image:url(${left})"></i><i class="pb" style="background-image:url(img/portadas/estadio.webp)"></i><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="42" y1="0" x2="58" y2="100" stroke="#FFD600" stroke-width=".9" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg></div>
-  <img class="tlogo" src="img/logo-tactix11.webp" alt="Tactix11"><div class="tsub">${esc(T("tagline"))}</div><div class="tap">${T("tapToPlay")}</div>`;
+  <img class="tlogo" src="img/logo-tactix11${LG==="ar"?"-ar":""}.webp" onerror="this.onerror=null;this.src='img/logo-tactix11.webp'" alt="Tactix11"><div class="tsub">${esc(T("tagline"))}</div><div class="tap">${T("tapToPlay")}</div>`;
   document.body.appendChild(el);el.addEventListener("click",()=>{ac();sfx("whistle");el.remove();if(!save.onb)onboarding(save.onbStep||0);else render()})}
 
 /* ===== bienvenida: idioma, país, accesibilidad y nombre ===== */

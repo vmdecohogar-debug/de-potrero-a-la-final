@@ -2399,6 +2399,62 @@
         "Campetto",
         "Oratorio"
       ]
+    ],
+    "ar": [
+      [
+        "Fahad",
+        "Saud",
+        "Turki",
+        "Khalid",
+        "Nasser",
+        "Hamad",
+        "Rashid",
+        "Sultan",
+        "Faisal",
+        "Abdullah",
+        "Omar",
+        "Yousef",
+        "Noura",
+        "Maryam",
+        "Saad",
+        "Mansour",
+        "Hessa",
+        "Ali"
+      ],
+      [
+        "alharbi",
+        "alshehri",
+        "almarri",
+        "alkaabi",
+        "almansoori",
+        "alhajri",
+        "aldosari",
+        "alnuaimi",
+        "alqahtani",
+        "alotaibi"
+      ],
+      [
+        "Saqer",
+        "Ostora",
+        "Hareef",
+        "Kafo",
+        "Najm",
+        "Asad",
+        "Faris",
+        "Shaheen",
+        "Dhahab",
+        "Barq",
+        "Kaser",
+        "Qannas",
+        "Raad",
+        "Zaeem",
+        "Batal",
+        "Mudhish",
+        "Fahd",
+        "Sahm",
+        "Hadaf",
+        "Ghazal"
+      ]
     ]
   },
   "cards": [
@@ -3199,6 +3255,68 @@
           "Stelle di {p}",
           "Real {p}",
           "Reale {p}"
+        ]
+      ]
+    },
+    "ar": {
+      "p": [
+        "الواحة",
+        "الرملة",
+        "المرجان",
+        "البستان",
+        "الصفا",
+        "الهضبة",
+        "المنارة",
+        "السدرة",
+        "اللؤلؤة",
+        "الدانة",
+        "الريم",
+        "الغافة",
+        "الفنار",
+        "البحيرة",
+        "المها",
+        "الضاحية",
+        "الربوة",
+        "الساحل",
+        "الندى",
+        "النخيل"
+      ],
+      "f": [
+        [
+          "عيال {p}",
+          "شباب فريج {p}",
+          "ربع {p}",
+          "صقور {p}"
+        ],
+        [
+          "نادي {p} الاجتماعي",
+          "ناشئين {p}",
+          "أهالي {p}",
+          "هواة {p}"
+        ],
+        [
+          "نادي {p}",
+          "{p} الرياضي",
+          "اتحاد {p}",
+          "نجوم {p}"
+        ],
+        [
+          "{p} المتحد",
+          "نادي {p} الرياضي",
+          "{p} الأول",
+          "فرسان {p}"
+        ],
+        [
+          "{p} المتحد",
+          "نادي {p} الملكي",
+          "{p} الذهبي",
+          "عمالقة {p}"
+        ],
+        [
+          "منتخب {p}",
+          "نخبة {p}",
+          "كواكب {p}",
+          "ملوك {p}"
         ]
       ]
     }
