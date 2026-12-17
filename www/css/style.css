@@ -702,3 +702,12 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .board .bench{fill:#050814b0;stroke:#ffffff30}
 .board .chip.fixd{opacity:.8}.board .chip.fixd circle{stroke:#fff;stroke-width:1}
 .spz.fz circle{fill:#ffffff14;stroke:#fff;stroke-width:1.3;stroke-dasharray:3 2}.spz.fz:active circle,.spz.fz.hint circle{fill:#FFD60055;stroke:#FFD600}
+/* partido 1 contra 1 */
+.htag{margin-top:6px;font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;opacity:.9}
+.hsub{margin:4px 0 8px;font-size:14px;color:#c9d3ea}
+.qcard.hdv{border-color:#FFD60088;box-shadow:0 0 0 2px #FFD60033}
+.qcard.hdv .hsub{margin:2px 0 6px;font-size:13px}
+.hwait{margin-top:12px;text-align:center;font-size:15px;font-weight:700;color:#c9d3ea}
+.hopt{width:100%;margin-top:10px;text-align:left}
+.hsearch{display:flex;justify-content:center;margin-bottom:8px}.hsearch img{width:64px;height:64px;animation:roll 1.1s linear infinite}
+.lnk{background:none;border:0;padding:0;color:var(--gold);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}

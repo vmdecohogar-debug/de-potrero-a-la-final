@@ -103,7 +103,7 @@
   }
  ],
  "needCoinsP": "Ganas monedas jugando partidos, torneos y el desafío diario.",
- "cupP": "Torneo de {n} jugadores: cuartos, semis y final. Si pierdes la semi, juegas por el 3.er puesto. Cada partido son 5 preguntas; si empatan, penales a muerte súbita.",
+ "cupP": "Torneo de {n} jugadores: cuartos, semis y final. Si pierdes la semi, juegas por el 3.er puesto. Cada partido es 1 contra 1 en la cancha; si empatan, penales a muerte súbita.",
  "cupSemiLoss": "Perdiste la semi. Todavía puedes quedarte con el bronce.",
  "cupOutP": "Esta vez no alcanzó. Prueba de nuevo cuando quieras.",
  "cupFourth": "Cuarto puesto: te quedaste a un paso del podio.",
@@ -145,5 +145,18 @@
  "tQuitP": "Si sales ahora, queda el puntaje que llevas y no puedes volver a jugar.",
  "noCards": "Todavía no tienes cartas. Consíguelas en sobres.",
  "dtFormGo": "Toca dónde va el {n} ({r})",
- "livesFullP": "Ya tienes {n} vidas, el máximo. Úsalas y luego recargas."
+ "livesFullP": "Ya tienes {n} vidas, el máximo. Úsalas y luego recargas.",
+ "hPosMe": "Tienes la pelota: si empatan la jugada, es tuya.",
+ "hPosThem": "Ataca {n}: si empatan la jugada, es suya.",
+ "hYou": "Tú",
+ "hChoose": "Elige tu jugada",
+ "hOnlineP": "En vivo contra otra persona. Si no hay nadie conectado, juegas contra un rival de la compu.",
+ "hTieMe": "Empate: como atacabas, la pelota es tuya",
+ "hTieThem": "Empate: como atacaba, la pelota es de {n}",
+ "hQuitP": "Si te vas, pierdes el partido.",
+ "hOffline": "Sin conexión. Prueba de nuevo en un rato.",
+ "hSearchP": "Si no aparece nadie en unos segundos, juegas contra un rival de la compu.",
+ "hTurnD": "Juegas ahora y tu amigo juega cuando pueda, contra tus respuestas grabadas.",
+ "hNoAnsP": "Puedes desafiarlo por turnos: juegas ahora y él cuando pueda.",
+ "hTutP2": "Avanza lo que eligió. Si eligió remate y acertó, es gol. Cuanto más lejos quieres llegar, más difícil es la pregunta."
 }

@@ -4,6 +4,9 @@
       { "fieldPath": "open", "order": "ASCENDING" }, { "fieldPath": "updated", "order": "ASCENDING" } ] },
     { "collectionGroup": "duels", "queryScope": "COLLECTION", "fields": [
       { "fieldPath": "players", "arrayConfig": "CONTAINS" }, { "fieldPath": "updated", "order": "DESCENDING" } ] }
+,
+    { "collectionGroup": "matches", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "st", "order": "ASCENDING" }, { "fieldPath": "at", "order": "DESCENDING" } ] }
   ],
   "fieldOverrides": []
 }
