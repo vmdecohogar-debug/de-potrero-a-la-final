@@ -6,7 +6,7 @@ const getJSON=p=>fetch(p).then(r=>{if(!r.ok)throw new Error(p);return r.json()})
 const D=await getJSON("data/theme.json");
 /* ===== estado guardado en el celular, sin registro ===== */
 const KEY="potrero-v1",OLDKEY="potrero-proto-v1";
-const DEF={lives:5,lifeT:0,stars:{},coins:500,played:0,streak:0,lastDaily:"",seen:{},onb:false,lang:"es",country:"",
+const DEF={lives:5,lifeT:0,stars:{},coins:500,gems:60,played:0,streak:0,lastDaily:"",seen:{},onb:false,lang:"es",country:"",
   a11y:{cb:false,big:false,calm:false,sound:true,vib:true},name:"",tut:false,ach:{},st:{goals:0,long:0,perfect:0,correct:0,answered:0},
   noAds:false,week:"",weekStars:0,chatSeen:{},inv:["g0","k0","b0"],eq:{grass:"g0",kit:"k0",board:"b0"},cups:{}};
 let save=JSON.parse(JSON.stringify(DEF));
@@ -87,11 +87,13 @@ const curLevel=()=>{let g=0;while(save.stars[g]>0&&g<NLV-1)g++;return g};
 const zoneOpen=z=>z===0||save.stars[ZST[z]-1]>0;
 const zShort=z=>(z.name.split("·")[1]||z.name).trim();
 /* marcos: el jugador elige uno en su perfil; se ven en la tarjeta de la zona (inicio) y en las sedes. El de fábrica está en theme.json (frameDefault) */
-const FRAMES=["none","estadio","gema","escudo"];
-const curFrame=()=>FRAMES.includes(save.frame)?save.frame:(FRAMES.includes(D.frameDefault)?D.frameDefault:"none");
+const FRAMES=["none","estadio","gema","escudo","estadio-oro","estadio-neon","gema-rubi","gema-zafiro","escudo-plata","escudo-rojo"];
+/* los marcos con guion son variantes de color que se compran con gemas; quedan en save.inv como "fr:<id>" */
+const frGem=f=>f.includes("-"),frOwn=f=>!frGem(f)||(save.inv||[]).includes("fr:"+f);
+const curFrame=()=>FRAMES.includes(save.frame)&&frOwn(save.frame)?save.frame:(FRAMES.includes(D.frameDefault)?D.frameDefault:"none");
 const frm=()=>`<i class="frm" aria-hidden="true"><img class="orn" src="img/marcos/escudo-estrella.webp" alt=""></i>`;
 function applyFrame(){document.body.dataset.fr=curFrame()}
-function framePick(){return `<div class="sect">${T("frameT")}</div><p class="note" style="margin-top:-4px">${T("frameD")}</p><div class="frg">${FRAMES.map(f=>`<button class="frb" data-act="frameset" data-v="${f}" aria-pressed="${curFrame()===f}"><span class="frp" data-fr="${f}"><i class="ph" style="background-image:url(img/zonas/primera.webp)"></i>${frm()}</span><b>${T("frame_"+f)}</b></button>`).join("")}</div>`}
+function framePick(){return `<div class="sect">${T("frameT")}</div><p class="note" style="margin-top:-4px">${T("frameD")}</p><div class="frg">${FRAMES.map(f=>`<button class="frb" data-act="frameset" data-v="${f}" aria-pressed="${curFrame()===f}"><span class="frp" data-fr="${f}"><i class="ph" style="background-image:url(img/zonas/primera.webp)"></i>${frm()}</span><b>${T("frame_"+f)}</b>${frOwn(f)?"":`<small class="gp">${IC("gema")}${GEM.frame}</small>`}</button>`).join("")}</div>`}
 function applyA11y(){const b=document.body.classList;b.toggle("cb",save.a11y.cb);b.toggle("big",save.a11y.big);b.toggle("calm",save.a11y.calm)}
 applyA11y();
 /* vidas: se recarga 1 cada 20 minutos hasta 5 */
@@ -158,7 +160,7 @@ const sv=(k,w=24)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}">${SV[k]}
 let tab="inicio",G=null,tick=null,busy=false,mapZone=zOf(curLevel());
 function topbar(){const lv=curLevel(),z=ZS[zOf(lv)];regen();
   return `<header class="top"><div class="av kit">${esc((save.name||"?").slice(0,2).toUpperCase())}</div><div class="who"><b>${esc(save.name||"")}</b><small>${T("levelT",{n:lv+1})} · ${esc(zShort(z))}</small></div>
-  <span class="chip gold" data-k="c">${IC("moneda")}<span>${save.coins.toLocaleString(LOC)}</span></span><span class="chip" data-k="l">${IC("corazon")}<span>${save.lives}</span></span>
+  <span class="chip gold" data-k="c">${IC("moneda")}<span>${save.coins.toLocaleString(LOC)}</span></span><span class="chip" data-k="l">${IC("corazon")}<span>${save.lives}</span></span><span class="chip gem" data-k="g" data-act="gems" role="button" tabindex="0" aria-label="${T("gems")}">${IC("gema")}<span>${(save.gems||0).toLocaleString(LOC)}</span></span>
   <button class="gear" data-tab="perfil" aria-label="${T("profile")}">⚙</button></header>`}
 function nav(){return `<nav class="nav">${[["inicio","home","navHome"],["cancha","pitch","navMap"],["dt","clip","navDT"],["sedes","cup","navSedes"],["desafios","swords","navChallenges"],["tienda","bag","navShop"],["perfil","user","navProfile"]]
   .map(([k,i,l])=>`<button class="ni" data-tab="${k}" aria-pressed="${tab===k}"><img class="nimg" src="img/nav/${k}.webp" alt="" width="34" height="34"><span>${T(l)}</span></button>`).join("")}</nav>`}
@@ -617,9 +619,10 @@ function sedeEnd(win,r={}){const S=SEDE;G=null;clearInterval(tick);if(!S)return 
 
 /* ===== tienda ===== */
 function shop(){return `${topbar()}<div class="sect">${T("navShop")}</div><div class="list">
-  <div class="offer prem">${IC("trofeo")}<div><b>${T("shopPremium")}</b><small>${T("shopPremiumD")}</small></div><button class="bigbtn gold" data-act="buy" data-v="prem" ${save.noAds?"disabled":""}>${save.noAds?T("bought"):"2,99 USD"}</button></div>
-  <div class="offer">${IC("moneda")}<div><b>${T("shopCoins1")}</b><small>${T("shopCoins1D")}</small></div><button class="bigbtn" data-act="buy" data-v="c1">0,99 USD</button></div>
-  <div class="offer">${IC("moneda")}<div><b>${T("shopCoins2")}</b><small>${T("shopCoins2D")}</small></div><button class="bigbtn" data-act="buy" data-v="c2">3,99 USD</button></div>
+  <div class="offer prem">${IC("trofeo")}<div><b>${T("shopPremium")}</b><small>${T("shopPremiumD")}</small><small class="gp">+${IC("gema")}${GEM.packs.prem}</small></div><button class="bigbtn gold" data-act="buy" data-v="prem" ${save.noAds?"disabled":""}>${save.noAds?T("bought"):"2,99 USD"}</button></div>
+  <div class="offer">${IC("moneda")}<div><b>${T("shopCoins1")}</b><small>${T("shopCoins1D")} <span class="gp">+${IC("gema")}${GEM.packs.c1}</span></small></div><button class="bigbtn" data-act="buy" data-v="c1">0,99 USD</button></div>
+  <div class="offer">${IC("moneda")}<div><b>${T("shopCoins2")}</b><small>${T("shopCoins2D")} <span class="gp">+${IC("gema")}${GEM.packs.c2}</span></small></div><button class="bigbtn" data-act="buy" data-v="c2">3,99 USD</button></div>
+  <div class="offer gemo">${IC("gema")}<div><b>${T("shopGems",{n:GEM.buy})}</b><small>${T("shopGemsD")}</small></div><button class="bigbtn gemb" data-act="buy" data-v="g1">1,99 USD</button></div>
   <div class="offer">${IC("corazon")}<div><b>${T("shopRefill")}</b><small>${T("shopRefillD",{n:LMAX})}</small></div><button class="bigbtn" data-act="buy" data-v="refill">${IC("moneda")} 300</button></div></div>
   <div class="sect">${T("cardsShort")}</div><div class="list"><div class="offer"><span class="pk-ic big"></span><div><b>${T("packT")}</b><small>${T("packD")}</small></div><button class="bigbtn" data-act="packbuy">${IC("moneda")} ${D.packPrice||300}</button></div><div class="offer"><span class="pk-ic big dtb"></span><div><b>${T("dtPackT")}</b><small>${T("onlyDt")}</small></div><button class="bigbtn" data-act="packbuy" data-v="dt">${IC("moneda")} ${D.packPrice||300}</button></div>
   <button class="offer" data-act="${(save.packs||0)>0?"pack":"album"}">${IC("estrella")}<div><b>${T("albumT")}</b><small>${T("packs",{n:save.packs||0})}</small></div></button></div>${cosSection("grass","shopGrass")}${cosSection("kit","shopKits")}${cosSection("board","shopBoards")}<p class="note">${T("fakeBuy")}</p>`}
@@ -882,10 +885,13 @@ function fakeAd(label,then,fail){closeModal();if(window.NativeAds&&NativeAds.rea
 function maybeInter(then){const g=G;if(!save.noAds&&g&&g.mode==="level"&&g.lv>=D.interstitial.fromLevel-1&&!g.fin&&save.played%D.interstitial.every===0)fakeAd("inter",then);else then()}
 
 /* ===== cosméticos de la tienda: césped, camiseta y pizarra de preguntas ===== */
+const GEM={start:60,item:40,pass:60,evLast:5,buy:50,grass:35,board:25,frame:30,packs:{c1:10,c2:40,prem:30},...(D.gems||{})};
 const COS={
- grass:[["g0",0,"#1f6b37","#124526","rayas"],["e1",-1,"#c9a24a","#8a6a22","anchas"],["e4",-1,"#2f5a44","#1c3a2b","cuadros"],["e5",-1,"#1b3a6a","#0a1a3a","noche"],["e8",-1,"#7fb7b0","#3d6f6a","diag"],["e11",-1,"#2f9a4a","#16602a","cuadros"],["g1",150,"#2b8040","#165a2a","anchas"],["g2",200,"#25773d","#145027","cuadros"],["g3",250,"#1b5a3a","#0a2a22","noche"],["g4",300,"#3a8f30","#21611b","diag"],["g5",500,"#6f8f22","#3d5a10","oro"],["g6",350,"#8a7a2a","#4f4a18","rayas"],["g7",400,"#1b2a5a","#0a1030","noche"]],
+ grass:[["g0",0,"#1f6b37","#124526","rayas"],["e1",-1,"#c9a24a","#8a6a22","anchas"],["e4",-1,"#2f5a44","#1c3a2b","cuadros"],["e5",-1,"#1b3a6a","#0a1a3a","noche"],["e8",-1,"#7fb7b0","#3d6f6a","diag"],["e11",-1,"#2f9a4a","#16602a","cuadros"],["g1",150,"#2b8040","#165a2a","anchas"],["g2",200,"#25773d","#145027","cuadros"],["g3",250,"#1b5a3a","#0a2a22","noche"],["g4",300,"#3a8f30","#21611b","diag"],["g5",500,"#6f8f22","#3d5a10","oro"],["g6",350,"#8a7a2a","#4f4a18","rayas"],["g7",400,"#1b2a5a","#0a1030","noche"],["g8",-2,"#5b4bb0","#2e2570","rayas"],["g9",-2,"#a8403f","#6a2324","rayas"],["g10",-2,"#3a2f7a","#141040","noche"],["g11",-2,"#1f8a86","#0f4f4d","cuadros"]],
  kit:[["k0",0,"#f4f7ff","#1b2a4a"],["k1",100,"#e53935","#ffffff"],["k2",100,"#1e5bd6","#ffffff"],["k3",100,"#1fa34a","#ffffff"],["k4",120,"#ffd600","#14213d"],["k5",120,"#151515","#ffd600"],["k6",150,"#7b1e3a","#ffffff"],["k7",150,"#ff7a1a","#14213d"],["k8",200,"#7fd3ff","#ffffff",1],["k9",200,"#e53935","#151515",1],["k10",250,"#1fa34a","#ffffff"],["k11",250,"#1b2a4a","#ffffff"],["k12",250,"#e53935","#ffffff"],["k13",200,"#7fd3ff","#ffffff"],["k14",200,"#7b3fc4","#d4a800"],["k15",250,"#f4f7ff","#151515"],["k16",250,"#e53935","#ffffff"],["k17",250,"#ffd600","#1fa34a"],["k18",300,"#1b2a4a","#e53935"],["k19",300,"#f4f7ff","#e53935"],["k20",200,"#138f7f","#151515"],["k21",300,"#1b6b37","#ffd600"],["k22",300,"#ff7a1a","#ffffff"],["k23",300,"#7b1e3a","#7fd3ff"],["k24",350,"#151515","#39e83a"],["k25",250,"#f4f7ff","#1e5bd6"],["k26",600,"#d4a800","#fff3b0"],["k27",600,"#c9ced6","#ffffff"],["k28",500,"#14213d","#ffffff"],["k29",500,"#e53935","#ffd600"],["k30",500,"#9fdcf5","#ffffff"],["k31",450,"#2a2a2a","#ff7a1a"],["k32",450,"#ff8a1a","#5a2a7a"],["e2",-1,"#c62828","#1e5bd6",1],["e3",-1,"#c6ff00","#151515"],["e6",-1,"#ff7a1a","#151515",1],["e7",-1,"#ffd600","#151515",1],["e9",-1,"#efe3c8","#7b1e3a"],["e10",-1,"#5a6170","#d9dde6"],["e12",-1,"#ffffff","#d4a800",1]],
- board:[["b0",0],["b1",150],["b2",200],["b3",250],["b4",300]]};
+ board:[["b0",0],["b1",150],["b2",200],["b3",250],["b4",300],["b5",-2],["b6",-2],["b7",-2],["b8",-2]]};
+/* precio en gemas: -1 = exclusivo de evento, -2 = edición especial solo con gemas */
+const gemPrice=it=>it[1]===-1?GEM.item:it[0][0]==="b"?GEM.board:GEM.grass;
 /* céspedes en 3D: cada césped tiene su imagen (img/cespedes/<id>.webp). La franja del partido usa la cancha de la zona
    (tierra, pasto ralo, pasto gastado) mientras el césped sea el clásico; si equipás otro, se ve ese césped. */
 const grassImg=id=>`img/cespedes/${id}.webp`,FRANJA={potrero:"potrero",barrio:"barrio",ascenso:"ascenso"};
@@ -910,11 +916,15 @@ function cosPreview(kind,it){
   if(kind==="kit")return shirt(it,54);
   return `<div class="qprev" data-board="${it[0]}"><span>?</span></div>`}
 function cosSection(kind,title){return `<div class="sect">${T(title)}</div><div class="cosg">${COS[kind].map(it=>{const[id,price]=it,own=save.inv.includes(id),on=save.eq[kind]===id;
-  return `<button class="cz ${on?"on":""}" data-act="cos" data-v="${kind}:${id}"><div class="pv">${cosPreview(kind,it)}</div><b>${esc((L.cos||{})[id]||id)}</b><small>${on?"✓ "+T("equipped"):own?T("equip"):price<0?"🎟 "+T("evOnly"):price?IC("moneda")+price:T("free")}</small></button>`}).join("")}</div>`}
-function cosTap(kind,id){const it=cosItem(kind,id),price=it[1];if(price<0&&!save.inv.includes(id))return banner(T("evOnlyP"),"small");
+  return `<button class="cz ${on?"on":""}" data-act="cos" data-v="${kind}:${id}"><div class="pv">${cosPreview(kind,it)}</div><b>${esc((L.cos||{})[id]||id)}</b><small>${on?"✓ "+T("equipped"):own?T("equip"):price<0?IC("gema")+gemPrice(it):price?IC("moneda")+price:T("free")}</small></button>`}).join("")}</div>`}
+function cosTap(kind,id){const it=cosItem(kind,id),price=it[1];if(price<0&&!save.inv.includes(id))return modal(`<div class="tag">${T(price===-1?"evOnly":"gems")}</div><h2>${esc((L.cos||{})[id]||id)}</h2><div class="pvbig">${cosPreview(kind,it)}</div><p>${T(price===-1?"gemItemP":"gemSpecialP")}</p><button class="bigbtn gemb" data-act="cosgem" data-v="${kind}:${id}">${T("buyFor")} ${IC("gema")}${gemPrice(it)}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`);
   if(save.inv.includes(id)||!price){if(!save.inv.includes(id))save.inv.push(id);save.eq[kind]=id;persist();applyCos();sfx("ok");return render()}
   modal(`<h2>${esc((L.cos||{})[id]||id)}</h2><div class="pvbig">${cosPreview(kind,it)}</div><button class="bigbtn gold" data-act="cosbuy" data-v="${kind}:${id}">${T("buyFor")} ${IC("moneda")}${price}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`)}
 function cosBuy(kind,id){const price=cosItem(kind,id)[1];if(save.coins<price)return needCoins();save.coins-=price;save.inv.push(id);save.eq[kind]=id;persist();applyCos();sfx("coin");closeModal();render();banner(T("boughtOk"),"small good")}
+/* ===== gemas: la moneda rara. Se ganan en cofres especiales y eventos, compran exclusivos y el pase del evento (theme.json gems) ===== */
+function cosGem(kind,id){const it=cosItem(kind,id),gp=gemPrice(it);if(it[1]>=0||save.inv.includes(id))return;if((save.gems||0)<gp)return needGems();save.gems-=gp;save.inv.push(id);save.eq[kind]=id;persist();applyCos();sfx("coin");closeModal();render();banner(T("boughtOk"),"small good")}
+function needGems(){modal(`<img class="gembig" src="img/icons/gema.webp" alt=""><h2>${T("needGems")}</h2><p>${T("gemsHow")}</p><button class="bigbtn ghost" data-act="shopgo">${T("navShop")}</button><button class="bigbtn ghost" data-act="close">${T("close")}</button>`)}
+function gemsInfo(){modal(`<img class="gembig" src="img/icons/gema.webp" alt=""><h2>${T("gems")}</h2><div class="gemn">${IC("gema")}<b>${fmtN(save.gems||0)}</b></div><p>${T("gemsWhat",{n:GEM.item,p:GEM.pass})}</p><p class="note">${T("gemsHow")}</p><button class="bigbtn" data-act="close">${T("close")}</button>`)}
 /* premio con botón para duplicar; con premium se duplica solo, sin video ni botón */
 function x2Box(coins){if(!coins)return "";if(save.noAds){save.coins+=coins;persist();return `<div class="coins">${IC("moneda")}+${coins*2} <small>×2</small></div>`}
   return `<div class="coins">${IC("moneda")}+${coins}</div><button class="bigbtn gold x2b" data-act="x2" data-v="${coins}">▶ ${T("x2coins",{n:coins})}</button>`}
@@ -988,13 +998,13 @@ function evClaimable(){if(!evOn())return 0;const s=evState(),e=curEv();let n=0;E
 function przIcon(c){const t=c[0],v=c.slice(1);
   if(c==="cup"){const e=curEv();return [`img/trofeos/${e.cup}.webp`,T("evCupS")]}
   if(c==="box")return ["img/icons/cofre.webp",T("chestS")];
-  if(t==="c")return ["img/icons/moneda.webp",v];if(t==="l")return ["img/icons/corazon.webp","×"+v];
+  if(t==="c")return ["img/icons/moneda.webp",v];if(t==="g")return ["img/icons/gema.webp",v];if(t==="l")return ["img/icons/corazon.webp","×"+v];
   if(t==="p")return ["img/cartas/sobre.webp","×"+v];if(t==="d")return ["img/cartas/sobre-dt.webp","×"+v];
   if(t==="k"){const[i,r]=cpar(v);return [`img/cartas/${(PL[i]||PL[0]).img}.webp`,T("rar_"+r)]}
   if(t==="e"||t==="x")return [null,T("evExcl")];return ["img/icons/estrella.webp",c]}
 function przGive(c){for(const part of c.split("+")){const t=part[0],v=part.slice(1);
   if(part==="cup"){const e=curEv();save.evCups=save.evCups||{};save.evCups[e.id]=(save.evCups[e.id]||0)+1}
-  else if(t==="c")save.coins+=+v;else if(t==="l")addLives(+v);else if(t==="p")save.packs=(save.packs||0)+ +v;else if(t==="d")save.dtPacks=(save.dtPacks||0)+ +v;
+  else if(t==="c")save.coins+=+v;else if(t==="g")save.gems=(save.gems||0)+ +v;else if(t==="l")addLives(+v);else if(t==="p")save.packs=(save.packs||0)+ +v;else if(t==="d")save.dtPacks=(save.dtPacks||0)+ +v;
   else if(t==="k")addCard(v);else if(t==="e"){if(!save.inv.includes(part))save.inv.push(part)}}}
 /* ===== premios con animación: monedas que vuelan, pantalla de recompensa y cofre ===== */
 const RM=()=>save.a11y.calm||matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1011,7 +1021,7 @@ const FX=(()=>{let cv=null,cx=null,P=[],run=false,last=0,dpr=1;
     if(!cv.isConnected){document.body.appendChild(cv);size()}P.push(p);if(!run){run=true;last=performance.now();requestAnimationFrame(tick)}},clear(){P=[]}}})();
 const ctr=el=>{const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}};
 /* contadores: el de la barra de arriba si se ve; si no, uno flotante arriba a la derecha */
-const HUDK={c:["moneda","gold"],l:["corazon",""],p:[null,""],s:["estrella",""]};
+const HUDK={c:["moneda","gold"],g:["gema","gem"],l:["corazon",""],p:[null,""],s:["estrella",""]};
 function hudCounter(k,from){const real=[...document.querySelectorAll(`[data-k="${k}"]`)].find(e=>{const r=e.getBoundingClientRect();return r.width&&r.top>=0&&r.top<innerHeight&&!e.closest(".veil")});
   if(real){const s=real.querySelector("span");if(s)s.textContent=fmtN(from);return {el:real,tmp:false}}
   const hud=document.querySelector(".fxhud")||Object.assign(document.createElement("div"),{className:"fxhud"});if(!hud.isConnected)document.body.appendChild(hud);
@@ -1041,18 +1051,18 @@ function Ember(x,y){const p={x,y,vx:(Math.random()-.5)*70,vy:-40-Math.random()*9
   p.step=(dt,c)=>{p.t+=dt;if(p.t>p.l)return false;p.x+=p.vx*dt+Math.sin(p.t*6+p.r)*.6;p.y+=p.vy*dt;c.globalCompositeOperation="lighter";c.globalAlpha=1-p.t/p.l;const d=p.r*6;c.drawImage(fxS().ember,p.x-d/2,p.y-d/2,d,d);c.globalAlpha=1;c.globalCompositeOperation="source-over"};return p}
 function Ring(x,y){const p={t:0};p.step=(dt,c)=>{p.t+=dt;const u=p.t/.35;if(u>1)return false;c.save();c.globalCompositeOperation="lighter";c.strokeStyle=`rgba(255,220,120,${1-u})`;c.lineWidth=3*(1-u)+.5;c.beginPath();c.arc(x,y,6+u*22,0,7);c.stroke();c.restore()};return p}
 /* lanza n piezas desde un punto hacia el contador k, que sube de "from" a "to" */
-const FLYIMG={c:"img/icons/moneda.webp",l:"img/icons/corazon.webp",p:"img/cartas/sobre.webp",d:"img/cartas/sobre-dt.webp",s:"img/icons/estrella.webp"};
+const FLYIMG={c:"img/icons/moneda.webp",g:"img/icons/gema.webp",l:"img/icons/corazon.webp",p:"img/cartas/sobre.webp",d:"img/cartas/sobre-dt.webp",s:"img/icons/estrella.webp"};
 function flyTo(k,from,to,pt,opt={}){const cnt=hudCounter(k,from),add=to-from;
   if(RM()||!add){bump(cnt,to);if(cnt.tmp)hudDone();return}
   const m=opt.n||Math.min(10,Math.max(4,Math.round(Math.sqrt(Math.abs(add))))),img=fxImg(FLYIMG[k]||FLYIMG.s);let got=0;
   for(let j=0;j<m;j++){const a=-Math.PI/2+(Math.random()-.5)*(opt.spread||2.2),v=(opt.v||200)+Math.random()*200;
     FX.add(Flyer({img,x:pt.x+(Math.random()-.5)*(opt.jit||0),y:pt.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,burst:(opt.burst||.34)+Math.random()*.12,fly:.48+Math.random()*.15,delay:(opt.delay||0)+j*.035,
       size:k==="c"?26:30,flip:k==="c",floor:opt.floor,to:()=>ctr(cnt.el.querySelector("img,.pk-ic")||cnt.el),
-      arrive:()=>{got++;bump(cnt,got===m?to:Math.round(from+add*got/m));const t=ctr(cnt.el.querySelector("img,.pk-ic")||cnt.el);FX.add(Ring(t.x,t.y));if(k==="c")sfx("coin");if(got===m&&cnt.tmp)hudDone()}}))}}
+      arrive:()=>{got++;bump(cnt,got===m?to:Math.round(from+add*got/m));const t=ctr(cnt.el.querySelector("img,.pk-ic")||cnt.el);FX.add(Ring(t.x,t.y));if(k==="c"||k==="g")sfx("coin");if(got===m&&cnt.tmp)hudDone()}}))}}
 /* monedas que saltan de un elemento (el número del premio, un botón) y vuelan al contador */
 function coinFly(el,from,to){if(!el||to===from)return;const pt=ctr(el);flyTo("c",from,to,pt,{v:260,spread:1.9,burst:.45,jit:40,floor:pt.y+30})}
 /* valores de cada contador, para saber cuánto sumó un premio */
-const cntVals=()=>({c:save.coins,l:save.lives,p:save.packs||0,d:save.dtPacks||0});
+const cntVals=()=>({c:save.coins,g:save.gems||0,l:save.lives,p:save.packs||0,d:save.dtPacks||0});
 /* pantalla de recompensa: destello, emblema, franja de luz y los premios; al tocar vuelan a sus contadores */
 /* después de mostrar un resultado: las monedas del premio vuelan al contador y, si corresponde, aparece el cofre */
 function prizeFly(from,chest){const go=()=>{const el=document.querySelector(".modal .coins");if(el&&save.coins>from)coinFly(el,from,save.coins);if(chest)setTimeout(()=>chestOpen(chest),RM()?200:1100)};setTimeout(go,RM()?50:450)}
@@ -1060,7 +1070,7 @@ function rewardFx(codes,opt={}){const before=cntVals();codes.forEach(c=>przGive(
   const items=codes.flatMap(c=>c.split("+")).map(c=>{const[img,lab]=przIcon(c);return {c,img,lab,k:c[0]}});
   const ov=document.createElement("div");ov.className="rwd"+(RM()?" calm":"");
   ov.innerHTML=`<div class="dim"></div><div class="rays"></div><div class="eglow"></div><div class="streak"></div><div class="emb" style="background-image:url(${opt.emblem||"img/trofeos/copa-alas.webp"})"></div>
-    <h4>${esc(opt.title||T("rewT"))}</h4>${opt.sub?`<p class="rsub">${esc(opt.sub)}</p>`:""}<div class="items">${items.map((it,i)=>`<div class="slot" style="--i:${i}">${it.img?`<img src="${it.img}" alt="">`:""}<b>${esc(it.k==="c"?"+"+fmtN(+it.lab):String(it.lab))}</b></div>`).join("")}</div><div class="star"></div><div class="tap">${T("tapGo")}</div>`;
+    <h4>${esc(opt.title||T("rewT"))}</h4>${opt.sub?`<p class="rsub">${esc(opt.sub)}</p>`:""}<div class="items">${items.map((it,i)=>`<div class="slot" style="--i:${i}">${it.img?`<img src="${it.img}" alt="">`:""}<b>${esc(it.k==="c"||it.k==="g"?"+"+fmtN(+it.lab):String(it.lab))}</b></div>`).join("")}</div><div class="star"></div><div class="tap">${T("tapGo")}</div>`;
   document.body.appendChild(ov);sfx("crowd",1.4);haptic("goal");
   if(opt.from){const s=ov.querySelector(".star"),p=ctr(opt.from);s.style.left=p.x+"px";s.style.top=p.y+"px"}else ov.querySelector(".star").classList.add("mid");
   requestAnimationFrame(()=>ov.classList.add("on"));
@@ -1099,12 +1109,12 @@ function evModal(tab){if(!evOn())return evOff();const s=evState(),e=curEv(),ms=e
     const cls=`${row==="v"?"vip":""} ${got?"got":ok&&!lock?"now":""} ${lock?"lk":""}`;return przCell(c,cls,ok&&!got&&!lock?row+i:"")};
   const cols=EVD.tiers.map((t,i)=>`<div class="evc2">${col("f",i)}<div class="evmk ${s.pts>=t?"on":""}">${t}</div>${col("v",i)}</div>`).join("");
   modal(hd+`<div class="evrows"><div class="evlab"><span class="free">${IC("pelota")}${T("evFree")}</span><span class="vip">${IC("estrella")}${T("evPass")}</span></div><div class="evscroll"><div class="evbar"><i style="width:${Math.min(100,s.pts/max*100)}%"></i></div>${cols}</div></div>
-  ${s.pass?"":`<div class="evcta">${IC("estrella")}<div><b>${T("evPassT")}</b><p>${T("evPassD")}</p></div></div><button class="bigbtn gold" data-act="evpass">${T("evPassBuy")}</button>`}<button class="bigbtn ghost" data-act="closerender">${T("back")}</button>`);
+  ${s.pass?"":`<div class="evcta">${IC("estrella")}<div><b>${T("evPassT")}</b><p>${T("evPassD")}</p></div></div><button class="bigbtn gold" data-act="evpass">${T("evPassBuy")}</button><button class="bigbtn gemb sm" data-act="evpassg">${T("evPassGems")} ${IC("gema")}${GEM.pass}</button>`}<button class="bigbtn ghost" data-act="closerender">${T("back")}</button>`);
   const sc=document.querySelector(".evscroll"),nx=document.querySelector(".evr.now")||document.querySelectorAll(".evr.got");if(sc){const el=nx&&(nx.length===undefined?nx:nx[nx.length-1]);if(el)sc.scrollLeft=Math.max(0,el.closest(".evc2").offsetLeft-60)}}
 function evClaim(v){const s=evState(),e=curEv(),row=v[0],i=+v.slice(1);if(s.pts<EVD.tiers[i])return;
   const from=document.querySelector(`.evr[data-v="${v}"]`);let c;
   if(row==="f"){if(s.f.includes(i))return;s.f.push(i);c=e.free[i]}else{if(!s.pass||s.v.includes(i))return;s.v.push(i);c=e.vip[i]}
-  sfx("coin");haptic("ok");rewardFx([c],{from});evModal("prz")}
+  sfx("coin");haptic("ok");rewardFx(row==="f"&&i===EVD.tiers.length-1&&GEM.evLast?[c,"g"+GEM.evLast]:[c],{from});evModal("prz")}
 /* premios diarios: 7 días seguidos; si se corta, vuelve al día 1. Premium cobra doble; los demás pueden duplicar con un video */
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dkey(d)};
 function loginState(){const l=save.login||(save.login={d:"",n:0});if(l.d!==today&&l.d!==yday())l.n=0;if(l.n>=7&&l.d!==today)l.n=0;return l}
@@ -1495,11 +1505,15 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="pack")return packModal(v==="dt");
   if(a==="login")return loginModal();
   if(a==="loginclaim")return loginClaim();
-  if(a==="frameset"){if(!FRAMES.includes(v))return;save.frame=v;persist();applyFrame();sfx("coin");haptic("ok");document.querySelectorAll(".frb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));return}
+  if(a==="framegem"){if(!FRAMES.includes(v)||frOwn(v))return;if((save.gems||0)<GEM.frame)return needGems();save.gems-=GEM.frame;save.inv.push("fr:"+v);closeModal();banner(T("boughtOk"),"small good")}
+  if((a==="frameset"||a==="framegem")&&FRAMES.includes(v)&&!frOwn(v))return modal(`<h2>${T("frame_"+v)}</h2><div class="frg one"><span class="frp" data-fr="${v}"><i class="ph" style="background-image:url(img/zonas/primera.webp)"></i>${frm()}</span></div><p>${T("gemSpecialP")}</p><button class="bigbtn gemb" data-act="framegem" data-v="${v}">${T("buyFor")} ${IC("gema")}${GEM.frame}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`);
+  if(a==="frameset"||a==="framegem"){if(!FRAMES.includes(v))return;save.frame=v;persist();applyFrame();sfx("coin");haptic("ok");if(a==="framegem")return render();document.querySelectorAll(".frb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));return}
   if(a==="loginx2")return fakeAd("rewarded",()=>{loginGive(1,()=>{render()})});
   if(a==="event")return evModal(v||"prz");
   if(a==="evclaim")return evClaim(v);
   if(a==="evq"){closeModal();return startEvQ()}
+  if(a==="evpassg"){const e=evState();if(e.pass)return;if((save.gems||0)<GEM.pass)return needGems();save.gems-=GEM.pass;e.pass=true;persist();sfx("coin");return evModal("prz")}
+  if(a==="gems")return gemsInfo();
   if(a==="evpass"){const e=evState();e.pass=true;persist();sfx("coin");return evModal("prz")}
   if(a==="packopen")return packOpen(v==="dt");
   if(a==="packbuy")return buyPack(v==="dt");
@@ -1523,6 +1537,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="dtfired"){closeModal();return dtEnd(false)}
   if(a==="dttab"){closeModal();G=null;tab="dt";return render()}
   if(a==="cos"){const[k,id]=v.split(":");return cosTap(k,id)}
+  if(a==="cosgem"){const[k,id]=v.split(":");return cosGem(k,id)}
   if(a==="cosbuy"){const[k,id]=v.split(":");return cosBuy(k,id)}
   if(a==="adcoins")return fakeAd("rewarded",()=>{render();rewardFx(["c"+(D.adCoins||100)])});
   if(a==="shopgo"){closeModal();tab="tienda";return render()}
@@ -1542,7 +1557,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="gcloud"){closeModal();return useCloud(gPend)}
   if(a==="glocal"){closeModal();return gKeep()}
   if(a==="adlife")return fakeAd("rewarded",()=>{addLives(1);persist();render()});
-  if(a==="buy"){if(v==="prem"){if(save.noAds)return;save.noAds=true;save.coins+=3000;save.packs=(save.packs||0)+1;save.dtPacks=(save.dtPacks||0)+1}if(v==="c1")save.coins+=1000;if(v==="c2"){save.coins+=5000;addLives(3)}
+  if(a==="buy"){if(v==="prem"){if(save.noAds)return;save.noAds=true;save.coins+=3000;save.gems=(save.gems||0)+GEM.packs.prem;save.packs=(save.packs||0)+1;save.dtPacks=(save.dtPacks||0)+1}if(GEM.packs[v]&&v!=="prem")save.gems=(save.gems||0)+GEM.packs[v];if(v==="c1")save.coins+=1000;if(v==="g1")save.gems=(save.gems||0)+GEM.buy;if(v==="c2"){save.coins+=5000;addLives(3)}
     if(v==="refill"){if(save.lives>=LMAX)return modal(`<h2>${T("livesFullT")}</h2><p>${T("livesFullP",{n:LMAX})}</p><button class="bigbtn" data-act="close">${T("close")}</button>`);if(save.coins<300)return needCoins();save.coins-=300;addLives(5)}
     persist();sfx("coin");return render()}
   if(a==="reset")return modal(`<h2>${T("resetT")}</h2><p>${T("resetP")}</p><button class="bigbtn ghost" data-act="close">${T("cancel")}</button><button class="bigbtn" style="background:var(--bad);box-shadow:0 5px 0 #8a1d26" data-act="resetyes">${T("resetYes")}</button>`);

@@ -3322,5 +3322,6 @@
     }
   },
   "frameDefault":"none",
-  "chests":{"racha":["c300","p1","l2"],"campeon":["c500","p2","l3"],"zona":["c250","p1","l2"]}
+  "chests":{"racha":["c300","p1","l2","g3"],"campeon":["c500","p2","l3","g5"],"zona":["c250","p1","l2","g10"]},
+  "gems":{"start":60,"item":40,"pass":60,"evLast":5,"buy":50}
 }
