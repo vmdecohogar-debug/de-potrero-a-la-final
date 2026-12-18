@@ -32,7 +32,7 @@ exports.avisarTurno = onDocumentUpdated({ document: "duels/{id}", region: "south
   }
   if (b.turn && b.turn !== a.turn) {
     const other = b.players.find(u => u !== b.turn);
-    await push(b.turn, "¡Te toca!", b.fm === "m" ? `${b.names[other] || "Tu rival"} te desafió a un partido. Jugá contra su grabación.` : `${b.names[other] || "Tu rival"} ya jugó. Es tu turno en el duelo.`, id);
+    await push(b.turn, "¡Te toca!", b.fm === "m" ? (b.md === "dt" ? `${b.names[other] || "Tu rival"} te desafió en Modo DT. Jugá las mismas jugadas.` : `${b.names[other] || "Tu rival"} te desafió a un partido. Jugá contra su grabación.`) : `${b.names[other] || "Tu rival"} ya jugó. Es tu turno en el duelo.`, id);
   }
 });
 

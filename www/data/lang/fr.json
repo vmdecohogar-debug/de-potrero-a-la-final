@@ -1,4 +1,11 @@
 {
+ "chalMdT": "Vous jouez à quoi ?",
+ "chalMdQ": "Questions",
+ "chalDtLive": "En direct, seulement avec des questions pour l'instant.",
+ "chalDtTurnD": "Tu joues maintenant les actions du coach et ton pote joue les mêmes plus tard. Celui qui en réussit le plus gagne.",
+ "chalSend": "Défier",
+ "chalDtErr": "Impossible d'ouvrir ce défi coach.",
+ "chalDtFirstDone": "Tes actions sont enregistrées. Quand ton pote jouera les mêmes, vous recevrez tous les deux le résultat.",
  "title": [
   "DU",
   "TERRAIN VAGUE",

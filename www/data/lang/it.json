@@ -1,4 +1,11 @@
 {
+ "chalMdT": "A cosa giocate?",
+ "chalMdQ": "Domande",
+ "chalDtLive": "Dal vivo, per ora, solo con le domande.",
+ "chalDtTurnD": "Giochi adesso le azioni dell'allenatore e il tuo amico gioca le stesse quando può. Vince chi ne indovina di più.",
+ "chalSend": "Sfida",
+ "chalDtErr": "Impossibile aprire questa sfida da allenatore.",
+ "chalDtFirstDone": "Le tue azioni sono registrate. Quando il tuo amico giocherà le stesse, il risultato arriverà a tutti e due.",
  "title": [
   "DAL",
   "CAMPETTO",

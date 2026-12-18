@@ -261,12 +261,13 @@ async function tourneyResult(id, r) {
 /* ===== partido 1 contra 1 por turnos (duels con fm:"m") =====
    El que crea juega primero y su partido queda grabado (rec); el rival juega después contra esa grabación.
    El resultado (res) es el del segundo partido. */
-async function turnCreate(nick, uid, oname) {
+/* md: "dt" = desafío en Modo DT; dq = las jugadas (JSON) que juegan los dos, iguales para ambos */
+async function turnCreate(nick, uid, oname, md, dq) {
   await ready;
   const players = uid ? [me, uid] : [me], names = { [me]: cleanNick(nick) };
   if (uid) names[uid] = oname || "…";
   const ref = await addDoc(collection(db, "duels"), {
-    fm: "m", players, names, oname: oname || null, seed: Math.random().toString(36).slice(2), rec: {}, answers: {},
+    fm: "m", ...(md === "dt" ? { md: "dt", dq: String(dq || "") } : {}), players, names, oname: oname || null, seed: Math.random().toString(36).slice(2), rec: {}, answers: {},
     t: 0, turn: me, open: false, status: "playing", created: serverTimestamp(), updated: serverTimestamp()
   });
   return ref.id;
