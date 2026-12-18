@@ -457,7 +457,7 @@ async function groupRename(id, name) { await ready; name = cleanName(name, 24); 
    Un jugador está en un solo equipo (se guarda en profiles.tm). Chat en teams/{id}/chat. */
 const okCrest = c => {
   const n = (v, max) => Math.max(0, Math.min(max, v | 0));
-  c = c || {}; return { s: n(c.s, 8), b: n(c.b, 3), y: n(c.y, 16), r: n(c.r, 6), p: n(c.p, 6), c1: n(c.c1, 15), c2: n(c.c2, 15), c3: n(c.c3, 15) };
+  c = c || {}; return { s: n(c.s, 8), b: n(c.b, 3), y: n(c.y, 16), r: n(c.r, 6), p: n(c.p, 6), c1: n(c.c1, 15), c2: n(c.c2, 15), c3: n(c.c3, 15), c4: c.c4 == null ? 12 : n(c.c4, 15) };
 };
 async function teamCreate(name, nick, crest, open) {
   await ready;

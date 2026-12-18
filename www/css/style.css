@@ -969,3 +969,4 @@ body.calm .rwd .rays,body.calm .chest .rays,body.calm .chest .cbox{animation:non
 .tmk{flex:none;width:28px;text-align:center;font-weight:800}
 .tmws{margin-left:auto;font-size:18px;white-space:nowrap}
 .offer.tm.me{outline:2px solid var(--gold)}
+.crest .crsy{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55))}
