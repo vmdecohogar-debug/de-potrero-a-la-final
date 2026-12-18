@@ -488,12 +488,12 @@ function tmJoin(id,btn){btn.disabled=true;Duel.teamJoin(id,save.name).then(r=>{i
    Piezas low poly hechas en Gemini (arte-gemini/escudos), recortadas en www/img/escudo:
    s0-s8 formas en grises (se tiñen con el color de fondo), bg/bs bordes dorado y plateado (misma caja que su forma),
    y0-y15 símbolos y r0-r5 cintas (se tiñen con el color de la cinta). [ancho, alto] de cada pieza en CR_SZ. */
-const CR_COL=["#d32f2f","#c2185b","#7b1fa2","#303f9f","#1976d2","#4fc3f7","#00897b","#2e7d32","#9ccc65","#fdd835","#fb8c00","#6d4c41","#9e9e9e","#212121","#ffffff","#0d1b3d"];
+const CR_COL=["#d32f2f","#c2185b","#7b1fa2","#303f9f","#1976d2","#4fc3f7","#00897b","#2e7d32","#9ccc65","#fdd835","#fb8c00","#6d4c41","#b9c2cb","#212121","#ffffff","#0d1b3d"];
 const CR_SZ={"s":[[221,249],[254,253],[268,234],[249,284],[222,260],[246,246],[227,257],[209,266],[245,246]],"y":[[222,221],[271,151],[240,232],[137,230],[222,255],[294,220],[214,255],[245,243],[256,254],[283,177],[247,205],[182,246],[246,228],[161,235],[194,250],[254,158]],"r":[[654,125],[660,158],[660,174],[655,105],[656,146],[654,125]]};
 const CR_SH=CR_SZ.s,CR_SY=CR_SZ.y.concat([null]),CR_RB=[null].concat(CR_SZ.r),CR_BD=[null,"bg","bs","bs"];
 const CR_PT=["","M16 0h13v124h-13zM43.5 0h13v124h-13zM71 0h13v124h-13z","M0 42h100v26h-100z","M-10 96L96 -10L110 4L4 110z","M50 0h50v124h-50z","M50 0h50v58h-50zM0 58h50v66h-50z","M0 38L50 72L100 38V60L50 94L0 60z"];
 const CR_RBY=[.42,.4,.5,.5,.52,.5];
-const CR_DEF={s:0,b:1,y:4,r:1,p:1,c1:3,c2:9,c3:14,c4:14};
+const CR_DEF={s:0,b:1,y:4,r:1,p:1,c1:3,c2:9,c3:14,c4:12};
 let crN=0;
 const lum=h=>{const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255};
 const crFit=(sz,mw,mh)=>{const k=Math.min(mw/sz[0],mh/sz[1]);return [sz[0]*k,sz[1]*k]};
@@ -501,7 +501,7 @@ function crestSVG(c,name,cls){c={...CR_DEF,...(c||{})};const k="cr"+(++crN),I="i
   const c1=CR_COL[c.c1]||CR_COL[3],c2=CR_COL[c.c2]||CR_COL[9],c3=CR_COL[c.c3]||CR_COL[14],s=Math.min(8,c.s|0),rb=nm?CR_RB[c.r]:null;
   const [sw,shh]=crFit(CR_SH[s],86,rb?100:112),sx=50-sw/2,sy=2,img=(f,x,y,w,h,ex)=>`<image href="${I}${f}.webp" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" ${ex||""}/>`;
   const tint=(id,col)=>`<filter id="${id}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feFlood flood-color="${col}"/><feComposite in2="SourceAlpha" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/></filter>`;
-  let out=`<svg class="crest ${cls||""}" viewBox="0 0 100 124" role="img" aria-label="${esc(name||"")}"><defs><mask id="${k}m" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="124">${img("s"+s,sx,sy,sw,shh)}</mask>${tint(k+"b","#d08a4a")}${tint(k+"r",c3)}${tint(k+"y",CR_COL[c.c4]||CR_COL[14])}</defs>
+  let out=`<svg class="crest ${cls||""}" viewBox="0 0 100 124" role="img" aria-label="${esc(name||"")}"><defs><mask id="${k}m" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="124">${img("s"+s,sx,sy,sw,shh)}</mask>${tint(k+"b","#d08a4a")}${tint(k+"r",c3)}${tint(k+"y",CR_COL[c.c4]||CR_COL[12])}</defs>
   <g style="isolation:isolate"><g mask="url(#${k}m)"><rect width="100" height="124" fill="${c1}"/>${CR_PT[c.p]?`<path d="${CR_PT[c.p]}" fill="${c2}"/>`:""}</g>${img("s"+s,sx,sy,sw,shh,`style="mix-blend-mode:multiply"`)}</g>`;
   if(CR_BD[c.b])out+=img(CR_BD[c.b]+s,sx,sy,sw,shh,c.b===3?`filter="url(#${k}b)"`:"");
   const y=CR_SY[c.y];if(y){const [w,h]=crFit(y,sw*.5,shh*.42);out+=`<g class="crsy">${img("y"+c.y,50-w/2,sy+shh*(rb?.44:.5)-h/2,w,h,`filter="url(#${k}y)"`)}</g>`}
