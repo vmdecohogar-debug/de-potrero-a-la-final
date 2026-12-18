@@ -10,7 +10,8 @@ html,body{height:100%;background:var(--bg2);color:var(--txt);font-family:var(--b
 body{background:radial-gradient(120% 60% at 50% 0%,#16244a 0%,var(--bg1) 45%,var(--bg2) 100%) fixed}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:disabled{cursor:default}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+:focus-visible{outline:none}
+html.kb :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .app{max-width:480px;margin:0 auto;min-height:100%;position:relative}
 .ic{width:22px;height:22px;object-fit:contain;vertical-align:middle;display:inline-block}
 .scr{padding:calc(14px + var(--safe-t)) 16px calc(100px + var(--safe-b));min-height:100vh;position:relative}
