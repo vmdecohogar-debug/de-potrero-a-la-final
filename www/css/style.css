@@ -1072,3 +1072,9 @@ body[data-fr=escudo-rojo] .frm .orn,.frg .frp[data-fr=escudo-rojo] .frm .orn{fil
 .crbody .sub{margin-top:6px}.crbody .sub:first-child{margin-top:0}
 .crbody .crcols{gap:5px;margin:4px 0 6px}
 .cred .brow{margin-top:10px}
+/* Modo DT en vivo: estado del rival */
+.dthd .dtlst{display:block;min-height:14px;color:var(--ok);font-weight:800}.dthd .dtlst.bad{color:var(--bad)}
+.dtlv{margin-top:8px}.dtlv .bigbtn{width:100%}
+.dtlw{margin:6px 0;text-align:center;animation:dtlp 1.4s ease-in-out infinite}
+@keyframes dtlp{50%{opacity:.45}}
+.dtlo{font:900 15px var(--tf);margin:6px 0}.dtlo.ok{color:var(--ok)}.dtlo.bad{color:var(--bad)}

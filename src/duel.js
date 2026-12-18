@@ -290,7 +290,9 @@ async function turnSubmit(id, rec, res) {
 /* ===== partido 1 contra 1 en vivo (matches) =====
    matches/{id}: host, players, names, seed, status (waiting → playing → done / cancel / declined),
    st: "open" (online global) o "inv" (invitación a un amigo, inv = uid), at: hora de creación,
-   e: { clave de jugada: { uid: {a, ok, ms} } } con la respuesta de cada uno. */
+   e: { clave de jugada: { uid: {a, ok, ms} } } con la respuesta de cada uno.
+   md: "dt" = Modo DT en vivo; dq = las jugadas (JSON), iguales para los dos. En DT las claves de e son r<n> (listo para la jugada n)
+   y a<n> (respuesta: ok, ms). */
 let abortLive = null;
 const rid = () => Math.random().toString(36).slice(2);
 function waitJoin(ref, ms) {
@@ -319,7 +321,7 @@ function waitJoin(ref, ms) {
 }
 function found(id, d) {
   const o = d.players.find(u => u !== me);
-  return { id, seed: d.seed, host: d.host === me, name: (d.names || {})[o] || "Rival", cancel: () => liveEnd(id, -1, -1).catch(() => {}) };
+  return { id, seed: d.seed, host: d.host === me, name: (d.names || {})[o] || "Rival", md: d.md || null, dq: d.dq || null, cancel: () => liveEnd(id, -1, -1).catch(() => {}) };
 }
 async function joinLive(id, nick) {
   const ref = doc(db, "matches", id);
@@ -345,10 +347,10 @@ async function liveFind(nick, ms) {
   });
   return waitJoin(ref, ms);
 }
-async function liveInvite(nick, uid, name, ms) {
+async function liveInvite(nick, uid, name, ms, md, dq) {
   await ready;
   const ref = await addDoc(collection(db, "matches"), {
-    host: me, players: [me], names: { [me]: cleanNick(nick) }, seed: rid(), st: "inv", inv: uid,
+    ...(md === "dt" ? { md: "dt", dq: String(dq || "") } : {}), host: me, players: [me], names: { [me]: cleanNick(nick) }, seed: rid(), st: "inv", inv: uid,
     status: "waiting", at: Date.now(), e: {}, created: serverTimestamp()
   });
   return waitJoin(ref, ms);
@@ -356,7 +358,7 @@ async function liveInvite(nick, uid, name, ms) {
 function liveAbort() { if (abortLive) abortLive() }
 function watchInvites(cb) {
   return ready.then(() => onSnapshot(query(collection(db, "matches"), where("inv", "==", me), where("status", "==", "waiting")),
-    snap => cb(snap.docs.map(x => { const d = x.data(); return { id: x.id, from: (d.names || {})[d.host] || "…", at: d.at } })), () => cb([])));
+    snap => cb(snap.docs.map(x => { const d = x.data(); return { id: x.id, from: (d.names || {})[d.host] || "…", at: d.at, md: d.md || null } })), () => cb([])));
 }
 /* rivales de los últimos partidos en vivo, para sugerir a quién agregar como amigo */
 async function recentRivals() {
@@ -389,6 +391,19 @@ function liveWait(id, key, ms) {
       if (d.status === "done" && (d.fin || {})[o]) end(null);
     }, () => end(null));
   });
+}
+/* sigue el partido en vivo: cb({e, o: uid del rival, quit: si abandonó}). Devuelve cómo dejar de seguirlo */
+function liveSub(id, cb) {
+  let un = null, off = false;
+  ready.then(() => {
+    if (off) return;
+    un = onSnapshot(doc(db, "matches", id), s => {
+      const d = s.data(); if (!d) return;
+      const o = d.players.find(u => u !== me), f = (d.fin || {})[o];
+      cb({ e: d.e || {}, o, quit: !!(f && f[0] < 0) });
+    }, () => {});
+  });
+  return () => { off = true; if (un) un() };
 }
 async function liveEnd(id, us, them) { await ready; await updateDoc(doc(db, "matches", id), { status: "done", [`fin.${me}`]: [us, them], upd: serverTimestamp() }) }
 
@@ -612,4 +627,4 @@ async function cloudSave(d, t) {
   return true;
 }
 
-window.Duel = { account, google, cloudLoad, cloudSave, recentRivals, byCode, turnCreate, turnSubmit, liveFind, liveInvite, liveAbort, watchInvites, liveAccept, liveDecline, livePut, liveWait, liveEnd, samples, loadSamples,  cleanNick, profile, search, befriend, accept, unfriend, watchFriends, createTourney, watchTourneys, tourneyResult, get code() { return myCode }, sendChat, watchChat, cleanText, pubWeek, profiles, groupCreate, watchGroups, groupAdd, groupKick, groupRename, teamCreate, watchTeam, myTeam, teamGet, teamEdit, teamJoin, teamAccept, teamLeave, teamCaptain, teamScore, teamRank, teamSearch, report, isAdmin, reports, reportSet, init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };
+window.Duel = { account, google, cloudLoad, cloudSave, recentRivals, byCode, turnCreate, turnSubmit, liveFind, liveInvite, liveAbort, watchInvites, liveAccept, liveDecline, livePut, liveWait, liveSub, liveEnd, samples, loadSamples,  cleanNick, profile, search, befriend, accept, unfriend, watchFriends, createTourney, watchTourneys, tourneyResult, get code() { return myCode }, sendChat, watchChat, cleanText, pubWeek, profiles, groupCreate, watchGroups, groupAdd, groupKick, groupRename, teamCreate, watchTeam, myTeam, teamGet, teamEdit, teamJoin, teamAccept, teamLeave, teamCaptain, teamScore, teamRank, teamSearch, report, isAdmin, reports, reportSet, init, saveProfile, saveToken, create, random, join, submit, myTurn, score, watchMine, get, get me() { return me } };

@@ -1,4 +1,7 @@
 {
+ "dtLiveGone": "{n} se desconectó",
+ "dtLiveQuit": "{n} abandonó",
+ "dtLiveSolo": "Sigues solo: sus jugadas cuentan como falladas",
  "chalDtTurnD": "Juegas ahora las jugadas del DT y tu amigo juega las mismas cuando pueda. Gana el que acierte más.",
  "chalMdT": "¿A qué juegan?",
  "tapToPlay": "Toca para jugar",
