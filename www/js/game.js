@@ -162,6 +162,9 @@ function topbar(){const lv=curLevel(),z=ZS[zOf(lv)];regen();
   <button class="gear" data-tab="perfil" aria-label="${T("profile")}">⚙</button></header>`}
 function nav(){return `<nav class="nav">${[["inicio","home","navHome"],["cancha","pitch","navMap"],["dt","clip","navDT"],["sedes","cup","navSedes"],["desafios","swords","navChallenges"],["tienda","bag","navShop"],["perfil","user","navProfile"]]
   .map(([k,i,l])=>`<button class="ni" data-tab="${k}" aria-pressed="${tab===k}"><img class="nimg" src="img/nav/${k}.webp" alt="" width="34" height="34"><span>${T(l)}</span></button>`).join("")}</nav>`}
+/* el borde amarillo de foco solo se ve si se navega con teclado (Tab), no al tocar ni cuando se abre una ventana */
+addEventListener("keydown",e=>{if(e.key==="Tab")document.documentElement.classList.add("kb")},true);
+addEventListener("pointerdown",()=>document.documentElement.classList.remove("kb"),true);
 function modal(html){closeModal();const v=document.createElement("div");v.className="veil";v.innerHTML=`<div class="modal" role="dialog">${html}</div>`;document.body.appendChild(v);const b=v.querySelector("button:not(:disabled)");if(b)b.focus()}
 function closeModal(){document.querySelectorAll(".veil").forEach(v=>v.remove())}
 
