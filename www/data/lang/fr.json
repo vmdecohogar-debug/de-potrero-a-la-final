@@ -961,5 +961,13 @@
  "crRibbon": "Ruban",
  "crC1": "Fond",
  "crC2": "Bandes",
- "crC3": "Ruban"
+ "crC3": "Ruban",
+ "gems": "Gemmes",
+ "needGems": "Pas assez de gemmes",
+ "gemsHow": "Les gemmes sont rares : tu en gagnes dans le coffre de zone terminée, le coffre de champion, le 7e jour des récompenses quotidiennes et le dernier prix de chaque événement.",
+ "gemsWhat": "Les gemmes achètent du spécial : maillots et pelouses exclusifs d'événements manqués ({n} chacun) ou le pass de l'événement ({p}).",
+ "gemItemP": "Il n'existait que dans un événement. Tu peux maintenant l'avoir avec des gemmes.",
+ "evPassGems": "Pass avec gemmes",
+ "shopGems": "Coffret de {n} gemmes",
+ "shopGemsD": "Pour les exclusivités et le pass de l'événement"
 }

@@ -969,3 +969,13 @@ body.calm .rwd .rays,body.calm .chest .rays,body.calm .chest .cbox{animation:non
 .tmk{flex:none;width:28px;text-align:center;font-weight:800}
 .tmws{margin-left:auto;font-size:18px;white-space:nowrap}
 .offer.tm.me{outline:2px solid var(--gold)}
+/* gemas: la moneda rara, celeste para separarse del verde y el dorado */
+.chip.gem{color:#7fd3ff;cursor:pointer}
+.bigbtn.gemb{background:linear-gradient(180deg,#4fb8f5,#1e78c8);color:#fff;box-shadow:0 5px 0 #0f4a85}
+.bigbtn.gemb .ic{width:20px;height:20px;vertical-align:-4px;margin:0 2px}
+.offer.gemo{border-color:#4fb8f566}
+.gembig{display:block;width:84px;height:84px;margin:0 auto 4px;filter:drop-shadow(0 0 14px #4fb8f5aa)}
+.gemn{display:flex;align-items:center;justify-content:center;gap:6px;font:800 26px var(--tf);color:#7fd3ff;margin:4px 0 8px}.gemn .ic{width:30px;height:30px}
+/* con tres contadores arriba (monedas, vidas, gemas) en celulares angostos se achican y se oculta el círculo de iniciales para que se lea el nombre */
+.top .chip{gap:4px;padding:4px 8px 4px 5px;font-size:13px}.top .chip .ic{width:18px;height:18px}
+@media (max-width:400px){.top{gap:6px}.top .av{display:none}}

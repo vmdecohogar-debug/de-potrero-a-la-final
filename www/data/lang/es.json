@@ -851,5 +851,13 @@
  "crRibbon": "Cinta",
  "crC1": "Fondo",
  "crC2": "Franjas",
- "crC3": "Cinta"
+ "crC3": "Cinta",
+ "gems": "Gemas",
+ "needGems": "Te faltan gemas",
+ "gemsHow": "Las gemas son raras: salen en el cofre de zona completada, en el de campeón, en el día 7 de los premios diarios y en el último premio de cada evento.",
+ "gemsWhat": "Con gemas comprás lo especial: camisetas y céspedes exclusivos de eventos que te perdiste ({n} cada uno) o el pase del evento ({p}).",
+ "gemItemP": "Salía solo en un evento. Ahora lo podés conseguir con gemas.",
+ "evPassGems": "Pase con gemas",
+ "shopGems": "Cofrecito de {n} gemas",
+ "shopGemsD": "Para exclusivos y el pase del evento"
 }

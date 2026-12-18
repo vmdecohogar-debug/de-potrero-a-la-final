@@ -961,5 +961,13 @@
  "crRibbon": "Nastro",
  "crC1": "Sfondo",
  "crC2": "Strisce",
- "crC3": "Nastro"
+ "crC3": "Nastro",
+ "gems": "Gemme",
+ "needGems": "Gemme insufficienti",
+ "gemsHow": "Le gemme sono rare: arrivano dal forziere di zona completata, da quello del campione, dal 7° giorno dei premi giornalieri e dall'ultimo premio di ogni evento.",
+ "gemsWhat": "Con le gemme compri cose speciali: maglie e campi esclusivi degli eventi che hai perso ({n} ciascuno) o il pass dell'evento ({p}).",
+ "gemItemP": "Era solo in un evento. Ora puoi averlo con le gemme.",
+ "evPassGems": "Pass con gemme",
+ "shopGems": "Scrigno di {n} gemme",
+ "shopGemsD": "Per esclusivi e il pass dell'evento"
 }

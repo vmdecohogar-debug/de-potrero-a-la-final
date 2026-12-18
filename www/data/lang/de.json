@@ -961,5 +961,13 @@
  "crRibbon": "Band",
  "crC1": "Grund",
  "crC2": "Streifen",
- "crC3": "Band"
+ "crC3": "Band",
+ "gems": "Edelsteine",
+ "needGems": "Nicht genug Edelsteine",
+ "gemsHow": "Edelsteine sind selten: Du bekommst sie aus der Truhe für eine abgeschlossene Zone, der Meistertruhe, am 7. Tag der täglichen Belohnungen und beim letzten Preis jedes Events.",
+ "gemsWhat": "Mit Edelsteinen kaufst du Besonderes: exklusive Trikots und Rasen aus verpassten Events (je {n}) oder den Event-Pass ({p}).",
+ "gemItemP": "Das gab es nur in einem Event. Jetzt bekommst du es mit Edelsteinen.",
+ "evPassGems": "Pass mit Edelsteinen",
+ "shopGems": "Kiste mit {n} Edelsteinen",
+ "shopGemsD": "Für Exklusives und den Event-Pass"
 }
