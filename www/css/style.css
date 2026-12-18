@@ -442,6 +442,8 @@ body.calm .kidle,body.calm .gl1,body.calm .gl2,body.calm .pack,body.calm .bl img
 .fms{display:flex;justify-content:space-between;font:800 11px var(--tf);margin-top:4px;text-transform:uppercase}.fms .them{color:#fff}.fms .us{color:var(--green)}
 
 .ans.risk{background:linear-gradient(180deg,#5a3a0b,#2a1a05);border-color:#ffb347}.ans.risk .lt{background:#ffb347;color:#2a1a05}
+/* al aparecer la devolución la pantalla baja hasta ella: el margen deja el botón "Siguiente" por encima de la barra del celular */
+#fb{scroll-margin-bottom:calc(24px + var(--safe-b));scroll-margin-top:calc(12px + var(--safe-t))}
 .dtfb{margin-top:12px;padding:12px 14px;border-radius:16px;background:#0B132Bee;border:1.5px solid #ffffff22}
 .dtfb.r2{border-color:var(--ok)}.dtfb.r1{border-color:#ffb347}.dtfb.r0{border-color:var(--bad)}
 .dtfb b{display:flex;justify-content:space-between;font:900 16px var(--tf)}.dtfb.r2 b{color:var(--ok)}.dtfb.r1 b{color:#ffb347}.dtfb.r0 b{color:var(--bad)}
