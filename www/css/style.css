@@ -816,21 +816,21 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 /* ===== marcos (Estadio, Gema, Escudo o sin marco), elegidos desde el perfil ===== */
 .frm{display:none;position:absolute;inset:0;z-index:4;pointer-events:none;border-style:solid;border-color:transparent;filter:drop-shadow(0 3px 3px #0008)}
 .frm .orn{display:none;position:absolute;left:50%;top:-6px;width:36px;transform:translateX(-50%)}
-body[data-fr=estadio] .frm{display:block;border-width:26px;border-image:url(../img/marcos/estadio.webp) 50 / 26px round}
-body[data-fr=gema] .frm{display:block;border-width:24px;border-image:url(../img/marcos/gema.webp) 48 / 24px stretch}
-body[data-fr=escudo] .frm{display:block;border-width:30px 15px 54px;border-image:url(../img/marcos/escudo.webp) 75 40 135 40 / 30px 15px 54px stretch}
-body[data-fr=escudo] .frm .orn{display:block}
+body[data-fr^=estadio] .frm{display:block;border-width:26px;border-image:url(../img/marcos/estadio.webp) 50 / 26px round}
+body[data-fr^=gema] .frm{display:block;border-width:24px;border-image:url(../img/marcos/gema.webp) 48 / 24px stretch}
+body[data-fr^=escudo] .frm{display:block;border-width:30px 15px 54px;border-image:url(../img/marcos/escudo.webp) 75 40 135 40 / 30px 15px 54px stretch}
+body[data-fr^=escudo] .frm .orn{display:block}
 body:not([data-fr=none]) .scr.home .hero{border-radius:8px;border-color:transparent;padding:30px 30px 28px}
-body[data-fr=escudo] .scr.home .hero{padding:44px 24px 60px}
+body[data-fr^=escudo] .scr.home .hero{padding:44px 24px 60px}
 /* en Sedes la tarjeta no dibuja su propio borde ni su fondo: el marco es el borde y el brillo de la elegida sigue su forma */
 body:not([data-fr=none]) .sdk,body:not([data-fr=none]) .sdk.on{border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
 body:not([data-fr=none]) .sdk.on{filter:drop-shadow(0 0 12px #FFD60070)}
 body:not([data-fr=none]) .sdk .sdi,body:not([data-fr=none]) .sdk:after{inset:6px;border-radius:6px}
-body[data-fr=escudo] .sdk .sdi,body[data-fr=escudo] .sdk:after{inset:12px 6px 26px;border-radius:16px}
+body[data-fr^=escudo] .sdk .sdi,body[data-fr^=escudo] .sdk:after{inset:12px 6px 26px;border-radius:16px}
 body:not([data-fr=none]) .sdk .sdn{left:26px;top:26px}
 body:not([data-fr=none]) .sdk .sdb{padding:0 26px 26px}
-body[data-fr=escudo] .sdk .sdb{padding:0 18px 56px}
-body[data-fr=escudo] .sdk .sdn{top:40px}
+body[data-fr^=escudo] .sdk .sdb{padding:0 18px 56px}
+body[data-fr^=escudo] .sdk .sdn{top:40px}
 /* selector del perfil */
 .frg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
 .frb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:14px;background:#ffffff0a;border:2px solid #ffffff1a;cursor:pointer;font:800 12px var(--tf);color:var(--txt)}
@@ -839,11 +839,11 @@ body[data-fr=escudo] .sdk .sdn{top:40px}
 .frp .ph{position:absolute;inset:3px;background:center/cover;border-radius:4px}
 .frg .frp .frm{display:none;border-image:none}
 .frg .frp[data-fr=none] .ph{inset:0;border-radius:10px;outline:2px solid #ffffff22;outline-offset:-2px}
-.frg .frp[data-fr=estadio] .frm{display:block;border-width:13px;border-image:url(../img/marcos/estadio.webp) 50 / 13px round}
-.frg .frp[data-fr=gema] .frm{display:block;border-width:12px;border-image:url(../img/marcos/gema.webp) 48 / 12px stretch}
-.frg .frp[data-fr=escudo] .frm{display:block;border-width:15px 8px 27px;border-image:url(../img/marcos/escudo.webp) 75 40 135 40 / 15px 8px 27px stretch}
+.frg .frp[data-fr^=estadio] .frm{display:block;border-width:13px;border-image:url(../img/marcos/estadio.webp) 50 / 13px round}
+.frg .frp[data-fr^=gema] .frm{display:block;border-width:12px;border-image:url(../img/marcos/gema.webp) 48 / 12px stretch}
+.frg .frp[data-fr^=escudo] .frm{display:block;border-width:15px 8px 27px;border-image:url(../img/marcos/escudo.webp) 75 40 135 40 / 15px 8px 27px stretch}
 .frg .frp .frm .orn{display:none}
-.frg .frp[data-fr=escudo] .frm .orn{display:block;width:20px;top:-4px}
+.frg .frp[data-fr^=escudo] .frm .orn{display:block;width:20px;top:-4px}
 
 /* ===== efectos de premio: lienzo de partículas, contador flotante, pantalla de recompensa y cofre ===== */
 .fxc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:96}
@@ -970,6 +970,16 @@ body.calm .rwd .rays,body.calm .chest .rays,body.calm .chest .cbox{animation:non
 .tmk{flex:none;width:28px;text-align:center;font-weight:800}
 .tmws{margin-left:auto;font-size:18px;white-space:nowrap}
 .offer.tm.me{outline:2px solid var(--gold)}
+/* gemas: la moneda rara, celeste para separarse del verde y el dorado */
+.chip.gem{color:#7fd3ff;cursor:pointer}
+.bigbtn.gemb:not(.x){border-image-source:url(../img/ui/btn-azul.webp);color:#fff;text-shadow:0 2px 0 #0b2a6a,0 0 2px #0b2a6a;background:none;box-shadow:none}
+.bigbtn.gemb .ic{width:20px;height:20px;vertical-align:-4px;margin:0 2px}
+.offer.gemo{border-color:#4fb8f566}
+.gembig{display:block;width:84px;height:84px;margin:0 auto 4px;filter:drop-shadow(0 0 14px #4fb8f5aa)}
+.gemn{display:flex;align-items:center;justify-content:center;gap:6px;font:800 26px var(--tf);color:#7fd3ff;margin:4px 0 8px}.gemn .ic{width:30px;height:30px}
+/* con tres contadores arriba (monedas, vidas, gemas) en celulares angostos se achican y se oculta el círculo de iniciales para que se lea el nombre */
+.top .chip{gap:4px;padding:4px 8px 4px 5px;font-size:13px}.top .chip .ic{width:18px;height:18px}
+@media (max-width:400px){.top{gap:6px}.top .av{display:none}}
 .crest .crsy{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55))}
 
 /* espera de rivales en las sedes */
@@ -987,3 +997,24 @@ body.calm .rwd .rays,body.calm .chest .rays,body.calm .chest .cbox{animation:non
 @keyframes rwb{to{transform:translateY(-3px) scale(1.05)}}
 @keyframes rwp{0%{transform:scale(.7)}100%{transform:scale(1)}}
 body.calm .rw .rwk,body.calm .rw.spin .rwk img{animation:none}
+/* marcos en otros colores (se compran con gemas): misma forma, otra imagen */
+body[data-fr=estadio-oro] .frm,.frg .frp[data-fr=estadio-oro] .frm{border-image-source:url(../img/marcos/estadio-oro.webp)}
+body[data-fr=estadio-neon] .frm,.frg .frp[data-fr=estadio-neon] .frm{border-image-source:url(../img/marcos/estadio-neon.webp)}
+body[data-fr=gema-rubi] .frm,.frg .frp[data-fr=gema-rubi] .frm{border-image-source:url(../img/marcos/gema-rubi.webp)}
+body[data-fr=gema-zafiro] .frm,.frg .frp[data-fr=gema-zafiro] .frm{border-image-source:url(../img/marcos/gema-zafiro.webp)}
+body[data-fr=escudo-plata] .frm,.frg .frp[data-fr=escudo-plata] .frm{border-image-source:url(../img/marcos/escudo-plata.webp)}
+body[data-fr=escudo-rojo] .frm,.frg .frp[data-fr=escudo-rojo] .frm{border-image-source:url(../img/marcos/escudo-rojo.webp)}
+body[data-fr=escudo-plata] .frm .orn,.frg .frp[data-fr=escudo-plata] .frm .orn{filter:grayscale(1) brightness(1.25)}
+body[data-fr=escudo-rojo] .frm .orn,.frg .frp[data-fr=escudo-rojo] .frm .orn{filter:hue-rotate(-40deg) saturate(1.6)}
+.frb .gp,.offer .gp{display:inline-flex;align-items:center;gap:2px;color:#7fd3ff;font-weight:800}.frb .gp .ic,.offer .gp .ic{width:15px;height:15px}
+.frg.one{display:flex;justify-content:center;margin:6px 0 10px}.frg.one .frp{width:200px;height:120px}
+/* pizarras de edición especial (con gemas) */
+[data-board="b5"] .qcard,.qprev[data-board="b5"]{background:radial-gradient(ellipse at 30% 20%,#2c4a7a,#15284a 70%);border:6px solid #8a8f9a;box-shadow:inset 0 0 30px #0006,0 14px 30px #0006}
+[data-board="b5"] .qq{font-family:"Inter",system-ui;color:#eef4ff;text-shadow:0 0 1px #fff8}
+[data-board="b6"] .qcard,.qprev[data-board="b6"]{background:radial-gradient(ellipse at 30% 20%,#6a2436,#3a1020 70%);border:6px solid #c9a24a;box-shadow:inset 0 0 30px #0006,0 14px 30px #0006}
+[data-board="b6"] .qq{font-family:"Inter",system-ui;color:#fff1e6;text-shadow:0 0 1px #fff8}[data-board="b6"] .qcat{color:#ffd27a}
+[data-board="b7"] .qcard,.qprev[data-board="b7"]{background:#14081f;border:2px solid #ff2bd6;box-shadow:0 0 18px #ff2bd677,inset 0 0 22px #7fd3ff55}
+[data-board="b7"] .qcat{color:#7fd3ff}[data-board="b7"] .qq{text-shadow:0 0 8px #ff2bd688}
+[data-board="b8"] .qcard,.qprev[data-board="b8"]{background:repeating-linear-gradient(92deg,#d9b27c 0 18px,#cfa56c 18px 30px,#e2bd88 30px 52px);border:1px solid #8a5a2b;color:#3a2410;box-shadow:inset 0 0 30px #0003,0 14px 30px #0006}
+[data-board="b8"] .qq{color:#3a2410}[data-board="b8"] .qcat{color:#8a3a10}[data-board="b8"] .tbar{background:#3a241022}
+.qprev[data-board="b8"]{color:#3a2410}

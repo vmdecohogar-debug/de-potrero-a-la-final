@@ -183,5 +183,7 @@
  "grBadName": "Elige otro nombre",
  "tmNewP": "Elige un nombre y arma el escudo. Vas a ser el capitán.",
  "tmNone": "No estás en un equipo. Crea uno o súmate a otro.",
- "tmJoined": "¡Ya eres parte del equipo!"
+ "tmJoined": "¡Ya eres parte del equipo!",
+ "gemsWhat": "Con gemas compras lo especial: céspedes, pizarras y marcos de edición especial, las camisetas y céspedes de eventos que te perdiste ({n}) o el pase del evento ({p}).",
+ "gemItemP": "Salía solo en un evento. Ahora lo puedes conseguir con gemas."
 }
