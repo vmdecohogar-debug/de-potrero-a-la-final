@@ -10,7 +10,8 @@ html,body{height:100%;background:var(--bg2);color:var(--txt);font-family:var(--b
 body{background:radial-gradient(120% 60% at 50% 0%,#16244a 0%,var(--bg1) 45%,var(--bg2) 100%) fixed}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:disabled{cursor:default}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+:focus-visible{outline:none}
+html.kb :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .app{max-width:480px;margin:0 auto;min-height:100%;position:relative}
 .ic{width:22px;height:22px;object-fit:contain;vertical-align:middle;display:inline-block}
 .scr{padding:calc(14px + var(--safe-t)) 16px calc(100px + var(--safe-b));min-height:100vh;position:relative}
@@ -979,3 +980,4 @@ body.calm .rwd .rays,body.calm .chest .rays,body.calm .chest .cbox{animation:non
 /* con tres contadores arriba (monedas, vidas, gemas) en celulares angostos se achican y se oculta el círculo de iniciales para que se lea el nombre */
 .top .chip{gap:4px;padding:4px 8px 4px 5px;font-size:13px}.top .chip .ic{width:18px;height:18px}
 @media (max-width:400px){.top{gap:6px}.top .av{display:none}}
+.crest .crsy{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55))}

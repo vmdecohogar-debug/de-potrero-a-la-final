@@ -173,7 +173,7 @@ service cloud.firestore {
         let d = request.resource.data;
         return d.members.size() <= 20 && d.n == d.members.size() && d.cap in d.members
           && d.name is string && d.name.size() > 0 && d.name.size() <= 20
-          && d.ws is int && d.ws >= 0 && d.ws <= d.members.size() * 500 && d.crest.size() <= 8;
+          && d.ws is int && d.ws >= 0 && d.ws <= d.members.size() * 500 && d.crest.size() <= 9;
       }
       allow read: if signed();
       allow create: if signed() && request.resource.data.cap == request.auth.uid
