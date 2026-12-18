@@ -589,7 +589,26 @@ function sedeInit(){const c=$("#sdc");if(!c)return;const cards=[...c.querySelect
   c.addEventListener("scroll",()=>requestAnimationFrame(sync),{passive:true});
   cards.forEach((k,i)=>k.addEventListener("click",()=>{if(c.dataset.cur!==String(i))c.scrollTo({left:center(k),behavior:save.a11y.calm?"auto":"smooth"})}))}
 function sedeGo(i,n){if(!sedeOpen(i))return;const fee=SEDES[i][2];if(save.coins<fee)return needCoins();save.coins-=fee;save.sede.at=i;persist();sfx("coin");closeModal();
-  const base=Math.floor(Math.random()*1e6);SEDE={i,n,round:0,opps:[0,1].map(k=>botName(base+k*7919))};sedeMatch()}
+  const base=Math.floor(Math.random()*1e6);SEDE={i,n,round:0,seed:base,opps:[0,1].map(k=>botName(base+k*7919))};sedeSearch()}
+/* espera de rivales: la camiseta de cada rival va cambiando de color, cada vez más lento, hasta que queda la que eligió.
+   Hoy los rivales son bots y la camiseta sale al azar; con rivales en vivo, alcanza con poner en S.kits la camiseta equipada de cada uno. */
+let sdTimers=[];
+const sdStop=()=>{sdTimers.forEach(clearTimeout);sdTimers=[]};
+function sedeSearch(){const S=SEDE;if(!S)return;sdStop();const i=S.i,mine=eqItem("kit"),pool=shuffle(COS.kit.filter(k=>k[0]!==mine[0])),rn=S.n===4?3:1;
+  const names=S.n===4?[S.opps[0],S.opps[1],botName(S.seed+2*7919)]:[S.opps[0]];S.kits=pool.slice(0,rn);
+  pool.forEach(k=>{const im=new Image();im.src=`img/camisetas/${k[0]}.webp`});
+  const slot=(k,nm,cls)=>`<div class="rw ${cls}"><div class="rwk">${shirt(k,64)}</div><b>${nm}</b></div>`;
+  modal(`<div class="sdmini" style="background-image:url(${sedeImg(i)})"></div><div class="tag">${esc(sedeTitle(i))} · ${sedeDT(i)?T("navDT"):T("sedeTrivia")}</div>
+    <h2 id="rwh">${T("sedeSearch")}</h2><div class="rws ${S.n===4?"four":""}">${slot(mine,esc(T("sedeYou")),"me")}<span class="rwvs">VS</span>${names.map((_,j)=>slot(pool[(j*5)%pool.length],"···","spin")).join("")}</div>
+    <button class="bigbtn ghost" data-act="sedecancel">${T("cancel")}</button>`);
+  const els=[...document.querySelectorAll(".rw.spin")],calm=save.a11y.calm;let done=0;
+  els.forEach((el,j)=>{const img=el.querySelector("img"),stopAt=calm?500+j*300:1700+j*750;let t=0,d=70,k=j*5;
+    const step=()=>{if(SEDE!==S)return;if(t>=stopAt){img.src=`img/camisetas/${S.kits[j][0]}.webp`;el.classList.remove("spin");el.classList.add("got");el.querySelector("b").textContent=names[j];sfx("ok");
+        if(++done===els.length){const h=$("#rwh");if(h)h.textContent=T(rn>1?"sedeFoundN":"sedeFound");const c=document.querySelector('[data-act="sedecancel"]');if(c)c.remove();
+          sdTimers.push(setTimeout(()=>{if(SEDE===S)sedeMatch()},calm?700:1300))}return}
+      k=(k+1)%pool.length;img.src=`img/camisetas/${pool[k][0]}.webp`;if(!calm)sfx("tap");t+=d;d=Math.min(260,d*1.09);sdTimers.push(setTimeout(step,d))};
+    sdTimers.push(setTimeout(step,d))})}
+function sedeCancel(){const S=SEDE;sdStop();if(!S)return closeModal();SEDE=null;save.coins+=SEDES[S.i][2];persist();sfx("coin");closeModal();render()}
 const sedeRound=S=>S.n===4?(S.round?T("sedeFinal"):T("sedeSemi")):T("sede1v1");
 function sedeMatch(){const S=SEDE;if(!S)return;const i=S.i,opp=S.opps[S.round],acc=sedeAcc(i)+(S.round?.04:0),tag=`${sedeTitle(i)} · ${sedeRound(S)}`;G=null;
   S.go=()=>{if(sedeDT(i))return sedeDtStart(i,opp,acc);
@@ -1529,6 +1548,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="cupinfo")return cupInfo(+v);
   if(a==="cupgo")return cupStart(+v);
   if(a==="sedego")return sedeGo(sedeCur(),+v);
+  if(a==="sedecancel")return sedeCancel();
   if(a==="sedeplay"){closeModal();return SEDE&&SEDE.go&&SEDE.go()}
   if(a==="sedenext"){closeModal();return sedeMatch()}
   if(a==="sedeagain"){closeModal();const[i,n]=v.split(":").map(Number);return sedeGo(i,n)}

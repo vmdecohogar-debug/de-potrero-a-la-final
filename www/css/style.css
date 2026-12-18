@@ -971,3 +971,19 @@ body.calm .rwd .rays,body.calm .chest .rays,body.calm .chest .cbox{animation:non
 .tmws{margin-left:auto;font-size:18px;white-space:nowrap}
 .offer.tm.me{outline:2px solid var(--gold)}
 .crest .crsy{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55))}
+
+/* espera de rivales en las sedes */
+.rws{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 18px}
+.rws.four{display:grid;grid-template-columns:1fr 1fr;gap:12px;justify-items:center}
+.rws.four .rwvs{display:none}
+.rw{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:92px}
+.rwk{width:88px;height:88px;border-radius:22px;display:grid;place-items:center;background:radial-gradient(circle,#ffffff1c,#ffffff05 70%);border:2px solid #ffffff1a;transition:border-color .2s,box-shadow .2s}
+.rw.me .rwk{border-color:var(--green)}
+.rw.spin .rwk img{animation:rwb .16s ease-in-out infinite alternate}
+.rw.got .rwk{border-color:var(--gold);box-shadow:0 0 22px #ffd60066;animation:rwp .5s cubic-bezier(.3,1.7,.5,1)}
+.rw b{font:700 13px var(--tf);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rw.spin b{color:var(--mut)}
+.rwvs{font:900 22px var(--tf);color:var(--gold);letter-spacing:1px}
+@keyframes rwb{to{transform:translateY(-3px) scale(1.05)}}
+@keyframes rwp{0%{transform:scale(.7)}100%{transform:scale(1)}}
+body.calm .rw .rwk,body.calm .rw.spin .rwk img{animation:none}
