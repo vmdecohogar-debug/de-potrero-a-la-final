@@ -1,4 +1,11 @@
 {
+ "chalMdT": "Was wollt ihr spielen?",
+ "chalMdQ": "Fragen",
+ "chalDtLive": "Live gibt es vorerst nur mit Fragen.",
+ "chalDtTurnD": "Du spielst jetzt die Trainer-Spielzüge, dein Kumpel später dieselben. Wer mehr richtig hat, gewinnt.",
+ "chalSend": "Herausfordern",
+ "chalDtErr": "Diese Trainer-Herausforderung konnte nicht geöffnet werden.",
+ "chalDtFirstDone": "Deine Spielzüge sind aufgezeichnet. Sobald dein Kumpel dieselben spielt, bekommt ihr beide das Ergebnis.",
  "title": [
   "VOM",
   "BOLZPLATZ",

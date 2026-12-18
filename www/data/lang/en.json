@@ -1,4 +1,11 @@
 {
+ "chalMdT": "What do you want to play?",
+ "chalMdQ": "Questions",
+ "chalDtLive": "Live is questions only for now.",
+ "chalDtTurnD": "You play the Coach scenarios now and your friend plays the same ones later. Most correct wins.",
+ "chalSend": "Challenge",
+ "chalDtErr": "Couldn't open this Coach challenge.",
+ "chalDtFirstDone": "Your plays are recorded. When your friend plays the same ones, you both get the result.",
  "title": [
   "FROM THE",
   "STREETS",

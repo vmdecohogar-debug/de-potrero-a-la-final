@@ -1,4 +1,11 @@
 {
+ "chalMdT": "¿A qué juegan?",
+ "chalMdQ": "Preguntas",
+ "chalDtLive": "En vivo, por ahora, solo con preguntas.",
+ "chalDtTurnD": "Jugás ahora las jugadas del DT y tu amigo juega las mismas cuando pueda. Gana el que acierta más.",
+ "chalSend": "Desafiar",
+ "chalDtErr": "No se pudo abrir este desafío del DT.",
+ "chalDtFirstDone": "Tus jugadas quedaron grabadas. Cuando tu amigo juegue las mismas, les llega el resultado a los dos.",
  "title": [
   "DEL",
   "POTRERO",
