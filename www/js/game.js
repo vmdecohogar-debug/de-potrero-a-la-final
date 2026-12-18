@@ -706,8 +706,8 @@ function finish(){const g=G;clearInterval(tick);const d=g.us-g.them,stars=starsF
   ${newAch.length?`<div class="achrow">${IC("trofeo")}${newAch.map(a=>esc(L.achList[a][0])).join(" · ")}</div>`:""}
   ${win&&!last?`<button class="bigbtn" data-act="nextlv">${T("nextLevel")}</button>`:""}
   ${!win&&!g.extra?`<button class="bigbtn gold" data-act="extra"><span>${T("extraTime")}</span></button><p style="margin-top:4px;font-size:13px">${T("extraTimeD")}</p>`:""}
-  ${!win?`<button class="bigbtn ghost" data-act="retry">${T("retry")}</button>`:""}
-  <button class="bigbtn ghost" data-act="share">${T("share")}</button><button class="bigbtn ghost" data-act="tomap">${T("toMap")}</button>${repBtn()}<p class="note" id="cp"></p>`);prizeFly(coins0,zoneChest?(last?"campeon":"zona"):null)};
+  ${!win?`<button class="bigbtn blue" data-act="retry">${T("retry")}</button>`:""}
+  <div class="brow"><button class="bigbtn ghost sm" data-act="share">${T("share")}</button><button class="bigbtn ghost sm" data-act="tomap">${T("toMap")}</button></div>${repBtn()}<p class="note" id="cp"></p>`);prizeFly(coins0,zoneChest?(last?"campeon":"zona"):null)};
   if(win){sfx("crowd",2);haptic("goal")}
   if(win&&g.fin&&!g.pano){g.pano=true;return panorama(g.z,g.zi,last,show)}show()}
 
@@ -1049,7 +1049,7 @@ function prizeFly(from,chest){const go=()=>{const el=document.querySelector(".mo
 function rewardFx(codes,opt={}){const before=cntVals();codes.forEach(c=>przGive(c));persist();const after=cntVals();
   const items=codes.flatMap(c=>c.split("+")).map(c=>{const[img,lab]=przIcon(c);return {c,img,lab,k:c[0]}});
   const ov=document.createElement("div");ov.className="rwd"+(RM()?" calm":"");
-  ov.innerHTML=`<div class="dim"></div><div class="rays"></div><div class="eglow"></div><div class="emb" style="background-image:url(${opt.emblem||"img/trofeos/copa-alas.webp"})"></div><div class="streak"></div>
+  ov.innerHTML=`<div class="dim"></div><div class="rays"></div><div class="eglow"></div><div class="streak"></div><div class="emb" style="background-image:url(${opt.emblem||"img/trofeos/copa-alas.webp"})"></div>
     <h4>${esc(opt.title||T("rewT"))}</h4>${opt.sub?`<p class="rsub">${esc(opt.sub)}</p>`:""}<div class="items">${items.map((it,i)=>`<div class="slot" style="--i:${i}">${it.img?`<img src="${it.img}" alt="">`:""}<b>${esc(it.k==="c"?"+"+fmtN(+it.lab):String(it.lab))}</b></div>`).join("")}</div><div class="star"></div><div class="tap">${T("tapGo")}</div>`;
   document.body.appendChild(ov);sfx("crowd",1.4);haptic("goal");
   if(opt.from){const s=ov.querySelector(".star"),p=ctr(opt.from);s.style.left=p.x+"px";s.style.top=p.y+"px"}else ov.querySelector(".star").classList.add("mid");
