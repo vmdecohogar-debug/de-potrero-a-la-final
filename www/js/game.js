@@ -87,11 +87,13 @@ const curLevel=()=>{let g=0;while(save.stars[g]>0&&g<NLV-1)g++;return g};
 const zoneOpen=z=>z===0||save.stars[ZST[z]-1]>0;
 const zShort=z=>(z.name.split("·")[1]||z.name).trim();
 /* marcos: el jugador elige uno en su perfil; se ven en la tarjeta de la zona (inicio) y en las sedes. El de fábrica está en theme.json (frameDefault) */
-const FRAMES=["none","estadio","gema","escudo"];
-const curFrame=()=>FRAMES.includes(save.frame)?save.frame:(FRAMES.includes(D.frameDefault)?D.frameDefault:"none");
+const FRAMES=["none","estadio","gema","escudo","estadio-oro","estadio-neon","gema-rubi","gema-zafiro","escudo-plata","escudo-rojo"];
+/* los marcos con guion son variantes de color que se compran con gemas; quedan en save.inv como "fr:<id>" */
+const frGem=f=>f.includes("-"),frOwn=f=>!frGem(f)||(save.inv||[]).includes("fr:"+f);
+const curFrame=()=>FRAMES.includes(save.frame)&&frOwn(save.frame)?save.frame:(FRAMES.includes(D.frameDefault)?D.frameDefault:"none");
 const frm=()=>`<i class="frm" aria-hidden="true"><img class="orn" src="img/marcos/escudo-estrella.webp" alt=""></i>`;
 function applyFrame(){document.body.dataset.fr=curFrame()}
-function framePick(){return `<div class="sect">${T("frameT")}</div><p class="note" style="margin-top:-4px">${T("frameD")}</p><div class="frg">${FRAMES.map(f=>`<button class="frb" data-act="frameset" data-v="${f}" aria-pressed="${curFrame()===f}"><span class="frp" data-fr="${f}"><i class="ph" style="background-image:url(img/zonas/primera.webp)"></i>${frm()}</span><b>${T("frame_"+f)}</b></button>`).join("")}</div>`}
+function framePick(){return `<div class="sect">${T("frameT")}</div><p class="note" style="margin-top:-4px">${T("frameD")}</p><div class="frg">${FRAMES.map(f=>`<button class="frb" data-act="frameset" data-v="${f}" aria-pressed="${curFrame()===f}"><span class="frp" data-fr="${f}"><i class="ph" style="background-image:url(img/zonas/primera.webp)"></i>${frm()}</span><b>${T("frame_"+f)}</b>${frOwn(f)?"":`<small class="gp">${IC("gema")}${GEM.frame}</small>`}</button>`).join("")}</div>`}
 function applyA11y(){const b=document.body.classList;b.toggle("cb",save.a11y.cb);b.toggle("big",save.a11y.big);b.toggle("calm",save.a11y.calm)}
 applyA11y();
 /* vidas: se recarga 1 cada 20 minutos hasta 5 */
@@ -617,9 +619,9 @@ function sedeEnd(win,r={}){const S=SEDE;G=null;clearInterval(tick);if(!S)return 
 
 /* ===== tienda ===== */
 function shop(){return `${topbar()}<div class="sect">${T("navShop")}</div><div class="list">
-  <div class="offer prem">${IC("trofeo")}<div><b>${T("shopPremium")}</b><small>${T("shopPremiumD")}</small></div><button class="bigbtn gold" data-act="buy" data-v="prem" ${save.noAds?"disabled":""}>${save.noAds?T("bought"):"2,99 USD"}</button></div>
-  <div class="offer">${IC("moneda")}<div><b>${T("shopCoins1")}</b><small>${T("shopCoins1D")}</small></div><button class="bigbtn" data-act="buy" data-v="c1">0,99 USD</button></div>
-  <div class="offer">${IC("moneda")}<div><b>${T("shopCoins2")}</b><small>${T("shopCoins2D")}</small></div><button class="bigbtn" data-act="buy" data-v="c2">3,99 USD</button></div>
+  <div class="offer prem">${IC("trofeo")}<div><b>${T("shopPremium")}</b><small>${T("shopPremiumD")}</small><small class="gp">+${IC("gema")}${GEM.packs.prem}</small></div><button class="bigbtn gold" data-act="buy" data-v="prem" ${save.noAds?"disabled":""}>${save.noAds?T("bought"):"2,99 USD"}</button></div>
+  <div class="offer">${IC("moneda")}<div><b>${T("shopCoins1")}</b><small>${T("shopCoins1D")} <span class="gp">+${IC("gema")}${GEM.packs.c1}</span></small></div><button class="bigbtn" data-act="buy" data-v="c1">0,99 USD</button></div>
+  <div class="offer">${IC("moneda")}<div><b>${T("shopCoins2")}</b><small>${T("shopCoins2D")} <span class="gp">+${IC("gema")}${GEM.packs.c2}</span></small></div><button class="bigbtn" data-act="buy" data-v="c2">3,99 USD</button></div>
   <div class="offer gemo">${IC("gema")}<div><b>${T("shopGems",{n:GEM.buy})}</b><small>${T("shopGemsD")}</small></div><button class="bigbtn gemb" data-act="buy" data-v="g1">1,99 USD</button></div>
   <div class="offer">${IC("corazon")}<div><b>${T("shopRefill")}</b><small>${T("shopRefillD",{n:LMAX})}</small></div><button class="bigbtn" data-act="buy" data-v="refill">${IC("moneda")} 300</button></div></div>
   <div class="sect">${T("cardsShort")}</div><div class="list"><div class="offer"><span class="pk-ic big"></span><div><b>${T("packT")}</b><small>${T("packD")}</small></div><button class="bigbtn" data-act="packbuy">${IC("moneda")} ${D.packPrice||300}</button></div><div class="offer"><span class="pk-ic big dtb"></span><div><b>${T("dtPackT")}</b><small>${T("onlyDt")}</small></div><button class="bigbtn" data-act="packbuy" data-v="dt">${IC("moneda")} ${D.packPrice||300}</button></div>
@@ -883,11 +885,13 @@ function fakeAd(label,then,fail){closeModal();if(window.NativeAds&&NativeAds.rea
 function maybeInter(then){const g=G;if(!save.noAds&&g&&g.mode==="level"&&g.lv>=D.interstitial.fromLevel-1&&!g.fin&&save.played%D.interstitial.every===0)fakeAd("inter",then);else then()}
 
 /* ===== cosméticos de la tienda: césped, camiseta y pizarra de preguntas ===== */
-const GEM={start:60,item:40,pass:60,evLast:5,buy:50,...(D.gems||{})};
+const GEM={start:60,item:40,pass:60,evLast:5,buy:50,grass:35,board:25,frame:30,packs:{c1:10,c2:40,prem:30},...(D.gems||{})};
 const COS={
- grass:[["g0",0,"#1f6b37","#124526","rayas"],["e1",-1,"#c9a24a","#8a6a22","anchas"],["e4",-1,"#2f5a44","#1c3a2b","cuadros"],["e5",-1,"#1b3a6a","#0a1a3a","noche"],["e8",-1,"#7fb7b0","#3d6f6a","diag"],["e11",-1,"#2f9a4a","#16602a","cuadros"],["g1",150,"#2b8040","#165a2a","anchas"],["g2",200,"#25773d","#145027","cuadros"],["g3",250,"#1b5a3a","#0a2a22","noche"],["g4",300,"#3a8f30","#21611b","diag"],["g5",500,"#6f8f22","#3d5a10","oro"],["g6",350,"#8a7a2a","#4f4a18","rayas"],["g7",400,"#1b2a5a","#0a1030","noche"]],
+ grass:[["g0",0,"#1f6b37","#124526","rayas"],["e1",-1,"#c9a24a","#8a6a22","anchas"],["e4",-1,"#2f5a44","#1c3a2b","cuadros"],["e5",-1,"#1b3a6a","#0a1a3a","noche"],["e8",-1,"#7fb7b0","#3d6f6a","diag"],["e11",-1,"#2f9a4a","#16602a","cuadros"],["g1",150,"#2b8040","#165a2a","anchas"],["g2",200,"#25773d","#145027","cuadros"],["g3",250,"#1b5a3a","#0a2a22","noche"],["g4",300,"#3a8f30","#21611b","diag"],["g5",500,"#6f8f22","#3d5a10","oro"],["g6",350,"#8a7a2a","#4f4a18","rayas"],["g7",400,"#1b2a5a","#0a1030","noche"],["g8",-2,"#5b4bb0","#2e2570","rayas"],["g9",-2,"#a8403f","#6a2324","rayas"],["g10",-2,"#3a2f7a","#141040","noche"],["g11",-2,"#1f8a86","#0f4f4d","cuadros"]],
  kit:[["k0",0,"#f4f7ff","#1b2a4a"],["k1",100,"#e53935","#ffffff"],["k2",100,"#1e5bd6","#ffffff"],["k3",100,"#1fa34a","#ffffff"],["k4",120,"#ffd600","#14213d"],["k5",120,"#151515","#ffd600"],["k6",150,"#7b1e3a","#ffffff"],["k7",150,"#ff7a1a","#14213d"],["k8",200,"#7fd3ff","#ffffff",1],["k9",200,"#e53935","#151515",1],["k10",250,"#1fa34a","#ffffff"],["k11",250,"#1b2a4a","#ffffff"],["k12",250,"#e53935","#ffffff"],["k13",200,"#7fd3ff","#ffffff"],["k14",200,"#7b3fc4","#d4a800"],["k15",250,"#f4f7ff","#151515"],["k16",250,"#e53935","#ffffff"],["k17",250,"#ffd600","#1fa34a"],["k18",300,"#1b2a4a","#e53935"],["k19",300,"#f4f7ff","#e53935"],["k20",200,"#138f7f","#151515"],["k21",300,"#1b6b37","#ffd600"],["k22",300,"#ff7a1a","#ffffff"],["k23",300,"#7b1e3a","#7fd3ff"],["k24",350,"#151515","#39e83a"],["k25",250,"#f4f7ff","#1e5bd6"],["k26",600,"#d4a800","#fff3b0"],["k27",600,"#c9ced6","#ffffff"],["k28",500,"#14213d","#ffffff"],["k29",500,"#e53935","#ffd600"],["k30",500,"#9fdcf5","#ffffff"],["k31",450,"#2a2a2a","#ff7a1a"],["k32",450,"#ff8a1a","#5a2a7a"],["e2",-1,"#c62828","#1e5bd6",1],["e3",-1,"#c6ff00","#151515"],["e6",-1,"#ff7a1a","#151515",1],["e7",-1,"#ffd600","#151515",1],["e9",-1,"#efe3c8","#7b1e3a"],["e10",-1,"#5a6170","#d9dde6"],["e12",-1,"#ffffff","#d4a800",1]],
- board:[["b0",0],["b1",150],["b2",200],["b3",250],["b4",300]]};
+ board:[["b0",0],["b1",150],["b2",200],["b3",250],["b4",300],["b5",-2],["b6",-2],["b7",-2],["b8",-2]]};
+/* precio en gemas: -1 = exclusivo de evento, -2 = edición especial solo con gemas */
+const gemPrice=it=>it[1]===-1?GEM.item:it[0][0]==="b"?GEM.board:GEM.grass;
 /* céspedes en 3D: cada césped tiene su imagen (img/cespedes/<id>.webp). La franja del partido usa la cancha de la zona
    (tierra, pasto ralo, pasto gastado) mientras el césped sea el clásico; si equipás otro, se ve ese césped. */
 const grassImg=id=>`img/cespedes/${id}.webp`,FRANJA={potrero:"potrero",barrio:"barrio",ascenso:"ascenso"};
@@ -912,13 +916,13 @@ function cosPreview(kind,it){
   if(kind==="kit")return shirt(it,54);
   return `<div class="qprev" data-board="${it[0]}"><span>?</span></div>`}
 function cosSection(kind,title){return `<div class="sect">${T(title)}</div><div class="cosg">${COS[kind].map(it=>{const[id,price]=it,own=save.inv.includes(id),on=save.eq[kind]===id;
-  return `<button class="cz ${on?"on":""}" data-act="cos" data-v="${kind}:${id}"><div class="pv">${cosPreview(kind,it)}</div><b>${esc((L.cos||{})[id]||id)}</b><small>${on?"✓ "+T("equipped"):own?T("equip"):price<0?IC("gema")+GEM.item:price?IC("moneda")+price:T("free")}</small></button>`}).join("")}</div>`}
-function cosTap(kind,id){const it=cosItem(kind,id),price=it[1];if(price<0&&!save.inv.includes(id))return modal(`<div class="tag">${T("evOnly")}</div><h2>${esc((L.cos||{})[id]||id)}</h2><div class="pvbig">${cosPreview(kind,it)}</div><p>${T("gemItemP")}</p><button class="bigbtn gemb" data-act="cosgem" data-v="${kind}:${id}">${T("buyFor")} ${IC("gema")}${GEM.item}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`);
+  return `<button class="cz ${on?"on":""}" data-act="cos" data-v="${kind}:${id}"><div class="pv">${cosPreview(kind,it)}</div><b>${esc((L.cos||{})[id]||id)}</b><small>${on?"✓ "+T("equipped"):own?T("equip"):price<0?IC("gema")+gemPrice(it):price?IC("moneda")+price:T("free")}</small></button>`}).join("")}</div>`}
+function cosTap(kind,id){const it=cosItem(kind,id),price=it[1];if(price<0&&!save.inv.includes(id))return modal(`<div class="tag">${T(price===-1?"evOnly":"gems")}</div><h2>${esc((L.cos||{})[id]||id)}</h2><div class="pvbig">${cosPreview(kind,it)}</div><p>${T(price===-1?"gemItemP":"gemSpecialP")}</p><button class="bigbtn gemb" data-act="cosgem" data-v="${kind}:${id}">${T("buyFor")} ${IC("gema")}${gemPrice(it)}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`);
   if(save.inv.includes(id)||!price){if(!save.inv.includes(id))save.inv.push(id);save.eq[kind]=id;persist();applyCos();sfx("ok");return render()}
   modal(`<h2>${esc((L.cos||{})[id]||id)}</h2><div class="pvbig">${cosPreview(kind,it)}</div><button class="bigbtn gold" data-act="cosbuy" data-v="${kind}:${id}">${T("buyFor")} ${IC("moneda")}${price}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`)}
 function cosBuy(kind,id){const price=cosItem(kind,id)[1];if(save.coins<price)return needCoins();save.coins-=price;save.inv.push(id);save.eq[kind]=id;persist();applyCos();sfx("coin");closeModal();render();banner(T("boughtOk"),"small good")}
 /* ===== gemas: la moneda rara. Se ganan en cofres especiales y eventos, compran exclusivos y el pase del evento (theme.json gems) ===== */
-function cosGem(kind,id){const it=cosItem(kind,id);if(it[1]>=0||save.inv.includes(id))return;if((save.gems||0)<GEM.item)return needGems();save.gems-=GEM.item;save.inv.push(id);save.eq[kind]=id;persist();applyCos();sfx("coin");closeModal();render();banner(T("boughtOk"),"small good")}
+function cosGem(kind,id){const it=cosItem(kind,id),gp=gemPrice(it);if(it[1]>=0||save.inv.includes(id))return;if((save.gems||0)<gp)return needGems();save.gems-=gp;save.inv.push(id);save.eq[kind]=id;persist();applyCos();sfx("coin");closeModal();render();banner(T("boughtOk"),"small good")}
 function needGems(){modal(`<img class="gembig" src="img/icons/gema.webp" alt=""><h2>${T("needGems")}</h2><p>${T("gemsHow")}</p><button class="bigbtn ghost" data-act="shopgo">${T("navShop")}</button><button class="bigbtn ghost" data-act="close">${T("close")}</button>`)}
 function gemsInfo(){modal(`<img class="gembig" src="img/icons/gema.webp" alt=""><h2>${T("gems")}</h2><div class="gemn">${IC("gema")}<b>${fmtN(save.gems||0)}</b></div><p>${T("gemsWhat",{n:GEM.item,p:GEM.pass})}</p><p class="note">${T("gemsHow")}</p><button class="bigbtn" data-act="close">${T("close")}</button>`)}
 /* premio con botón para duplicar; con premium se duplica solo, sin video ni botón */
@@ -1501,7 +1505,9 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="pack")return packModal(v==="dt");
   if(a==="login")return loginModal();
   if(a==="loginclaim")return loginClaim();
-  if(a==="frameset"){if(!FRAMES.includes(v))return;save.frame=v;persist();applyFrame();sfx("coin");haptic("ok");document.querySelectorAll(".frb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));return}
+  if(a==="framegem"){if(!FRAMES.includes(v)||frOwn(v))return;if((save.gems||0)<GEM.frame)return needGems();save.gems-=GEM.frame;save.inv.push("fr:"+v);closeModal();banner(T("boughtOk"),"small good")}
+  if((a==="frameset"||a==="framegem")&&FRAMES.includes(v)&&!frOwn(v))return modal(`<h2>${T("frame_"+v)}</h2><div class="frg one"><span class="frp" data-fr="${v}"><i class="ph" style="background-image:url(img/zonas/primera.webp)"></i>${frm()}</span></div><p>${T("gemSpecialP")}</p><button class="bigbtn gemb" data-act="framegem" data-v="${v}">${T("buyFor")} ${IC("gema")}${GEM.frame}</button><button class="bigbtn ghost" data-act="close">${T("cancel")}</button>`);
+  if(a==="frameset"||a==="framegem"){if(!FRAMES.includes(v))return;save.frame=v;persist();applyFrame();sfx("coin");haptic("ok");if(a==="framegem")return render();document.querySelectorAll(".frb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));return}
   if(a==="loginx2")return fakeAd("rewarded",()=>{loginGive(1,()=>{render()})});
   if(a==="event")return evModal(v||"prz");
   if(a==="evclaim")return evClaim(v);
@@ -1551,7 +1557,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="gcloud"){closeModal();return useCloud(gPend)}
   if(a==="glocal"){closeModal();return gKeep()}
   if(a==="adlife")return fakeAd("rewarded",()=>{addLives(1);persist();render()});
-  if(a==="buy"){if(v==="prem"){if(save.noAds)return;save.noAds=true;save.coins+=3000;save.packs=(save.packs||0)+1;save.dtPacks=(save.dtPacks||0)+1}if(v==="c1")save.coins+=1000;if(v==="g1")save.gems=(save.gems||0)+GEM.buy;if(v==="c2"){save.coins+=5000;addLives(3)}
+  if(a==="buy"){if(v==="prem"){if(save.noAds)return;save.noAds=true;save.coins+=3000;save.gems=(save.gems||0)+GEM.packs.prem;save.packs=(save.packs||0)+1;save.dtPacks=(save.dtPacks||0)+1}if(GEM.packs[v]&&v!=="prem")save.gems=(save.gems||0)+GEM.packs[v];if(v==="c1")save.coins+=1000;if(v==="g1")save.gems=(save.gems||0)+GEM.buy;if(v==="c2"){save.coins+=5000;addLives(3)}
     if(v==="refill"){if(save.lives>=LMAX)return modal(`<h2>${T("livesFullT")}</h2><p>${T("livesFullP",{n:LMAX})}</p><button class="bigbtn" data-act="close">${T("close")}</button>`);if(save.coins<300)return needCoins();save.coins-=300;addLives(5)}
     persist();sfx("coin");return render()}
   if(a==="reset")return modal(`<h2>${T("resetT")}</h2><p>${T("resetP")}</p><button class="bigbtn ghost" data-act="close">${T("cancel")}</button><button class="bigbtn" style="background:var(--bad);box-shadow:0 5px 0 #8a1d26" data-act="resetyes">${T("resetYes")}</button>`);
