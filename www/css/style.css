@@ -1018,3 +1018,57 @@ body[data-fr=escudo-rojo] .frm .orn,.frg .frp[data-fr=escudo-rojo] .frm .orn{fil
 [data-board="b8"] .qcard,.qprev[data-board="b8"]{background:repeating-linear-gradient(92deg,#d9b27c 0 18px,#cfa56c 18px 30px,#e2bd88 30px 52px);border:1px solid #8a5a2b;color:#3a2410;box-shadow:inset 0 0 30px #0003,0 14px 30px #0006}
 [data-board="b8"] .qq{color:#3a2410}[data-board="b8"] .qcat{color:#8a3a10}[data-board="b8"] .tbar{background:#3a241022}
 .qprev[data-board="b8"]{color:#3a2410}
+
+/* ===== ventanas que entran enteras en el celular, sin scroll ===== */
+.modal{overflow-x:hidden}
+/* vista previa grande de un césped (compra con gemas): ocupa el ancho de la ventana y se recorta en alto */
+.pvbig .gimg{display:block;width:100%;height:min(34dvh,240px);object-fit:cover;border-radius:16px;box-shadow:0 6px 16px #0008}
+/* pelotas de la suerte: al elegir, la grilla se achica para que entren la carta ganada y el botón */
+.balls.done{width:min(100%,210px);gap:6px;margin:8px auto 10px}
+.balls.done .bl{border-radius:12px;animation:none}
+.balls.done .bl.won{transform:none}
+.balls.done .prz .ic,.balls.done .bl .prz .ic{width:22px;height:22px}.balls.done .prz b{font-size:12px}
+.balls.done .pc-mini{width:22px;height:30px}
+.ballwin .pcard{width:min(44%,19dvh)}
+.ballwin+.bigbtn{margin-top:8px}
+@media (max-height:780px){.modal:has(.balls) h2{font-size:calc(22px*var(--fs))}.modal:has(.balls) p{margin-top:4px;font-size:calc(14px*var(--fs))}}
+
+/* ===== editor del escudo: una sola pantalla, opciones con scroll propio ===== */
+.modal.crm{display:flex;flex-direction:column;overflow:hidden;padding:16px 14px 14px;height:calc(100dvh - 36px - var(--safe-t) - var(--safe-b))}
+.cred{display:flex;flex-direction:column;flex:1;min-height:0}
+.cred h2{font-size:calc(22px*var(--fs))}
+.cred .crp{margin-top:2px;font-size:calc(13px*var(--fs));line-height:1.3}
+.crhead{display:flex;align-items:center;gap:12px;margin-top:8px}
+.crhead.solo{justify-content:center}
+.crhead .crbig{flex:none;margin:0}
+.crhead .crbig .crest{width:min(104px,15dvh*.8);height:min(130px,15dvh)}
+.crhead.solo .crbig .crest{width:min(120px,17dvh*.8);height:min(150px,17dvh)}
+.crside{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;text-align:start}
+.crside .inp{margin:0;padding:10px 12px;font-size:16px}
+.crpv{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.crpv button{padding:8px 4px;border-radius:12px;background:#0f1a38;border:1.5px solid var(--line);font:800 13px var(--tf);color:var(--mut)}
+.crpv button[aria-pressed="true"]{border-color:var(--green);color:#fff;background:#0e3a2a}
+.crhint{font:600 11px/1.25 var(--bf);color:var(--mut)}
+/* pestañas con arte: cada una con su color, ícono de la pieza y el botón brillante de fondo */
+.crtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 6px;margin:10px 0 8px}
+.crtb{--h:0deg;--sh:#0b4a1a;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 6px 3px;
+ font:400 calc(15px*var(--fs)) Lilita,var(--tf);letter-spacing:.3px;color:#fff;text-shadow:0 2px 0 var(--sh),0 0 2px var(--sh);opacity:.8;filter:saturate(.75) brightness(.9);transition:opacity .15s,transform .1s,filter .15s}
+.crtb::before{content:"";position:absolute;inset:0;z-index:-1;border-style:solid;border-color:transparent;border-width:0 16px;border-image:url(../img/ui/btn-verde.webp) 0 60 fill / 0 16px stretch;filter:hue-rotate(var(--h)) drop-shadow(0 3px 4px #0007)}
+.crtb[aria-pressed="true"]{opacity:1;filter:none;transform:scale(1.04)}
+.crtb[aria-pressed="true"]::after{content:"";position:absolute;left:22%;right:22%;bottom:-5px;height:3px;border-radius:3px;background:#fff;box-shadow:0 0 8px #fff}
+.crtb:active{transform:translateY(2px) scale(.97)}
+.crtb i{flex:none;display:grid;place-items:center;width:22px;height:22px}
+.crtb i img,.crtb i svg{width:22px;height:22px;object-fit:contain;filter:drop-shadow(0 1px 1px #0008)}
+.crtb i img.w{width:26px;height:12px}
+.crtb.t-s{--sh:#0b4a1a}
+.crtb.t-b::before{border-image-source:url(../img/ui/btn-oro.webp)}.crtb.t-b{--sh:#7a3a00}
+.crtb.t-p::before{border-image-source:url(../img/ui/btn-azul.webp)}.crtb.t-p{--sh:#0b2a6a}
+.crtb.t-col::before{border-image-source:url(../img/ui/btn-oro.webp)}.crtb.t-col{--h:-38deg;--sh:#6a0d0d}
+.crtb.t-y::before{border-image-source:url(../img/ui/btn-azul.webp)}.crtb.t-y{--h:55deg;--sh:#3a0b6a}
+.crtb.t-r::before{border-image-source:url(../img/ui/btn-verde.webp)}.crtb.t-r{--h:40deg;--sh:#0b4a4a}
+.crbody{flex:1 1 auto;min-height:90px;overflow:auto;overscroll-behavior:contain;margin:0 -4px;padding:2px 4px;border-radius:14px}
+.crbody .cropts{grid-template-columns:repeat(4,1fr);gap:6px;margin:0}
+.crbody .crop{padding:4px}
+.crbody .sub{margin-top:6px}.crbody .sub:first-child{margin-top:0}
+.crbody .crcols{gap:5px;margin:4px 0 6px}
+.cred .brow{margin-top:10px}

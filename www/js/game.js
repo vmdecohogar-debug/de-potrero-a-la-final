@@ -514,18 +514,42 @@ function crestSVG(c,name,cls){c={...CR_DEF,...(c||{})};const k="cr"+(++crN),I="i
     const ty=ry+h*CR_RBY[c.r-1],fs=Math.min(h*.36,10);
     out+=`<text x="50" y="${ty.toFixed(1)}" font-size="${fs.toFixed(1)}"${nm.length>8?` textLength="${Math.min(w*.62,nm.length*fs*.62).toFixed(1)}" lengthAdjust="spacingAndGlyphs"`:""} font-weight="800" text-anchor="middle" dominant-baseline="central" fill="${lum(c3)>.6?"#14202e":"#fff"}" font-family="Lilita One,Montserrat,sans-serif" letter-spacing=".4">${esc(nm)}</text>`}
   return out+`</svg>`}
-/* editor del escudo (capitán al crear o editar) */
-function crEdit(newTeam){const t=team;TE={tab:"s",nw:!!newTeam,name:newTeam?"":t.name,open:newTeam?true:!!t.open,crest:{...CR_DEF,...(newTeam?{}:t.crest)}};crDraw()}
-function crDraw(){if(!TE)return;const c=TE.crest,tb=TE.tab,TABS=[["s","crShape"],["b","crBorder"],["p","crStripes"],["col","crColors"],["y","crSymbol"],["r","crRibbon"]];
-  let opts="";
-  if(tb==="col")opts=[["c1","crC1"],["c2","crC2"],["c4","crC4"],["c3","crC3"]].map(([key,l])=>`<div class="sub">${T(l)}</div><div class="crcols">${CR_COL.map((h,i)=>`<button class="crcol" style="background:${h}" data-act="crset" data-v="${key}:${i}" aria-pressed="${c[key]===i}" aria-label="${h}"></button>`).join("")}</div>`).join("");
-  else{const n={s:CR_SH.length,b:CR_BD.length,p:CR_PT.length,y:CR_SY.length,r:CR_RB.length}[tb];
-    opts=`<div class="cropts">${[...Array(n)].map((_,i)=>`<button class="crop" data-act="crset" data-v="${tb}:${i}" aria-pressed="${c[tb]===i}">${crestSVG({...c,[tb]:i},TE.name||T("tmNamePh"),"crs")}</button>`).join("")}</div>`}
-  modal(`<h2>${T(TE.nw?"tmNew":"tmEdit")}</h2>${TE.nw?`<p class="mut">${T("tmNewP")}</p>`:""}
-  <div class="crbig">${crestSVG(c,TE.name||T("tmNamePh"))}</div>
-  ${TE.nw?`<input class="inp" id="tmname" maxlength="20" placeholder="${T("tmNamePh")}" autocomplete="off"><div class="row2"><button class="opt" data-act="crop" data-v="1" aria-pressed="${TE.open}"><div>${T("tmOpen")}</div></button><button class="opt" data-act="crop" data-v="0" aria-pressed="${!TE.open}"><div>${T("tmClosed")}</div></button></div>`:""}
-  <div class="crtabs">${TABS.map(([k,l])=>`<button class="chip" data-act="crtab" data-v="${k}" aria-pressed="${tb===k}">${T(l)}</button>`).join("")}</div>${opts}
-  <button class="bigbtn gold" data-act="crsave">${T(TE.nw?"tmCreate":"tmSave")}</button><button class="bigbtn ghost" data-act="${TE.nw?"close":"tmview"}">${T("cancel")}</button>`);
+/* editor del escudo (capitán al crear o editar).
+   Entra entero en la pantalla: arriba el escudo, abajo las pestañas con arte y las opciones con su propio scroll.
+   Al tocar una opción no se vuelve a armar la ventana (eso la hacía parpadear): se cambia solo el escudo grande y la marca. */
+function crEdit(newTeam){const t=team;TE={tab:"s",nw:!!newTeam,name:newTeam?"":t.name,open:newTeam?true:!!t.open,crest:{...CR_DEF,...(newTeam?{}:t.crest)}};crDraw(true)}
+const CR_TABS=[["s","crShape"],["b","crBorder"],["p","crStripes"],["col","crColors"],["y","crSymbol"],["r","crRibbon"]];
+const CR_TIC={s:`<img src="img/escudo/s0.webp" alt="">`,b:`<img src="img/escudo/bg0.webp" alt="">`,y:`<img src="img/escudo/y4.webp" alt="">`,r:`<img src="img/escudo/r0.webp" alt="" class="w">`,
+  p:`<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="#1e5bd6"/><path d="M7.5 3h3v18h-3zM13.5 3h3v18h-3z" fill="#ffd54f"/><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="1.6"/></svg>`,
+  col:`<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="5" fill="#e53935"/><circle cx="16" cy="8" r="5" fill="#fdd835"/><circle cx="8" cy="16" r="5" fill="#1e88e5"/><circle cx="16" cy="16" r="5" fill="#43a047"/><g fill="none" stroke="#fff" stroke-width="1.2"><circle cx="8" cy="8" r="5"/><circle cx="16" cy="8" r="5"/><circle cx="8" cy="16" r="5"/><circle cx="16" cy="16" r="5"/></g></svg>`};
+/* "Abierto: entra cualquiera" -> rótulo corto "Abierto" y aclaración "entra cualquiera" */
+const crPriv=k=>{const s=T(k),i=s.indexOf(":");return i<0?[s,""]:[s.slice(0,i).trim(),s.slice(i+1).trim()]};
+function crOpts(){const c=TE.crest,tb=TE.tab;
+  if(tb==="col")return [["c1","crC1"],["c2","crC2"],["c4","crC4"],["c3","crC3"]].map(([key,l])=>`<div class="sub">${T(l)}</div><div class="crcols">${CR_COL.map((h,i)=>`<button class="crcol" style="background:${h}" data-act="crset" data-v="${key}:${i}" aria-pressed="${c[key]===i}" aria-label="${h}"></button>`).join("")}</div>`).join("");
+  const n={s:CR_SH.length,b:CR_BD.length,p:CR_PT.length,y:CR_SY.length,r:CR_RB.length}[tb];
+  return `<div class="cropts">${[...Array(n)].map((_,i)=>`<button class="crop" data-act="crset" data-v="${tb}:${i}" aria-pressed="${c[tb]===i}">${crestSVG({...c,[tb]:i},TE.name||T("tmNamePh"),"crs")}</button>`).join("")}</div>`}
+/* cambia el contenido de una caja cuando sus imágenes ya están listas, así no queda un cuadro vacío por un instante */
+function crSwap(el,html){if(!el)return;const tmp=document.createElement("div");tmp.innerHTML=html;
+  const srcs=[...new Set([...tmp.querySelectorAll("image,img")].map(x=>x.getAttribute("href")||x.getAttribute("src")))];
+  const tk=el._tk=(el._tk||0)+1;
+  Promise.all(srcs.map(u=>{const im=new Image();im.src=u;return (im.decode?im.decode():Promise.resolve()).catch(()=>{})})).then(()=>{if(el._tk===tk&&el.isConnected)el.replaceChildren(...tmp.childNodes)})}
+function crDraw(full){if(!TE)return;const c=TE.crest,tb=TE.tab,nm=TE.name||T("tmNamePh"),box=document.querySelector(".modal.crm");
+  if(box&&!full){
+    crSwap(box.querySelector(".crbig"),crestSVG(c,nm));
+    box.querySelectorAll(".crtb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===tb));
+    box.querySelectorAll("[data-act=crop]").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="1")===TE.open));
+    const h=box.querySelector(".crhint");if(h)h.textContent=crPriv(TE.open?"tmOpen":"tmClosed")[1];
+    const o=box.querySelector(".crbody");
+    if(o.dataset.tab!==tb){o.dataset.tab=tb;crSwap(o,crOpts());o.scrollTop=0}
+    else o.querySelectorAll("[data-act=crset]").forEach(b=>{const[k,i]=b.dataset.v.split(":");b.setAttribute("aria-pressed",c[k]===+i)});
+    return}
+  modal(`<div class="cred"><h2>${T(TE.nw?"tmNew":"tmEdit")}</h2>${TE.nw?`<p class="mut crp">${T("tmNewP")}</p>`:""}
+  <div class="crhead ${TE.nw?"":"solo"}"><div class="crbig">${crestSVG(c,nm)}</div>
+  ${TE.nw?`<div class="crside"><input class="inp" id="tmname" maxlength="20" placeholder="${T("tmNamePh")}" autocomplete="off"><div class="crpv">${[["1","tmOpen"],["0","tmClosed"]].map(([v,k])=>`<button data-act="crop" data-v="${v}" aria-pressed="${(v==="1")===TE.open}">${esc(crPriv(k)[0])}</button>`).join("")}</div><small class="crhint">${esc(crPriv(TE.open?"tmOpen":"tmClosed")[1])}</small></div>`:""}</div>
+  <div class="crtabs">${CR_TABS.map(([k,l])=>`<button class="crtb t-${k}" data-act="crtab" data-v="${k}" aria-pressed="${tb===k}"><i>${CR_TIC[k]}</i><span>${T(l)}</span></button>`).join("")}</div>
+  <div class="crbody" data-tab="${tb}">${crOpts()}</div>
+  <div class="brow"><button class="bigbtn ghost" data-act="${TE.nw?"close":"tmview"}">${T("cancel")}</button><button class="bigbtn gold" data-act="crsave">${T(TE.nw?"tmCreate":"tmSave")}</button></div></div>`);
+  document.querySelector(".modal")?.classList.add("crm");
   const i=$("#tmname");if(i){i.value=TE.name;i.oninput=()=>{TE.name=i.value;const b=document.querySelector(".crbig");if(b)b.innerHTML=crestSVG(TE.crest,TE.name||T("tmNamePh"))}}}
 function crSave(btn){if(!TE)return;btn.disabled=true;const e=TE;
   if(e.nw){const nm=(e.name||"").trim();if(nm.length<2){btn.disabled=false;return banner(T("tmNameShort"),"small bad")}
@@ -1269,7 +1293,7 @@ let BALLS=null;
 function pickBall(i){if(save.ballDay===today||!BALLS)return;save.ballDay=today;const[t,v]=BALLS[i];let msg="";
   if(t==="card"){addCard(v);msg=T("ballCard")}if(t==="coins"){save.coins+=v;msg=T("ballCoins",{n:v})}if(t==="life"){addLives(v);msg=T("ballLife",{n:v})}
   persist();sfx("coin");haptic("ok");
-  document.querySelectorAll(".bl").forEach((b,k)=>{b.disabled=true;b.innerHTML=prizeHTML(BALLS[k],k===i);b.classList.add(k===i?"won":"dim")});
+  document.querySelectorAll(".bl").forEach((b,k)=>{b.disabled=true;b.innerHTML=prizeHTML(BALLS[k],k===i);b.classList.add(k===i?"won":"dim")});document.querySelector(".balls")?.classList.add("done");
   const box=document.querySelector(".balls");if(box)box.insertAdjacentHTML("afterend",`<div class="ballwin">${t==="card"?cardHTML(v,"",RUSE[cpar(v)[1]]):""}<b>${esc(msg)}</b></div><button class="bigbtn" data-act="closerender">${T("continue")}</button>`);
   sparkle(document.querySelector(".bl.won"),18)}
 
@@ -1627,8 +1651,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data
   if(a==="tmnew"){if(team)return banner(T("tmAlready"),"small");return crEdit(true)}
   if(a==="tmedit")return crEdit(false);
   if(a==="crtab"){TE.tab=v;return crDraw()}
-  if(a==="crset"){const [k,i]=v.split(":");TE.crest[k]=+i;const sc=(document.querySelector(".modal")||{}).scrollTop;crDraw();const m=document.querySelector(".modal");if(m)m.scrollTop=sc;return}
-  if(a==="crop"){TE.open=v==="1";const sc=(document.querySelector(".modal")||{}).scrollTop;crDraw();const m=document.querySelector(".modal");if(m)m.scrollTop=sc;return}
+  if(a==="crset"){const [k,i]=v.split(":");TE.crest[k]=+i;return crDraw()}
+  if(a==="crop"){TE.open=v==="1";return crDraw()}
   if(a==="crsave")return crSave(t);
   if(a==="tmopen"){Duel.teamEdit(team.id,{open:!team.open}).catch(()=>banner(T("chatErr"),"small bad"));return}
   if(a==="tmacc"||a==="tmdec"){t.disabled=true;Duel.teamAccept(team.id,v,a==="tmacc").then(ok=>{if(a==="tmacc"&&!ok)banner(T("tmFull"),"small bad")}).catch(()=>banner(T("chatErr"),"small bad"));return}
