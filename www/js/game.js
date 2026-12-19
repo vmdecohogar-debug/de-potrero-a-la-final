@@ -512,7 +512,7 @@ function crestSVG(c,name,cls){c={...CR_DEF,...(c||{})};const k="cr"+(++crN),I="i
   const y=CR_SY[c.y];if(y){const [w,h]=crFit(y,sw*.5,shh*.42);out+=`<g class="crsy">${img("y"+c.y,50-w/2,sy+shh*(rb?.44:.5)-h/2,w,h,`filter="url(#${k}y)"`)}</g>`}
   if(rb){const [w,h]=crFit(rb,96,40),ry=124-h-1;out+=img("r"+(c.r-1),50-w/2,ry,w,h,`filter="url(#${k}r)"`);
     const ty=ry+h*CR_RBY[c.r-1],fs=Math.min(h*.36,10);
-    out+=`<text x="50" y="${ty.toFixed(1)}" font-size="${fs.toFixed(1)}"${nm.length>8?` textLength="${Math.min(w*.62,nm.length*fs*.62).toFixed(1)}" lengthAdjust="spacingAndGlyphs"`:""} font-weight="800" text-anchor="middle" dominant-baseline="central" fill="${lum(c3)>.6?"#14202e":"#fff"}" font-family="Lilita One,Montserrat,sans-serif" letter-spacing=".4">${esc(nm)}</text>`}
+    out+=`<text x="50" y="${ty.toFixed(1)}" font-size="${fs.toFixed(1)}"${nm.length>8?` textLength="${Math.min(w*.62,nm.length*fs*.62).toFixed(1)}" lengthAdjust="spacingAndGlyphs"`:""} font-weight="800" text-anchor="middle" dominant-baseline="central" fill="${lum(c3)>.6?"#14202e":"#fff"}" font-family="Lilita One,Montserrat,sans-serif" letter-spacing="${/[\u0600-\u06FF]/.test(nm)?0:.4}">${esc(nm)}</text>`}
   return out+`</svg>`}
 /* editor del escudo (capitán al crear o editar).
    Entra entero en la pantalla: arriba el escudo, abajo las pestañas con arte y las opciones con su propio scroll.
